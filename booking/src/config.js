@@ -37,7 +37,7 @@ export const config = {
 
   ai: {
     apiKey: env.ANTHROPIC_API_KEY || '',
-    model: env.ANTHROPIC_MODEL || 'claude-opus-5-5',
+    model: env.ANTHROPIC_MODEL || 'claude-haiku-5-5',
     enabled: Boolean(env.ANTHROPIC_API_KEY) && env.AI_DISABLED !== '1',
   },
 

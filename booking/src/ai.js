@@ -21,11 +21,9 @@ async function extractJson(system, user, schema) {
   const c = getClient();
   if (!c) return null;
   try {
-    const res = await c.beta.messages.create({
+    const res = await c.messages.create({
       model: config.ai.model,
       max_tokens: 2000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
       output_config: { effort: 'low', format: { type: 'json_schema', schema } },
       system,
       messages: [{ role: 'user', content: user }],
