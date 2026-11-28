@@ -1,0 +1,37 @@
+# One-click deploy on Render (Blueprint). The disk keeps the SQLite database.
+services:
+  - type: web
+    name: tor-bot
+    runtime: docker
+    rootDir: booking
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: BASE_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_SYSTEM_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_SYSTEM_NUMBER
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        generateValue: true
+      - key: META_APP_ID
+        sync: false
+      - key: META_CONFIG_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
