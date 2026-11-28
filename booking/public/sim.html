@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סימולטור וואטסאפ</title>
+<style>
+:root{
+  --bg:#efeae2; --panel:#ffffff; --head:#008069; --head-fg:#fff; --in:#ffffff; --out:#d9fdd3; --fg:#111b21;
+  --muted:#667781; --line:#e9edef; --btn:#027eb5; --chip:#f0f2f5; --shadow:0 1px .5px rgba(11,20,26,.13);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b141a; --panel:#111b21; --head:#202c33; --head-fg:#e9edef; --in:#202c33; --out:#005c4b; --fg:#e9edef;
+    --muted:#8696a0; --line:#2a3942; --btn:#53bdeb; --chip:#202c33; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b141a; --panel:#111b21; --head:#202c33; --head-fg:#e9edef; --in:#202c33; --out:#005c4b; --fg:#e9edef;
+  --muted:#8696a0; --line:#2a3942; --btn:#53bdeb; --chip:#202c33; --shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;font-size:15px}
+header{background:var(--head);color:var(--head-fg);padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center}
+.title{font-weight:600;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;opacity:.8}
+select,input,button{font:inherit}
+header select{flex:1;min-width:0;background:rgba(255,255,255,.15);color:inherit;border:0;border-radius:8px;padding:8px}
+header select option{color:#111}
+.iconbtn{background:transparent;border:0;color:inherit;font-size:20px;padding:4px 8px;cursor:pointer;border-radius:8px}
+.iconbtn:focus-visible{outline:2px solid #fff}
+#chat{flex:1;overflow-y:auto;padding:12px 10px 16px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:85%;padding:7px 10px 8px;border-radius:10px;box-shadow:var(--shadow);white-space:pre-wrap;word-wrap:break-word;line-height:1.45;position:relative}
+.msg.in{align-self:flex-start;background:var(--out);border-top-right-radius:2px}
+.msg.out{align-self:flex-end;background:var(--in);border-top-left-radius:2px}
+.msg .t{font-size:11px;color:var(--muted);text-align:left;margin-top:2px}
+.msg .tpl{font-size:11px;color:var(--muted);margin-bottom:4px}
+.msg a{color:var(--btn)}
+.btns{display:flex;flex-direction:column;gap:2px;margin-top:6px;align-self:flex-end;max-width:85%;width:280px}
+.btns button,.listbtn{background:var(--in);color:var(--btn);border:0;border-radius:8px;padding:10px;cursor:pointer;box-shadow:var(--shadow);font-weight:500}
+.btns button:disabled{opacity:.5;cursor:default}
+.listbtn{margin-top:6px;width:100%;border-top:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:none;background:transparent}
+.day{align-self:center;background:var(--chip);color:var(--muted);font-size:12px;padding:4px 10px;border-radius:8px;margin:6px 0}
+footer{display:flex;gap:8px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:var(--bg);align-items:flex-end}
+footer input{flex:1;border:0;border-radius:22px;padding:12px 16px;background:var(--panel);color:var(--fg);min-width:0}
+footer button{background:#00a884;color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:18px;cursor:pointer;flex:none}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--panel);width:100%;max-width:520px;border-radius:16px 16px 0 0;max-height:75vh;overflow:auto;padding:8px 0 max(12px,env(safe-area-inset-bottom))}
+.sheet h3{margin:8px 16px 4px;font-size:16px}
+.sheet .opt{display:block;width:100%;text-align:right;background:transparent;border:0;border-bottom:1px solid var(--line);padding:12px 16px;color:var(--fg);cursor:pointer}
+.sheet .opt small{display:block;color:var(--muted);margin-top:2px}
+.sheet .opt:hover{background:var(--chip)}
+.panel{background:var(--panel);margin:10px;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.panel .row button,.panel a.b{background:var(--chip);color:var(--fg);border:0;border-radius:8px;padding:8px 10px;cursor:pointer;text-decoration:none}
+.panel h4{margin:0;font-size:14px}
+.biz{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.biz .links{display:flex;gap:6px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:300px;line-height:1.6;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div class="title" id="title">סימולטור וואטסאפ</div>
+    <button class="iconbtn" id="menuBtn" aria-label="הגדרות סימולטור">⚙️</button>
+  </div>
+  <div class="row">
+    <select id="who" aria-label="מי אני"></select>
+    <select id="where" aria-label="לאיזה מספר"></select>
+  </div>
+</header>
+
+<div id="panel" class="panel" hidden>
+  <h4>שעון המערכת <span class="muted" id="clock"></span></h4>
+  <div class="row" style="flex-wrap:wrap">
+    <button data-add="60">+שעה</button>
+    <button data-add="360">+6 שעות</button>
+    <button data-add="1440">+יום</button>
+    <button id="clockReset">איפוס</button>
+  </div>
+  <div class="muted" id="modeInfo"></div>
+  <div id="bizList"></div>
+</div>
+
+<main id="chat" aria-live="polite"></main>
+
+<footer>
+  <input id="text" placeholder="הודעה" autocomplete="off" enterkeyhint="send">
+  <button id="send" aria-label="שליחה">➤</button>
+</footer>
+
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const key = new URLSearchParams(location.search).get('key') || '';
+const api = (p, opts = {}) => fetch(`/sim/api${p}${p.includes('?') ? '&' : '?'}key=${encodeURIComponent(key)}`, {
+  ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) },
+}).then((r) => r.json());
+
+const PEOPLE = [
+  { phone: '972501111111', name: 'בעל העסק (יוסי)', label: '👨‍💼 בעל עסק' },
+  { phone: '972502222222', name: 'דני', label: '🙋‍♂️ לקוח: דני' },
+  { phone: '972503333333', name: 'רונית', label: '🙋‍♀️ לקוחה: רונית' },
+  { phone: '972504444444', name: 'מיכל', label: '🙋‍♀️ לקוחה: מיכל' },
+];
+let state = null;
+let me = localStorage.getItem('sim.me') || PEOPLE[0].phone;
+let where = localStorage.getItem('sim.where') || 'system';
+const $ = (id) => document.getElementById(id);
+const chat = $('chat');
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function fmt(s) {
+  return esc(s)
+    .replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+function hhmm(ts) { return new Date(ts).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' }); }
+
+async function loadState() {
+  state = await api('/state');
+  const who = $('who');
+  who.innerHTML = PEOPLE.map((p) => `<option value="${p.phone}">${p.label}</option>`).join('');
+  who.value = me;
+  const opts = [{ v: 'system', l: `📱 מספר המערכת (+${state.systemNumber})` }];
+  for (const b of state.businesses) if (b.channel !== 'system' && b.active) opts.push({ v: b.channel, l: `🏪 ${b.name} (מספר העסק)` });
+  $('where').innerHTML = opts.map((o) => `<option value="${o.v}">${esc(o.l)}</option>`).join('');
+  if (!opts.some((o) => o.v === where)) where = 'system';
+  $('where').value = where;
+  $('clock').textContent = `${state.now.date} ${String(Math.floor(state.now.minutes / 60)).padStart(2, '0')}:${String(state.now.minutes % 60).padStart(2, '0')}${state.clockOffsetMin ? ` (+${Math.round(state.clockOffsetMin / 60)} ש׳)` : ''}`;
+  $('modeInfo').textContent = `וואטסאפ: ${state.mode === 'sim' ? 'סימולציה' : 'אמיתי'} · AI: ${state.ai ? 'פעיל' : 'כבוי (חוקים)'}`;
+  $('bizList').innerHTML = state.businesses.length ? state.businesses.map((b) => `
+    <div class="biz">
+      <b>${esc(b.name || '(בהקמה)')}</b>
+      <span class="muted">${b.active ? 'פעיל' : `בהקמה – שלב ${esc(b.step || '')}`} · ${b.channel === 'system' ? 'מספר המערכת' : 'מספר העסק'}</span>
+      <div class="links">
+        ${b.active ? `<button data-prefill="${esc(b.prefill)}" data-ch="${esc(b.channel)}">💬 לקוח לוחץ על הקישור</button>` : ''}
+        <a class="b" href="${esc(b.dashboard)}" target="_blank">📊 לוח ניהול</a>
+      </div>
+    </div>`).join('') : '<div class="muted">אין עדיין עסקים. בחר "בעל עסק" ושלח "היי" כדי להתחיל.</div>';
+  updateTitle();
+}
+
+function updateTitle() {
+  const p = PEOPLE.find((x) => x.phone === me);
+  const target = where === 'system' ? 'מספר המערכת' : (state.businesses.find((b) => b.channel === where)?.name || where);
+  $('title').textContent = `${p?.label || me} ← ${target}`;
+}
+
+async function loadChat() {
+  const msgs = await api(`/chat?channel=${encodeURIComponent(where)}&phone=${me}`);
+  chat.innerHTML = '';
+  if (!msgs.length) {
+    chat.innerHTML = `<div class="empty">${me === PEOPLE[0].phone && where === 'system'
+      ? 'זו השיחה של בעל העסק עם הבוט.<br>כתוב "היי" כדי להתחיל את ההתקנה.'
+      : 'עוד אין הודעות.<br>כלקוח, פתח ⚙️ ולחץ "לקוח לוחץ על הקישור", או פשוט כתוב הודעה.'}</div>`;
+  }
+  let lastDay = '';
+  for (const m of msgs) {
+    const day = new Date(m.created_at).toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem', weekday: 'long', day: 'numeric', month: 'numeric' });
+    if (day !== lastDay) { chat.insertAdjacentHTML('beforeend', `<div class="day">${day}</div>`); lastDay = day; }
+    render(m, m === msgs[msgs.length - 1]);
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function render(m, isLast) {
+  const p = m.payload;
+  const el = document.createElement('div');
+  el.className = `msg ${m.direction === 'in' ? 'in' : 'out'}`;
+  if (m.direction === 'in') {
+    el.innerHTML = `${fmt(p.text || p.replyId)}<div class="t">${hhmm(m.created_at)}</div>`;
+    chat.appendChild(el);
+    return;
+  }
+  el.innerHTML = `${p.viaTemplate ? `<div class="tpl">📨 תבנית: ${esc(p.viaTemplate)}</div>` : ''}${fmt(p.text)}<div class="t">${hhmm(m.created_at)}</div>`;
+  if (p.type === 'list') {
+    const b = document.createElement('button');
+    b.className = 'listbtn';
+    b.textContent = `☰ ${p.button || 'בחירה'}`;
+    b.onclick = () => openList(p);
+    el.appendChild(b);
+  }
+  chat.appendChild(el);
+  if (p.type === 'buttons') {
+    const wrap = document.createElement('div');
+    wrap.className = 'btns';
+    for (const btn of p.buttons) {
+      const b = document.createElement('button');
+      b.textContent = btn.title;
+      b.onclick = () => reply(btn.id, btn.title);
+      wrap.appendChild(b);
+    }
+    chat.appendChild(wrap);
+  }
+}
+
+function openList(p) {
+  const sheet = $('sheet');
+  sheet.innerHTML = `<h3>${esc(p.button || 'בחירה')}</h3>` + p.rows.map((r, i) => `<button class="opt" data-i="${i}">${esc(r.title)}${r.description ? `<small>${esc(r.description)}</small>` : ''}</button>`).join('');
+  sheet.querySelectorAll('.opt').forEach((b) => { b.onclick = () => { closeSheet(); const r = p.rows[b.dataset.i]; reply(r.id, r.title); }; });
+  $('sheetBg').classList.add('open');
+  sheet.querySelector('.opt')?.focus();
+}
+function closeSheet() { $('sheetBg').classList.remove('open'); }
+$('sheetBg').onclick = (e) => { if (e.target.id === 'sheetBg') closeSheet(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+async function reply(replyId, text) {
+  const p = PEOPLE.find((x) => x.phone === me);
+  await api('/send', { method: 'POST', body: JSON.stringify({ channel: where, phone: me, name: p?.name, replyId, text }) });
+}
+
+async function sendText(text) {
+  if (!text.trim()) return;
+  const p = PEOPLE.find((x) => x.phone === me);
+  $('text').value = '';
+  await api('/send', { method: 'POST', body: JSON.stringify({ channel: where, phone: me, name: p?.name, text }) });
+  loadState();
+}
+
+$('send').onclick = () => sendText($('text').value);
+$('text').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendText($('text').value); });
+$('who').onchange = (e) => { me = e.target.value; localStorage.setItem('sim.me', me); updateTitle(); loadChat(); };
+$('where').onchange = (e) => { where = e.target.value; localStorage.setItem('sim.where', where); updateTitle(); loadChat(); };
+$('menuBtn').onclick = () => { $('panel').hidden = !$('panel').hidden; if (!$('panel').hidden) loadState(); };
+$('panel').addEventListener('click', async (e) => {
+  const add = e.target.dataset?.add;
+  if (add) { await api('/clock', { method: 'POST', body: JSON.stringify({ addMinutes: Number(add) }) }); loadState(); loadChat(); }
+  if (e.target.id === 'clockReset') { await api('/clock', { method: 'POST', body: JSON.stringify({ reset: true }) }); loadState(); }
+  if (e.target.dataset?.prefill) {
+    if (me === PEOPLE[0].phone) { me = PEOPLE[1].phone; $('who').value = me; localStorage.setItem('sim.me', me); }
+    where = e.target.dataset.ch; $('where').value = where; localStorage.setItem('sim.where', where);
+    $('panel').hidden = true; updateTitle(); await loadChat();
+    sendText(e.target.dataset.prefill);
+  }
+});
+
+const es = new EventSource(`/sim/api/events?key=${encodeURIComponent(key)}`);
+es.onmessage = (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.phone === me && m.channel === where) loadChat();
+};
+
+loadState().then(loadChat);
+</script>
+</body>
+</html>

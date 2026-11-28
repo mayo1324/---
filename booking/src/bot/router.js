@@ -111,6 +111,8 @@ async function route(msg) {
   const byName = findSharedByName(msg.text);
   if (byName) return handleCustomer({ ...ctx, biz: byName });
 
+  if (/(בעל עסק|בעלת עסק|להצטרף|הרשמה|להירשם)/.test(msg.text || '')) return handleOwner({ ...ctx, biz: null });
+
   return send('system', from, {
     type: 'buttons',
     text: 'היי! 👋 זה המספר של מערכת קביעת התורים.\nמה מתאים לך?',

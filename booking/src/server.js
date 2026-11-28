@@ -337,7 +337,14 @@ export function createApp() {
   });
   app.use('/sim/api', sim);
 
-  app.use(express.static(PUBLIC, { index: 'index.html', extensions: ['html'] }));
+  app.get(['/', '/index.html'], (_req, res) => {
+    const wa = `https://wa.me/${config.whatsapp.systemDisplayNumber}?text=${encodeURIComponent('היי, אני בעל עסק ורוצה להתחיל')}`;
+    const sim = config.whatsapp.mode === 'sim' ? '<a class="ghost" href="/sim">לנסות בסימולטור</a>' : '';
+    const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8').replaceAll('__WA_LINK__', wa).replace('__SIM_LINK__', sim);
+    res.type('html').send(html);
+  });
+
+  app.use(express.static(PUBLIC, { index: false }));
 
   app.use((err, _req, res, _next) => {
     console.error('[http]', err);
