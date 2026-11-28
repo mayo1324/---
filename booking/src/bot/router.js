@@ -4,6 +4,7 @@
 
 import { config } from '../config.js';
 import { Business, Customers, normalize } from '../models.js';
+import { get } from '../db.js';
 import { logMessage, send } from '../channels/whatsapp.js';
 import { loadConv, saveConv, touchInbound } from '../conversation.js';
 import { handleCustomer } from './customer.js';
@@ -66,7 +67,13 @@ async function route(msg) {
   if (byCode?.active) return handleCustomer({ ...ctx, biz: byCode, text: msg.text.replace(codeMatch[0], '').trim() });
 
   if (id.startsWith('c:')) {
-    const biz = conv.business_id ? Business.byId(conv.business_id) : null;
+    // Buttons from reminders/offers carry a record id: take the business from it,
+    // so a customer of several businesses on the shared number is never mixed up.
+    const [, kind, ref] = id.split(':');
+    let bizId = conv.business_id;
+    if (['confirm', 'change', 'cancel', 'cancelyes'].includes(kind)) bizId = get('SELECT business_id FROM appointments WHERE id = ?', Number(ref))?.business_id ?? bizId;
+    if (kind === 'offer') bizId = get('SELECT business_id FROM slot_offers WHERE id = ?', Number(ref))?.business_id ?? bizId;
+    const biz = bizId ? Business.byId(bizId) : null;
     if (biz?.active) return handleCustomer({ ...ctx, biz });
   }
 
