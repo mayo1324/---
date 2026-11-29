@@ -4,6 +4,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { config } from './config.js';
+import { reportError } from './alerts.js';
 import { HEB_DAYS, weekdayOf } from './time.js';
 import {
   extractCustomerRules, parseServiceList, parseDurations, parseDate, parseTime, matchService,
@@ -32,7 +33,7 @@ async function extractJson(system, user, schema) {
     const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
     return JSON.parse(text);
   } catch (e) {
-    console.error('[ai] extraction failed:', e.message);
+    reportError('ai', e);
     return null;
   }
 }

@@ -11,6 +11,8 @@ export const config = {
 
   // Admin password for the simulator and the system admin page.
   adminToken: env.ADMIN_TOKEN || '',
+  // System admin's WhatsApp (digits, e.g. 9725...) – gets an alert when something fails.
+  adminPhone: (env.ADMIN_PHONE || '').replace(/\D/g, '').replace(/^0/, '972'),
 
   whatsapp: {
     // "sim" keeps everything inside the app (simulator page). "cloud" talks to Meta.

@@ -5,6 +5,7 @@
 import { config } from './config.js';
 import { run, get } from './db.js';
 import { toUtcMs, localNow, addDays } from './time.js';
+import { reportError } from './alerts.js';
 
 const SCOPES = [
   'https://www.googleapis.com/auth/calendar.events',
@@ -68,7 +69,7 @@ async function accessToken(biz) {
   });
   const j = await res.json();
   if (!res.ok) {
-    console.error('[calendar] refresh failed', biz.id, j.error);
+    reportError('calendar', `refresh failed: ${j.error}`, biz.name || `עסק ${biz.id}`);
     if (j.error === 'invalid_grant') run('UPDATE businesses SET google_tokens = NULL WHERE id = ?', biz.id);
     return null;
   }
@@ -127,7 +128,7 @@ export async function calendarBusy(biz, date) {
     busyCache.set(key, { at: Date.now(), busy });
     return busy;
   } catch (e) {
-    console.error('[calendar] busy', e.message);
+    reportError('calendar', e, biz.name || `עסק ${biz.id}`);
     return [];
   }
 }
@@ -155,7 +156,7 @@ export async function syncAppointment(biz, appt) {
       if (ev?.id) run('UPDATE appointments SET gcal_event_id = ? WHERE id = ?', ev.id, appt.id);
     }
   } catch (e) {
-    console.error('[calendar] sync', e.message);
+    reportError('calendar', e, biz.name || `עסק ${biz.id}`);
   }
 }
 

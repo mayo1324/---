@@ -17,6 +17,10 @@ bus.setMaxListeners(100);
 
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 
+let sendErrorHook = null;
+/** Registered by alerts.js (kept as a hook to avoid an import cycle). */
+export function setSendErrorHook(fn) { sendErrorHook = fn; }
+
 const clip = (s, n) => {
   s = String(s ?? '');
   return s.length > n ? `${s.slice(0, n - 1)}…` : s;
@@ -113,6 +117,7 @@ export async function send(channel, to, rawMsg) {
     await postCloud(numberId, body);
   } catch (e) {
     console.error('[whatsapp] send failed', channel, to, e.message);
+    sendErrorHook?.(channel, to, e);
     // fall back to a plain text if interactive was rejected inside the window
     if (!useTemplate && msg.type !== 'text') {
       try {

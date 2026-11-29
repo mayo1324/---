@@ -10,6 +10,7 @@ import { loadConv, saveConv, touchInbound } from '../conversation.js';
 import { handleCustomer } from './customer.js';
 import { handleOwner } from './owner.js';
 import { clock } from '../time.js';
+import { reportError } from '../alerts.js';
 
 const locks = new Map();
 
@@ -27,7 +28,9 @@ export function handleInbound(msg) {
   const channel = !msg.channel || msg.channel === config.whatsapp.systemNumberId ? 'system' : msg.channel;
   const inbound = { ...msg, channel };
   return withLock(`${channel}:${msg.from}`, () => route(inbound).catch((e) => {
-    console.error('[router] error', e);
+    let biz = null;
+    try { biz = channel === 'system' ? Business.byOwner(msg.from) : Business.byNumberId(channel); } catch { /* context is best-effort */ }
+    reportError('router', e, `${biz?.name ? `${biz.name} · ` : ''}${msg.from}: "${(msg.text || msg.replyId || '').slice(0, 60)}"`);
     return send(channel, msg.from, { type: 'text', text: 'אוי, משהו השתבש אצלי 🙈 נסו שוב בעוד רגע.' });
   }));
 }

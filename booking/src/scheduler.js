@@ -7,6 +7,7 @@ import { kv } from './db.js';
 import { clock, localNow, addDays, fmtTime, fmtDay, fmtDayShort } from './time.js';
 import { toCustomer, toOwner } from './notify.js';
 import { expireOldOffers } from './booking.js';
+import { reportError } from './alerts.js';
 
 let running = false;
 
@@ -21,7 +22,7 @@ export async function tick() {
         await alertNoAnswer(biz);
         await eveningSummary(biz);
       } catch (e) {
-        console.error('[scheduler] business', biz.id, e);
+        reportError('scheduler', e, biz.name || `עסק ${biz.id}`);
       }
     }
   } finally {
@@ -30,7 +31,7 @@ export async function tick() {
 }
 
 export function startScheduler() {
-  const t = setInterval(() => tick().catch((e) => console.error('[scheduler]', e)), config.scheduler.intervalMs);
+  const t = setInterval(() => tick().catch((e) => reportError('scheduler', e)), config.scheduler.intervalMs);
   t.unref?.();
   return t;
 }

@@ -15,6 +15,7 @@ import { bookingLink, publicLink, dashboardLink, toCustomer, customerNumber, pre
 import { widgetSnippet } from './bot/owner.js';
 import { clock, localNow, addDays, fmtTime, fmtDayShort } from './time.js';
 import { widgetScript } from './widget.js';
+import { reportError, installProcessHandlers } from './alerts.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(__dirname, '..', 'public');
@@ -79,7 +80,7 @@ export function createApp() {
       send('system', biz.owner_phone, { type: 'text', text: '✅ יומן גוגל מחובר! מעכשיו כל תור ייכנס ליומן שלך.' });
       return res.send(page('היומן מחובר', '<div class="ok">✅</div><h1>היומן מחובר!</h1><p>אפשר לסגור את הדף ולחזור לוואטסאפ.</p>'));
     } catch (e) {
-      console.error('[google] callback', e.message);
+      reportError('google', e, biz.name || '');
       return res.status(500).send(page('שגיאה', '<p>משהו השתבש בחיבור. נסו שוב.</p>'));
     }
   });
@@ -111,7 +112,7 @@ export function createApp() {
       if (!tokRes.ok) throw new Error(tok.error?.message || 'token exchange failed');
       const auth = { authorization: `Bearer ${tok.access_token}` };
       const sub = await fetch(`https://graph.facebook.com/${v}/${wabaId}/subscribed_apps`, { method: 'POST', headers: auth });
-      if (!sub.ok) console.error('[connect] subscribe failed', await sub.text());
+      if (!sub.ok) reportError('connect', `subscribe failed: ${await sub.text()}`, biz.name || '');
       const info = await (await fetch(`https://graph.facebook.com/${v}/${numberId}?fields=display_phone_number,verified_name`, { headers: auth })).json();
       Business.update(biz.id, {
         wa_mode: 'own', wa_number_id: String(numberId), waba_id: String(wabaId), wa_token: tok.access_token,
@@ -120,7 +121,7 @@ export function createApp() {
       send('system', biz.owner_phone, { type: 'text', text: '✅ הוואטסאפ של העסק מחובר! לחץ "סיימתי" בשיחה כדי להמשיך.' });
       return res.json({ ok: true });
     } catch (e) {
-      console.error('[connect]', e.message);
+      reportError('connect', e, biz.name || '');
       return res.status(500).json({ error: e.message });
     }
   });
@@ -346,8 +347,8 @@ export function createApp() {
 
   app.use(express.static(PUBLIC, { index: false }));
 
-  app.use((err, _req, res, _next) => {
-    console.error('[http]', err);
+  app.use((err, req, res, _next) => {
+    reportError('http', err, `${req.method} ${req.path.replace(/\/(d|api\/d|connect|api\/connect|google\/connect)\/[^/]+/, '/$1/…')}`);
     res.status(500).json({ error: 'server error' });
   });
   return app;
@@ -370,6 +371,7 @@ main{background:#fff;border-radius:20px;padding:36px 28px;max-width:420px;box-sh
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   openDb();
+  installProcessHandlers();
   const app = createApp();
   app.listen(config.port, () => {
     console.log(`tor-bot listening on :${config.port} (whatsapp: ${config.whatsapp.mode}, ai: ${config.ai.enabled ? 'on' : 'off'})`);
