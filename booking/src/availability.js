@@ -4,7 +4,6 @@
 import { Hours, Closures, Appointments } from './models.js';
 import { addDays, localNow, weekdayOf } from './time.js';
 import { calendarBusy } from './calendar.js';
-import { DEMO_BUSY } from './demo.js';
 
 const MIN_LEAD_MINUTES = 15; // can't book a slot starting in less than this
 
@@ -33,7 +32,6 @@ async function busyIntervals(biz, date) {
     busy.push([c.from_min, c.to_min ?? 24 * 60]);
   }
   for (const b of await calendarBusy(biz, date)) busy.push(b);
-  if (biz.is_demo) busy.push(...DEMO_BUSY);
   return busy;
 }
 

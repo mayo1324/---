@@ -143,6 +143,7 @@ export function createApp() {
   dash.use((req, res, next) => {
     const biz = Business.byDashboardToken(req.params.token);
     if (!biz) return res.status(404).json({ error: 'not found' });
+    if (biz.is_demo && req.method !== 'GET') return res.status(403).json({ error: 'demo' });
     req.biz = biz;
     return next();
   });
@@ -156,7 +157,7 @@ export function createApp() {
         name: b.name, address: b.address, phone: b.phone, code: b.code, show_prices: Boolean(b.show_prices),
         reminder_hour: b.reminder_hour, noanswer_alert_hour: b.noanswer_alert_hour, summary_hour: b.summary_hour,
         slot_step: b.slot_step, waitlist_min_lead: b.waitlist_min_lead, wa_mode: b.wa_mode, active: Boolean(b.active),
-        onboarding_step: b.onboarding_step, widget_color: b.widget_color,
+        onboarding_step: b.onboarding_step, widget_color: b.widget_color, is_demo: Boolean(b.is_demo),
       },
       services: Services.list(b.id),
       hours: Hours.list(b.id),
@@ -178,9 +179,12 @@ export function createApp() {
       const date = addDays(start, i);
       days.push({ date, hours: hoursFor(b, date), closures: Closures.forDate(b.id, date) });
     }
+    // The demo dashboard is public: people who tried the demo are anonymized.
+    const hide = (a) => b.is_demo && a.source !== 'seed';
     const appts = Appointments.range(b.id, start, end).map((a) => ({
       id: a.id, date: a.date, start: a.start_min, end: a.end_min, status: a.status, cancelled_by: a.cancelled_by,
-      customer: a.customer_name, phone: a.customer_phone, service: a.service_name, price: a.service_price,
+      customer: hide(a) ? 'לקוח מההדגמה' : a.customer_name, phone: hide(a) ? null : a.customer_phone,
+      service: a.service_name, price: a.service_price,
       reminder_sent: Boolean(a.reminder_sent_at),
     }));
     res.json({ start, days, appointments: appts });

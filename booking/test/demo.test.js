@@ -38,9 +38,19 @@ test('demo: 17:00 is busy, booking works, follow-up offers own trial', async () 
   assert.match(confirmMsg.text, /נקבע/);
   assert.match(follow.text, /בעל העסק מקבל/);
   await handleInbound({ channel: 'system', from: P, replyId: follow.buttons[0].id });
-  const [rem, cta] = lastN(2);
+  const [rem, explain] = lastN(2);
   assert.match(rem.text, /מגיע/);
-  assert.match(cta.text, /חודשיים ניסיון בחינם/);
+  await handleInbound({ channel: 'system', from: P, replyId: explain.buttons[0].id });
+  const sum = last();
+  assert.match(sum.text, /סיכום/);
+  assert.match(sum.text, /אבי/); // the tester's own booking is in the summary
+  assert.match(sum.text, /עידו פרץ/); // sample customers fill the day
+  await handleInbound({ channel: 'system', from: P, replyId: sum.buttons[0].id });
+  const dash = last();
+  assert.match(dash.text, /\/d\//);
+  await handleInbound({ channel: 'system', from: P, replyId: dash.buttons[0].id });
+  assert.match(last().text, /חודשיים ניסיון בחינם/);
+  assert.match(last().text, /₪99 לחודש/);
   // no alerts went to the fake demo owner
   assert.equal(all("SELECT * FROM messages WHERE phone = '000000000000'").length, 0);
 

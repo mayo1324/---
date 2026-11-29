@@ -5,7 +5,8 @@ import { Services, Customers, Appointments, Waitlist } from '../models.js';
 import { freeSlots, availableDays, alternatives, spreadSlots, hoursFor } from '../availability.js';
 import { book, cancel, confirm, takeOffer, upcomingFor, SlotTakenError } from '../booking.js';
 import { extractCustomer } from '../ai.js';
-import { toCustomer, apptSummary } from '../notify.js';
+import { toCustomer, apptSummary, dashboardLink } from '../notify.js';
+import { summaryText } from '../scheduler.js';
 import { saveConv } from '../conversation.js';
 import { localNow, fmtTime, fmtDay, fmtDayShort, addDays } from '../time.js';
 import { config } from '../config.js';
@@ -58,7 +59,7 @@ export async function handleCustomer(ctx) {
       case 'cancel': return askCancel(Number(a));
       case 'cancelyes': return doCancel(Number(a));
       case 'keep': return reply({ type: 'text', text: 'סבבה, התור נשאר במקומו 👍' });
-      case 'demorem': return demoReminder(Number(a));
+      case 'tour': return demoTour(a, Number(b) || null);
       case 'offer': {
         const r = await takeOffer(biz, customer, Number(a));
         if (!r.ok) return reply({ type: 'text', text: 'אוי, התור כבר נתפס 😕 אם יתפנה עוד משהו אעדכן.' });
@@ -243,7 +244,11 @@ export async function handleCustomer(ctx) {
     }
   }
 
-  // ---------- demo only ----------
+  // ---------- demo only: a guided tour of everything the owner gets ----------
+  function ctaButton() {
+    return { id: 'r:owner', title: 'אני רוצה לעסק שלי' };
+  }
+
   async function demoFollowUp(appt, service) {
     const who = customer.name || 'הלקוח';
     return reply({
@@ -254,31 +259,68 @@ export async function handleCustomer(ctx) {
         'ובאותו רגע, בעל העסק מקבל:',
         `"📅 תור חדש: ${who} – ${service.name}, ${fmtDayShort(appt.date, today)} ב־${fmtTime(appt.start_min)}"`,
         '',
-        'רוצה לראות את התזכורת שהלקוח מקבל יום לפני?',
+        'בוא נראה עוד: מה קורה יום לפני התור?',
       ].join('\n'),
-      buttons: [{ id: `c:demorem:${appt.id}`, title: 'להראות תזכורת' }, { id: 'r:owner', title: 'אני רוצה לעסק שלי' }],
+      buttons: [{ id: `c:tour:rem:${appt.id}`, title: 'התזכורת ללקוח' }, ctaButton()],
     });
   }
 
-  async function demoReminder(apptId) {
-    const a = Appointments.byId(apptId);
-    if (!a || a.customer_id !== customer.id) return askService();
-    const svc = Services.byId(a.service_id);
-    await reply({
-      type: 'buttons',
-      text: `היי ${customer.name ? `${customer.name}, ` : ''}מחר ב־${fmtTime(a.start_min)} יש לך תור ב${biz.name} (${svc.name}). מגיע/ה?`,
-      buttons: [{ id: `c:confirm:${a.id}`, title: 'מגיע ✓' }, { id: `c:change:${a.id}`, title: 'צריך לשנות' }],
-    });
-    return reply({
-      type: 'buttons',
-      text: [
-        '☝️ זו התזכורת. מי שלוחץ "צריך לשנות" מקבל מיד שעות אחרות, והתור שהתפנה נשלח לרשימת ההמתנה.',
-        'מי שלא עונה, בעל העסק מקבל עליו התראה כדי להתקשר.',
-        '',
-        `🎁 רוצה את זה לעסק שלך? ההתקנה לוקחת 10 דקות, כאן בוואטסאפ. ${config.trialDays === 60 ? 'חודשיים' : `${config.trialDays} ימים`} ניסיון בחינם, בלי התחייבות.`,
-      ].join('\n'),
-      buttons: [{ id: 'r:owner', title: 'אני רוצה לעסק שלי' }],
-    });
+  async function demoTour(step, apptId) {
+    const a = apptId ? Appointments.byId(apptId) : null;
+    if (step !== 'setup' && (!a || a.customer_id !== customer.id)) return askService();
+    switch (step) {
+      case 'rem': {
+        const svc = Services.byId(a.service_id);
+        await reply({
+          type: 'buttons',
+          text: `היי ${customer.name ? `${customer.name}, ` : ''}מחר ב־${fmtTime(a.start_min)} יש לך תור ב${biz.name} (${svc.name}). מגיע/ה?`,
+          buttons: [{ id: `c:confirm:${a.id}`, title: 'מגיע ✓' }, { id: `c:change:${a.id}`, title: 'צריך לשנות' }],
+        });
+        return reply({
+          type: 'buttons',
+          text: [
+            '☝️ זו התזכורת שהלקוח מקבל יום לפני (אפשר ללחוץ).',
+            '• "צריך לשנות": הלקוח מקבל מיד שעות אחרות, והתור שהתפנה נשלח לרשימת ההמתנה. הראשון שלוחץ מקבל.',
+            '• מי שלא עונה: בעל העסק מקבל התראה עם הטלפון שלו, כדי להתקשר.',
+          ].join('\n'),
+          buttons: [{ id: `c:tour:sum:${a.id}`, title: 'סיכום הערב' }, ctaButton()],
+        });
+      }
+      case 'sum':
+        return reply({
+          type: 'buttons',
+          text: `🌙 כל ערב בעל העסק מקבל סיכום של מחר. ככה הוא נראה:\n\n${summaryText(biz, a.date, { viewerCustomerId: customer.id })}`,
+          buttons: [{ id: `c:tour:dash:${a.id}`, title: 'לוח הניהול' }, ctaButton()],
+        });
+      case 'dash':
+        return reply({
+          type: 'buttons',
+          text: [
+            '📊 למי שרוצה לראות הכל בעין אחת, יש גם לוח ניהול בטלפון: תצוגת שבוע, מי אישר ומי לא, הכנסה צפויה, שירותים ושעות.',
+            'התור שקבעת עכשיו כבר מופיע שם (בהדגמה הוא מוצג כ״לקוח מההדגמה״, לשמירה על פרטיות):',
+            dashboardLink(biz),
+            '',
+            '📆 וכל תור נכנס גם ליומן גוגל של בעל העסק. פגישות פרטיות ביומן חוסמות את השעות האלה אוטומטית.',
+          ].join('\n'),
+          buttons: [{ id: 'c:tour:setup', title: 'איך ההתקנה?' }, ctaButton()],
+        });
+      case 'setup':
+      default:
+        return reply({
+          type: 'buttons',
+          text: [
+            '⚙️ ההתקנה לוקחת כ־10 דקות, כאן בוואטסאפ, בלי טפסים:',
+            '1. שם העסק, כתובת וטלפון',
+            '2. ימים ושעות פתיחה',
+            '3. שירותים ומחירים בהודעה אחת ("תספורת 60, זקן 30")',
+            '4. חיבור הוואטסאפ של העסק (אותו מספר, ממשיכים להשתמש בו כרגיל)',
+            '5. יומן גוגל וכפתור לאתר (לא חובה)',
+            '',
+            `🎁 ${config.trialDays === 60 ? 'חודשיים' : `${config.trialDays} ימים`} ניסיון בחינם, בלי התחייבות. אחר כך ${config.priceText}.`,
+          ].join('\n'),
+          buttons: [ctaButton()],
+        });
+    }
   }
 
   async function joinWaitlist(date, serviceId) {

@@ -218,6 +218,7 @@ let data = null; let week = null; let weekStart = null; let selected = null;
 
 const api = async (p, method = 'GET', body) => {
   const r = await fetch(API + p, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 403) { toast('זו הדגמה – שינויים לא נשמרים'); throw Object.assign(new Error('demo'), { status: 403 }); }
   if (!r.ok) throw Object.assign(new Error('api'), { status: r.status, body: await r.json().catch(() => ({})) });
   return r.json();
 };
@@ -233,6 +234,9 @@ async function load() {
   data = await api('/');
   const b = data.business;
   $('bizName').textContent = b.name || 'לוח ניהול';
+  if (b.is_demo && !document.getElementById('demoBanner')) {
+    document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div id="demoBanner" class="card" style="background:var(--accent-soft);border-color:transparent;padding:12px 16px">👀 זה לוח ניהול לדוגמה. ככה תראה את התורים שלך, מי אישר ומי לא ענה. אפשר להסתכל ולשחק, שינויים לא נשמרים.</div>');
+  }
   $('bizSub').textContent = b.active ? (b.wa_mode === 'own' ? 'פעיל · וואטסאפ העסק מחובר' : 'פעיל · מספר המערכת') : 'בהקמה – ממשיכים בוואטסאפ';
   weekStart ||= data.today;
   selected ||= data.today;
@@ -278,8 +282,8 @@ function renderDay() {
         <div><b>${esc(a.customer || `+${a.phone}`)}</b> ${badge}</div>
         <div class="sub">${esc(a.service)}${a.price != null ? ` · ${a.price}₪` : ''} · עד ${t2s(a.end)}</div>
         ${a.status !== 'cancelled' ? `<div class="actions">
-          <a class="btn small" href="https://wa.me/${a.phone}" target="_blank" rel="noopener">💬 וואטסאפ</a>
-          <a class="btn small" href="tel:+${a.phone}">📞 חיוג</a>
+          ${a.phone ? `<a class="btn small" href="https://wa.me/${a.phone}" target="_blank" rel="noopener">💬 וואטסאפ</a>
+          <a class="btn small" href="tel:+${a.phone}">📞 חיוג</a>` : ''}
           ${a.status !== 'confirmed' ? `<button class="btn small" data-confirm="${a.id}">✓ סמן כמאושר</button>` : ''}
           <button class="btn small danger" data-cancel="${a.id}">ביטול</button>
         </div>` : ''}

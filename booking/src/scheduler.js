@@ -100,9 +100,11 @@ async function trialEndingNotice(biz) {
   notifyAdmin(`⏰ הניסיון של "${biz.name}" נגמר ב־${Number(d)}/${Number(m)}. לחזור אליו לגבי תשלום: wa.me/${biz.owner_phone}`);
 }
 
-export function summaryText(biz, date) {
+export function summaryText(biz, date, { viewerCustomerId = null } = {}) {
   const today = localNow().date;
-  const all = Appointments.range(biz.id, date, date);
+  // In the demo, other people's bookings are anonymized.
+  const all = Appointments.range(biz.id, date, date).map((a) => (biz.is_demo && a.source !== 'seed' && a.customer_id !== viewerCustomerId
+    ? { ...a, customer_name: 'לקוח מההדגמה', customer_phone: '' } : a));
   const active = all.filter((a) => a.status !== 'cancelled');
   const cancelled = all.filter((a) => a.status === 'cancelled' && a.cancelled_by !== 'reschedule');
   if (!active.length) {
