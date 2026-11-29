@@ -14,6 +14,7 @@ import {
   bookingLink, publicLink, dashboardLink, customerNumber, toCustomer,
 } from '../notify.js';
 import { notifyAdmin } from '../alerts.js';
+import { dayTitle } from '../scheduler.js';
 import { clock, localNow, fmtTime, fmtDay, fmtDayShort, addDays, HEB_DAYS, HEB_DAYS_SHORT } from '../time.js';
 
 const ORDER = ['name', 'type', 'address', 'phone', 'days', 'hours', 'friday', 'services', 'durations', 'prices',
@@ -581,10 +582,11 @@ export function websiteInstructions(site) {
 export function formatAgenda(biz, date) {
   const today = localNow().date;
   const list = Appointments.range(biz.id, date, date).filter((a) => a.status !== 'cancelled');
-  if (!list.length) return `${fmtDay(date, today)}: אין תורים.`;
-  const icon = (a) => (a.status === 'confirmed' ? '✅' : a.reminder_sent_at ? '⏳' : '•');
-  const lines = list.map((a) => `${icon(a)} ${fmtTime(a.start_min)} ${a.customer_name || `+${a.customer_phone}`} – ${a.service_name}`);
-  return `${fmtDay(date, today)}: ${list.length} תורים\n${lines.join('\n')}`;
+  const title = dayTitle(date, today);
+  if (!list.length) return `📅 ${title}\nאין תורים`;
+  const lines = list.map((a) => `${fmtTime(a.start_min)}  ${a.customer_name || `+${a.customer_phone}`}${a.status === 'confirmed' ? '' : ' ⏳'}`);
+  const pending = list.some((a) => a.status !== 'confirmed');
+  return `📅 ${title} · ${list.length === 1 ? 'תור אחד' : `${list.length} תורים`}\n\n${lines.join('\n')}${pending ? '\n\n⏳ = עוד לא אישר' : ''}`;
 }
 
 export { authUrl };

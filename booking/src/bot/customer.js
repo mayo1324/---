@@ -250,18 +250,11 @@ export async function handleCustomer(ctx) {
   }
 
   async function demoFollowUp(appt, service) {
-    const who = customer.name || 'הלקוח';
+    const who = customer.name || 'לקוח';
     return reply({
       type: 'buttons',
-      text: [
-        '👆 ככה הלקוחות שלך יקבעו תור, לבד, בלי שתענה לאף הודעה.',
-        '',
-        'ובאותו רגע, בעל העסק מקבל:',
-        `"📅 תור חדש: ${who} – ${service.name}, ${fmtDayShort(appt.date, today)} ב־${fmtTime(appt.start_min)}"`,
-        '',
-        'בוא נראה עוד: מה קורה יום לפני התור?',
-      ].join('\n'),
-      buttons: [{ id: `c:tour:rem:${appt.id}`, title: 'התזכורת ללקוח' }, ctaButton()],
+      text: `👆 ככה הלקוחות שלך קובעים לבד.\n\nובעל העסק קיבל עכשיו:\n📅 תור חדש: ${who}, ${fmtDayShort(appt.date, today)} ב־${fmtTime(appt.start_min)}`,
+      buttons: [{ id: `c:tour:rem:${appt.id}`, title: 'מה קורה יום לפני?' }, ctaButton()],
     });
   }
 
@@ -270,54 +263,35 @@ export async function handleCustomer(ctx) {
     if (step !== 'setup' && (!a || a.customer_id !== customer.id)) return askService();
     switch (step) {
       case 'rem': {
-        const svc = Services.byId(a.service_id);
         await reply({
           type: 'buttons',
-          text: `היי ${customer.name ? `${customer.name}, ` : ''}מחר ב־${fmtTime(a.start_min)} יש לך תור ב${biz.name} (${svc.name}). מגיע/ה?`,
+          text: `היי ${customer.name ? `${customer.name}, ` : ''}מחר ב־${fmtTime(a.start_min)} יש לך תור ב${biz.name}. מגיע/ה?`,
           buttons: [{ id: `c:confirm:${a.id}`, title: 'מגיע ✓' }, { id: `c:change:${a.id}`, title: 'צריך לשנות' }],
         });
         return reply({
           type: 'buttons',
-          text: [
-            '☝️ זו התזכורת שהלקוח מקבל יום לפני (אפשר ללחוץ).',
-            '• "צריך לשנות": הלקוח מקבל מיד שעות אחרות, והתור שהתפנה נשלח לרשימת ההמתנה. הראשון שלוחץ מקבל.',
-            '• מי שלא עונה: בעל העסק מקבל התראה עם הטלפון שלו, כדי להתקשר.',
-          ].join('\n'),
-          buttons: [{ id: `c:tour:sum:${a.id}`, title: 'סיכום הערב' }, ctaButton()],
+          text: '☝️ זו התזכורת שהלקוח מקבל יום לפני.\nמי שלא עונה, בעל העסק מקבל עליו התראה.',
+          buttons: [{ id: `c:tour:sum:${a.id}`, title: 'ומה בעל העסק מקבל?' }, ctaButton()],
         });
       }
       case 'sum':
+        await reply({ type: 'text', text: summaryText(biz, a.date, { viewerCustomerId: customer.id }) });
         return reply({
           type: 'buttons',
-          text: `🌙 כל ערב בעל העסק מקבל סיכום של מחר. ככה הוא נראה:\n\n${summaryText(biz, a.date, { viewerCustomerId: customer.id })}`,
-          buttons: [{ id: `c:tour:dash:${a.id}`, title: 'לוח הניהול' }, ctaButton()],
+          text: '☝️ זה הסיכום שבעל העסק מקבל כל ערב.',
+          buttons: [{ id: `c:tour:dash:${a.id}`, title: 'יש גם לוח ניהול?' }, ctaButton()],
         });
       case 'dash':
         return reply({
           type: 'buttons',
-          text: [
-            '📊 למי שרוצה לראות הכל בעין אחת, יש גם לוח ניהול בטלפון: תצוגת שבוע, מי אישר ומי לא, הכנסה צפויה, שירותים ושעות.',
-            'התור שקבעת עכשיו כבר מופיע שם (בהדגמה הוא מוצג כ״לקוח מההדגמה״, לשמירה על פרטיות):',
-            dashboardLink(biz),
-            '',
-            '📆 וכל תור נכנס גם ליומן גוגל של בעל העסק. פגישות פרטיות ביומן חוסמות את השעות האלה אוטומטית.',
-          ].join('\n'),
-          buttons: [{ id: 'c:tour:setup', title: 'איך ההתקנה?' }, ctaButton()],
+          text: `📊 כן, למי שרוצה לראות את כל השבוע:\n${dashboardLink(biz)}`,
+          buttons: [{ id: 'c:tour:setup', title: 'איך מתחילים?' }, ctaButton()],
         });
       case 'setup':
       default:
         return reply({
           type: 'buttons',
-          text: [
-            '⚙️ ההתקנה לוקחת כ־10 דקות, כאן בוואטסאפ, בלי טפסים:',
-            '1. שם העסק, כתובת וטלפון',
-            '2. ימים ושעות פתיחה',
-            '3. שירותים ומחירים בהודעה אחת ("תספורת 60, זקן 30")',
-            '4. חיבור הוואטסאפ של העסק (אותו מספר, ממשיכים להשתמש בו כרגיל)',
-            '5. יומן גוגל וכפתור לאתר (לא חובה)',
-            '',
-            `🎁 ${config.trialDays === 60 ? 'חודשיים' : `${config.trialDays} ימים`} ניסיון בחינם, בלי התחייבות. אחר כך ${config.priceText}.`,
-          ].join('\n'),
+          text: `⚙️ ההתקנה לוקחת 10 דקות, כאן בוואטסאפ. הבוט שואל על השעות, השירותים והמחירים, ומגדיר הכל לבד.\n\n🎁 ${config.trialDays === 60 ? 'חודשיים' : `${config.trialDays} ימים`} חינם, אחר כך ${config.priceText}. בלי התחייבות.`,
           buttons: [ctaButton()],
         });
     }

@@ -129,9 +129,11 @@ test('reminder the day before, confirm, evening summary', async () => {
   assert.match(lastOut('system', CUST2).text, /נתראה/);
   clock.setOffset(toUtcMs(monday, 21 * 60 + 35) - Date.now());
   await tick();
-  const summary = outs('system', OWNER, 1)[0].text;
-  assert.match(summary, /סיכום/);
-  assert.match(summary, /אישרו: רונית/);
+  const summary = outs('system', OWNER, 1)[0];
+  assert.match(summary.text, /🌙 מחר/);
+  assert.match(summary.text, /כולם אישרו/);
+  await press(OWNER, summary.buttons[0].id); // "לכל התורים"
+  assert.match(lastOut('system', OWNER).text, /17:00  רונית/);
   assert.equal(biz.active, 1);
 });
 

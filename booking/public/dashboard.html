@@ -42,7 +42,15 @@ nav.tabs button[aria-selected="true"]{color:var(--accent);font-weight:600}
 .days button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .days button[aria-pressed="true"] small{color:inherit;opacity:.85}
 .weeknav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.appt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.appt{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.appt:hover{background:var(--bg)}
+.appt .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.ok{background:var(--ok)} .dot.wait{background:var(--warn)}
+.daysum{color:var(--muted);font-size:14px;margin:2px 0 4px}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:12px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sheet-actions{display:flex;flex-direction:column;gap:8px}
+.sheet-actions .btn{justify-content:center;padding:12px}
 .appt:last-child{border-bottom:0}
 .appt .time{font-weight:700;font-variant-numeric:tabular-nums;min-width:52px}
 .appt .who{flex:1;min-width:0}
@@ -78,10 +86,6 @@ input,select{font:inherit;width:100%;min-width:0;border:1px solid var(--line);ba
 dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--fg);width:min(420px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.4)}
 dialog form{padding:18px;display:flex;flex-direction:column;gap:12px}
-.stats{display:flex;gap:8px;margin-bottom:12px}
-.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:20px}
-.stat small{color:var(--muted);font-size:12px}
 .closure{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -102,14 +106,14 @@ dialog form{padding:18px;display:flex;flex-direction:column;gap:12px}
       <button class="btn small" id="nextWeek" aria-label="שבוע הבא">שבוע הבא ←</button>
     </div>
     <div class="days" id="days" role="group" aria-label="ימים"></div>
-    <div class="stats" id="stats"></div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
         <h2 id="dayTitle" style="margin:0"></h2>
         <button class="btn small primary" id="addAppt">+ תור</button>
       </div>
-      <div id="dayHours" class="sub"></div>
+      <div id="daySum" class="daysum"></div>
       <div id="apptList"></div>
+      <div class="legend" id="legend"><span><i class="dot ok"></i>אישר הגעה</span><span><i class="dot wait"></i>עוד לא אישר</span></div>
     </div>
   </section>
 
@@ -206,6 +210,17 @@ dialog form{padding:18px;display:flex;flex-direction:column;gap:12px}
   </form>
 </dialog>
 
+<dialog id="apptSheet">
+  <form method="dialog" style="gap:14px">
+    <div>
+      <div style="font-size:18px;font-weight:700" id="shName"></div>
+      <div class="sub" id="shInfo"></div>
+    </div>
+    <div class="sheet-actions" id="shActions"></div>
+    <button class="btn" value="close">סגירה</button>
+  </form>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -235,7 +250,7 @@ async function load() {
   const b = data.business;
   $('bizName').textContent = b.name || 'לוח ניהול';
   if (b.is_demo && !document.getElementById('demoBanner')) {
-    document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div id="demoBanner" class="card" style="background:var(--accent-soft);border-color:transparent;padding:12px 16px">👀 זה לוח ניהול לדוגמה. ככה תראה את התורים שלך, מי אישר ומי לא ענה. אפשר להסתכל ולשחק, שינויים לא נשמרים.</div>');
+    document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div id="demoBanner" class="card" style="background:var(--accent-soft);border-color:transparent;padding:12px 16px">👀 לוח ניהול לדוגמה. לחצו על תור כדי לראות פרטים.</div>');
   }
   $('bizSub').textContent = b.active ? (b.wa_mode === 'own' ? 'פעיל · וואטסאפ העסק מחובר' : 'פעיל · מספר המערכת') : 'בהקמה – ממשיכים בוואטסאפ';
   weekStart ||= data.today;
@@ -255,47 +270,50 @@ function renderDays() {
   $('days').innerHTML = week.days.map((d) => {
     const n = week.appointments.filter((a) => a.date === d.date && a.status !== 'cancelled').length;
     const closed = !d.hours || d.closures.some((c) => c.from_min == null);
-    return `<button aria-pressed="${d.date === selected}" data-date="${d.date}">${DSHORT[wd(d.date)]}<b>${Number(d.date.slice(8))}</b><small>${closed ? 'סגור' : n === 1 ? 'תור 1' : n ? `${n} תורים` : '—'}</small></button>`;
+    return `<button aria-pressed="${d.date === selected}" data-date="${d.date}">${DSHORT[wd(d.date)]}<b>${Number(d.date.slice(8))}</b><small>${closed ? 'סגור' : n || '—'}</small></button>`;
   }).join('');
 }
 
 function renderDay() {
   const d = week.days.find((x) => x.date === selected);
-  const list = week.appointments.filter((a) => a.date === selected);
-  const active = list.filter((a) => a.status !== 'cancelled');
-  $('dayTitle').textContent = `${selected === data.today ? 'היום, ' : ''}יום ${DAYS[wd(selected)]} ${dm(selected)}`;
-  const closedAll = d.closures.some((c) => c.from_min == null);
-  $('dayHours').textContent = !d.hours || closedAll ? 'העסק סגור ביום הזה' : `פתוח ${t2s(d.hours.open)}–${t2s(d.hours.close)}`;
+  const active = week.appointments.filter((a) => a.date === selected && a.status !== 'cancelled');
+  $('dayTitle').textContent = `${selected === data.today ? 'היום · ' : ''}יום ${DAYS[wd(selected)]} ${dm(selected)}`;
+  const closed = !d.hours || d.closures.some((c) => c.from_min == null);
   const income = active.reduce((s, a) => s + (a.price || 0), 0);
-  $('stats').innerHTML = `
-    <div class="stat"><b>${active.length}</b><small>תורים</small></div>
-    <div class="stat"><b>${active.filter((a) => a.status === 'confirmed').length}</b><small>אישרו</small></div>
-    <div class="stat"><b>${income ? `${income}₪` : '—'}</b><small>הכנסה צפויה</small></div>`;
-  if (!list.length) { $('apptList').innerHTML = '<div class="empty">אין תורים ביום הזה</div>'; return; }
-  $('apptList').innerHTML = list.map((a) => {
-    const badge = a.status === 'cancelled' ? '<span class="badge b-bad">בוטל</span>'
-      : a.status === 'confirmed' ? '<span class="badge b-ok">אישר/ה</span>'
-        : a.reminder_sent ? '<span class="badge b-wait">לא ענה/תה</span>' : '<span class="badge b-new">נקבע</span>';
-    return `<div class="appt ${a.status === 'cancelled' ? 'cancelled' : ''}">
-      <div class="time">${t2s(a.start)}</div>
-      <div class="who">
-        <div><b>${esc(a.customer || `+${a.phone}`)}</b> ${badge}</div>
-        <div class="sub">${esc(a.service)}${a.price != null ? ` · ${a.price}₪` : ''} · עד ${t2s(a.end)}</div>
-        ${a.status !== 'cancelled' ? `<div class="actions">
-          ${a.phone ? `<a class="btn small" href="https://wa.me/${a.phone}" target="_blank" rel="noopener">💬 וואטסאפ</a>
-          <a class="btn small" href="tel:+${a.phone}">📞 חיוג</a>` : ''}
-          ${a.status !== 'confirmed' ? `<button class="btn small" data-confirm="${a.id}">✓ סמן כמאושר</button>` : ''}
-          <button class="btn small danger" data-cancel="${a.id}">ביטול</button>
-        </div>` : ''}
-      </div></div>`;
-  }).join('');
+  $('daySum').textContent = closed ? 'סגור'
+    : !active.length ? `פתוח ${t2s(d.hours.open)}–${t2s(d.hours.close)}`
+      : [active.length === 1 ? 'תור אחד' : `${active.length} תורים`, income ? `₪${income}` : null].filter(Boolean).join(' · ');
+  $('legend').hidden = !active.length;
+  if (!active.length) { $('apptList').innerHTML = '<div class="empty">אין תורים ביום הזה</div>'; return; }
+  $('apptList').innerHTML = active.map((a) => `
+    <button class="appt" data-id="${a.id}">
+      <span class="time">${t2s(a.start)}</span>
+      <span class="who"><div><b>${esc(a.customer || `+${a.phone}`)}</b></div><div class="sub">${esc(a.service)}</div></span>
+      <i class="dot ${a.status === 'confirmed' ? 'ok' : 'wait'}" aria-label="${a.status === 'confirmed' ? 'אישר הגעה' : 'עוד לא אישר'}"></i>
+    </button>`).join('');
+}
+
+function openAppt(a) {
+  $('shName').textContent = a.customer || `+${a.phone}`;
+  $('shInfo').textContent = `${a.service}${a.price != null ? ` · ₪${a.price}` : ''} · ${t2s(a.start)}–${t2s(a.end)} · ${a.status === 'confirmed' ? 'אישר הגעה' : 'עוד לא אישר'}`;
+  $('shActions').innerHTML = `
+    ${a.phone ? `<a class="btn" href="https://wa.me/${a.phone}" target="_blank" rel="noopener">💬 שליחת הודעה</a>
+    <a class="btn" href="tel:+${a.phone}">📞 חיוג</a>` : ''}
+    ${a.status !== 'confirmed' ? `<button type="button" class="btn" data-confirm="${a.id}">✓ סימון כמאושר</button>` : ''}
+    <button type="button" class="btn danger" data-cancel="${a.id}">ביטול התור</button>`;
+  $('apptSheet').showModal();
 }
 
 $('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; selected = b.dataset.date; renderDays(); renderDay(); };
 $('prevWeek').onclick = () => { weekStart = addDays(weekStart, -7); selected = weekStart; loadWeek(); };
 $('nextWeek').onclick = () => { weekStart = addDays(weekStart, 7); selected = weekStart; loadWeek(); };
-$('apptList').onclick = async (e) => {
+$('apptList').onclick = (e) => {
+  const row = e.target.closest('.appt'); if (!row) return;
+  const a = week.appointments.find((x) => x.id === Number(row.dataset.id)); if (a) openAppt(a);
+};
+$('shActions').onclick = async (e) => {
   const c = e.target.dataset.cancel; const ok = e.target.dataset.confirm;
+  if (c || ok) $('apptSheet').close();
   if (c && confirm('לבטל את התור? הלקוח יקבל הודעה בוואטסאפ.')) { await api(`/appointments/${c}/cancel`, 'POST', {}); toast('התור בוטל והלקוח עודכן'); loadWeek(); }
   if (ok) { await api(`/appointments/${ok}/confirm`, 'POST', {}); loadWeek(); }
 };

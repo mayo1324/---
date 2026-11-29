@@ -83,7 +83,12 @@ async function eveningSummary(biz) {
   const key = `summary:${biz.id}:${now.date}`;
   if (kv.get(key)) return;
   kv.set(key, '1');
-  await toOwner(biz, { type: 'text', text: summaryText(biz, addDays(now.date, 1)) });
+  const tomorrow = addDays(now.date, 1);
+  await toOwner(biz, {
+    type: 'buttons',
+    text: summaryText(biz, tomorrow),
+    buttons: [{ id: `o:agenda:${tomorrow}`, title: 'לכל התורים' }],
+  });
 }
 
 async function trialEndingNotice(biz) {
@@ -107,21 +112,28 @@ export function summaryText(biz, date, { viewerCustomerId = null } = {}) {
     ? { ...a, customer_name: 'לקוח מההדגמה', customer_phone: '' } : a));
   const active = all.filter((a) => a.status !== 'cancelled');
   const cancelled = all.filter((a) => a.status === 'cancelled' && a.cancelled_by !== 'reschedule');
-  if (!active.length) {
-    return `🌙 סיכום ל${fmtDay(date, today)}: אין תורים.${cancelled.length ? `\n❌ ביטלו: ${cancelled.map((a) => a.customer_name || a.customer_phone).join(', ')}` : ''}`;
-  }
-  const confirmed = active.filter((a) => a.status === 'confirmed');
-  const noAnswer = active.filter((a) => a.status === 'booked' && a.reminder_sent_at);
   const name = (a) => a.customer_name || `+${a.customer_phone}`;
-  const lines = [
-    `🌙 סיכום ל${fmtDay(date, today)}: ${active.length} תורים. הראשון ב־${fmtTime(active[0].start_min)}.`,
-  ];
-  if (confirmed.length) lines.push(`✅ אישרו: ${confirmed.map(name).join(', ')}`);
-  if (cancelled.length) lines.push(`❌ ביטלו: ${cancelled.map(name).join(', ')}`);
-  if (noAnswer.length) lines.push(`⏳ לא ענו: ${noAnswer.map(name).join(', ')}`);
-  lines.push('');
-  for (const a of active) lines.push(`${a.status === 'confirmed' ? '✅' : '•'} ${fmtTime(a.start_min)} ${name(a)} – ${a.service_name}`);
+  const lines = [`🌙 ${dayTitle(date, today)}`];
+  if (!active.length) lines.push('אין תורים');
+  else {
+    lines.push(`${active.length === 1 ? 'תור אחד' : `${active.length} תורים`}, הראשון ב־${fmtTime(active[0].start_min)}`);
+    const pending = active.filter((a) => a.status !== 'confirmed');
+    lines.push('');
+    if (!pending.length) lines.push('✅ כולם אישרו הגעה');
+    else {
+      lines.push('⏳ עוד לא אישרו:');
+      for (const a of pending) lines.push(`${fmtTime(a.start_min)} ${name(a)}`);
+    }
+  }
+  if (cancelled.length) lines.push('', `❌ ביטלו: ${cancelled.map(name).join(', ')}`);
   return lines.join('\n');
+}
+
+/** "מחר · יום שני 30/11" */
+export function dayTitle(date, today = localNow().date) {
+  const [, m, d] = date.split('-');
+  const rel = date === today ? 'היום · ' : date === addDays(today, 1) ? 'מחר · ' : '';
+  return `${rel}יום ${['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][new Date(`${date}T00:00:00Z`).getUTCDay()]} ${Number(d)}/${Number(m)}`;
 }
 
 export { fmtDayShort, Services, Customers };
