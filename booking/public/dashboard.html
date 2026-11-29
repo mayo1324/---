@@ -7,220 +7,190 @@
 <title>לוח ניהול</title>
 <style>
 :root{
-  --bg:#f5f6f8; --card:#ffffff; --fg:#1b2130; --muted:#667085; --line:#e6e8ec; --accent:#0f766e; --accent-fg:#ffffff;
-  --accent-soft:#e6f4f2; --ok:#15803d; --ok-soft:#e8f6ec; --warn:#b45309; --warn-soft:#fdf3e4; --bad:#b42318; --bad-soft:#fdecea;
-  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --bg:#f4f5f7; --card:#ffffff; --fg:#17202e; --muted:#6b7280; --line:#e7e9ee; --accent:#0f766e; --accent-fg:#ffffff;
+  --accent-soft:#e3f3f1; --ok:#15803d; --ok-soft:#e7f6ec; --warn:#b45309; --warn-soft:#fdf2e2; --bad:#b42318;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.05);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0f1218; --card:#171b23; --fg:#e7e9ee; --muted:#98a2b3; --line:#262c38; --accent:#2dd4bf; --accent-fg:#06201d;
-    --accent-soft:#12302c; --ok:#4ade80; --ok-soft:#13291b; --warn:#fbbf24; --warn-soft:#2d2410; --bad:#f87171; --bad-soft:#2e1517; --shadow:none;
+    --accent-soft:#12302c; --ok:#4ade80; --ok-soft:#13291b; --warn:#fbbf24; --warn-soft:#2d2410; --bad:#f87171; --shadow:none;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1218; --card:#171b23; --fg:#e7e9ee; --muted:#98a2b3; --line:#262c38; --accent:#2dd4bf; --accent-fg:#06201d;
-  --accent-soft:#12302c; --ok:#4ade80; --ok-soft:#13291b; --warn:#fbbf24; --warn-soft:#2d2410; --bad:#f87171; --bad-soft:#2e1517; --shadow:none;
+  --accent-soft:#12302c; --ok:#4ade80; --ok-soft:#13291b; --warn:#fbbf24; --warn-soft:#2d2410; --bad:#f87171; --shadow:none;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto;padding:16px;padding-bottom:96px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
-h1{font-size:22px;margin:0}
-.sub{color:var(--muted);font-size:13px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:16px;padding-bottom:110px}
+header.top{margin:6px 0 18px}
+h1{font-size:24px;margin:0}
+.sub{color:var(--muted);font-size:14px}
+h2{font-size:17px;margin:0 0 4px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.banner{background:var(--accent-soft);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;font-size:15px}
+.hint{color:var(--muted);font-size:14px;text-align:center;margin:18px 8px}
+
+/* bottom tabs */
 nav.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.tabs button{flex:1;max-width:160px;background:none;border:0;color:var(--muted);padding:10px 4px 12px;font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-nav.tabs button span{font-size:20px;line-height:1}
-nav.tabs button[aria-selected="true"]{color:var(--accent);font-weight:600}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:16px;margin-bottom:12px}
-.card h2{font-size:16px;margin:0 0 12px}
-.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
-.days button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 10px;min-width:58px;font:inherit;cursor:pointer;text-align:center}
-.days button b{display:block;font-size:17px}
-.days button small{display:block;color:var(--muted);font-size:11px}
+nav.tabs button{flex:1;max-width:200px;background:none;border:0;color:var(--muted);padding:10px 4px 12px;font:inherit;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.tabs button span{font-size:22px;line-height:1}
+nav.tabs button[aria-selected="true"]{color:var(--accent);font-weight:700}
+
+/* day strip */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 12px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;width:56px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:14px;padding:8px 0;font:inherit;cursor:pointer;text-align:center;position:relative}
+.days button small{display:block;color:var(--muted);font-size:12px}
+.days button b{display:block;font-size:19px}
+.days button .n{position:absolute;top:-6px;inset-inline-end:-4px;background:var(--accent);color:var(--accent-fg);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.days button.closed{opacity:.45}
 .days button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
-.days button[aria-pressed="true"] small{color:inherit;opacity:.85}
-.weeknav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.appt{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;background:none;border-inline:0;border-top:0;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.appt:hover{background:var(--bg)}
-.appt .dot{width:8px;height:8px;border-radius:50%;flex:none}
-.dot.ok{background:var(--ok)} .dot.wait{background:var(--warn)}
-.daysum{color:var(--muted);font-size:14px;margin:2px 0 4px}
-.legend{display:flex;gap:14px;color:var(--muted);font-size:12px;margin-top:10px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.sheet-actions{display:flex;flex-direction:column;gap:8px}
-.sheet-actions .btn{justify-content:center;padding:12px}
-.appt:last-child{border-bottom:0}
-.appt .time{font-weight:700;font-variant-numeric:tabular-nums;min-width:52px}
-.appt .who{flex:1;min-width:0}
-.appt .who div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.appt.cancelled{opacity:.55}
-.appt.cancelled .time{text-decoration:line-through}
-.badge{display:inline-block;font-size:12px;border-radius:999px;padding:2px 8px;font-weight:500}
-.b-ok{background:var(--ok-soft);color:var(--ok)} .b-wait{background:var(--warn-soft);color:var(--warn)} .b-new{background:var(--accent-soft);color:var(--accent)} .b-bad{background:var(--bad-soft);color:var(--bad)}
-.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-button.btn,a.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
-button.danger{color:var(--bad)}
-button.small{padding:5px 10px;font-size:13px}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.empty{color:var(--muted);text-align:center;padding:20px 0}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
-input,select{font:inherit;width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:9px 10px}
-.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-@media (max-width:520px){.grid{grid-template-columns:1fr}}
-.svc{display:grid;grid-template-columns:1fr 80px 90px auto;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
-.svc:last-child{border-bottom:0}
-@media (max-width:520px){.svc{grid-template-columns:1fr 1fr}.svc .name{grid-column:1/-1}}
-.hrow{display:grid;grid-template-columns:56px 44px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 0}
-.switch{appearance:none;width:42px;height:24px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;padding:0;border:0}
-.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
-.switch:checked{background:var(--accent)}
-.switch:checked::after{inset-inline-start:21px}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
-.copy{display:flex;gap:8px}
-.copy input{direction:ltr;font-family:ui-monospace,monospace;font-size:13px}
-.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.days button[aria-pressed="true"] small{color:inherit}
+.days button[aria-pressed="true"] .n{background:var(--card);color:var(--accent)}
+
+/* rows */
+.row{display:flex;gap:14px;align-items:center;padding:14px 2px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .time{font-weight:700;font-variant-numeric:tabular-nums;min-width:50px}
+.row .main{flex:1;min-width:0}
+.row .main div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .chev{color:var(--muted)}
+.tag{font-size:13px;border-radius:999px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.wait{background:var(--warn-soft);color:var(--warn)}
+.empty{color:var(--muted);text-align:center;padding:22px 0}
+
+/* buttons & fields */
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:12px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.danger{color:var(--bad)}
+.btn.link{border:0;background:none;color:var(--accent);padding:10px}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btns.two{flex-direction:row}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.field{margin-bottom:14px}
+input,select{font:inherit;width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{font:inherit;border:0;background:none;color:var(--muted);border-radius:9px;padding:10px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+summary{cursor:pointer;color:var(--muted);font-size:15px;padding:4px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ "}
+details[open] summary::before{content:"－ "}
+.code{direction:ltr;font-family:ui-monospace,monospace;font-size:13px;background:var(--bg);border-radius:10px;padding:10px;word-break:break-all;margin:8px 0}
+
+/* sheet */
+dialog{border:0;border-radius:20px 20px 0 0;padding:0;background:var(--card);color:var(--fg);width:100%;max-width:640px;margin:auto auto 0;max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog .in{padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+dialog h3{margin:0 0 4px;font-size:20px}
+dialog .sub{margin-bottom:16px}
+
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;white-space:nowrap}
 .toast.show{opacity:1}
-dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--fg);width:min(420px,92vw)}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-dialog form{padding:18px;display:flex;flex-direction:column;gap:12px}
-.closure{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div id="demoBanner" class="banner" hidden>👀 לוח ניהול לדוגמה. אפשר ללחוץ ולהסתכל. שינויים לא נשמרים.</div>
   <header class="top">
-    <div>
-      <h1 id="bizName">לוח ניהול</h1>
-      <div class="sub" id="bizSub"></div>
-    </div>
+    <h1 id="bizName">לוח ניהול</h1>
+    <div class="sub" id="todayLine"></div>
   </header>
 
-  <section id="tab-week">
-    <div class="weeknav">
-      <button class="btn small" id="prevWeek" aria-label="שבוע קודם">→ שבוע קודם</button>
-      <span class="sub" id="weekLabel"></span>
-      <button class="btn small" id="nextWeek" aria-label="שבוע הבא">שבוע הבא ←</button>
-    </div>
-    <div class="days" id="days" role="group" aria-label="ימים"></div>
+  <!-- ============ תורים ============ -->
+  <section id="tab-appts">
+    <div class="days" id="days" role="group" aria-label="בחירת יום"></div>
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <h2 id="dayTitle" style="margin:0"></h2>
-        <button class="btn small primary" id="addAppt">+ תור</button>
-      </div>
-      <div id="daySum" class="daysum"></div>
-      <div id="apptList"></div>
-      <div class="legend" id="legend"><span><i class="dot ok"></i>אישר הגעה</span><span><i class="dot wait"></i>עוד לא אישר</span></div>
+      <h2 id="dayTitle"></h2>
+      <div class="sub" id="daySum"></div>
+      <div id="apptList" style="margin-top:6px"></div>
+      <button class="btn link" id="addAppt">＋ הוספת תור ידנית</button>
     </div>
+    <p class="hint">התורים נקבעים לבד בוואטסאפ. כאן רק רואים אותם.</p>
   </section>
 
-  <section id="tab-services" hidden>
+  <!-- ============ העסק ============ -->
+  <section id="tab-biz" hidden>
     <div class="card">
-      <h2>שירותים ומחירים</h2>
+      <h2>שירותים</h2>
+      <div class="sub">לחיצה על שירות כדי לשנות אותו</div>
       <div id="svcList"></div>
-      <div style="margin-top:12px"><button class="btn" id="addSvc">+ שירות חדש</button></div>
+      <button class="btn link" id="addSvc">＋ הוספת שירות</button>
     </div>
-  </section>
-
-  <section id="tab-hours" hidden>
     <div class="card">
-      <h2>שעות פעילות</h2>
+      <h2>שעות פתיחה</h2>
+      <div class="sub">לחיצה על יום כדי לשנות</div>
       <div id="hoursList"></div>
-      <div style="margin-top:12px"><button class="btn primary" id="saveHours">שמירה</button></div>
     </div>
     <div class="card">
-      <h2>ימים סגורים וחסימות</h2>
+      <h2>ימים סגורים</h2>
+      <div class="sub">חופש, חג, או כמה שעות שאתה לא עובד</div>
       <div id="closures"></div>
-      <div class="grid" style="margin-top:12px">
-        <div><label for="clDate">תאריך</label><input type="date" id="clDate"></div>
-        <div class="grid" style="grid-template-columns:1fr 1fr">
-          <div><label for="clFrom">מ (לא חובה)</label><input type="time" id="clFrom"></div>
-          <div><label for="clTo">עד</label><input type="time" id="clTo"></div>
-        </div>
-      </div>
-      <div style="margin-top:12px"><button class="btn" id="addClosure">+ הוספת חסימה</button></div>
+      <button class="btn link" id="addClosure">＋ סגירת יום</button>
     </div>
   </section>
 
+  <!-- ============ הגדרות ============ -->
   <section id="tab-settings" hidden>
     <div class="card">
-      <h2>פרטי העסק</h2>
-      <div class="grid">
-        <div><label for="sName">שם העסק</label><input id="sName"></div>
-        <div><label for="sPhone">טלפון</label><input id="sPhone" inputmode="tel"></div>
-      </div>
-      <div style="margin-top:12px"><label for="sAddress">כתובת</label><input id="sAddress"></div>
+      <h2>הקישור שלך</h2>
+      <div class="sub">לשים באינסטגרם, בגוגל ובסטטוס. לקוח שלוחץ עליו קובע תור בוואטסאפ.</div>
+      <div class="code" id="lPublic"></div>
+      <div class="btns two"><button class="btn primary" id="shareLink">שיתוף</button><button class="btn" data-copy="public">העתקה</button></div>
     </div>
-    <div class="card">
-      <h2>הודעות ותזכורות</h2>
-      <div class="toggle"><span>להציג מחירים ללקוחות</span><input type="checkbox" class="switch" id="sPrices" aria-label="להציג מחירים"></div>
-      <div class="grid" style="margin-top:8px">
-        <div><label for="sReminder">שעת תזכורת (יום לפני)</label><input type="time" id="sReminder"></div>
-        <div><label for="sAlert">התראה על מי שלא אישר</label><input type="time" id="sAlert"></div>
-        <div><label for="sSummary">סיכום ערב</label><input type="time" id="sSummary"></div>
-        <div><label for="sStep">מרווח בין שעות להצעה</label>
-          <select id="sStep"><option value="10">10 דק׳</option><option value="15">15 דק׳</option><option value="20">20 דק׳</option><option value="30">30 דק׳</option><option value="60">שעה</option></select></div>
-        <div><label for="sLead">רשימת המתנה: עד כמה לפני התור</label>
-          <select id="sLead"><option value="30">חצי שעה</option><option value="60">שעה</option><option value="120">שעתיים</option><option value="240">4 שעות</option></select></div>
-        <div><label for="sColor">צבע כפתור באתר (ריק = אוטומטי)</label><input type="color" id="sColor"></div>
-      </div>
-      <div style="margin-top:14px;display:flex;gap:8px"><button class="btn primary" id="saveSettings">שמירה</button><button class="btn" id="autoColor">צבע אוטומטי</button></div>
-    </div>
-  </section>
 
-  <section id="tab-links" hidden>
     <div class="card">
-      <h2>קישור לקביעת תור</h2>
-      <p class="sub">לביו באינסטגרם, לגוגל מפות ולסטטוס. פותח שיחת וואטסאפ עם הבוט.</p>
-      <div class="copy"><input id="lPublic" readonly aria-label="קישור"><button class="btn" data-copy="lPublic">העתקה</button></div>
+      <h2 style="margin-bottom:14px">פרטי העסק</h2>
+      <div class="field"><label for="sName">שם העסק</label><input id="sName"></div>
+      <div class="field"><label for="sAddress">כתובת</label><input id="sAddress" placeholder="מופיעה ללקוח באישור התור"></div>
+      <div class="field"><label for="sPhone">טלפון</label><input id="sPhone" inputmode="tel"></div>
+      <div class="field"><label>להציג מחירים ללקוחות?</label>
+        <div class="seg" id="sPrices"><button type="button" data-v="1">כן</button><button type="button" data-v="0">לא</button></div>
+      </div>
+      <button class="btn primary" id="saveSettings">שמירה</button>
+
+      <details>
+        <summary>כפתור לאתר</summary>
+        <p class="sub">שולחים את השורה הזו למי שבנה לך את האתר. הוא ידביק אותה, ויופיע באתר כפתור "קביעת תור".</p>
+        <div class="code" id="lWidget"></div>
+        <button class="btn" data-copy="widget">העתקה</button>
+      </details>
+      <details id="gBox">
+        <summary>יומן גוגל</summary>
+        <p class="sub" id="gStatus"></p>
+        <a class="btn" id="gConnect" target="_blank" rel="noopener">חיבור יומן גוגל</a>
+      </details>
+      <details>
+        <summary>הגדרות מתקדמות</summary>
+        <div class="field"><label for="sReminder">מתי לשלוח ללקוח תזכורת (יום לפני)</label><select id="sReminder"></select></div>
+        <div class="field"><label for="sAlert">מתי להתריע לי על מי שלא אישר</label><select id="sAlert"></select></div>
+        <div class="field"><label for="sSummary">מתי לשלוח לי סיכום ערב</label><select id="sSummary"></select></div>
+        <div class="field"><label for="sStep">כל כמה זמן להציע שעה</label>
+          <select id="sStep"><option value="15">כל רבע שעה</option><option value="20">כל 20 דקות</option><option value="30">כל חצי שעה</option><option value="60">כל שעה</option></select></div>
+        <div class="field"><label for="sLead">רשימת המתנה: עד כמה זמן לפני התור לשלוח</label>
+          <select id="sLead"><option value="30">חצי שעה</option><option value="60">שעה</option><option value="120">שעתיים</option><option value="240">4 שעות</option></select></div>
+        <button class="btn primary" id="saveAdvanced">שמירה</button>
+      </details>
     </div>
-    <div class="card">
-      <h2>כפתור לאתר</h2>
-      <p class="sub">מדביקים את השורה הזו באתר, לפני &lt;/body&gt;. הכפתור מתלבש על הצבעים והפונט של האתר. לכפתור בתוך הדף: &lt;div data-tor-bot&gt;&lt;/div&gt;</p>
-      <div class="copy"><input id="lWidget" readonly aria-label="קוד לאתר"><button class="btn" data-copy="lWidget">העתקה</button></div>
-    </div>
-    <div class="card">
-      <h2>יומן גוגל</h2>
-      <p class="sub" id="gStatus"></p>
-      <a class="btn" id="gConnect" target="_blank" rel="noopener">חיבור יומן גוגל</a>
-    </div>
+    <p class="hint">💡 אפשר לשנות הכל גם בוואטסאפ: פשוט כתוב לבוט, למשל "ביום שישי אני סגור".</p>
   </section>
 </div>
 
 <nav class="tabs" role="tablist">
-  <button role="tab" data-tab="week" aria-selected="true"><span>📅</span>השבוע</button>
-  <button role="tab" data-tab="services" aria-selected="false"><span>✂️</span>שירותים</button>
-  <button role="tab" data-tab="hours" aria-selected="false"><span>🕐</span>שעות</button>
+  <button role="tab" data-tab="appts" aria-selected="true"><span>📅</span>תורים</button>
+  <button role="tab" data-tab="biz" aria-selected="false"><span>✂️</span>העסק</button>
   <button role="tab" data-tab="settings" aria-selected="false"><span>⚙️</span>הגדרות</button>
-  <button role="tab" data-tab="links" aria-selected="false"><span>🔗</span>קישורים</button>
 </nav>
 
-<dialog id="apptDlg">
-  <form method="dialog" id="apptForm">
-    <h2 style="margin:0;font-size:17px">תור חדש</h2>
-    <div><label for="aSvc">שירות</label><select id="aSvc" required></select></div>
-    <div><label for="aDate">תאריך</label><input type="date" id="aDate" required></div>
-    <div><label for="aTime">שעה</label><select id="aTime" required></select></div>
-    <div><label for="aName">שם הלקוח</label><input id="aName"></div>
-    <div><label for="aPhone">טלפון</label><input id="aPhone" inputmode="tel" required placeholder="050-1234567"></div>
-    <div style="display:flex;gap:8px"><button class="btn primary" value="ok">קביעה</button><button class="btn" value="cancel" formnovalidate>ביטול</button></div>
-  </form>
-</dialog>
-
-<dialog id="apptSheet">
-  <form method="dialog" style="gap:14px">
-    <div>
-      <div style="font-size:18px;font-weight:700" id="shName"></div>
-      <div class="sub" id="shInfo"></div>
-    </div>
-    <div class="sheet-actions" id="shActions"></div>
-    <button class="btn" value="close">סגירה</button>
-  </form>
-</dialog>
-
+<dialog id="sheet"><div class="in" id="sheetIn"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -229,211 +199,245 @@ const API = `/api/d/${token}`;
 const $ = (id) => document.getElementById(id);
 const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 const DSHORT = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
-let data = null; let week = null; let weekStart = null; let selected = null;
+let data = null; let week = null; let selected = null;
 
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
 const api = async (p, method = 'GET', body) => {
   const r = await fetch(API + p, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-  if (r.status === 403) { toast('זו הדגמה – שינויים לא נשמרים'); throw Object.assign(new Error('demo'), { status: 403 }); }
-  if (!r.ok) throw Object.assign(new Error('api'), { status: r.status, body: await r.json().catch(() => ({})) });
+  if (r.status === 403) { toast('זו הדגמה, שינויים לא נשמרים'); throw Object.assign(new Error('demo'), { status: 403 }); }
+  if (!r.ok) throw Object.assign(new Error('api'), { status: r.status });
   return r.json();
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const t2s = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-const s2t = (s) => { if (!s) return null; const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const t2s = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const wd = (d) => new Date(`${d}T00:00:00Z`).getUTCDay();
 const addDays = (d, n) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const dm = (d) => { const [, m, dd] = d.split('-'); return `${Number(dd)}/${Number(m)}`; };
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+const dayName = (d) => `${d === data.today ? 'היום · ' : d === addDays(data.today, 1) ? 'מחר · ' : ''}יום ${DAYS[wd(d)]} ${dm(d)}`;
+const minutesLabel = (m) => (m === 60 ? 'שעה' : m === 30 ? 'חצי שעה' : m === 90 ? 'שעה וחצי' : `${m} דק׳`);
+function timeOptions(sel, from = 6 * 60, to = 23 * 60 + 30) {
+  let o = '';
+  for (let m = from; m <= to; m += 30) o += `<option value="${m}" ${m === sel ? 'selected' : ''}>${t2s(m)}</option>`;
+  if (sel != null && sel % 30) o = `<option value="${sel}" selected>${t2s(sel)}</option>${o}`;
+  return o;
+}
+function sheet(html) { $('sheetIn').innerHTML = html; $('sheet').showModal(); }
+function closeSheet() { $('sheet').close(); }
+$('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
 
 async function load() {
   data = await api('/');
   const b = data.business;
   $('bizName').textContent = b.name || 'לוח ניהול';
-  if (b.is_demo && !document.getElementById('demoBanner')) {
-    document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div id="demoBanner" class="card" style="background:var(--accent-soft);border-color:transparent;padding:12px 16px">👀 לוח ניהול לדוגמה. לחצו על תור כדי לראות פרטים.</div>');
-  }
-  $('bizSub').textContent = b.active ? (b.wa_mode === 'own' ? 'פעיל · וואטסאפ העסק מחובר' : 'פעיל · מספר המערכת') : 'בהקמה – ממשיכים בוואטסאפ';
-  weekStart ||= data.today;
+  $('demoBanner').hidden = !b.is_demo;
+  $('todayLine').textContent = `היום, יום ${DAYS[wd(data.today)]} ${dm(data.today)}`;
   selected ||= data.today;
-  renderServices(); renderHours(); renderSettings(); renderLinks();
+  renderBiz(); renderSettings();
   await loadWeek();
 }
 
+// ================= תורים =================
 async function loadWeek() {
-  week = await api(`/week?start=${weekStart}`);
-  if (selected < weekStart || selected > addDays(weekStart, 6)) selected = weekStart;
-  $('weekLabel').textContent = `${dm(weekStart)} – ${dm(addDays(weekStart, 6))}`;
+  week = await api(`/week?start=${data.today}&days=14`);
   renderDays(); renderDay();
 }
-
 function renderDays() {
   $('days').innerHTML = week.days.map((d) => {
     const n = week.appointments.filter((a) => a.date === d.date && a.status !== 'cancelled').length;
     const closed = !d.hours || d.closures.some((c) => c.from_min == null);
-    return `<button aria-pressed="${d.date === selected}" data-date="${d.date}">${DSHORT[wd(d.date)]}<b>${Number(d.date.slice(8))}</b><small>${closed ? 'סגור' : n || '—'}</small></button>`;
+    return `<button class="${closed ? 'closed' : ''}" aria-pressed="${d.date === selected}" data-date="${d.date}" aria-label="${dayName(d.date)}${n ? `, ${n} תורים` : ''}">
+      <small>${d.date === data.today ? 'היום' : DSHORT[wd(d.date)]}</small><b>${Number(d.date.slice(8))}</b>${n ? `<span class="n">${n}</span>` : ''}</button>`;
   }).join('');
 }
-
 function renderDay() {
   const d = week.days.find((x) => x.date === selected);
-  const active = week.appointments.filter((a) => a.date === selected && a.status !== 'cancelled');
-  $('dayTitle').textContent = `${selected === data.today ? 'היום · ' : ''}יום ${DAYS[wd(selected)]} ${dm(selected)}`;
+  const list = week.appointments.filter((a) => a.date === selected && a.status !== 'cancelled');
+  $('dayTitle').textContent = dayName(selected);
   const closed = !d.hours || d.closures.some((c) => c.from_min == null);
-  const income = active.reduce((s, a) => s + (a.price || 0), 0);
-  $('daySum').textContent = closed ? 'סגור'
-    : !active.length ? `פתוח ${t2s(d.hours.open)}–${t2s(d.hours.close)}`
-      : [active.length === 1 ? 'תור אחד' : `${active.length} תורים`, income ? `₪${income}` : null].filter(Boolean).join(' · ');
-  $('legend').hidden = !active.length;
-  if (!active.length) { $('apptList').innerHTML = '<div class="empty">אין תורים ביום הזה</div>'; return; }
-  $('apptList').innerHTML = active.map((a) => `
-    <button class="appt" data-id="${a.id}">
+  const income = list.reduce((s, a) => s + (a.price || 0), 0);
+  $('daySum').textContent = closed ? 'העסק סגור ביום הזה'
+    : !list.length ? `פתוח ${t2s(d.hours.open)} עד ${t2s(d.hours.close)} · אין תורים עדיין`
+      : `${list.length === 1 ? 'תור אחד' : `${list.length} תורים`}${income ? ` · ₪${income}` : ''}`;
+  $('addAppt').hidden = closed;
+  $('apptList').innerHTML = list.map((a) => `
+    <button class="row" data-id="${a.id}">
       <span class="time">${t2s(a.start)}</span>
-      <span class="who"><div><b>${esc(a.customer || `+${a.phone}`)}</b></div><div class="sub">${esc(a.service)}</div></span>
-      <i class="dot ${a.status === 'confirmed' ? 'ok' : 'wait'}" aria-label="${a.status === 'confirmed' ? 'אישר הגעה' : 'עוד לא אישר'}"></i>
+      <span class="main"><div><b>${esc(a.customer || `+${a.phone}`)}</b></div><div class="sub">${esc(a.service)}</div></span>
+      <span class="tag ${a.status === 'confirmed' ? 'ok' : 'wait'}">${a.status === 'confirmed' ? 'אישר ✓' : 'לא אישר'}</span>
     </button>`).join('');
 }
-
-function openAppt(a) {
-  $('shName').textContent = a.customer || `+${a.phone}`;
-  $('shInfo').textContent = `${a.service}${a.price != null ? ` · ₪${a.price}` : ''} · ${t2s(a.start)}–${t2s(a.end)} · ${a.status === 'confirmed' ? 'אישר הגעה' : 'עוד לא אישר'}`;
-  $('shActions').innerHTML = `
-    ${a.phone ? `<a class="btn" href="https://wa.me/${a.phone}" target="_blank" rel="noopener">💬 שליחת הודעה</a>
-    <a class="btn" href="tel:+${a.phone}">📞 חיוג</a>` : ''}
-    ${a.status !== 'confirmed' ? `<button type="button" class="btn" data-confirm="${a.id}">✓ סימון כמאושר</button>` : ''}
-    <button type="button" class="btn danger" data-cancel="${a.id}">ביטול התור</button>`;
-  $('apptSheet').showModal();
-}
-
 $('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; selected = b.dataset.date; renderDays(); renderDay(); };
-$('prevWeek').onclick = () => { weekStart = addDays(weekStart, -7); selected = weekStart; loadWeek(); };
-$('nextWeek').onclick = () => { weekStart = addDays(weekStart, 7); selected = weekStart; loadWeek(); };
 $('apptList').onclick = (e) => {
-  const row = e.target.closest('.appt'); if (!row) return;
-  const a = week.appointments.find((x) => x.id === Number(row.dataset.id)); if (a) openAppt(a);
+  const row = e.target.closest('.row'); if (!row) return;
+  const a = week.appointments.find((x) => x.id === Number(row.dataset.id)); if (!a) return;
+  sheet(`<h3>${esc(a.customer || `+${a.phone}`)}</h3>
+    <div class="sub">${esc(a.service)}${a.price != null ? ` · ₪${a.price}` : ''} · ${t2s(a.start)} עד ${t2s(a.end)}<br>${a.status === 'confirmed' ? '✓ אישר הגעה' : 'עוד לא אישר הגעה'}</div>
+    <div class="btns">
+      ${a.phone ? `<a class="btn" href="https://wa.me/${a.phone}" target="_blank" rel="noopener">💬 לשלוח הודעה</a><a class="btn" href="tel:+${a.phone}">📞 להתקשר</a>` : ''}
+      ${a.status !== 'confirmed' ? `<button class="btn" data-act="confirm">✓ הוא אישר לי</button>` : ''}
+      <button class="btn danger" data-act="cancel">לבטל את התור</button>
+      <button class="btn link" data-act="close">סגירה</button>
+    </div>`);
+  $('sheetIn').onclick = async (ev) => {
+    const act = ev.target.dataset.act; if (!act) return;
+    if (act === 'close') return closeSheet();
+    if (act === 'confirm') { await api(`/appointments/${a.id}/confirm`, 'POST', {}); toast('סומן כמאושר'); }
+    if (act === 'cancel') {
+      if (!confirm('לבטל את התור? הלקוח יקבל הודעה בוואטסאפ.')) return;
+      await api(`/appointments/${a.id}/cancel`, 'POST', {}); toast('התור בוטל והלקוח קיבל הודעה');
+    }
+    closeSheet(); loadWeek();
+  };
 };
-$('shActions').onclick = async (e) => {
-  const c = e.target.dataset.cancel; const ok = e.target.dataset.confirm;
-  if (c || ok) $('apptSheet').close();
-  if (c && confirm('לבטל את התור? הלקוח יקבל הודעה בוואטסאפ.')) { await api(`/appointments/${c}/cancel`, 'POST', {}); toast('התור בוטל והלקוח עודכן'); loadWeek(); }
-  if (ok) { await api(`/appointments/${ok}/confirm`, 'POST', {}); loadWeek(); }
+$('addAppt').onclick = () => {
+  sheet(`<h3>תור חדש</h3><div class="sub">${dayName(selected)}</div>
+    <div class="field"><label for="aSvc">שירות</label><select id="aSvc">${data.services.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+    <div class="field"><label for="aTime">שעה</label><select id="aTime"></select></div>
+    <div class="field"><label for="aName">שם הלקוח</label><input id="aName"></div>
+    <div class="field"><label for="aPhone">טלפון</label><input id="aPhone" inputmode="tel" placeholder="050-1234567"></div>
+    <div class="btns"><button class="btn primary" id="aSave">קביעת התור</button><button class="btn link" id="aCancel">ביטול</button></div>`);
+  const fill = async () => {
+    const r = await api(`/slots?service=${$('aSvc').value}&date=${selected}`);
+    $('aTime').innerHTML = r.slots.length ? r.slots.map((m) => `<option value="${m}">${t2s(m)}</option>`).join('') : '<option value="">אין שעות פנויות</option>';
+  };
+  fill(); $('aSvc').onchange = fill;
+  $('aCancel').onclick = closeSheet;
+  $('aSave').onclick = async () => {
+    if (!$('aTime').value) return toast('אין שעה פנויה');
+    if (!$('aPhone').value.trim()) return toast('חסר טלפון');
+    try {
+      await api('/appointments', 'POST', { service: $('aSvc').value, date: selected, start: $('aTime').value, name: $('aName').value, phone: $('aPhone').value });
+      closeSheet(); toast('התור נקבע'); loadWeek();
+    } catch (err) { if (err.status === 409) toast('השעה כבר נתפסה'); }
+  };
 };
 
-// ---- add appointment ----
-$('addAppt').onclick = async () => {
-  $('aSvc').innerHTML = data.services.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
-  $('aDate').value = selected; $('aName').value = ''; $('aPhone').value = '';
-  await fillTimes();
-  $('apptDlg').showModal();
-};
-async function fillTimes() {
-  const r = await api(`/slots?service=${$('aSvc').value}&date=${$('aDate').value}`);
-  $('aTime').innerHTML = r.slots.length ? r.slots.map((m) => `<option value="${m}">${t2s(m)}</option>`).join('') : '<option value="">אין שעות פנויות</option>';
-}
-$('aSvc').onchange = fillTimes; $('aDate').onchange = fillTimes;
-$('apptForm').addEventListener('submit', async (e) => {
-  if (e.submitter?.value !== 'ok') return;
-  e.preventDefault();
-  if (!$('aTime').value) return toast('בחר שעה פנויה');
-  try {
-    await api('/appointments', 'POST', { service: $('aSvc').value, date: $('aDate').value, start: $('aTime').value, name: $('aName').value, phone: $('aPhone').value });
-    $('apptDlg').close(); toast('התור נקבע'); selected = $('aDate').value; loadWeek();
-  } catch (err) { toast(err.status === 409 ? 'השעה כבר תפוסה' : 'חסרים פרטים'); }
-});
-
-// ---- services ----
-function renderServices() {
+// ================= העסק =================
+function renderBiz() {
   $('svcList').innerHTML = data.services.length ? data.services.map((s) => `
-    <div class="svc" data-id="${s.id}">
-      <div class="name"><label>שם</label><input data-f="name" value="${esc(s.name)}"></div>
-      <div><label>מחיר ₪</label><input data-f="price" inputmode="numeric" value="${s.price ?? ''}"></div>
-      <div><label>משך (דק׳)</label><input data-f="duration" inputmode="numeric" value="${s.duration}"></div>
-      <div><button class="btn small danger" data-del="${s.id}" aria-label="מחיקת ${esc(s.name)}">מחיקה</button></div>
-    </div>`).join('') : '<div class="empty">אין שירותים</div>';
-}
-$('svcList').addEventListener('change', async (e) => {
-  const row = e.target.closest('.svc'); const f = e.target.dataset.f; if (!row || !f) return;
-  await api(`/services/${row.dataset.id}`, 'PUT', { [f]: e.target.value }); toast('נשמר');
-  data = await api('/');
-});
-$('svcList').addEventListener('click', async (e) => {
-  const id = e.target.dataset.del; if (!id || !confirm('למחוק את השירות?')) return;
-  await api(`/services/${id}`, 'DELETE'); data = await api('/'); renderServices(); toast('נמחק');
-});
-$('addSvc').onclick = async () => {
-  const name = prompt('שם השירות'); if (!name) return;
-  const price = prompt('מחיר (₪, אפשר להשאיר ריק)') || '';
-  const duration = prompt('משך בדקות', '30') || '30';
-  await api('/services', 'POST', { name, price, duration }); data = await api('/'); renderServices(); toast('נוסף');
-};
-
-// ---- hours ----
-function renderHours() {
+    <button class="row" data-svc="${s.id}">
+      <span class="main"><div><b>${esc(s.name)}</b></div><div class="sub">${minutesLabel(s.duration)}${s.price != null ? ` · ₪${s.price}` : ''}</div></span>
+      <span class="chev">‹</span>
+    </button>`).join('') : '<div class="empty">אין שירותים עדיין</div>';
   $('hoursList').innerHTML = DAYS.map((name, i) => {
     const h = data.hours.find((x) => x.weekday === i);
-    return `<div class="hrow" data-wd="${i}">
-      <span>${name}</span>
-      <input type="checkbox" class="switch" ${h ? 'checked' : ''} aria-label="פתוח ביום ${name}">
-      <input type="time" value="${h ? t2s(h.open_min) : '09:00'}" aria-label="פתיחה ביום ${name}" ${h ? '' : 'disabled'}>
-      <input type="time" value="${h ? t2s(h.close_min) : '19:00'}" aria-label="סגירה ביום ${name}" ${h ? '' : 'disabled'}>
-    </div>`;
+    return `<button class="row" data-day="${i}"><span class="main"><b>${name}</b></span>
+      <span class="${h ? '' : 'sub'}">${h ? `${t2s(h.open_min)} עד ${t2s(h.close_min)}` : 'סגור'}</span><span class="chev">‹</span></button>`;
   }).join('');
-  if (data.overrides.length) $('hoursList').insertAdjacentHTML('beforeend', `<p class="sub">יש גם שינויי שעות שנקבעו בוואטסאפ (מתאריך מסוים). שמירה כאן תחליף אותם.</p>`);
   $('closures').innerHTML = data.closures.length ? data.closures.map((c) => `
-    <div class="closure"><span>יום ${DAYS[wd(c.date)]} ${dm(c.date)} · ${c.from_min == null ? 'סגור כל היום' : `${t2s(c.from_min)}–${t2s(c.to_min)}`}</span>
-    <button class="btn small danger" data-del-closure="${c.id}">הסרה</button></div>`).join('') : '<div class="sub">אין חסימות קרובות</div>';
+    <button class="row" data-closure="${c.id}"><span class="main"><b>יום ${DAYS[wd(c.date)]} ${dm(c.date)}</b>
+      <div class="sub">${c.from_min == null ? 'סגור כל היום' : `סגור ${t2s(c.from_min)} עד ${t2s(c.to_min)}`}</div></span><span class="chev">‹</span></button>`).join('') : '';
 }
-$('hoursList').addEventListener('change', (e) => {
-  if (e.target.classList.contains('switch')) e.target.closest('.hrow').querySelectorAll('input[type=time]').forEach((i) => { i.disabled = !e.target.checked; });
-});
-$('saveHours').onclick = async () => {
-  const body = [...document.querySelectorAll('.hrow')].filter((r) => r.querySelector('.switch').checked).map((r) => {
-    const [o, c] = r.querySelectorAll('input[type=time]');
-    return { weekday: Number(r.dataset.wd), open: s2t(o.value), close: s2t(c.value) };
-  });
-  await api('/hours', 'PUT', body); data = await api('/'); renderHours(); loadWeek(); toast('השעות נשמרו');
+async function refreshBiz() { data = await api('/'); renderBiz(); loadWeek(); }
+
+function serviceSheet(s) {
+  sheet(`<h3>${s ? 'שינוי שירות' : 'שירות חדש'}</h3><div class="sub"> </div>
+    <div class="field"><label for="fName">שם השירות</label><input id="fName" value="${esc(s?.name || '')}" placeholder="למשל: תספורת"></div>
+    <div class="pair">
+      <div class="field"><label for="fPrice">מחיר (₪)</label><input id="fPrice" inputmode="numeric" value="${s?.price ?? ''}"></div>
+      <div class="field"><label for="fDur">כמה זמן לוקח</label><select id="fDur">${[10, 15, 20, 30, 40, 45, 60, 75, 90, 120, 150, 180].map((m) => `<option value="${m}" ${m === (s?.duration || 30) ? 'selected' : ''}>${minutesLabel(m)}</option>`).join('')}</select></div>
+    </div>
+    <div class="btns"><button class="btn primary" id="fSave">שמירה</button>${s ? '<button class="btn danger" id="fDel">מחיקת השירות</button>' : ''}<button class="btn link" id="fCancel">ביטול</button></div>`);
+  $('fCancel').onclick = closeSheet;
+  $('fSave').onclick = async () => {
+    const body = { name: $('fName').value.trim(), price: $('fPrice').value.trim(), duration: Number($('fDur').value) };
+    if (!body.name) return toast('חסר שם');
+    if (s) await api(`/services/${s.id}`, 'PUT', body); else await api('/services', 'POST', body);
+    closeSheet(); toast('נשמר'); refreshBiz();
+  };
+  if (s) $('fDel').onclick = async () => { if (!confirm(`למחוק את "${s.name}"?`)) return; await api(`/services/${s.id}`, 'DELETE'); closeSheet(); toast('נמחק'); refreshBiz(); };
+}
+$('svcList').onclick = (e) => { const r = e.target.closest('[data-svc]'); if (r) serviceSheet(data.services.find((s) => s.id === Number(r.dataset.svc))); };
+$('addSvc').onclick = () => serviceSheet(null);
+
+$('hoursList').onclick = (e) => {
+  const r = e.target.closest('[data-day]'); if (!r) return;
+  const day = Number(r.dataset.day);
+  const h = data.hours.find((x) => x.weekday === day);
+  let open = Boolean(h);
+  sheet(`<h3>יום ${DAYS[day]}</h3><div class="sub"> </div>
+    <div class="field"><div class="seg" id="hSeg"><button type="button" data-v="1">פתוח</button><button type="button" data-v="0">סגור</button></div></div>
+    <div class="pair" id="hTimes">
+      <div class="field"><label for="hOpen">פותח ב־</label><select id="hOpen">${timeOptions(h?.open_min ?? 9 * 60)}</select></div>
+      <div class="field"><label for="hClose">סוגר ב־</label><select id="hClose">${timeOptions(h?.close_min ?? 19 * 60)}</select></div>
+    </div>
+    <div class="btns"><button class="btn primary" id="hSave">שמירה</button><button class="btn link" id="hCancel">ביטול</button></div>`);
+  const paint = () => { $('hSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === open))); $('hTimes').hidden = !open; };
+  paint();
+  $('hSeg').onclick = (ev) => { if (ev.target.dataset.v) { open = ev.target.dataset.v === '1'; paint(); } };
+  $('hCancel').onclick = closeSheet;
+  $('hSave').onclick = async () => {
+    const o = Number($('hOpen').value); const c = Number($('hClose').value);
+    if (open && c <= o) return toast('שעת הסגירה צריכה להיות אחרי הפתיחה');
+    const body = data.hours.filter((x) => x.weekday !== day).map((x) => ({ weekday: x.weekday, open: x.open_min, close: x.close_min }));
+    if (open) body.push({ weekday: day, open: o, close: c });
+    await api('/hours', 'PUT', body); closeSheet(); toast('נשמר'); refreshBiz();
+  };
 };
-$('addClosure').onclick = async () => {
-  if (!$('clDate').value) return toast('בחר תאריך');
-  await api('/closures', 'POST', { date: $('clDate').value, from: s2t($('clFrom').value), to: s2t($('clTo').value) });
-  data = await api('/'); renderHours(); loadWeek(); toast('נוסף');
+
+$('addClosure').onclick = () => {
+  let part = false;
+  sheet(`<h3>סגירת יום</h3><div class="sub">הבוט לא יציע תורים בזמן הזה</div>
+    <div class="field"><label for="cDate">איזה יום?</label><input type="date" id="cDate" min="${data.today}" value="${data.today}"></div>
+    <div class="field"><div class="seg" id="cSeg"><button type="button" data-v="0">כל היום</button><button type="button" data-v="1">רק כמה שעות</button></div></div>
+    <div class="pair" id="cTimes"><div class="field"><label for="cFrom">מ־</label><select id="cFrom">${timeOptions(12 * 60)}</select></div>
+      <div class="field"><label for="cTo">עד</label><select id="cTo">${timeOptions(14 * 60)}</select></div></div>
+    <div class="btns"><button class="btn primary" id="cSave">שמירה</button><button class="btn link" id="cCancel">ביטול</button></div>`);
+  const paint = () => { $('cSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === part))); $('cTimes').hidden = !part; };
+  paint();
+  $('cSeg').onclick = (ev) => { if (ev.target.dataset.v) { part = ev.target.dataset.v === '1'; paint(); } };
+  $('cCancel').onclick = closeSheet;
+  $('cSave').onclick = async () => {
+    if (!$('cDate').value) return toast('בחר יום');
+    const body = { date: $('cDate').value, from: part ? Number($('cFrom').value) : null, to: part ? Number($('cTo').value) : null };
+    if (part && body.to <= body.from) return toast('השעה השנייה צריכה להיות אחרי הראשונה');
+    await api('/closures', 'POST', body); closeSheet(); toast('נשמר'); refreshBiz();
+  };
 };
 $('closures').onclick = async (e) => {
-  const id = e.target.dataset.delClosure; if (!id) return;
-  await api(`/closures/${id}`, 'DELETE'); data = await api('/'); renderHours(); loadWeek();
+  const r = e.target.closest('[data-closure]'); if (!r) return;
+  if (!confirm('לפתוח שוב את היום הזה?')) return;
+  await api(`/closures/${r.dataset.closure}`, 'DELETE'); toast('נפתח שוב'); refreshBiz();
 };
 
-// ---- settings ----
+// ================= הגדרות =================
+let showPrices = true;
 function renderSettings() {
   const b = data.business;
+  $('lPublic').textContent = data.links.public;
+  $('lWidget').textContent = data.links.widget;
   $('sName').value = b.name || ''; $('sPhone').value = b.phone || ''; $('sAddress').value = b.address || '';
-  $('sPrices').checked = b.show_prices; $('sReminder').value = t2s(b.reminder_hour); $('sAlert').value = t2s(b.noanswer_alert_hour);
-  $('sSummary').value = t2s(b.summary_hour); $('sStep').value = String(b.slot_step); $('sLead').value = String(b.waitlist_min_lead);
-  $('sColor').value = b.widget_color || '#0f766e'; $('sColor').dataset.auto = b.widget_color ? '' : '1';
+  showPrices = b.show_prices; paintPrices();
+  $('sReminder').innerHTML = timeOptions(b.reminder_hour, 8 * 60, 22 * 60);
+  $('sAlert').innerHTML = timeOptions(b.noanswer_alert_hour, 8 * 60, 23 * 60 + 30);
+  $('sSummary').innerHTML = timeOptions(b.summary_hour, 16 * 60, 23 * 60 + 30);
+  $('sStep').value = String(b.slot_step); $('sLead').value = String(b.waitlist_min_lead);
+  const g = data.google;
+  $('gBox').hidden = !g.enabled;
+  $('gStatus').textContent = g.connected ? '✓ מחובר. כל תור נכנס ליומן, ופגישות פרטיות ביומן חוסמות שעות.' : 'כל תור ייכנס ליומן גוגל שלך, ופגישות פרטיות ביומן יחסמו את השעות האלה.';
+  $('gConnect').href = g.connectUrl; $('gConnect').textContent = g.connected ? 'חיבור מחדש' : 'חיבור יומן גוגל';
 }
-$('sColor').oninput = () => { $('sColor').dataset.auto = ''; };
-$('autoColor').onclick = () => { $('sColor').dataset.auto = '1'; toast('הכפתור יקבל את צבע האתר'); };
+function paintPrices() { $('sPrices').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.v === '1') === showPrices))); }
+$('sPrices').onclick = (e) => { if (e.target.dataset.v) { showPrices = e.target.dataset.v === '1'; paintPrices(); } };
 $('saveSettings').onclick = async () => {
-  await api('/business', 'PUT', {
-    name: $('sName').value, phone: $('sPhone').value, address: $('sAddress').value, show_prices: $('sPrices').checked,
-    reminder_hour: s2t($('sReminder').value), noanswer_alert_hour: s2t($('sAlert').value), summary_hour: s2t($('sSummary').value),
-    slot_step: Number($('sStep').value), waitlist_min_lead: Number($('sLead').value), widget_color: $('sColor').dataset.auto ? null : $('sColor').value,
-  });
+  await api('/business', 'PUT', { name: $('sName').value, phone: $('sPhone').value, address: $('sAddress').value, show_prices: showPrices });
   data = await api('/'); $('bizName').textContent = data.business.name; toast('נשמר');
 };
+$('saveAdvanced').onclick = async () => {
+  await api('/business', 'PUT', {
+    reminder_hour: Number($('sReminder').value), noanswer_alert_hour: Number($('sAlert').value), summary_hour: Number($('sSummary').value),
+    slot_step: Number($('sStep').value), waitlist_min_lead: Number($('sLead').value),
+  });
+  toast('נשמר');
+};
+$('shareLink').onclick = async () => {
+  const url = data.links.public;
+  if (navigator.share) { try { await navigator.share({ title: data.business.name, text: 'לקביעת תור:', url }); } catch { /* cancelled */ } } else copy(url);
+};
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast('הועתק'); } catch { toast('לא הצלחתי להעתיק'); } }
+document.addEventListener('click', (e) => { const k = e.target.dataset?.copy; if (k) copy(data.links[k]); });
 
-// ---- links ----
-function renderLinks() {
-  $('lPublic').value = data.links.public; $('lWidget').value = data.links.widget;
-  const g = data.google;
-  $('gStatus').textContent = !g.enabled ? 'חיבור יומן גוגל עוד לא הוגדר במערכת.' : g.connected ? '✅ מחובר. כל תור נכנס ליומן, ופגישות פרטיות חוסמות שעות.' : 'לא מחובר.';
-  $('gConnect').href = g.connectUrl; $('gConnect').hidden = !g.enabled; $('gConnect').textContent = g.connected ? 'חיבור מחדש' : 'חיבור יומן גוגל';
-}
-document.addEventListener('click', async (e) => {
-  const id = e.target.dataset?.copy; if (!id) return;
-  try { await navigator.clipboard.writeText($(id).value); toast('הועתק'); } catch { $(id).select(); toast('סמן והעתק'); }
-});
-
-// ---- tabs ----
+// ================= טאבים =================
 document.querySelector('nav.tabs').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('nav.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
@@ -441,7 +445,7 @@ document.querySelector('nav.tabs').onclick = (e) => {
   window.scrollTo(0, 0);
 };
 
-load().catch(() => { document.querySelector('.wrap').innerHTML = '<div class="card empty">הקישור לא תקין או שפג תוקפו. בקש קישור חדש מהבוט: כתוב לו "לוח ניהול".</div>'; });
+load().catch(() => { document.querySelector('.wrap').innerHTML = '<div class="card empty">הקישור לא תקין. כתוב לבוט בוואטסאפ "לוח ניהול" כדי לקבל קישור חדש.</div>'; });
 </script>
 </body>
 </html>

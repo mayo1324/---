@@ -18,8 +18,16 @@ export function prefillText(biz) {
   return `היי, אני רוצה לקבוע תור ב${biz.name || 'עסק'} #${biz.code}`;
 }
 
+/** Opens a chat with the bot. Without a real WhatsApp connection, it opens the simulator instead. */
+export function chatLink(channel, number, text, as = 'customer') {
+  if (config.whatsapp.mode !== 'cloud') {
+    return `${config.baseUrl}/sim?${new URLSearchParams({ as, ch: channel, text })}`;
+  }
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}
+
 export function bookingLink(biz) {
-  return `https://wa.me/${customerNumber(biz)}?text=${encodeURIComponent(prefillText(biz))}`;
+  return chatLink(customerChannel(biz), customerNumber(biz), prefillText(biz));
 }
 
 export function publicLink(biz) {

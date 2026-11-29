@@ -11,7 +11,7 @@ import { startScheduler, tick } from './scheduler.js';
 import { authUrl, exchangeCode, connectLink, isConnected } from './calendar.js';
 import { hoursFor, freeSlots } from './availability.js';
 import { book, cancel, SlotTakenError } from './booking.js';
-import { bookingLink, publicLink, dashboardLink, toCustomer, customerNumber, prefillText } from './notify.js';
+import { chatLink, bookingLink, publicLink, dashboardLink, toCustomer, customerNumber, prefillText } from './notify.js';
 import { widgetSnippet } from './bot/owner.js';
 import { clock, localNow, addDays, fmtTime, fmtDayShort } from './time.js';
 import { widgetScript } from './widget.js';
@@ -173,9 +173,10 @@ export function createApp() {
   dash.get('/week', async (req, res) => {
     const b = req.biz;
     const start = /^\d{4}-\d{2}-\d{2}$/.test(req.query.start || '') ? req.query.start : localNow().date;
-    const end = addDays(start, 6);
+    const count = Math.min(31, Math.max(1, Number(req.query.days) || 7));
+    const end = addDays(start, count - 1);
     const days = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < count; i++) {
       const date = addDays(start, i);
       days.push({ date, hours: hoursFor(b, date), closures: Closures.forDate(b.id, date) });
     }
@@ -350,7 +351,7 @@ export function createApp() {
   app.use('/sim/api', sim);
 
   app.get(['/', '/index.html'], (_req, res) => {
-    const wa = `https://wa.me/${config.whatsapp.systemDisplayNumber}?text=${encodeURIComponent('היי, אני בעל עסק ורוצה להתחיל')}`;
+    const wa = chatLink('system', config.whatsapp.systemDisplayNumber, 'היי, אני בעל עסק ורוצה להתחיל', 'owner');
     const sim = config.demoEnabled
       ? '<a class="ghost" href="/demo">לנסות הדגמה כלקוח</a>'
       : config.whatsapp.mode === 'sim' ? '<a class="ghost" href="/sim">לנסות בסימולטור</a>' : '';

@@ -198,7 +198,7 @@ export async function handleOwner(ctx) {
         if (!r) return reply({ type: 'text', text: 'לא הבנתי 🤔 כתוב למשל: 9 עד 19, או 09:00-19:00' });
         const days = conv.data.days || [0, 1, 2, 3, 4];
         Hours.replaceAll(biz.id, days, r.open, r.close);
-        await reply({ type: 'text', text: `👍 ${days.map((x) => HEB_DAYS_SHORT[x]).join(' ')} · ${fmtTime(r.open)}–${fmtTime(r.close)}` });
+        await reply({ type: 'text', text: `👍 ${days.map((x) => HEB_DAYS_SHORT[x]).join(' ')} · ${fmtTime(r.open)} עד ${fmtTime(r.close)}` });
         return nextStep('hours');
       }
       case 'friday': {

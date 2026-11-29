@@ -247,7 +247,25 @@ es.onmessage = (ev) => {
   if (m.phone === me && m.channel === where) loadChat();
 };
 
-loadState().then(loadChat);
+// Opened from a booking link / the demo / the website button: ?as=customer&ch=system&text=...
+(async () => {
+  const q = new URLSearchParams(location.search);
+  await loadState();
+  if (q.get('as')) {
+    me = q.get('as') === 'owner' ? PEOPLE[0].phone : PEOPLE[1].phone;
+    where = q.get('ch') || 'system';
+    localStorage.setItem('sim.me', me); localStorage.setItem('sim.where', where);
+    $('who').value = me;
+    if ([...$('where').options].some((o) => o.value === where)) $('where').value = where;
+    updateTitle();
+    const text = q.get('text');
+    history.replaceState(null, '', key ? `/sim?key=${encodeURIComponent(key)}` : '/sim');
+    await loadChat();
+    if (text) await sendText(text);
+  } else {
+    await loadChat();
+  }
+})();
 </script>
 </body>
 </html>

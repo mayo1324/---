@@ -114,7 +114,7 @@ test('dashboard API', async () => {
   assert.equal(dup.status, 409);
   assert.equal((await fetch(`${base}/api/d/bad-token/`)).status, 404);
   const js = await (await fetch(`${base}/w/${biz.code}.js`)).text();
-  assert.match(js, /wa\.me/);
+  assert.match(js, /\/sim\?as=customer/); // no real WhatsApp in tests → opens the simulator
   const link = await fetch(`${base}/b/${biz.code}`, { redirect: 'manual' });
   assert.equal(link.status, 302);
   assert.ok(all('SELECT * FROM customers').length >= 2);
