@@ -13,7 +13,8 @@ import { authUrl, connectLink, isConnected } from '../calendar.js';
 import {
   bookingLink, publicLink, dashboardLink, customerNumber, toCustomer,
 } from '../notify.js';
-import { localNow, fmtTime, fmtDay, fmtDayShort, addDays, HEB_DAYS, HEB_DAYS_SHORT } from '../time.js';
+import { notifyAdmin } from '../alerts.js';
+import { clock, localNow, fmtTime, fmtDay, fmtDayShort, addDays, HEB_DAYS, HEB_DAYS_SHORT } from '../time.js';
 
 const ORDER = ['name', 'type', 'address', 'phone', 'days', 'hours', 'friday', 'services', 'durations', 'prices',
   'demo', 'whatsapp', 'calendar', 'website', 'test', 'done'];
@@ -377,9 +378,19 @@ export async function handleOwner(ctx) {
   }
 
   async function finishOnboarding() {
-    biz = Business.update(biz.id, { onboarding_step: null, active: 1 });
+    const firstTime = !biz.trial_ends_at;
+    const trialEnds = biz.trial_ends_at || clock.now() + config.trialDays * 86400000;
+    biz = Business.update(biz.id, { onboarding_step: null, active: 1, trial_ends_at: trialEnds });
     conv.data = {}; save();
-    await reply({ type: 'text', text: '🎉 הכל מוכן! מעכשיו הלקוחות שלך קובעים לבד.' });
+    const endDate = localNow(undefined, trialEnds).date.split('-');
+    await reply({
+      type: 'text',
+      text: `🎉 הכל מוכן! מעכשיו הלקוחות שלך קובעים לבד.\n\n🎁 ${config.trialDays === 60 ? 'חודשיים' : `${config.trialDays} ימי`} ניסיון בחינם, עד ${Number(endDate[2])}/${Number(endDate[1])}. בלי התחייבות.`,
+    });
+    if (firstTime) {
+      const svcCount = Services.list(biz.id).length;
+      notifyAdmin(`🎉 עסק חדש נרשם: "${biz.name}" (${svcCount} שירותים, ${biz.wa_mode === 'own' ? 'מספר העסק' : 'מספר המערכת'}).\nבעל העסק: wa.me/${biz.owner_phone}`);
+    }
     await reply({
       type: 'text',
       text: [

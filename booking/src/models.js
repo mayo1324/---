@@ -9,9 +9,9 @@ export const Business = {
   byOwner: (phone) => get('SELECT * FROM businesses WHERE owner_phone = ?', phone),
   byNumberId: (numberId) => get("SELECT * FROM businesses WHERE wa_mode = 'own' AND wa_number_id = ?", numberId),
   byDashboardToken: (t) => (t ? get('SELECT * FROM businesses WHERE dashboard_token = ?', t) : undefined),
-  active: () => all('SELECT * FROM businesses WHERE active = 1'),
+  active: () => all('SELECT * FROM businesses WHERE active = 1 AND is_demo = 0'),
   list: () => all('SELECT * FROM businesses ORDER BY id DESC'),
-  sharedActive: () => all("SELECT * FROM businesses WHERE active = 1 AND wa_mode = 'shared'"),
+  sharedActive: () => all("SELECT * FROM businesses WHERE active = 1 AND wa_mode = 'shared' AND is_demo = 0"),
 
   create(ownerPhone) {
     let code;
@@ -111,7 +111,7 @@ export const Customers = {
   },
   businessesOf: (phone) => all(
     `SELECT b.* FROM customers c JOIN businesses b ON b.id = c.business_id
-     WHERE c.phone = ? AND b.active = 1 AND b.wa_mode = 'shared' ORDER BY c.created_at DESC`, phone),
+     WHERE c.phone = ? AND b.active = 1 AND b.wa_mode = 'shared' AND b.is_demo = 0 ORDER BY c.created_at DESC`, phone),
 };
 
 export const Appointments = {

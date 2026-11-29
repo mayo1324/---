@@ -68,6 +68,16 @@ setSendErrorHook((channel, to, err) => {
   reportError('whatsapp', err, `ערוץ ${channel} → ${to}`);
 });
 
+/** A plain update to the admin (new signup, trial ending). Never throws. */
+export function notifyAdmin(text) {
+  const admin = config.adminPhone;
+  if (!admin) return;
+  send('system', admin, {
+    type: 'text', text,
+    template: { name: config.whatsapp.templates.ownerAlert, params: [text.replace(/\n+/g, ' | ').slice(0, 1000)] },
+  }).catch(() => {});
+}
+
 export function installProcessHandlers() {
   process.on('unhandledRejection', (e) => reportError('process', e));
   process.on('uncaughtException', (e) => reportError('process', e));

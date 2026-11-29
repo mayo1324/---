@@ -15,6 +15,7 @@ import { bookingLink, publicLink, dashboardLink, toCustomer, customerNumber, pre
 import { widgetSnippet } from './bot/owner.js';
 import { clock, localNow, addDays, fmtTime, fmtDayShort } from './time.js';
 import { widgetScript } from './widget.js';
+import { ensureDemoBusiness } from './demo.js';
 import { reportError, installProcessHandlers } from './alerts.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -47,6 +48,12 @@ export function createApp() {
   });
 
   // ---------------- public links ----------------
+  app.get('/demo', (_req, res) => {
+    const biz = ensureDemoBusiness();
+    if (!biz) return res.status(404).send(page('לא נמצא', '<p>ההדגמה לא פעילה.</p>'));
+    return res.redirect(302, bookingLink(biz));
+  });
+
   app.get('/b/:code', (req, res) => {
     const biz = Business.byCode(req.params.code);
     if (!biz?.active) return res.status(404).send(page('לא נמצא', '<p>העסק לא נמצא.</p>'));
@@ -340,7 +347,9 @@ export function createApp() {
 
   app.get(['/', '/index.html'], (_req, res) => {
     const wa = `https://wa.me/${config.whatsapp.systemDisplayNumber}?text=${encodeURIComponent('היי, אני בעל עסק ורוצה להתחיל')}`;
-    const sim = config.whatsapp.mode === 'sim' ? '<a class="ghost" href="/sim">לנסות בסימולטור</a>' : '';
+    const sim = config.demoEnabled
+      ? '<a class="ghost" href="/demo">לנסות הדגמה כלקוח</a>'
+      : config.whatsapp.mode === 'sim' ? '<a class="ghost" href="/sim">לנסות בסימולטור</a>' : '';
     const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8').replaceAll('__WA_LINK__', wa).replace('__SIM_LINK__', sim);
     res.type('html').send(html);
   });
@@ -371,6 +380,7 @@ main{background:#fff;border-radius:20px;padding:36px 28px;max-width:420px;box-sh
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   openDb();
+  ensureDemoBusiness();
   installProcessHandlers();
   const app = createApp();
   app.listen(config.port, () => {

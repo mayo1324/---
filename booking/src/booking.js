@@ -68,6 +68,7 @@ export async function cancel(biz, apptId, by = 'customer') {
 
 /** Sends a freed slot to everyone on the waitlist for that day. Returns how many were notified. */
 export async function offerToWaitlist(biz, appt) {
+  if (biz.is_demo) return 0; // demo testers are strangers to each other
   const lead = (toUtcMs(appt.date, appt.start_min) - clock.now()) / 60000;
   if (lead < (biz.waitlist_min_lead ?? 60)) return 0;
   const waiting = Waitlist.activeForDate(biz.id, appt.date).filter((w) => w.customer_id !== appt.customer_id);

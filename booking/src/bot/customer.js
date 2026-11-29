@@ -8,6 +8,7 @@ import { extractCustomer } from '../ai.js';
 import { toCustomer, apptSummary } from '../notify.js';
 import { saveConv } from '../conversation.js';
 import { localNow, fmtTime, fmtDay, fmtDayShort, addDays } from '../time.js';
+import { config } from '../config.js';
 
 const PART_RANGES = { morning: [0, 12 * 60], noon: [12 * 60, 16 * 60], evening: [16 * 60, 24 * 60] };
 
@@ -57,6 +58,7 @@ export async function handleCustomer(ctx) {
       case 'cancel': return askCancel(Number(a));
       case 'cancelyes': return doCancel(Number(a));
       case 'keep': return reply({ type: 'text', text: 'סבבה, התור נשאר במקומו 👍' });
+      case 'demorem': return demoReminder(Number(a));
       case 'offer': {
         const r = await takeOffer(biz, customer, Number(a));
         if (!r.ok) return reply({ type: 'text', text: 'אוי, התור כבר נתפס 😕 אם יתפנה עוד משהו אעדכן.' });
@@ -227,16 +229,56 @@ export async function handleCustomer(ctx) {
     try {
       const appt = await book(biz, customer, service, date, time);
       reset(); save();
-      return reply({
+      await reply({
         type: 'text',
         text: `✅ נקבע!\n\n${apptSummary(biz, appt, service)}\n\nיום לפני אשלח תזכורת. לביטול או שינוי פשוט כתבו לי.`,
       });
+      if (biz.is_demo) return demoFollowUp(appt, service);
+      return null;
     } catch (e) {
       if (!(e instanceof SlotTakenError)) throw e;
       d.time = time; save();
       await reply({ type: 'text', text: 'אוי, מישהו תפס את השעה הזו הרגע 😅' });
       return offerRequested(service, date, time);
     }
+  }
+
+  // ---------- demo only ----------
+  async function demoFollowUp(appt, service) {
+    const who = customer.name || 'הלקוח';
+    return reply({
+      type: 'buttons',
+      text: [
+        '👆 ככה הלקוחות שלך יקבעו תור, לבד, בלי שתענה לאף הודעה.',
+        '',
+        'ובאותו רגע, בעל העסק מקבל:',
+        `"📅 תור חדש: ${who} – ${service.name}, ${fmtDayShort(appt.date, today)} ב־${fmtTime(appt.start_min)}"`,
+        '',
+        'רוצה לראות את התזכורת שהלקוח מקבל יום לפני?',
+      ].join('\n'),
+      buttons: [{ id: `c:demorem:${appt.id}`, title: 'להראות תזכורת' }, { id: 'r:owner', title: 'אני רוצה לעסק שלי' }],
+    });
+  }
+
+  async function demoReminder(apptId) {
+    const a = Appointments.byId(apptId);
+    if (!a || a.customer_id !== customer.id) return askService();
+    const svc = Services.byId(a.service_id);
+    await reply({
+      type: 'buttons',
+      text: `היי ${customer.name ? `${customer.name}, ` : ''}מחר ב־${fmtTime(a.start_min)} יש לך תור ב${biz.name} (${svc.name}). מגיע/ה?`,
+      buttons: [{ id: `c:confirm:${a.id}`, title: 'מגיע ✓' }, { id: `c:change:${a.id}`, title: 'צריך לשנות' }],
+    });
+    return reply({
+      type: 'buttons',
+      text: [
+        '☝️ זו התזכורת. מי שלוחץ "צריך לשנות" מקבל מיד שעות אחרות, והתור שהתפנה נשלח לרשימת ההמתנה.',
+        'מי שלא עונה, בעל העסק מקבל עליו התראה כדי להתקשר.',
+        '',
+        `🎁 רוצה את זה לעסק שלך? ההתקנה לוקחת 10 דקות, כאן בוואטסאפ. ${config.trialDays === 60 ? 'חודשיים' : `${config.trialDays} ימים`} ניסיון בחינם, בלי התחייבות.`,
+      ].join('\n'),
+      buttons: [{ id: 'r:owner', title: 'אני רוצה לעסק שלי' }],
+    });
   }
 
   async function joinWaitlist(date, serviceId) {

@@ -35,6 +35,9 @@ CREATE TABLE IF NOT EXISTS businesses (
   dashboard_token TEXT NOT NULL,
   widget_color TEXT,
   active INTEGER NOT NULL DEFAULT 0,
+  is_demo INTEGER NOT NULL DEFAULT 0,
+  trial_ends_at INTEGER,
+  trial_notice_sent INTEGER NOT NULL DEFAULT 0,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_biz_wanum ON businesses(wa_number_id);
@@ -166,7 +169,20 @@ export function openDb(file = config.dbPath) {
   db = new DatabaseSync(file);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
   db.exec(SCHEMA);
+  migrate(db);
   return db;
+}
+
+// Columns added after the first release (CREATE TABLE IF NOT EXISTS won't add them).
+const MIGRATIONS = [
+  'ALTER TABLE businesses ADD COLUMN is_demo INTEGER NOT NULL DEFAULT 0',
+  'ALTER TABLE businesses ADD COLUMN trial_ends_at INTEGER',
+  'ALTER TABLE businesses ADD COLUMN trial_notice_sent INTEGER NOT NULL DEFAULT 0',
+];
+function migrate(d) {
+  for (const sql of MIGRATIONS) {
+    try { d.exec(sql); } catch { /* column already exists */ }
+  }
 }
 
 export function getDb() {

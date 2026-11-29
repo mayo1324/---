@@ -49,6 +49,12 @@ export const config = {
     get enabled() { return Boolean(this.clientId && this.clientSecret); },
   },
 
+  // Demo business at /demo (a link to send to business owners).
+  demoEnabled: env.DEMO_ENABLED !== '0',
+  // Free trial for new businesses.
+  trialDays: Number(env.TRIAL_DAYS || 60),
+  priceText: env.PRICE_TEXT || '₪99 לחודש',
+
   scheduler: {
     intervalMs: Number(env.SCHEDULER_INTERVAL_MS || 60_000),
   },

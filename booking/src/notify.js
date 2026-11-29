@@ -41,6 +41,7 @@ export function toCustomer(biz, phone, msg) {
 }
 
 export function toOwner(biz, msg) {
+  if (biz.is_demo) return Promise.resolve(null); // the demo has no real owner
   // Outside the 24h window owner alerts go through an approved template.
   const withTemplate = msg.template === undefined && msg.type !== 'list'
     ? { ...msg, template: { name: config.whatsapp.templates.ownerAlert, params: [msg.text.replace(/\n+/g, ' | ').slice(0, 1000)] } }

@@ -7,7 +7,8 @@ import { kv } from './db.js';
 import { clock, localNow, addDays, fmtTime, fmtDay, fmtDayShort } from './time.js';
 import { toCustomer, toOwner } from './notify.js';
 import { expireOldOffers } from './booking.js';
-import { reportError } from './alerts.js';
+import { reportError, notifyAdmin } from './alerts.js';
+import { cleanupDemo } from './demo.js';
 
 let running = false;
 
@@ -16,11 +17,13 @@ export async function tick() {
   running = true;
   try {
     expireOldOffers();
+    cleanupDemo();
     for (const biz of Business.active()) {
       try {
         await sendReminders(biz);
         await alertNoAnswer(biz);
         await eveningSummary(biz);
+        await trialEndingNotice(biz);
       } catch (e) {
         reportError('scheduler', e, biz.name || `עסק ${biz.id}`);
       }
@@ -81,6 +84,20 @@ async function eveningSummary(biz) {
   if (kv.get(key)) return;
   kv.set(key, '1');
   await toOwner(biz, { type: 'text', text: summaryText(biz, addDays(now.date, 1)) });
+}
+
+async function trialEndingNotice(biz) {
+  if (!biz.trial_ends_at || biz.trial_notice_sent) return;
+  const daysLeft = (biz.trial_ends_at - clock.now()) / 86400000;
+  if (daysLeft > 7) return;
+  Business.update(biz.id, { trial_notice_sent: 1 });
+  const end = localNow(undefined, biz.trial_ends_at).date;
+  const [, m, d] = end.split('-');
+  await toOwner(biz, {
+    type: 'text',
+    text: `היי! תקופת הניסיון שלך מסתיימת ב־${Number(d)}/${Number(m)}. כדי להמשיך, המחיר הוא ${config.priceText}, בלי התחייבות. ניצור איתך קשר לגבי התשלום 🙏`,
+  });
+  notifyAdmin(`⏰ הניסיון של "${biz.name}" נגמר ב־${Number(d)}/${Number(m)}. לחזור אליו לגבי תשלום: wa.me/${biz.owner_phone}`);
 }
 
 export function summaryText(biz, date) {
