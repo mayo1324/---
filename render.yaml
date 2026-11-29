@@ -1,0 +1,15 @@
+# Render Blueprint – test version (free plan).
+# Free plan: the server sleeps after ~15 minutes without visitors (first load takes ~1 minute)
+# and data is reset when it restarts. Before real customers: switch to "starter" and add the disk below.
+services:
+  - type: web
+    name: tor-bot
+    runtime: docker
+    rootDir: booking
+    plan: free
+    healthCheckPath: /health
+    # For production, use plan: starter and uncomment:
+    # disk:
+    #   name: data
+    #   mountPath: /data
+    #   sizeGB: 1

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>חיבור וואטסאפ</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1b2130;--muted:#667085;--accent:#1877f2;--ok:#15803d;--bad:#b42318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#171b23;--fg:#e7e9ee;--muted:#98a2b3;--accent:#4b9bff;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#171b23;--fg:#e7e9ee;--muted:#98a2b3;--accent:#4b9bff;--ok:#4ade80;--bad:#f87171}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:16px}
+main{background:var(--card);border-radius:20px;padding:28px 22px;max-width:440px;width:100%;box-shadow:0 6px 30px rgba(0,0,0,.06)}
+h1{font-size:21px;margin:0 0 6px}
+p,li{color:var(--muted);line-height:1.65}
+ol{padding-inline-start:20px}
+button{width:100%;font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px;cursor:pointer;margin-top:8px}
+button:disabled{opacity:.6}
+#status{margin-top:14px;font-weight:600}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+  <h1>חיבור הוואטסאפ של __NAME__</h1>
+  <p>הבוט יענה ללקוחות מהמספר שלך, ואתה ממשיך להשתמש באפליקציית וואטסאפ ביזנס כרגיל.</p>
+  <ol>
+    <li>לחץ על הכפתור והתחבר עם הפייסבוק שלך.</li>
+    <li>בחר "חיבור אפליקציית וואטסאפ ביזנס קיימת" והכנס את המספר של העסק.</li>
+    <li>באפליקציה בטלפון יופיע קוד או בקשת אישור. אשר אותה.</li>
+    <li>אשר שיתוף של היסטוריית הצ׳אטים.</li>
+  </ol>
+  <button id="go">חיבור עם פייסבוק</button>
+  <div id="status" role="status"></div>
+</main>
+<script>
+const TOKEN = '__TOKEN__';
+let session = null;
+const status = (msg, cls = '') => { const s = document.getElementById('status'); s.textContent = msg; s.className = cls; };
+
+window.addEventListener('message', (event) => {
+  if (!/facebook\.com$/.test(new URL(event.origin).hostname)) return;
+  try {
+    const data = JSON.parse(event.data);
+    if (data.type === 'WA_EMBEDDED_SIGNUP') {
+      if (String(data.event).startsWith('FINISH')) session = data.data;
+      else if (data.event === 'CANCEL') status('החיבור בוטל. אפשר לנסות שוב.', 'bad');
+    }
+  } catch { /* not ours */ }
+});
+
+window.fbAsyncInit = function () {
+  FB.init({ appId: '__APP_ID__', autoLogAppEvents: true, xfbml: false, version: '__API_VERSION__' });
+};
+
+document.getElementById('go').onclick = () => {
+  if (!window.FB) return status('טוען… נסה שוב בעוד רגע', 'bad');
+  document.getElementById('go').disabled = true;
+  status('ממתין לסיום במסך של מטא…');
+  FB.login((response) => {
+    const code = response.authResponse && response.authResponse.code;
+    if (!code) { document.getElementById('go').disabled = false; return status('החיבור לא הושלם. נסה שוב.', 'bad'); }
+    const wait = (tries = 0) => {
+      if (!session && tries < 20) return setTimeout(() => wait(tries + 1), 300);
+      if (!session) { document.getElementById('go').disabled = false; return status('לא התקבלו פרטי המספר. נסה שוב.', 'bad'); }
+      fetch(`/api/connect/${TOKEN}`, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code, phone_number_id: session.phone_number_id, waba_id: session.waba_id }),
+      }).then((r) => r.json()).then((j) => {
+        if (j.ok) status('✅ מחובר! אפשר לחזור לוואטסאפ וללחוץ "סיימתי".', 'ok');
+        else { document.getElementById('go').disabled = false; status('משהו השתבש בחיבור. נסה שוב.', 'bad'); }
+      });
+    };
+    wait();
+  }, {
+    config_id: '__CONFIG_ID__',
+    response_type: 'code',
+    override_default_response_type: true,
+    extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' },
+  });
+};
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+</body>
+</html>
