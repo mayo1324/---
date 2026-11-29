@@ -5,7 +5,8 @@ const env = process.env;
 
 export const config = {
   port: Number(env.PORT || 3000),
-  baseUrl: (env.BASE_URL || `http://localhost:${env.PORT || 3000}`).replace(/\/$/, ''),
+  // Render sets RENDER_EXTERNAL_URL automatically, so BASE_URL is optional there.
+  baseUrl: (env.BASE_URL || env.RENDER_EXTERNAL_URL || `http://localhost:${env.PORT || 3000}`).replace(/\/$/, ''),
   dbPath: env.DB_PATH || './data/app.db',
   timezone: env.TIMEZONE || 'Asia/Jerusalem',
 
