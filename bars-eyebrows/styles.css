@@ -86,7 +86,7 @@ section{position:relative}
 .ib-brand span{display:block;font:500 clamp(11px,1vw,14px) var(--sans);letter-spacing:.9em;padding-left:.9em;margin-top:10px}
 .ib-brand em{display:block;font:300 clamp(13px,1.2vw,16px) var(--sans);font-style:normal;margin-top:14px;color:var(--ink-soft);direction:rtl;letter-spacing:.06em}
 .ib-skip{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);height:44px;padding:0 24px;border-radius:999px;font:400 14px var(--sans);color:var(--ink)}
-.ib-shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(30,21,18,.32),rgba(30,21,18,0));filter:blur(4px);pointer-events:none}
+.ib-shadow{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(30,21,18,.32),rgba(30,21,18,0));filter:blur(4px);pointer-events:none}
 
 /* ============ nav ============ */
 .nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);max-width:1240px;margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .7s var(--ease),opacity .4s}

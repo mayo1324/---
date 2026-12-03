@@ -432,20 +432,20 @@
     doc.style.overflow = 'hidden';
 
     var cv = $('#introCanvas'), closed = $('#ibClosed'), open = $('#ibOpen'), wand = $('#ibWand'), shadow = $('#ibShadow');
-    var brand = $('#ibBrand'), count = $('#ibCount'), skip = $('#ibSkip'), glint = $('#ibGlint'), bars = $$('.ib-bar', box), grain = $('.ib-grain', box);
-    var AR_C = 510 / 1800, AR_O = 655 / 1800, AR_W = 476 / 1800;
+    var brand = $('#ibBrand'), count = $('#ibCount'), skip = $('#ibSkip'), glint = $('#ibGlint'), grain = $('.ib-grain', box);
+    var AR_C = 510 / 1800, AR_O = 655 / 1800, AR_W = 621 / 2400, WT = 0.91, WH = 3.41;
     var W, H, u, mob, B, bo;
     var st = { g: 0, by: 0, cx: 0, cOp: 0, cY: 30, bx: 0, bOp: 0, tipX: 0, tipY: 0, rot: 0, wOp: 0, wFront: 0, prog: 0, under: 0, fx: 0, fy: 0, fr: 0, fOp: 0, n: 0 };
 
     function layout() {
       W = window.innerWidth; H = window.innerHeight; mob = W < 820;
-      u = Math.min(H * (mob ? 0.5 : 0.52), W * (mob ? 0.95 : 0.6)) / 3.14;
+      u = Math.min(H * (mob ? 0.6 : 0.6), W * (mob ? 1.15 : 0.66)) / 3.14;
       B = H / 2 + 1.57 * u;
       bo = mob ? { x: W * 0.5, y: H * 0.3, width: W * 0.9 } : { x: W * 0.56, y: H * 0.36, width: Math.min(W * 0.58, H * 1.1) };
       bo.seed = 7; bo.underlay = false;
-      closed.style.height = (3.14 * u) + 'px'; open.style.height = (2.42 * u) + 'px'; wand.style.height = (3.34 * u) + 'px';
+      closed.style.height = (3.14 * u) + 'px'; open.style.height = (2.42 * u) + 'px'; wand.style.height = (WH * u) + 'px';
       [closed, open, wand].forEach(function (i) { i.style.width = 'auto'; });
-      wand.style.transformOrigin = '50% 93%';
+      wand.style.transformOrigin = '50% ' + (WT * 100) + '%';
     }
     function img(el, cx, bottom, h, ar, rot, op, extraY) {
       var w = h * ar;
@@ -461,10 +461,10 @@
       }
       img(closed, st.cx, B, 3.14 * u, AR_C, 0, st.cOp, st.cY);
       img(open, st.bx, B + st.by, 2.42 * u, AR_O, 0, st.bOp, 0);
-      var wh = 3.34 * u, ww = wh * AR_W;
-      wand.style.transform = 'translate(' + (st.tipX - ww / 2).toFixed(1) + 'px,' + (st.tipY - wh * 0.93).toFixed(1) + 'px) rotate(' + st.rot + 'deg)';
+      var wh = WH * u, ww = wh * AR_W;
+      wand.style.transform = 'translate(' + (st.tipX - ww / 2).toFixed(1) + 'px,' + (st.tipY - wh * WT).toFixed(1) + 'px) rotate(' + st.rot + 'deg)';
       wand.style.opacity = st.wOp; wand.style.zIndex = st.wFront ? 3 : 1; open.style.zIndex = 2; closed.style.zIndex = 2;
-      var fh = 3.14 * u * (mob ? 0.5 : 0.72), fw = fh * AR_C;
+      var fh = 3.14 * u * (mob ? 0.46 : 0.62), fw = fh * AR_C;
       if (st.fOp > 0) {
         closed.style.opacity = Math.max(st.cOp, st.fOp);
         closed.style.height = fh + 'px';
@@ -485,9 +485,9 @@
     st.cx = W / 2; st.bx = W / 2;
     /* where the wand starts: seated in the bottle, raised a touch */
     var wandTop0 = B - 3.102 * u - 0.3 * u;
-    st.tipX = W / 2; st.tipY = wandTop0 + 3.34 * u * 0.93;
+    st.tipX = W / 2; st.tipY = wandTop0 + WH * u * WT;
     var head = browPoint(0.002, bo);
-    var bodyX = mob ? W * 0.5 : W * 0.16, bodyY = mob ? H * 0.2 : 0;
+    var bodyX = mob ? W * 0.5 : W * 0.16, bodyY = mob ? H * 0.12 : 0;
     var finX = mob ? W * 0.5 : W * 0.86, finY = mob ? H * 0.77 : H * 0.62;
 
     gsap.set(brand, { opacity: 0, y: 26, top: mob ? H * 0.38 : H * 0.56 });
@@ -501,7 +501,6 @@
 
     var tl = gsap.timeline({ onUpdate: render, onComplete: finish });
     tl.to(st, { n: 100, duration: 5.6, ease: 'power1.inOut' }, 0)
-      .to(bars, { scaleY: 1, duration: 1.1, ease: 'expo.out' }, 0)
       .to(st, { cOp: 1, cY: 0, duration: 1, ease: 'expo.out' }, 0.1)
       .to(st, { g: 1, duration: 0.9, ease: 'power2.inOut' }, 0.35)
       .set(st, { g: 0 }, 1.25)
