@@ -143,7 +143,7 @@
     g.fillStyle = 'rgba(249,242,228,.6)';
     g.font = '400 24px "Unbounded", sans-serif';
     g.textAlign = 'center';
-    g.fillText('BROW  ·  LASH  ·  STUDIO', -40, 190);
+    g.fillText('BROW   LASH   STUDIO', -40, 190);
     g.strokeStyle = 'rgba(201,165,132,.8)'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(-330, -170); g.lineTo(250, -170); g.stroke();
     g.restore();

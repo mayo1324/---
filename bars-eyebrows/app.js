@@ -144,7 +144,7 @@
 
   /* ---------- hero look picker ---------- */
   var looks = [
-    { src: 'images/brow-sculpt.jpg', alt: 'גבה אחרי הרמת גבות, שערות מסודרות כלפי מעלה', v: 'LAMINATION', en: 'BROW LAMINATION', he: 'גבה מלאה ומסודרת ל־6–8 שבועות' },
+    { src: 'images/brow-sculpt.jpg', alt: 'גבה אחרי הרמת גבות, שערות מסודרות כלפי מעלה', v: 'LAMINATION', en: 'BROW LAMINATION', he: 'גבה מלאה ומסודרת לחודשיים' },
     { src: 'images/lash-curl.jpg', alt: 'ריסים מורמים ומסולסלים מהשורש', v: 'LASH LIFT', en: 'LASH LIFT', he: 'ריסים מורמים, בלי מסקרה ובלי תוספות' },
     { src: 'images/brow-lash.jpg', alt: 'גבה מורמת וריסים מסולסלים', v: 'FULL FRAME', en: 'BROW + LASH', he: 'גבות וריסים בתור אחד' }
   ];
@@ -180,7 +180,7 @@
   looks.forEach(function (L) { var i = new Image(); i.src = L.src; });
 
   /* ---------- marquee bands (speed up with scroll velocity) ---------- */
-  var star = '<svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14 10l8.5 2-8.5 2-2 8.5-2-8.5L1.5 12 10 10Z"/></svg>';
+  var star = '';
   var words = ['<span>BAR EYEBROWS' + star + '</span>', '<span class="he">עיצוב ושיקום גבות' + star + '</span>', '<span>BROW LAMINATION' + star + '</span>', '<span class="he">הרמת ריסים' + star + '</span>', '<span>LASH LIFT' + star + '</span>'];
   var tracks = $$('[data-marquee]').map(function (tr, k) {
     var chunk = (k % 2 ? words.slice().reverse() : words).join('');
