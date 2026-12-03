@@ -351,6 +351,10 @@
     gsap.fromTo('.hero-copy > [data-hero]:not(.stats)', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero-arch', { scale: 1.06, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
+    /* the cream stroke between hero and method draws itself from the right, like a brow hair */
+    var rib = $('#ribReveal');
+    if (rib) gsap.fromTo(rib, { attr: { x: 1440, width: 0 } }, { attr: { x: 0, width: 1440 }, ease: 'power1.inOut', scrollTrigger: { trigger: '.method', start: 'top 98%', end: 'top 55%', scrub: 0.8 } });
+    gsap.fromTo('.rib-dot', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, ease: 'back.out(2)', stagger: 0.3, scrollTrigger: { trigger: '.method', start: 'top 75%', end: 'top 50%', scrub: 0.8 } });
     /* method brow drawn as you scroll */
     gsap.to(method, {
       p: 1, ease: 'none', onUpdate: drawMethod,
