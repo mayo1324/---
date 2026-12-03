@@ -36,18 +36,23 @@
 
 <!-- intro: the bottle opens and draws a brow -->
 <div id="intro" aria-hidden="true">
+  <div class="ib-light"></div>
   <canvas id="introCanvas"></canvas>
   <div class="ib-shadow" id="ibShadow"></div>
   <img class="ib" id="ibWand" src="assets/bottle-wand.webp" alt="">
   <img class="ib" id="ibOpen" src="assets/bottle-open.webp" alt="">
   <img class="ib" id="ibClosed" src="assets/bottle-closed.webp" alt="">
+  <div class="ib ib-glint" id="ibGlint"></div>
+  <div class="ib-bar top"></div><div class="ib-bar bot"></div>
+  <div class="ib-grain"></div>
   <div class="ib-brand" id="ibBrand"><b>Bar</b><span>EYEBROWS</span><em>סטודיו לעיצוב ושיקום גבות</em></div>
   <div class="ib-count" id="ibCount">000</div>
   <button class="ib-skip glass" id="ibSkip" type="button">דלגי לאתר</button>
 </div>
 
-<header class="nav glass" id="nav">
-  <a href="#top" class="logo" data-scroll aria-label="Bar Eyebrows, חזרה להתחלה"><b>Bar</b><span>EYEBROWS</span></a>
+<header class="nav" id="nav">
+  <a href="#top" class="logo glass" data-scroll aria-label="Bar Eyebrows, חזרה להתחלה"><b>Bar</b><span>EYEBROWS</span></a>
+  <div class="nav-pill glass">
   <nav class="links" aria-label="ניווט ראשי">
     <a href="#method" data-scroll>השיטה</a>
     <a href="#treatments" data-scroll>טיפולים</a>
@@ -56,9 +61,11 @@
     <a href="#book" data-scroll>קביעת תור</a>
   </nav>
   <div class="nav-end">
-    <button class="snd" id="snd" type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צליל</span><span class="sr">צלילי ממשק</span></button>
+    <button class="lang" id="lang" type="button" lang="en" aria-label="English version">EN</button>
+    <button class="snd" data-snd type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צליל</span><span class="sr">צלילי ממשק</span></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">תפריט</button>
     <a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener">קביעת תור</a>
+  </div>
   </div>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -69,6 +76,7 @@
   <a href="#work" data-scroll>עבודות</a>
   <a href="#book" data-scroll>קביעת תור</a>
   <a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener">לקביעת תור אונליין</a>
+  <button class="snd sheet-snd" data-snd type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צלילי ממשק</span></button>
 </nav>
 
 <main id="main">
@@ -77,13 +85,14 @@
 <section class="hero cream" id="top" aria-labelledby="heroTitle">
   <div class="hero-vis" aria-hidden="true">
     <svg class="hero-arch" viewBox="0 -10 900 540" preserveAspectRatio="none"><path d="M0 530 V230 C130 60 330 -10 520 2 C690 13 810 100 860 230 C890 310 880 430 900 530 Z" fill="#1E1512"/></svg>
-    <div class="ghost" style="left:4%;bottom:2%;color:rgba(241,232,226,.04);font-size:clamp(130px,20vw,300px)">Brows</div>
+    <div class="ghost" style="left:4%;bottom:2%;color:rgba(241,232,226,.04);font-size:clamp(130px,20vw,300px)">גבות</div>
     <canvas class="hero-brow" id="heroBrow"></canvas>
     <img class="hero-bottle" id="heroBottle" src="assets/bottle-closed.webp" alt="">
+    <div class="hero-glint" id="heroGlint"></div>
     <svg class="badge" viewBox="0 0 170 170">
       <circle cx="85" cy="85" r="84" fill="rgba(241,232,226,.06)" stroke="rgba(241,232,226,.3)"/>
       <path id="cp" d="M85 85 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" fill="none"/>
-      <text><textPath href="#cp">BAR EYEBROWS • BROW STUDIO • BY APPOINTMENT •</textPath></text>
+      <text><textPath href="#cp" id="badgeText">סטודיו לגבות • בתיאום מראש • בר •</textPath></text>
       <text x="85" y="98" text-anchor="middle" style="font:italic 400 40px 'Bodoni Moda';letter-spacing:0;fill:#F1E8E2;opacity:1">B</text>
     </svg>
     <div class="chip dk" style="left:12%;top:72%">שיקום גבות<i></i></div>
@@ -110,7 +119,8 @@
 
 <!-- ============ METHOD ============ -->
 <section class="method dark" id="method" aria-labelledby="methodTitle">
-  <div class="ghost" aria-hidden="true">Mapping</div>
+  <svg class="ribbon" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C180 10 360 8 540 20 C720 32 900 40 1080 28 C1240 18 1360 14 1440 18 L1440 30 C1360 28 1240 34 1080 44 C900 56 720 48 540 36 C360 24 180 26 0 40 Z" fill="#F1E8E2"/></svg>
+  <div class="ghost" aria-hidden="true">מיפוי</div>
   <div class="wrap">
     <div class="method-head">
       <p class="kick" data-reveal>השיטה</p>
@@ -146,22 +156,22 @@
       <article class="card lg" data-reveal>
         <div class="win"><canvas data-art="lam" aria-hidden="true"></canvas></div>
         <h3>הרמת גבות</h3><p>שערות מסודרות כלפי מעלה, גבה מלאה גם בבוקר בלי מוצרים.</p>
-        <div class="row"><span class="t">50 min</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור להרמת גבות">לקביעה</a></div>
+        <div class="row"><span class="t">50 דק׳</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור להרמת גבות">לקביעה</a></div>
       </article>
       <article class="card lg" data-reveal>
         <div class="win"><span class="ftag">הייחוד של בר</span><canvas data-art="res" aria-hidden="true"></canvas></div>
         <h3>שיקום גבות</h3><p>לגבות שנפגעו מהורדה יתרה. תוכנית הדרגתית עד שהגבה חוזרת למלאות שלה.</p>
-        <div class="row"><span class="t">monthly</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור לשיקום גבות">לקביעה</a></div>
+        <div class="row"><span class="t">פעם בחודש</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור לשיקום גבות">לקביעה</a></div>
       </article>
       <article class="card lg" data-reveal>
         <div class="win"><canvas data-art="map" aria-hidden="true"></canvas></div>
         <h3>עיצוב במיפוי</h3><p>מדידה בחוט מיפוי ועיצוב מדויק לפי מבנה הפנים שלך.</p>
-        <div class="row"><span class="t">30 min</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור לעיצוב במיפוי">לקביעה</a></div>
+        <div class="row"><span class="t">30 דק׳</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור לעיצוב במיפוי">לקביעה</a></div>
       </article>
       <article class="card lg" data-reveal>
         <div class="win"><canvas data-art="lash" aria-hidden="true"></canvas></div>
         <h3>הרמת ריסים</h3><p>הריסים הטבעיים שלך, מורמים ומסולסלים מהשורש. בלי מסקרה.</p>
-        <div class="row"><span class="t">60 min</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור להרמת ריסים">לקביעה</a></div>
+        <div class="row"><span class="t">60 דק׳</span><a class="btn btn-dark" href="https://calmark.io/p/LWPBL" target="_blank" rel="noopener" aria-label="קביעת תור להרמת ריסים">לקביעה</a></div>
       </article>
     </div>
   </div>
@@ -172,13 +182,13 @@
 <section class="compare dark" id="why" aria-labelledby="whyTitle">
   <div class="wrap compare-grid">
     <div class="compare-copy">
-      <p class="kick" data-reveal>למה Bar</p>
+      <p class="kick" data-reveal>למה בר</p>
       <h2 class="h2" id="whyTitle" data-reveal>ההבדל נמצא<br>בפרטים הקטנים.</h2>
       <p class="lead" data-reveal>עיצוב גבות רגיל מסדר את מה שיש. אצל בר בונים את הגבה שמתאימה לפנים שלך, ושומרים עליה לאורך זמן.</p>
     </div>
-    <div class="table lgd" data-reveal role="table" aria-label="השוואה בין Bar לעיצוב רגיל">
+    <div class="table lgd" data-reveal role="table" aria-label="השוואה בין בר לעיצוב רגיל">
       <span class="hl" id="hl" aria-hidden="true"></span>
-      <div class="trow" role="row"><span role="columnheader"><span class="sr">מה מקבלים</span></span><span class="th bar" role="columnheader">Bar</span><span class="th" role="columnheader">עיצוב רגיל</span></div>
+      <div class="trow" role="row"><span role="columnheader"><span class="sr">מה מקבלים</span></span><span class="th bar" role="columnheader">אצל בר</span><span class="th" role="columnheader">עיצוב רגיל</span></div>
       <div class="trow" role="row"><span role="cell">מיפוי לפי מבנה הפנים</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
       <div class="trow" role="row"><span role="cell">שיקום גבות שנפגעו</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
       <div class="trow" role="row"><span role="cell">הרמה שמחזיקה עד חודשיים</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
@@ -278,7 +288,7 @@
       </div>
     </div>
     <p class="wordmark" aria-hidden="true">Bar</p>
-    <div class="legal"><a href="accessibility.html">הצהרת נגישות</a><span class="ltr">© 2026 Bar Eyebrows</span></div>
+    <div class="legal"><a href="accessibility.html">הצהרת נגישות</a><span>© 2026 Bar Eyebrows. כל הזכויות שמורות.</span></div>
   </div>
 </footer>
 
@@ -287,6 +297,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="brow.js"></script>
 <script src="sound.js"></script>
+<script src="i18n.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

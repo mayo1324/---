@@ -42,7 +42,7 @@ section{position:relative}
 .h2{font:400 clamp(38px,4.8vw,70px)/1.05 var(--serif)}
 .lead{font:300 clamp(15.5px,1.3vw,18px)/1.75 var(--sans);color:var(--ink)}
 .dark .lead{color:var(--milk)}
-.ghost{position:absolute;z-index:0;font:italic 400 clamp(180px,30vw,440px)/1 var(--bodoni);letter-spacing:-.04em;direction:ltr;white-space:nowrap;pointer-events:none;user-select:none}
+.ghost{position:absolute;z-index:0;font:italic 400 clamp(180px,30vw,440px)/1 "Bodoni Moda","Bellefair",serif;letter-spacing:-.04em;direction:ltr;white-space:nowrap;pointer-events:none;user-select:none}
 .num{font:italic 400 1em/1 var(--bodoni);direction:ltr;unicode-bidi:isolate}
 .ltr{direction:ltr;unicode-bidi:isolate}
 
@@ -79,7 +79,7 @@ section{position:relative}
 #intro{position:fixed;inset:0;z-index:100;background:var(--cream);overflow:hidden;display:block}
 #intro[hidden]{display:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro .ib{position:absolute;left:0;top:0;max-width:none;will-change:transform,opacity;pointer-events:none}
+#intro .ib{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
 .ib-count{position:absolute;top:28px;left:32px;font:italic 400 18px var(--bodoni);color:var(--ink-soft);direction:ltr}
 .ib-brand{position:absolute;left:0;right:0;text-align:center;direction:ltr;opacity:0}
 .ib-brand b{display:block;font:italic 400 clamp(72px,10vw,140px)/1 var(--bodoni);letter-spacing:-.02em;font-weight:400}
@@ -89,7 +89,12 @@ section{position:relative}
 .ib-shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(30,21,18,.32),rgba(30,21,18,0));filter:blur(4px);pointer-events:none}
 
 /* ============ nav ============ */
-.nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);max-width:1240px;margin-inline:auto;height:64px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 24px;transition:transform .7s var(--ease),opacity .4s}
+.nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);max-width:1240px;margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .7s var(--ease),opacity .4s}
+.nav .logo{height:60px;padding:0 24px;border-radius:999px;align-items:center}
+.nav-pill{height:60px;border-radius:999px;display:flex;align-items:center;gap:26px;padding-block:0;padding-inline:26px 6px}
+.lang{height:40px;min-width:42px;padding:0 12px;border-radius:999px;font:500 13px var(--sans);letter-spacing:.08em;color:var(--cacao);box-shadow:inset 0 0 0 1px rgba(30,21,18,.16);transition:background .3s}
+.lang:hover{background:rgba(30,21,18,.06)}
+.sheet-snd{display:none}
 .nav.away{transform:translateY(calc(-100% - 30px))}
 .logo{display:flex;align-items:baseline;gap:9px;direction:ltr}
 .logo b{font:italic 400 32px/1 var(--bodoni)}
@@ -107,6 +112,7 @@ section{position:relative}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
 .menu-btn{display:none;height:44px;padding:0 18px;border-radius:999px;font:500 14px var(--sans)}
 .nav .btn{height:48px;padding:0 24px}
+.nav-pill .nav-end{gap:4px}
 .sheet{position:fixed;inset:auto 12px 12px 12px;z-index:60;border-radius:32px;padding:28px 24px 22px;display:grid;gap:4px;transform:translateY(120%);transition:transform .7s var(--ease);visibility:hidden}
 .sheet.open{transform:none;visibility:visible}
 .sheet a{font:400 30px/1.6 var(--serif)}
@@ -162,7 +168,7 @@ section{position:relative}
 .card h3{font:400 clamp(26px,2.2vw,32px)/1.1 var(--serif);margin:24px 14px 8px}
 .card p{font:300 15px/1.6 var(--sans);color:var(--ink);margin:0 14px;flex:1}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin:20px 14px 0}
-.card .t{font:italic 400 17px var(--bodoni);color:var(--ink-soft);direction:ltr}
+.card .t{font:400 17px "Bodoni Moda","Bellefair",serif;color:var(--ink-soft)}
 .card .btn{height:40px;padding:0 18px;font-size:14px}
 .ftag{position:absolute;top:14px;right:14px;z-index:2;height:30px;padding:0 14px;border-radius:999px;font:500 12px var(--sans);display:flex;align-items:center;background:var(--cacao);color:var(--cream)}
 @media (hover:hover){.card{transition:transform .8s var(--ease)}.card:hover{transform:translateY(-8px)}}
@@ -176,10 +182,10 @@ section{position:relative}
 .compare-bottle .blob{width:200%;left:-50%;top:0}
 .table{border-radius:36px;overflow:hidden;position:relative}
 .table .hl{position:absolute;top:0;bottom:0;background:rgba(241,232,226,.06);border-inline:1px solid rgba(241,232,226,.1)}
-.trow{position:relative;display:grid;grid-template-columns:1.7fr 1fr 1fr;align-items:center;min-height:62px;padding:0 clamp(18px,2.4vw,34px);border-top:1px solid rgba(241,232,226,.08);font:300 clamp(14.5px,1.2vw,17px) var(--sans);color:rgba(241,232,226,.88)}
+.trow{position:relative;display:grid;grid-template-columns:1.7fr 1fr 1fr;align-items:center;min-height:62px;padding-block:0;padding-inline:clamp(18px,2.4vw,34px) 0;border-top:1px solid rgba(241,232,226,.08);font:300 clamp(14.5px,1.2vw,17px) var(--sans);color:rgba(241,232,226,.88)}
 .trow:first-child{border-top:0;min-height:88px}
 .th{font:400 14px var(--sans);color:var(--milk-soft);text-align:center}
-.th.bar{font:italic 400 28px var(--bodoni);color:var(--cream);direction:ltr}
+.th.bar{font:400 24px var(--serif);color:var(--cream)}
 .d1,.d0{justify-self:center;width:14px;height:14px;border-radius:50%}
 .d1{background:var(--cream);box-shadow:0 0 0 6px rgba(241,232,226,.1)}
 .d0{border:1px solid rgba(241,232,226,.25)}
@@ -358,3 +364,54 @@ section{position:relative}
   .card .btn{height:32px;padding:0 13px;font-size:12.5px}
   .ftag{top:8px;right:8px;height:22px;padding:0 9px;font-size:10px}
 }
+
+/* ============ cinematic intro ============ */
+#intro{background:var(--cream)}
+.ib-light{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 46%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none}
+#intro::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22vmax rgba(30,21,18,.08);pointer-events:none;z-index:4}
+.ib-bar{position:absolute;left:0;right:0;height:7vh;background:var(--cacao);z-index:5;transform:scaleY(0)}
+.ib-bar.top{top:0;transform-origin:top}.ib-bar.bot{bottom:0;transform-origin:bottom}
+.ib-grain{position:absolute;inset:-50%;z-index:4;opacity:.03;pointer-events:none;background-size:180px 180px}
+#intro .ib-count,#intro .ib-skip{z-index:6}
+.ib-glint{z-index:3;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.75) 49%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.75) 51%,rgba(255,255,255,0) 62%) no-repeat;background-size:300% 100%;background-position:120% 0;-webkit-mask:url(assets/bottle-closed.webp) center/100% 100% no-repeat;mask:url(assets/bottle-closed.webp) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+
+/* hero bottle catches the light now and then */
+.hero-glint{position:absolute;left:40%;top:41%;height:54%;aspect-ratio:510/1800;z-index:2;transform:rotate(-5deg);pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%) no-repeat;background-size:300% 100%;background-position:130% 0;-webkit-mask:url(assets/bottle-closed.webp) center/100% 100% no-repeat;mask:url(assets/bottle-closed.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:glint 7s var(--ease) 2.5s infinite}
+@keyframes glint{0%{background-position:130% 0}22%,100%{background-position:-30% 0}}
+
+/* cream ribbon between the hero and the method */
+.ribbon{position:absolute;left:0;right:0;top:calc(-1 * clamp(14px,1.6vw,24px));width:100%;height:clamp(30px,3.4vw,48px);z-index:6;pointer-events:none}
+
+/* compare: the column glow sits exactly on the Bar column */
+.table .hl{border-inline:1px solid rgba(241,232,226,.12)}
+
+/* english */
+html[lang="en"] :is(h1,h2,h3,h4,p,li,a,button,small,b,span,em,.lab){unicode-bidi:plaintext}
+html[lang="en"] .kick{letter-spacing:.2em}
+html[lang="en"] .ghost{font-family:"Bodoni Moda",Georgia,serif}
+
+@media (max-width:820px){
+  .nav{height:52px;gap:8px;padding:0}
+  .nav .logo{height:52px;padding:0 16px}
+  .nav-pill{height:52px;padding-inline:8px 5px;gap:2px}
+  .nav-pill .snd{display:none}
+  .sheet-snd{display:inline-flex;justify-content:center;margin-top:8px;height:44px}
+  .lang{height:38px;min-width:38px;padding:0 10px}
+  .nav .btn{height:42px;padding:0 15px;font-size:13.5px}
+  .menu-btn{height:40px;padding:0 12px}
+  .hero-glint{left:36%;top:38%;height:58%}
+  /* lighter glass on phones keeps scrolling smooth */
+  .lg,.lgd,.chip.dk{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .card.lg{background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34))}
+  .table.lgd,.book-card.lgd{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+  .chip.dk{background:rgba(52,40,35,.92)}
+}
+@media (max-width:440px){ .nav .logo span{display:none} .nav .logo{padding:0 18px} .nav .logo b{font-size:28px} }
+.nav-pill{min-width:0}
+
+.ib-grain{animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(0,0)}}
+/* english reads left to right: rows of items, grids and tables follow */
+html[lang="en"] :is(.links,.stats,.stps,.cards,.trow,.foot-grid,.book-grid,.treat-head,.steps-head,.compare-grid,.hero-copy .row,.legal,.card .row,.book-card .row){direction:ltr}
+html[lang="en"] .stps i{text-align:left}
+html[lang="en"] .fcard b{text-align:left}
