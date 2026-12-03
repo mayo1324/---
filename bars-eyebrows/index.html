@@ -1,0 +1,483 @@
+<title>Bar's Eyebrows</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="סטודיו לעיצוב גבות, הרמת גבות והרמת ריסים. מיפוי מדויק לכל פנים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&family=Bellefair&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap">
+<style>
+/* Layout: a brow-mapping chart. Thin "mapping string" lines and a millimetre
+   ruler run through the page; photos sit like close-up studies on porcelain. */
+:root{
+  --porcelain:#F4ECE6;   /* page ground, skin-tone nude */
+  --paper:#FBF7F3;       /* raised surfaces */
+  --pigment:#2A1D19;     /* espresso brow pigment, main text */
+  --taupe:#75574B;       /* secondary text */
+  --string:#B58C6A;      /* mapping-string tan, lines and accents */
+  --blush:#E5B4B6;       /* the pink tint cup */
+  --hair:rgba(42,29,25,.14);
+  --on-dark:#F6EDE7;
+  --band:#2A1D19;
+  --f-display:"Bellefair","Frank Ruhl Libre",Georgia,serif;
+  --f-body:"Assistant","Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-latin:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --s-hero:clamp(2.9rem,7.4vw,6.2rem);
+  --s-h2:clamp(2rem,4.4vw,3.3rem);
+  --s-h3:1.55rem;
+  --s-body:1.075rem;
+  --s-small:.9rem;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --porcelain:#1B1412;--paper:#241B18;--pigment:#F2E7E0;--taupe:#C7AFA3;
+  --string:#C9A07C;--blush:#D9A3A6;--hair:rgba(242,231,224,.14);
+  --on-dark:#F6EDE7;--band:#0F0B0A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --porcelain:#1B1412;--paper:#241B18;--pigment:#F2E7E0;--taupe:#C7AFA3;
+  --string:#C9A07C;--blush:#D9A3A6;--hair:rgba(242,231,224,.14);
+  --on-dark:#F6EDE7;--band:#0F0B0A;color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--porcelain);color:var(--pigment);font-family:var(--f-body);font-size:var(--s-body);line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--porcelain)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--string);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.latin{font-family:var(--f-latin);font-style:italic;letter-spacing:.01em}
+.eyebrow{font-size:var(--s-small);letter-spacing:.18em;color:var(--string);font-weight:600;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:2.4rem;height:1px;background:currentColor}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:600 1rem var(--f-body);text-decoration:none;padding:.95rem 1.7rem;border-radius:999px;border:1px solid var(--pigment);transition:background .25s,color .25s,transform .25s}
+.btn-solid{background:var(--pigment);color:var(--porcelain)}
+.btn-solid:hover{background:transparent;color:var(--pigment)}
+.btn-line{background:transparent;color:var(--pigment)}
+.btn-line:hover{background:var(--pigment);color:var(--porcelain)}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--porcelain) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo b{font:400 1.65rem var(--f-latin);font-style:italic;letter-spacing:.02em}
+.logo span{font-size:.68rem;letter-spacing:.32em;color:var(--taupe);margin-top:.3rem}
+.nav{display:flex;gap:1.8rem;font-size:.98rem}
+.nav a{text-decoration:none;color:var(--taupe);transition:color .2s}
+.nav a:hover{color:var(--pigment)}
+.top .btn{padding:.6rem 1.2rem;font-size:.92rem}
+@media (max-width:860px){.nav{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(3rem,7vw,6rem)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.hero-text{min-width:0;display:grid;gap:1.6rem}
+.hero h1{font-size:var(--s-hero);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--string)}
+.hero .lede{font-size:1.2rem;color:var(--taupe);max-width:32ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:1rem;padding-top:1.4rem;border-top:1px solid var(--hair)}
+.facts div{display:grid}
+.facts b{font:400 1.9rem var(--f-display);font-variant-numeric:tabular-nums}
+.facts span{font-size:var(--s-small);color:var(--taupe)}
+
+.study{position:relative;min-width:0;padding-bottom:3.4rem}
+.study .main{width:78%;margin-inline-start:auto;aspect-ratio:3/4;object-fit:cover;border-radius:220px 220px 4px 4px}
+.study .inset{position:absolute;width:38%;height:auto;aspect-ratio:1;object-fit:cover;inset-inline-start:0;bottom:.4rem;border-radius:4px;border:6px solid var(--porcelain);box-shadow:0 30px 60px -30px rgba(42,29,25,.45)}
+.study .tag{position:absolute;top:5%;inset-inline-start:2%;background:var(--paper);padding:.7rem 1rem;border:1px solid var(--hair);font-size:.85rem;line-height:1.35;max-width:12rem}
+.study .tag b{display:block;font:italic 500 1.15rem var(--f-latin);color:var(--string)}
+.map{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% - 3.4rem);pointer-events:none;overflow:visible}
+.map line{stroke:var(--string);stroke-width:1;stroke-dasharray:4 5}
+.map circle{fill:var(--string)}
+.map text{fill:var(--string);font:600 11px var(--f-body);letter-spacing:.12em}
+.ruler{position:absolute;left:0;right:0;bottom:0;height:2.4rem;color:var(--taupe)}
+.ruler svg{width:100%;height:100%;overflow:visible}
+.ruler line{stroke:currentColor;stroke-width:1}
+.ruler text{fill:currentColor;font:400 10px var(--f-body)}
+@media (prefers-reduced-motion:no-preference){
+  .map line{animation:draw 1.6s cubic-bezier(.6,0,.2,1) both}
+  .map line:nth-of-type(2){animation-delay:.25s}.map line:nth-of-type(3){animation-delay:.5s}
+  @keyframes draw{from{stroke-dashoffset:600;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .study{max-width:460px;margin-inline:auto;width:100%}
+}
+
+/* band */
+.band{background:var(--band);color:var(--on-dark);overflow:hidden}
+.band .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.2rem;padding-block:1.15rem;font:italic 400 1.35rem var(--f-latin);letter-spacing:.03em}
+.band span{display:flex;align-items:center;gap:2.2rem}
+.band span:not(:last-child)::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--blush)}
+
+/* sections */
+section{scroll-margin-top:5rem}
+.sec{padding-block:clamp(4rem,9vw,7.5rem)}
+.sec-head{display:grid;gap:1rem;max-width:40rem;margin-bottom:clamp(2.2rem,5vw,3.6rem)}
+.sec-head h2{font-size:var(--s-h2)}
+.sec-head p{color:var(--taupe)}
+
+/* services: an editorial menu, not cards */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,6vw,5rem)}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1.2rem;padding-block:1.7rem;border-top:1px solid var(--hair)}
+.svc h3{font-size:var(--s-h3)}
+.svc .en{font:italic 400 1.05rem var(--f-latin);color:var(--string);align-self:end;direction:ltr}
+.svc p{grid-column:1/-1;color:var(--taupe);font-size:1rem;max-width:44ch}
+.svc dl{grid-column:1/-1;display:flex;gap:1.8rem;margin:.5rem 0 0;font-size:var(--s-small)}
+.svc dl div{display:flex;gap:.4rem}
+.svc dt{color:var(--taupe)}
+.svc dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.svc.sig{grid-column:1/-1;background:var(--paper);border:1px solid var(--hair);padding:2rem clamp(1.2rem,3vw,2.4rem);margin-top:1.6rem}
+.svc.sig .badge{grid-column:1/-1;justify-self:start;font-size:.75rem;letter-spacing:.18em;font-weight:600;background:var(--blush);color:#2A1D19;padding:.3rem .8rem;border-radius:999px}
+@media (max-width:760px){.menu{grid-template-columns:1fr}}
+
+/* gallery */
+.gal-wrap{position:relative}
+.gallery{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:.5rem;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{flex:0 0 clamp(220px,26vw,300px);margin:0;scroll-snap-align:start;min-width:0}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gallery figure:hover img{transform:scale(1.02)}
+.gallery figcaption{font-size:var(--s-small);color:var(--taupe);margin-top:.6rem;display:flex;justify-content:space-between;gap:.5rem}
+.gallery figcaption .latin{color:var(--string)}
+.gal-ctl{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.6rem}
+.arrows{display:flex;gap:.6rem}
+.arrows button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--pigment);background:transparent;color:var(--pigment);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--pigment);color:var(--porcelain)}
+.arrows svg{width:1.1rem;height:1.1rem}
+.gal-ctl a{font-size:.95rem;color:var(--taupe)}
+
+/* process */
+.process{background:var(--paper);border-block:1px solid var(--hair)}
+.proc-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.proc-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;position:sticky;top:6rem}
+.proc-imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.proc-imgs img:nth-child(2){margin-top:3rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.2rem 1.2rem;padding-block:1.6rem;border-top:1px solid var(--hair)}
+.steps li::before{content:counter(s,decimal-leading-zero);grid-row:span 2;font:italic 400 2.2rem var(--f-latin);color:var(--string);line-height:1}
+.steps h3{font-size:1.45rem}
+.steps p{color:var(--taupe);font-size:1rem}
+@media (max-width:860px){.proc-grid{grid-template-columns:1fr}.proc-imgs{position:static}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:3/4.3;object-fit:cover;border-radius:4px 4px 200px 200px}
+.portrait .sig{position:absolute;bottom:-1.2rem;inset-inline-end:-.6rem;font:italic 400 3rem var(--f-latin);color:var(--string);direction:ltr}
+.about-text{display:grid;gap:1.3rem;min-width:0}
+.about-text h2{font-size:var(--s-h2)}
+.about-text p{color:var(--taupe);max-width:56ch}
+.quote{font:400 1.7rem/1.35 var(--f-display);color:var(--pigment);border-inline-start:1px solid var(--string);padding-inline-start:1.4rem;max-width:30ch}
+@media (max-width:760px){.about .wrap{grid-template-columns:1fr}.portrait{max-width:360px}}
+
+/* aftercare */
+.care{background:var(--band);color:var(--on-dark)}
+.care .sec-head p{color:color-mix(in srgb,var(--on-dark) 70%,transparent)}
+.care-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.clock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(246,237,231,.2)}
+.clock div{padding:1.4rem 1rem 1.4rem 0;display:grid;gap:.4rem;align-content:start}
+.clock div+div{border-inline-start:1px solid rgba(246,237,231,.2);padding-inline-start:1.2rem}
+.clock b{font:italic 400 2.4rem var(--f-latin);color:var(--blush);font-variant-numeric:tabular-nums}
+.clock span{font-size:.97rem;color:color-mix(in srgb,var(--on-dark) 78%,transparent)}
+.serum{display:grid;gap:1rem;justify-items:start}
+.serum img{width:100%;max-width:340px;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.serum p{font-size:.97rem;color:color-mix(in srgb,var(--on-dark) 78%,transparent);max-width:34ch}
+.care .eyebrow{color:var(--blush)}
+@media (max-width:760px){.care-grid,.clock{grid-template-columns:1fr}.clock div+div{border-inline-start:0;border-top:1px solid rgba(246,237,231,.2);padding-inline-start:0}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-top:1px solid var(--hair)}
+.faq details:last-child{border-bottom:1px solid var(--hair)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.3rem;font:400 1.3rem var(--f-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 1.6rem var(--f-body);color:var(--string);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:1.4rem;color:var(--taupe);max-width:62ch}
+
+/* booking */
+.book{text-align:center;position:relative;overflow:hidden}
+.book .wrap{display:grid;justify-items:center;gap:1.4rem}
+.book h2{font-size:clamp(2.4rem,6vw,4.6rem);max-width:16ch}
+.book p{color:var(--taupe);max-width:44ch}
+.book .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:.6rem}
+.book .arc{width:min(520px,90%);height:auto;color:var(--string);opacity:.8}
+.book .arc path{fill:none;stroke:currentColor;stroke-width:1}
+
+footer{border-top:1px solid var(--hair);padding-block:2.6rem;font-size:.95rem;color:var(--taupe)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1.6rem}
+footer h4{margin:0 0 .4rem;font:600 .78rem var(--f-body);letter-spacing:.2em;color:var(--pigment)}
+footer .copy{grid-column:1/-1;font-size:.82rem;border-top:1px solid var(--hair);padding-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.ph{background:color-mix(in srgb,var(--blush) 35%,transparent);padding:0 .3rem;border-radius:3px}
+
+/* floating whatsapp on phones */
+.fab{position:fixed;z-index:30;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:calc(16px + env(safe-area-inset-left,0px));width:3.5rem;height:3.5rem;border-radius:50%;background:var(--pigment);color:var(--porcelain);display:none;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.fab svg{width:1.5rem;height:1.5rem}
+@media (max-width:760px){.fab{display:grid}}
+</style>
+
+<div dir="rtl" lang="he">
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Bar's Eyebrows, לראש העמוד">
+      <b>Bar's Eyebrows</b>
+      <span>BROW &amp; LASH STUDIO</span>
+    </a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="#services">טיפולים</a>
+      <a href="#work">עבודות</a>
+      <a href="#process">התהליך</a>
+      <a href="#about">עליי</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <!-- TODO: replace 972500000000 with the studio's WhatsApp number -->
+    <a class="btn btn-solid" href="https://wa.me/972500000000?text=%D7%94%D7%99%D7%99%20%D7%91%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%AA%D7%95%D7%A8" target="_blank" rel="noopener">לקביעת תור</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">סטודיו לגבות וריסים</p>
+      <h1>גבות שממסגרות <em>את הפנים שלך</em>, לא של מישהי אחרת.</h1>
+      <p class="lede">הרמת גבות, עיצוב במיפוי מדויק והרמת ריסים. כל טיפול מתחיל במדידה של הפנים שלך, ונגמר במראה טבעי שמחזיק שבועות.</p>
+      <div class="ctas">
+        <a class="btn btn-solid" href="https://wa.me/972500000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+          קביעת תור בוואטסאפ
+        </a>
+        <a class="btn btn-line" href="https://www.instagram.com/bars_eyebrows/" target="_blank" rel="noopener">לעבודות באינסטגרם</a>
+      </div>
+      <div class="facts">
+        <div><b>6–8</b><span>שבועות שהרמת גבות מחזיקה</span></div>
+        <div><b>45′</b><span>בממוצע לטיפול</span></div>
+        <div><b>1:1</b><span>לקוחה אחת בכל פעם</span></div>
+      </div>
+    </div>
+
+    <div class="study" aria-label="תקריב של גבה אחרי הרמה, עם קווי מיפוי">
+      <img class="main" src="images/brow-sculpt.jpg" alt="תקריב של גבה אחרי הרמת גבות, שערות מסודרות כלפי מעלה" width="390" height="520">
+      <img class="inset" src="images/lash-lift.jpg" alt="עין עם ריסים מורמים וגבה מעוצבת" width="390" height="520">
+      <svg class="map" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="120" y1="20" x2="120" y2="480"/>
+        <line x1="230" y1="20" x2="230" y2="480"/>
+        <line x1="340" y1="20" x2="340" y2="480"/>
+      </svg>
+      <div class="tag"><b>Brow mapping</b>התחלה, קשת וסיום נמדדים לפי מבנה הפנים שלך</div>
+      <div class="ruler" aria-hidden="true">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none" id="ruler"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="wrap">
+    <span>Brow Lamination</span><span>Brow Mapping</span><span>Lash Lift</span><span>Tint</span>
+  </div>
+</div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">הטיפולים</p>
+      <h2>מה עושים בסטודיו</h2>
+      <p>כל טיפול נבנה סביב צורת הפנים, צבע השיער וקצב הצמיחה שלך. לא תבנית אחת לכולן.</p>
+    </div>
+    <div class="menu">
+      <article class="svc">
+        <h3>הרמת גבות</h3><span class="en">Brow Lamination</span>
+        <p>סידור השערות כלפי מעלה ומילוי אזורים דלילים, כך שהגבה נראית מלאה ומסודרת גם בבוקר בלי מוצרים.</p>
+        <dl><div><dt>משך</dt><dd>כ־50 דק׳</dd></div><div><dt>מחזיק</dt><dd>6–8 שבועות</dd></div></dl>
+      </article>
+      <article class="svc">
+        <h3>עיצוב גבות במיפוי</h3><span class="en">Brow Mapping</span>
+        <p>מדידה עם חוט מיפוי, ואחריה עיצוב בשעווה ובפינצטה. הקשת יושבת במקום הנכון בשבילך.</p>
+        <dl><div><dt>משך</dt><dd>כ־30 דק׳</dd></div><div><dt>מחזיק</dt><dd>3–4 שבועות</dd></div></dl>
+      </article>
+      <article class="svc">
+        <h3>הרמת ריסים</h3><span class="en">Lash Lift</span>
+        <p>הריסים הטבעיים שלך, מורמים ומסולסלים מהשורש. עין פתוחה ורעננה בלי מסקרה ובלי תוספות.</p>
+        <dl><div><dt>משך</dt><dd>כ־60 דק׳</dd></div><div><dt>מחזיק</dt><dd>6–8 שבועות</dd></div></dl>
+      </article>
+      <article class="svc">
+        <h3>צביעת גבות וריסים</h3><span class="en">Tint</span>
+        <p>גוון שמותאם לשיער ולעור שלך, מחום רך ועד אספרסו עמוק. אפשר בנפרד או בתוספת לכל טיפול.</p>
+        <dl><div><dt>משך</dt><dd>כ־15 דק׳</dd></div><div><dt>מחזיק</dt><dd>3–4 שבועות</dd></div></dl>
+      </article>
+      <article class="svc sig">
+        <span class="badge">הטיפול המבוקש</span>
+        <h3>גבות וריסים בטיפול אחד</h3><span class="en">The Full Frame</span>
+        <p>הרמת גבות, הרמת ריסים וצבע בתור אחד. הטיפול שהכי משנה את המראה, והכי חוסך זמן מול המראה בבוקר.</p>
+        <dl><div><dt>משך</dt><dd>כ־90 דק׳</dd></div><div><dt>מחזיק</dt><dd>6–8 שבועות</dd></div></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">עבודות מהסטודיו</p>
+      <h2>התוצאות מדברות</h2>
+    </div>
+    <div class="gal-wrap">
+      <div class="gallery" id="gallery" tabindex="0" aria-label="גלריית עבודות. אפשר לגלול הצידה או להשתמש בחיצים">
+        <figure><img src="images/brow-lash.jpg" alt="גבה מורמת וריסים מסולסלים"><figcaption>גבות + ריסים <span class="latin">Full Frame</span></figcaption></figure>
+        <figure><img src="images/client-smile.jpg" alt="לקוחה מחייכת אחרי עיצוב גבות"><figcaption>עיצוב והרמה <span class="latin">Lamination</span></figcaption></figure>
+        <figure><img src="images/lash-curl.jpg" alt="תקריב של ריסים אחרי הרמה"><figcaption>הרמת ריסים <span class="latin">Lash Lift</span></figcaption></figure>
+        <figure><img src="images/blue-eyes.jpg" alt="גבות מלאות מעל עיניים כחולות"><figcaption>הרמת גבות <span class="latin">Lamination</span></figcaption></figure>
+        <figure><img src="images/before-after.jpg" alt="לפני ואחרי עיצוב גבות"><figcaption>לפני / אחרי <span class="latin">Before · After</span></figcaption></figure>
+        <figure><img src="images/lash-brown.jpg" alt="ריסים מורמים על עין חומה"><figcaption>הרמת ריסים <span class="latin">Lash Lift</span></figcaption></figure>
+        <figure><img src="images/client-fresh.jpg" alt="לקוחה עם גבות מעוצבות"><figcaption>מיפוי ועיצוב <span class="latin">Mapping</span></figcaption></figure>
+        <figure><img src="images/brow-soft.jpg" alt="גבה רכה ומסודרת"><figcaption>עיצוב טבעי <span class="latin">Soft Brow</span></figcaption></figure>
+        <figure><img src="images/lash-blue.jpg" alt="ריסים מורמים וגבות על עין כחולה"><figcaption>גבות + ריסים <span class="latin">Full Frame</span></figcaption></figure>
+      </div>
+      <div class="gal-ctl">
+        <a href="https://www.instagram.com/bars_eyebrows/" target="_blank" rel="noopener">עוד עבודות ב־@bars_eyebrows</a>
+        <div class="arrows">
+          <button type="button" id="gal-prev" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" id="gal-next" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec process" id="process">
+  <div class="wrap proc-grid">
+    <div class="proc-imgs">
+      <img src="images/mapping.jpg" alt="עבודה על גבה עם כפפות ומברשת">
+      <img src="images/tint.jpg" alt="כוס צבע ורודה ביד עם כפפה שחורה">
+    </div>
+    <div>
+      <div class="sec-head">
+        <p class="eyebrow">איך זה עובד</p>
+        <h2>ארבעה שלבים, תור אחד</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>שיחה ומיפוי</h3><p>מסתכלות יחד על המבנה של הפנים ועל המראה שאת רוצה. מסמנים בחוט מיפוי את נקודת ההתחלה, הקשת והסיום.</p></li>
+        <li><h3>הרמה וקיבוע</h3><p>תמיסה עדינה מרככת את השערות, מסדרים אותן בכיוון הרצוי ומקבעים. אצל רוב הלקוחות זה בלי שום כאב.</p></li>
+        <li><h3>צבע ועיצוב</h3><p>גוון שנבחר במיוחד לשיער שלך, ואחריו ניקוי עדין של שערות מחוץ לקו.</p></li>
+        <li><h3>הזנה ויציאה</h3><p>שמן מזין שמחזיר לחות לשערות. יוצאת עם המראה המוכן ועם הוראות שמירה לבית.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="portrait">
+      <img src="images/bar.jpg" alt="בר, הבעלים של הסטודיו">
+      <span class="sig" aria-hidden="true">Bar</span>
+    </div>
+    <div class="about-text">
+      <p class="eyebrow">נעים להכיר</p>
+      <h2>אני בר. גבות הן הדבר שלי.</h2>
+      <p class="quote">גבה טובה לא צועקת. היא פשוט גורמת לך להיראות הכי את.</p>
+      <p>בסטודיו שלי כל לקוחה מקבלת את מלוא תשומת הלב. אני לא עובדת לפי תבנית אחת, אלא בודקת את מבנה הפנים, את כיוון הצמיחה של השערות ואת מה שמתאים לסגנון שלך.</p>
+      <p>המטרה שלי היא שתצאי מכאן עם גבות שאת לא צריכה לגעת בהן בבוקר, ושתחזרי כי זה פשוט עובד.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec care" id="aftercare">
+  <div class="wrap">
+    <div class="care-grid">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">אחרי הטיפול</p>
+          <h2>איך שומרים על התוצאה</h2>
+          <p>השעות הראשונות קובעות כמה זמן המראה יחזיק. זה כל מה שצריך לזכור:</p>
+        </div>
+        <div class="clock">
+          <div><b>24h</b><span>בלי מים, אדים או איפור על הגבות והריסים</span></div>
+          <div><b>48h</b><span>בלי סאונה, בריכה או אימון שמזיע במיוחד</span></div>
+          <div><b>כל ערב</b><span>טיפה של סרום מזין, כדי שהשערות יישארו רכות ובריאות</span></div>
+        </div>
+      </div>
+      <div class="serum">
+        <img src="images/serum.jpg" alt="שלושה בקבוקוני סרום עם מכסה כסוף">
+        <p>הסרום המזין של הסטודיו לגבות ולריסים זמין לרכישה בסוף הטיפול.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">שאלות נפוצות</p>
+      <h2>לפני שקובעים</h2>
+    </div>
+    <div class="faq">
+      <details><summary>זה כואב?</summary><p>לא. הרמת גבות וריסים נעשית עם תמיסות עדינות, בלי מחטים. רוב הלקוחות פשוט נרגעות על המיטה. בעיצוב בשעווה יש עקצוץ קטן וקצר.</p></details>
+      <details><summary>יש לי גבות דלילות. זה יעבוד אצלי?</summary><p>בדרך כלל כן, וזה דווקא המקום שבו הרמה עושה את ההבדל הגדול. סידור השערות כלפי מעלה מכסה אזורים ריקים ונותן מראה מלא יותר.</p></details>
+      <details><summary>מה ההבדל בין הרמת גבות לבין מיקרובליידינג?</summary><p>הרמת גבות עובדת רק עם השערות הקיימות שלך, בלי פיגמנט מתחת לעור, ונעלמת לבד אחרי כחודשיים. זו דרך טובה לקבל מראה מלא בלי התחייבות ארוכה.</p></details>
+      <details><summary>אפשר לעשות את הטיפול בהריון?</summary><p>מומלץ להתייעץ קודם עם הרופא או הרופאה שלך. ספרי לי בזמן קביעת התור ונחליט יחד.</p></details>
+      <details><summary>כמה זמן לפני כדאי לקבוע לאירוע?</summary><p>שלושה עד ארבעה ימים לפני האירוע. כך השערות מספיקות להתייצב והצבע מקבל את הגוון הסופי.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="wrap">
+    <svg class="arc" viewBox="0 0 520 70" aria-hidden="true"><path d="M10 60 C 120 8, 300 -2, 410 22 S 500 48, 512 54"/></svg>
+    <h2>התור הבא שלך מחכה.</h2>
+    <p>שלחי הודעה בוואטסאפ ונמצא יחד זמן שנוח לך. מספר המקומות בשבוע מוגבל.</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="https://wa.me/972500000000" target="_blank" rel="noopener">קביעת תור בוואטסאפ</a>
+      <a class="btn btn-line" href="https://www.instagram.com/bars_eyebrows/" target="_blank" rel="noopener">@bars_eyebrows</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>הסטודיו</h4><p><span class="ph">כתובת הסטודיו</span><br><span class="ph">עיר</span></p></div>
+    <div><h4>שעות פעילות</h4><p>א׳–ה׳ <span class="ph">10:00–20:00</span><br>ו׳ <span class="ph">09:00–14:00</span></p></div>
+    <div><h4>יצירת קשר</h4><p>וואטסאפ: <span class="ph" dir="ltr">05X-XXX-XXXX</span><br>אינסטגרם: <span dir="ltr">@bars_eyebrows</span></p></div>
+    <div class="copy"><span>© 2026 Bar's Eyebrows</span><span class="latin">Brow &amp; Lash Studio</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/972500000000" target="_blank" rel="noopener" aria-label="קביעת תור בוואטסאפ">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+</div>
+
+<script>
+(function(){
+  // millimetre ruler under the hero study
+  var r=document.getElementById('ruler'), ns='http://www.w3.org/2000/svg', html='';
+  for(var mm=0;mm<=60;mm++){
+    var x=(mm/60)*400, h=mm%10===0?16:(mm%5===0?10:5);
+    html+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+h+'"/>';
+    if(mm%10===0) html+='<text x="'+x+'" y="30" text-anchor="middle">'+mm+'</text>';
+  }
+  html+='<line x1="0" y1="0" x2="400" y2="0"/>';
+  r.innerHTML=html;
+
+  // gallery arrows (RTL: "next" moves toward the left)
+  var g=document.getElementById('gallery');
+  function step(dir){
+    var f=g.querySelector('figure'); if(!f) return;
+    var w=f.getBoundingClientRect().width+16;
+    g.scrollBy({left:dir*w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  document.getElementById('gal-next').addEventListener('click',function(){step(-1)});
+  document.getElementById('gal-prev').addEventListener('click',function(){step(1)});
+  g.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+    if(e.key==='ArrowRight'){e.preventDefault();step(1)}
+  });
+})();
+</script>
