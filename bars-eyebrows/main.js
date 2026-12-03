@@ -103,7 +103,7 @@
   var METHOD_T = [0.02, 0.5, 0.985, 0.24];
   function drawMethod() {
     var cv = $('#methodBrow'); if (!cv) return;
-    var c = fit(cv), x = c.x, w = c.w * 0.78;
+    var c = fit(cv), x = c.x, w = c.w * (c.w < 500 ? 0.88 : 0.78);
     var o = { x: c.w * 0.5, y: c.h * 0.5 + w * 0.06, width: w, progress: method.p, seed: 7, tones: CREAM, under: CREAM_UNDER, count: Math.round(w * 2.6) };
     method.o = o;
     var lp = Math.max(0, Math.min(1, (method.p - 0.15) / 0.5));
@@ -146,7 +146,7 @@
   /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (hasGsap && !reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
+    lenis = new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.95, touchMultiplier: 1.4 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -302,11 +302,23 @@
     if (!hasGsap) return;
     var els = $$('[data-reveal]');
     if (reduce) { gsap.set(els, { opacity: 1, y: 0 }); return; }
-    gsap.set(els, { opacity: 0, y: 34 });
-    ScrollTrigger.batch(els, {
-      start: 'top 88%', once: true,
-      onEnter: function (b) { gsap.to(b, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.09, overwrite: true }); }
+    /* everything floats up with the scroll itself, so it never pops or jumps */
+    els.forEach(function (el, i) {
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      gsap.fromTo(el, { opacity: 0, y: 60 }, {
+        opacity: 1, y: 0, ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top ' + (100 - Math.min(sib, 3) * 2) + '%', end: 'top 70%', scrub: 1.1 }
+      });
     });
+    /* each section's content drifts in a little slower than the page, so the next part floats into place */
+    gsap.utils.toArray('main > section:not(.hero)').forEach(function (sec) {
+      var inner = sec.querySelectorAll(':scope > .wrap, :scope > .stage');
+      if (!inner.length) return;
+      gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
+    });
+    /* the hero gently sinks and softens as you leave it */
+    gsap.fromTo('.hero-copy > [data-hero]:not(.stats)', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-arch', { scale: 1.06, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     /* method brow drawn as you scroll */
     gsap.to(method, {
@@ -321,7 +333,7 @@
     gsap.fromTo('.book .blob', { rotate: -12 }, { rotate: 12, ease: 'none', scrollTrigger: { trigger: '.book', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     /* treatment cards rise in a little wave */
-    gsap.utils.toArray('.card').forEach(function (c, i) {
+    if (window.innerWidth > 820) gsap.utils.toArray('.card').forEach(function (c, i) {
       gsap.fromTo(c, { yPercent: 0 }, { yPercent: i % 2 ? -4 : 4, ease: 'none', scrollTrigger: { trigger: '.cards', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
@@ -349,7 +361,7 @@
     });
 
     /* gallery beads float up from the wave */
-    gsap.from('.beads', { opacity: 0, y: 40, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#work', start: 'top 70%', once: true } });
+    gsap.fromTo('.beads', { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: '#work', start: 'top 85%', end: 'top 45%', scrub: 1 } });
 
     /* footer wordmark */
     gsap.from('.wordmark', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.wordmark', start: 'top 95%', once: true } });

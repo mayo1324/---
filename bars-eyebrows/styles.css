@@ -313,3 +313,48 @@ section{position:relative}
   .snd[aria-pressed="true"] s i{animation:none;height:70%}
   *{transition-duration:.01ms!important}
 }
+
+/* ============ phone refinements ============ */
+@media (max-width:820px){
+  /* hero: copy and the bottle scene share the first screen */
+  .hero{min-height:0;display:flex;flex-direction:column}
+  .hero>.wrap{display:contents}
+  .hero-copy{display:contents}
+  .hero-copy>[data-hero]{margin-inline:var(--gutter)}
+  .hero-copy .kick{order:1;padding-top:96px;font-size:11px}
+  .hero-copy .h1{order:2;margin-top:12px;font-size:clamp(34px,9.4vw,44px)}
+  .hero-copy .lead{display:none}
+  .hero-copy .row{order:3;margin-top:20px}
+  .hero-vis{order:4;flex:none;height:min(440px,112vw);margin-top:-4px}
+  .hero-brow{top:4%;height:30%}
+  .hero-copy .stats{order:5;margin:-1px 0 0!important;border-radius:0;height:78px;padding-inline:var(--gutter)}
+
+  /* method: 01 and 03 above the brow, 02 and 04 below, lines into the brow */
+  .method-grid{grid-template-columns:1fr 1fr;gap:18px 16px}
+  .callouts{display:contents}
+  .co{max-width:none;margin:0!important}
+  .co[data-pt="0"]{order:1}.co[data-pt="1"]{order:2}
+  .method-vis{order:3;grid-column:1/-1;width:100%;aspect-ratio:1.45;margin:14px 0}
+  .co[data-pt="3"]{order:4}.co[data-pt="2"]{order:5}
+  .method-vis canvas{inset:0;width:100%;height:100%}
+  .method-vis img{object-fit:contain}
+  .co .n,.callouts.l .co .n{text-align:right;font-size:15px;margin-bottom:4px}
+  .co h3{font-size:21px;margin-bottom:6px}
+  .co p{font-size:13.5px;line-height:1.6}
+  .method-lines{display:block}
+  .co .dot{display:block;width:6px;height:6px;right:0!important;left:auto!important}
+  .co[data-pt="0"] .dot,.co[data-pt="1"] .dot{top:auto;bottom:-12px}
+  .co[data-pt="3"] .dot,.co[data-pt="2"] .dot{top:-12px}
+  .co[data-pt="2"] .dot{right:auto!important;left:0!important}
+
+  /* treatments: a compact 2 by 2 grid, all four in view */
+  .cards{grid-template-columns:1fr 1fr;gap:12px}
+  .card{border-radius:24px;padding:7px 7px 12px}
+  .card .win{border-radius:18px;aspect-ratio:1.25}
+  .card h3{font-size:19px;margin:12px 8px 4px}
+  .card p{font-size:12.5px;line-height:1.5;margin:0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card .row{margin:10px 4px 0 8px}
+  .card .t{font-size:13px}
+  .card .btn{height:32px;padding:0 13px;font-size:12.5px}
+  .ftag{top:8px;right:8px;height:22px;padding:0 9px;font-size:10px}
+}
