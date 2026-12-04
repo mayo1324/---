@@ -238,7 +238,7 @@
   function drawMethod() {
     var cv = $('#methodBrow'); if (!cv) return;
     var c = fit(cv), x = c.x, w = c.w * (c.w < 500 ? 0.8 : 0.86);
-    var o = { x: c.w * 0.52, y: c.h * 0.5 + w * 0.04, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(w * 2.6) };
+    var o = { x: c.w * 0.52, y: c.h * 0.5 + w * 0.04, width: w, progress: 1, seed: 7, count: Math.round(w * 2.6) };
     method.o = o;
     var key = c.w + 'x' + c.h;
     if (method.key !== key) {
@@ -251,9 +251,9 @@
     var lo = Math.min(xa[0], xb[0]), hi = Math.max(xa[0], xb[0]), fw = w * 0.06;
     /* soft light behind the part in focus */
     var rg = x.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], Math.max(80, (hi - lo) * 0.7));
-    rg.addColorStop(0, 'rgba(237,233,225,' + (0.09 * method.vis) + ')'); rg.addColorStop(1, 'rgba(237,233,225,0)');
+    rg.addColorStop(0, 'rgba(255,255,255,' + (0.7 * method.vis) + ')'); rg.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = rg; x.fillRect(0, 0, c.w, c.h);
-    x.globalAlpha = 0.17 * method.vis; x.drawImage(method.cache, 0, 0, c.w, c.h); x.globalAlpha = 1;
+    x.globalAlpha = 0.13 * method.vis; x.drawImage(method.cache, 0, 0, c.w, c.h); x.globalAlpha = 1;
     var tx = method.tmp.getContext('2d');
     tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over';
     tx.clearRect(0, 0, method.tmp.width, method.tmp.height); tx.drawImage(method.cache, 0, 0);

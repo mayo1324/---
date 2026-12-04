@@ -687,3 +687,18 @@ html[lang="en"] .mstep{transform-origin:0 50%}
   .mbig{font-size:150px}
 }
 @media (prefers-reduced-motion:reduce){.mstep{opacity:1;transform:none}.hero-hint::before{animation:none}}
+
+/* balance: the story section is light, so navy never runs on */
+.method.cream .mbig{color:rgba(17,28,36,.05)}
+.method.cream .mstep .n{color:rgba(17,28,36,.45)}
+.method.cream .mstep p{color:var(--ink)}
+.method.cream .mstep{opacity:.22}
+.method.cream .mstep.on{opacity:1}
+.hero .arc-b{display:block!important;height:clamp(44px,4.6vw,70px)}
+.hero-copy{padding-bottom:clamp(90px,9vw,120px)}
+@media (max-width:820px){
+  .method.cream .mstage{background:linear-gradient(180deg,#EDE9E1 80%,rgba(237,233,225,0))}
+  .hero{padding-bottom:44px}
+  .hero-copy{padding-bottom:0}
+}
+.method.cream{padding-bottom:clamp(20px,3vw,40px)}
