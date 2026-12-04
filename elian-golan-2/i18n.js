@@ -80,6 +80,8 @@ window.ELIAN_EN = {
     'עבודה רגועה ומדויקת, בקצב שלך.': 'Calm, precise work, at your pace.',
     'שמירה': 'Aftercare',
     'הנחיות פשוטות לבית, ואפשר לשאול בוואטסאפ כל שאלה.': 'Simple aftercare at home, and you can ask anything on WhatsApp.',
+    'מההודעה הראשונה ועד השמירה בבית, את יודעת בדיוק מה קורה בכל רגע.': 'From the first message to aftercare at home, you know exactly what happens at every moment.',
+    'שלבים': 'Steps',
     'תוצאות אמיתיות.': 'Real results.',
     'בלי פילטרים.': 'No filters.',
     'לכל העבודות באינסטגרם': 'See all work on Instagram',

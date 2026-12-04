@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/noto-serif-hebrew-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/pen.webp" as="image">
+<link rel="preload" href="assets/pen-up.webp" as="image">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -31,7 +31,7 @@
   <div class="ib-light"></div>
   <canvas id="introCanvas"></canvas>
   <div class="ib-shadow" id="ibShadow"></div>
-  <img class="ib" id="ibPen" src="assets/pen.webp" alt="">
+  <img class="ib" id="ibPen" src="assets/pen-up.webp" alt="">
   <div class="ib ib-glint" id="ibGlint"></div>
   <div class="ib-grain"></div>
   <div class="ib-brand" id="ibBrand"><b>Elian Golan</b><span>BROW · LASH</span><em>עיצוב גבות והרמת ריסים</em></div>
@@ -72,20 +72,14 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero cream" id="top" aria-labelledby="heroTitle">
-  <div class="hero-vis" aria-hidden="true">
-    <div class="hero-orb"><i class="ring r1"></i><i class="ring r2"></i></div>
-    <div class="ghost" style="left:6%;bottom:6%;color:rgba(237,233,225,.05);font-size:clamp(110px,15vw,230px)">מבט</div>
-    <canvas class="hero-brow" id="heroBrow"></canvas>
-    <div class="hero-pen" id="heroPen"><img src="assets/pen.webp" alt=""><i class="hero-glint"></i></div>
-    <svg class="badge" viewBox="0 0 170 170">
-      <circle cx="85" cy="85" r="84" fill="rgba(17,28,36,.55)" stroke="rgba(237,233,225,.3)"/>
-      <path id="cp" d="M85 85 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" fill="none"/>
-      <text><textPath href="#cp" id="badgeText">גבות וריסים • טבריה • אליאן גולן •</textPath></text>
-      <text x="85" y="99" text-anchor="middle" style="font:italic 400 42px 'Playfair Display';letter-spacing:0;fill:#EDE9E1;opacity:1">E</text>
-    </svg>
-    <div class="chip glass" style="left:8%;top:30%">מיקרובליידינג<i></i></div>
-    <div class="chip dk" style="left:10%;top:74%">הרמת ריסים<i></i></div>
-    <div class="chip dk" style="left:64%;top:86%">הרמת גבות<i></i></div>
+  <div class="hero-vis" id="heroVis" aria-hidden="true">
+    <div class="hero-orb" id="heroOrb"><i class="sheen"></i></div>
+    <svg class="bezel" id="bezel" viewBox="-100 -100 200 200"></svg>
+    <canvas class="hero-art" id="heroArt"></canvas>
+    <div class="hero-pen" id="heroPen"><img src="assets/pen-up.webp" alt=""><i class="hero-glint"></i></div>
+    <div class="chip glass c1">מיקרובליידינג<i></i></div>
+    <div class="chip glass c2">הרמת ריסים<i></i></div>
+    <div class="chip glass c3">הרמת גבות<i></i></div>
   </div>
   <div class="wrap">
     <div class="hero-copy">
@@ -147,6 +141,7 @@
 <!-- ============ TREATMENTS ============ -->
 <section class="treat cream" id="treatments" aria-labelledby="treatTitle">
   <div class="dots-bg" aria-hidden="true"></div>
+  <div class="treat-orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><canvas id="treatBrow"></canvas></div>
   <div class="wrap">
     <div class="treat-head">
       <div><p class="kick" data-reveal>הטיפולים</p><h2 class="h2" id="treatTitle" data-reveal>שישה טיפולים,<br>מבט אחד: שלך.</h2></div>
@@ -187,7 +182,6 @@
       </article>
     </div>
   </div>
-  <p class="swipe" aria-hidden="true">החליקי לעוד טיפולים</p>
   <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V62 Q720 -18 1440 62 V80 Z" fill="#111C24"/></svg>
 </section>
 
@@ -218,37 +212,36 @@
 
 <!-- ============ STEPS ============ -->
 <section class="steps cream" id="steps" aria-labelledby="stepsTitle">
-  <div class="steps-pin" id="stepsPin">
-    <div class="wrap steps-grid">
-      <div class="steps-copy">
-        <p class="kick" data-reveal>איך זה עובד</p>
-        <h2 class="h2" id="stepsTitle" data-reveal>ארבעה שלבים,<br>בלי הפתעות.</h2>
-        <ol class="slist" id="slist">
-          <li class="on"><span class="num">01</span><div><h3>ייעוץ</h3><p>כותבות לאליאן בוואטסאפ, מספרות מה רוצות, ומקבלות המלצה.</p></div></li>
-          <li><span class="num">02</span><div><h3>מיפוי</h3><p>מסמנות את הצורה על הפנים, ומאשרות אותה יחד לפני שמתחילים.</p></div></li>
-          <li><span class="num">03</span><div><h3>הטיפול</h3><p>עבודה רגועה ומדויקת, בקצב שלך.</p></div></li>
-          <li><span class="num">04</span><div><h3>שמירה</h3><p>הנחיות פשוטות לבית, ואפשר לשאול בוואטסאפ כל שאלה.</p></div></li>
-        </ol>
-      </div>
-      <div class="steps-vis" aria-hidden="true">
-        <div class="lens lg"><div class="in"><canvas id="stepArt"></canvas></div></div>
-        <span class="big-n" id="bigN">01</span>
-        <svg class="prog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(17,28,36,.12)" stroke-width=".4"/><circle id="progArc" cx="50" cy="50" r="49" fill="none" stroke="#111C24" stroke-width=".6" pathLength="1" stroke-dasharray="1" stroke-dashoffset=".75" transform="rotate(-90 50 50)"/></svg>
-      </div>
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="ghost" aria-hidden="true">שלבים</div>
+  <div class="wrap">
+    <div class="steps-head">
+      <div><p class="kick" data-reveal>איך זה עובד</p><h2 class="h2" id="stepsTitle" data-reveal>ארבעה שלבים,<br>בלי הפתעות.</h2></div>
+      <p class="lead" data-reveal>מההודעה הראשונה ועד השמירה בבית, את יודעת בדיוק מה קורה בכל רגע.</p>
     </div>
+  </div>
+  <div class="pstage" id="pstage">
+    <svg class="pline" id="pline" aria-hidden="true"><path id="pathGhost" fill="none"/><path id="pathDraw" fill="none"/></svg>
+    <ol class="pst">
+      <li class="ps" style="--x:84;--y:50"><div class="med lg"><div class="in"><canvas data-step="0" aria-hidden="true"></canvas></div><span class="mn">01</span></div><div class="ptx"><h3>ייעוץ</h3><p>כותבות לאליאן בוואטסאפ, מספרות מה רוצות, ומקבלות המלצה.</p></div></li>
+      <li class="ps" style="--x:62;--y:22"><div class="med lg"><div class="in"><canvas data-step="1" aria-hidden="true"></canvas></div><span class="mn">02</span></div><div class="ptx"><h3>מיפוי</h3><p>מסמנות את הצורה על הפנים, ומאשרות אותה יחד לפני שמתחילים.</p></div></li>
+      <li class="ps" style="--x:39;--y:18"><div class="med lg"><div class="in"><canvas data-step="2" aria-hidden="true"></canvas></div><span class="mn">03</span></div><div class="ptx"><h3>הטיפול</h3><p>עבודה רגועה ומדויקת, בקצב שלך.</p></div></li>
+      <li class="ps" style="--x:16;--y:44"><div class="med lg"><div class="in"><canvas data-step="3" aria-hidden="true"></canvas></div><span class="mn">04</span></div><div class="ptx"><h3>שמירה</h3><p>הנחיות פשוטות לבית, ואפשר לשאול בוואטסאפ כל שאלה.</p></div></li>
+    </ol>
   </div>
   <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V62 Q720 -18 1440 62 V80 Z" fill="#111C24"/></svg>
 </section>
 
 <!-- ============ WORK ============ -->
 <section class="gallery dark" id="work" aria-labelledby="workTitle">
-  <div class="ghost g-ghost" aria-hidden="true">Elian</div>
+  <svg class="gallery-wave" id="gWave" aria-hidden="true"></svg>
   <div class="wrap gallery-head">
-    <div><p class="kick" data-reveal>עבודות</p>
-    <h2 class="h2" id="workTitle" data-reveal>תוצאות אמיתיות.<br>בלי פילטרים.</h2></div>
-    <a class="btn btn-line" data-reveal href="https://www.instagram.com/elian__eyebrows" target="_blank" rel="noopener">לכל העבודות באינסטגרם</a>
+    <p class="kick" data-reveal>עבודות</p>
+    <h2 class="h2" id="workTitle" data-reveal>תוצאות אמיתיות.<br>בלי פילטרים.</h2>
   </div>
-  <div class="strip-wrap"><div class="strip" id="strip" role="list" aria-label="עבודות של אליאן. לחיצה על תמונה פותחת אותה בגדול"></div></div>
+  <div class="beads" id="beads" role="list" aria-label="עבודות של אליאן. לחיצה על תמונה פותחת אותה בגדול"></div>
+  <div class="gallery-cta"><a class="btn btn-dark" href="https://www.instagram.com/elian__eyebrows" target="_blank" rel="noopener">לכל העבודות באינסטגרם<i class="arr" aria-hidden="true"></i></a></div>
+  <svg class="wave-b" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 V30 C240 6 480 52 760 28 C1020 6 1240 42 1440 20 V40 Z" fill="#111C24"/></svg>
 </section>
 <dialog class="lightbox" id="lb" aria-label="תמונה מוגדלת">
   <button type="button" id="lbClose">סגירה</button>
