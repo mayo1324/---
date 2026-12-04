@@ -1,0 +1,24 @@
+{
+  "site": "../../bars-eyebrows",
+  "brand": "Bar",
+  "sub": "EYEBROWS",
+  "iconLetter": "B",
+  "tagline": "הגבות שלך, בדיוק כמו שהן צריכות להיות.",
+  "line": "סטודיו לעיצוב ושיקום גבות · בתיאום מראש",
+  "light": "#F1E8E2",
+  "dark": "#1E1512",
+  "fonts": {
+    "display": "fonts/bellefair-hebrew-400-normal.woff2",
+    "italic": "fonts/bodoni-moda-latin-400-italic.woff2",
+    "sans": "fonts/ibm-plex-sans-hebrew-hebrew-300-normal.woff2",
+    "sans500": "fonts/ibm-plex-sans-hebrew-latin-500-normal.woff2"
+  },
+  "product": {
+    "label": "Bar",
+    "sub": "EYEBROWS",
+    "tag": "BROW   STUDIO",
+    "body": "#34241F",
+    "cap": "#241915"
+  },
+  "gallery": "photos"
+}
