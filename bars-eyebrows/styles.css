@@ -425,3 +425,4 @@ html[lang="en"] .fcard b{text-align:left}
   .sheet-snd span{display:inline;font:400 14px var(--sans)}
   .sheet-snd{gap:10px;color:var(--ink)}
 }
+.legal-links{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}

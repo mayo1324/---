@@ -104,6 +104,7 @@ window.BAR_EN = {
     'אינסטגרם': 'Instagram',
     'וואטסאפ': 'WhatsApp',
     'הצהרת נגישות': 'Accessibility statement',
+    'מדיניות פרטיות': 'Privacy policy',
     '© 2026 Bar Eyebrows. כל הזכויות שמורות.': '© 2026 Bar Eyebrows. All rights reserved.',
     'לפני ואחרי': 'Before and after',
     'עיצוב גבות': 'Brow shaping',
