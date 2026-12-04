@@ -148,6 +148,7 @@
     var orb = $('#heroOrb');
     orb.style.width = orb.style.height = (g.R * 2) + 'px';
     orb.style.left = (g.cx - g.R) + 'px'; orb.style.top = (g.cy - g.R) + 'px';
+    var b2 = $('#heroBlob2'); if (b2) { var r2 = g.R * 1.1; b2.style.width = b2.style.height = (r2 * 2) + 'px'; b2.style.left = (g.cx - r2) + 'px'; b2.style.top = (g.cy - r2 + g.R * 0.04) + 'px'; }
     var hl = $('#heroHalo'); if (hl) { hl.style.setProperty('--hx', g.cx + 'px'); hl.style.setProperty('--hy', g.cy + 'px'); }
     var c = fit(cv), x = c.x, o = g.o;
     var tip;
@@ -462,7 +463,7 @@
     if (!hasGsap || reduce) { hero.p = 1; hero.m = 1; drawHero(); return; }
     var tl = gsap.timeline();
     tl.to('[data-hero]', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0)
-      .to('#heroOrb', { opacity: 1, scale: 1, duration: 1.6, ease: 'expo.out' }, 0)
+      .to('#heroOrb, #heroBlob2', { opacity: 1, scale: 1, duration: 1.6, ease: 'expo.out', stagger: 0.15 }, 0)
       .to('#heroHalo', { opacity: 1, scale: 1, duration: 2.4, ease: 'expo.out' }, 0.1)
       .to('#heroPen', { opacity: 1, duration: 0.5 }, 0.7)
       .add(function () { S.whoosh(); }, 0.9)
@@ -472,7 +473,7 @@
   function heroPrep() {
     if (!hasGsap || reduce) return;
     gsap.set('[data-hero]', { opacity: 0, y: 36 });
-    gsap.set('#heroOrb', { opacity: 0, scale: 0.88 });
+    gsap.set('#heroOrb, #heroBlob2', { opacity: 0, scale: 0.88 });
     gsap.set('#heroHalo', { opacity: 0, scale: 0.8 });
     gsap.set('#heroPen', { opacity: 0 });
     gsap.set('.hero .chip', { opacity: 0, scale: 0.8, y: 14 });
