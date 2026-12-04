@@ -625,3 +625,20 @@ html[lang="en"] :is(.cards,.steps-head,.pst){direction:ltr}
   .hero-copy .stats::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:46px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46 V14 C60 0 120 2 190 16 C260 30 330 34 390 10 V46 Z' fill='%23111C24' opacity='.2'/%3E%3Cpath d='M0 46 V30 C70 10 140 10 210 24 C280 38 340 36 390 20 V46 Z' fill='%23111C24'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 }
 @media (prefers-reduced-motion:reduce){.hero-orb,.hero-blob2,.compare-pen .orb,.book-orb{animation:none}}
+
+/* flow */
+.wave-fx{position:absolute;z-index:1;pointer-events:none}
+.hero-copy .stats.wfx::before{display:none}
+.ln{display:block;overflow:hidden;padding:0 .04em .12em;margin-bottom:-.12em}
+.li{display:inline-block;transform-origin:0 100%;will-change:transform}
+.mq{position:absolute;left:0;right:0;top:clamp(60px,8vw,110px);z-index:0;opacity:.38;overflow:hidden;direction:ltr;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-in{display:flex;width:max-content;white-space:nowrap;will-change:transform}
+.mq-in span{font:italic 400 clamp(58px,9vw,140px)/1.15 "Playfair Display",Georgia,serif;color:transparent;-webkit-text-stroke:1px rgba(237,233,225,.24);padding-inline-end:.3em}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.55),rgba(255,255,255,0) 45%);opacity:0;transition:opacity .5s;mix-blend-mode:soft-light}
+@media (hover:hover){.card:hover::after{opacity:1}.card{transform-style:preserve-3d}}
+.card{position:relative}
+.cursor{position:fixed;left:0;top:0;z-index:9999;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#EDE9E1;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease),opacity .3s}
+.cursor.on{opacity:1}
+.cursor.big{width:58px;height:58px;margin:-29px 0 0 -29px}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){.cursor{display:none}}
