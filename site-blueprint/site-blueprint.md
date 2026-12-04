@@ -1,10 +1,8 @@
 # תבנית האתרים שלנו: מסמך הבנייה המלא
 
 > **איך משתמשים במסמך הזה**
-> 1. פותחים צ׳אט חדש עם Claude (רצוי Claude Code, שיש לו גישה לקבצים, לדפדפן ולצילומי מסך).
-> 2. מצרפים את הקובץ הזה.
-> 3. כותבים: "תבנה אתר לפי המסמך המצורף ללקוח הבא:" ומדביקים את שאלון הלקוח מסעיף 3, מלא ככל האפשר.
-> 4. שולחים תמונות של הלקוח: לוגו, צילומי עבודות מאינסטגרם, ואם יש, צילום של המוצר או הכלי המרכזי שלו.
+> פותחים צ׳אט חדש עם Claude (רצוי Claude Code), מצרפים את הקובץ, וכותבים: "בוא נבנה אתר ללקוח חדש לפי המסמך".
+> הצ׳אט ישאל אותך בעצמו את כל מה שהוא צריך לדעת על הלקוח, ואתה עונה לו בצ׳אט. אין מה למלא בתוך המסמך.
 >
 > כל מה שכתוב מכאן והלאה מיועד לצ׳אט שבונה את האתר.
 
@@ -30,7 +28,7 @@
 
 ### תהליך העבודה
 1. **קורא** את כל המסמך, כולל הקוד בנספח.
-2. **אוסף** את פרטי הלקוח מהשאלון (סעיף 3). אם חסר משהו קריטי, כמו שם, טלפון, קישור לתורים או רשימת שירותים, שואל לפני שבונה.
+2. **שואל את המשתמש בצ׳אט** את השאלות מסעיף 3, בהודעה אחת מסודרת. אם הוא כבר מסר חלק מהפרטים, שואל רק על מה שחסר. לא מתחיל לבנות לפני שיש את הפרטים הקריטיים.
 3. **מציע** כיוון: שני צבעים, זוג פונטים, הרגע המיוחד, ה"ghost word" ומבנה הסקשנים. מחכה לאישור.
 4. **מייצר נכסים:** פונטים מקומיים, רינדור תלת ממדי של המוצר (סעיף 7), תמונות גלריה דחוסות, אייקון ותמונת שיתוף.
 5. **בונה** מתוך התבנית: מעתיק את הקבצים, מחליף טוקנים, טקסטים, איורים, וקובץ התרגום.
@@ -71,28 +69,27 @@
 
 ---
 
-## 3. שאלון לקוח (למלא לפני שמתחילים)
+## 3. מה לשאול את המשתמש בתחילת העבודה
 
-```
-שם העסק (עברית ואנגלית):
-מה העסק עושה, במשפט אחד:
-שם בעל/ת העסק:
-פנייה לגולשים: לשון נקבה / לשון זכר / רבים
-טלפון ווואטסאפ:
-אינסטגרם:
-קישור למערכת התורים / הזמנות (אם יש):
-כתובת או אזור (אם רוצים להציג):
-שעות פעילות:
-השירותים (שם, משפט הסבר, משך, מחיר אם רוצים להציג):
-מה מייחד את העסק (3 עד 5 דברים):
-השיטה או התהליך (3 עד 4 שלבים):
-מה ההבדל מול המתחרים (5 עד 6 שורות לטבלת ההשוואה):
-המוצר או הכלי המזוהה עם העסק (לרגע המיוחד):
-צבעים קיימים במיתוג / לוגו:
-אתרים או חשבונות שאהבו את הסגנון שלהם:
-תמונות לגלריה (8 עד 14):
-דומיין רצוי:
-```
+המשתמש עונה בצ׳אט. שאל בהודעה אחת, ברשימה ממוספרת וקצרה, בעברית, ותגיד שאפשר לענות בקצרה ושלא חייבים לענות על הכל.
+
+**קריטי (בלי זה לא מתחילים):**
+1. שם העסק, ומה הוא עושה במשפט אחד.
+2. שם בעל או בעלת העסק, והאם לפנות לגולשים בלשון נקבה, זכר או רבים.
+3. טלפון ווואטסאפ, אינסטגרם, וקישור למערכת תורים או הזמנות אם יש.
+4. רשימת השירותים: שם, משפט הסבר, משך, ומחיר אם רוצים להציג.
+
+**חשוב (אם אין, מציעים בעצמנו והמשתמש מאשר):**
+5. מה מייחד את העסק, 3 עד 5 דברים.
+6. השיטה או התהליך, 3 עד 4 שלבים.
+7. מה ההבדל מול עסק רגיל באותו תחום (לטבלת ההשוואה).
+8. המוצר או הכלי שהכי מזוהה עם העסק (לרגע המיוחד בפתיחה).
+9. צבעים או לוגו קיימים, ואתרים או חשבונות שאהבו את הסגנון שלהם.
+10. שעות פעילות, וכתובת או אזור אם רוצים להציג.
+
+**קבצים לבקש:** לוגו (אם יש), 8 עד 14 תמונות עבודות לגלריה, ואם אפשר, צילום של המוצר או הכלי.
+
+אחרי התשובות: מציעים כיוון (שני צבעים, פונטים, הרגע המיוחד, מילת ה ghost) ומחכים לאישור לפני שבונים.
 
 ---
 
@@ -259,15 +256,22 @@
 
 ## 7. נכסים
 
+כל הנכסים שאינם טקסט (פונטים ותמונות) לא יכולים להיות בתוך המסמך, ולכן **יש בנספח ערכת כלים שמייצרת אותם מאפס**:
+* `fonts.sh` מוריד את הפונטים מ Fontsource (חינמיים, רישיון OFL) לתיקייה `fonts`.
+* `make-assets.js` מייצר מקובץ הגדרות אחד (`assets.config.json`) את כל התמונות: רינדור המוצר בשלושה מצבים, צורת הרקע, האייקונים, תמונת השיתוף, ותמונות הגלריה החתוכות. בסוף הוא מדפיס את יחסי הגובה והרוחב להדבקה ב `main.js`.
+* `render.html` היא סצנת התלת ממד של המוצר, ומקבלת את שם המותג והצבעים כפרמטרים.
+
+להתאמה ללקוח שהמוצר שלו לא בקבוקון, משנים את הפונקציות `bottle()` ו `capWand()` ב `render.html` לצורה של המוצר שלו (בקבוק לק, טפטפת, מספריים), ושומרים על התאורה, החומרים והמצלמה.
+
 ### 7.1 רינדור המוצר בתלת ממד
-המוצר של הלקוח נבנה ב Three.js ומרונדר לתמונות PNG שקופות (בנספח: `render.html`, הסצנה של הבקבוקון והמברשת של בר).
+המוצר של הלקוח נבנה ב Three.js ומרונדר לתמונות PNG שקופות.
 * קנבס 2800 על 3600, `ACESFilmicToneMapping`, חשיפה 1.12, `sRGBEncoding`.
 * סביבת תאורה (PMREM) מקופסה בגוון הבהיר, עם פסי אור לבנים אנכיים צרים (softbox) ופסים כהים, כדי לקבל השתקפויות חדות ויוקרתיות על משטח מבריק.
 * חומרים: `MeshPhysicalMaterial` עם `clearcoat:1` ו `clearcoatRoughness` נמוך. טבעת מתכת בהירה (`metalness:1`) כהפרדה. מדבקה עם שם המותג כ CanvasTexture על גליל חלקי.
 * מצלמה עם עדשה צרה (FOV 16) כדי שהמוצר ייראה כמו צילום מוצר ולא עיוות רחב.
 * מברשת: 1500 שערות כגלילים מחודדים (`CylinderGeometry(.0009,.0058,1,8)`) בספירלה, חומר כהה עם מעט ברק, וחוט מתכת מפותל במרכז. בלי כדורים בקצוות (נראים כמו סיכות).
 * מצבים: סגור, פתוח, הכלי לבד. כל אחד נחתך לפי ה bbox של השקיפות ונשמר כ webp באיכות 90, בגובה 2400px.
-* מריצים עם Playwright ו Chromium עם `--use-angle=swiftshader`.
+* מריצים דרך `make-assets.js` (Playwright ו Chromium עם `--use-angle=swiftshader`).
 
 ### 7.2 תמונות גלריה
 מאינסטגרם של הלקוח (ברשותו), חתוכות לריבוע, 900px, jpg באיכות 82. בלי עריכה ובלי פילטרים.
@@ -320,7 +324,7 @@
 4. **`brow.js`:** מחליפים לאיור של הלקוח (או משאירים את המבנה ומשנים את הפונקציה שמציירת). שומרים על החתימה: מקבל אובייקט עם `x, y, width, progress, seed` ומחזיר נקודת קצה, כדי שהכלי בפתיחה יעקוב אחריה.
 5. **`main.js`:** מעדכנים את מערך הגלריה (`IM`), את הודעות הוואטסאפ `WA_HE` ו `WA_EN`, את מפתחות ה storage (`bar-intro`, `bar-lang`, `bar-sound` לשם העסק החדש), ואת ציר הזמן של הפתיחה לפי הרגע המיוחד. את יחסי הגובה והרוחב (`AR_C`, `AR_O`, `AR_W`) מעדכנים לפי התמונות החדשות.
 6. **`i18n.js`:** מילון חדש לכל מחרוזת.
-7. **נכסים:** רינדור המוצר, תמונות, פונטים, אייקון, og.
+7. **נכסים:** `bash fonts.sh <תיקיית האתר> <פונטים>` ואז `node make-assets.js assets.config.json`. מדביקים את יחסי הגובה והרוחב שהוא מדפיס ב `main.js`.
 8. **עמודים נוספים:** נגישות ופרטיות עם הפרטים של העסק, ושינוי שם בעמוד 404.
 9. בדיקות (סעיף 9), תיקונים, ושוב בדיקות.
 
@@ -344,7 +348,15 @@ privacy.html
 assets/          bottle-closed.webp, bottle-open.webp, bottle-wand.webp, blob.webp, favicon.svg, favicon-32.png, apple-touch-icon.png, og.jpg
 fonts/           קבצי woff2
 images/          תמונות הגלריה
-render.html      סצנת Three.js לרינדור המוצר (לא עולה לאתר)
+```
+
+וערכת הכלים (לא עולה לאתר):
+```
+kit/fonts.sh               הורדת פונטים
+kit/make-assets.js         ייצור כל התמונות
+kit/assets.config.json     ההגדרות של הלקוח (דוגמה: בר)
+kit/render.html            סצנת התלת ממד של המוצר
+kit/qa.js                  בדיקות לפני הצגה ללקוח
 ```
 
 ### `index.html`
@@ -2249,24 +2261,255 @@ window.BAR_EN = {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1E1512"/><text x="31" y="47" text-anchor="middle" font-family="'Bodoni Moda','Bodoni 72','Didot',Georgia,serif" font-style="italic" font-size="44" fill="#F1E8E2">B</text></svg>
 ````
 
-### `render.html` (רינדור המוצר בתלת ממד, לא עולה לאתר)
+## 13. נספח: ערכת הכלים לנכסים (kit)
 
-מריצים עם `?mode=closed`, `?mode=open` או `?mode=wand`. דורש `three.min.js` בגרסה r128 (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; בגרסאות חדשות יותר `outputEncoding` הוחלף ב `outputColorSpace`) ופונטים מקומיים באותה תיקייה.
+פונטים ותמונות הם לא טקסט, ולכן הם לא בתוך המסמך. הכלים האלה מייצרים את כולם מאפס. שומרים אותם בתיקייה `kit` ליד תיקיית האתר. צריך Node ו Playwright (`npm i playwright`).
+
+סדר העבודה:
+1. `bash kit/fonts.sh <תיקיית האתר> <מזהי פונטים מ fontsource.org>`
+2. ממלאים `kit/assets.config.json` לפי הלקוח (צבעים, שם, פונטים, צבעי המוצר, תיקיית תמונות הגלריה).
+3. `node kit/make-assets.js kit/assets.config.json`
+4. מדביקים ב `main.js` את השורה של AR_C, AR_O ו AR_W שהסקריפט מדפיס, ומעדכנים את מערך `IM` בשמות התמונות שנוצרו ב `images`.
+5. `node kit/qa.js <תיקיית האתר> mob`, ואחר כך `se` ו `desk`.
+
+אם ה CDN חסום בסביבה, מגדירים משתנה `LIBS` לתיקייה עם three.min.js (r128), gsap.min.js, ScrollTrigger.min.js ו lenis.min.js.
+
+### `kit/fonts.sh`
+
+הורדת פונטים
+
+````bash
+#!/usr/bin/env bash
+# Downloads free fonts from Fontsource (npm) into <site>/fonts as woff2: Hebrew and Latin subsets,
+# weights 300, 400, 500 and 400 italic. Usage:
+#   bash fonts.sh <site folder> <fontsource id> [<fontsource id> ...]
+#   bash fonts.sh ../my-site bellefair bodoni-moda ibm-plex-sans-hebrew
+# Find ids at fontsource.org (the id is the last part of the font's page address).
+set -euo pipefail
+SITE="$1"; shift
+mkdir -p "$SITE/fonts"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+for F in "$@"; do
+  ( cd "$T" && npm pack "@fontsource/$F" --silent >/dev/null && tar xzf fontsource-"$F"-*.tgz && rm -f fontsource-"$F"-*.tgz )
+  n=0
+  for f in "$T"/package/files/"$F"-*.woff2; do
+    b="$(basename "$f")"
+    [[ "$b" =~ -(hebrew|latin)-(300|400|500)-normal\.woff2$ || "$b" =~ -(hebrew|latin)-400-italic\.woff2$ ]] || continue
+    cp "$f" "$SITE/fonts/"; n=$((n+1))
+  done
+  echo "$F: $n files"
+  rm -rf "$T/package"
+done
+ls "$SITE/fonts"
+````
+
+### `kit/assets.config.json`
+
+ההגדרות של הלקוח (הדוגמה של בר)
+
+````json
+{
+  "site": "../../bars-eyebrows",
+  "brand": "Bar",
+  "sub": "EYEBROWS",
+  "iconLetter": "B",
+  "tagline": "הגבות שלך, בדיוק כמו שהן צריכות להיות.",
+  "line": "סטודיו לעיצוב ושיקום גבות · בתיאום מראש",
+  "light": "#F1E8E2",
+  "dark": "#1E1512",
+  "fonts": {
+    "display": "fonts/bellefair-hebrew-400-normal.woff2",
+    "italic": "fonts/bodoni-moda-latin-400-italic.woff2",
+    "sans": "fonts/ibm-plex-sans-hebrew-hebrew-300-normal.woff2",
+    "sans500": "fonts/ibm-plex-sans-hebrew-latin-500-normal.woff2"
+  },
+  "product": {
+    "label": "Bar",
+    "sub": "EYEBROWS",
+    "tag": "BROW   STUDIO",
+    "body": "#34241F",
+    "cap": "#241915"
+  },
+  "gallery": "photos"
+}
+````
+
+### `kit/make-assets.js`
+
+ייצור כל התמונות
+
+````js
+/* Builds every image a new site needs, from one settings file. Only needs Playwright (npm i playwright).
+     node make-assets.js assets.config.json
+   Writes into <site>/assets and <site>/images:
+     blob.webp                      soft organic background shape (light colour)
+     favicon.svg, favicon-32.png, apple-touch-icon.png
+     bottle-closed.webp, bottle-open.webp, bottle-wand.webp   3D product renders (when "product" is set)
+     og.jpg                         1200x630 share image for WhatsApp and Instagram
+     images/<name>.jpg              gallery photos, square 900px (when "gallery" is set)
+   At the end it prints the aspect ratios to paste into main.js (AR_C, AR_O, AR_W).
+   If the CDN is blocked where you run it, set LIBS to a folder holding three.min.js (r128). */
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+
+const cfgPath = path.resolve(process.argv[2] || 'assets.config.json');
+const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const base = path.dirname(cfgPath);
+const SITE = path.resolve(base, cfg.site);
+const KIT = __dirname;
+const A = path.join(SITE, 'assets'), IMG = path.join(SITE, 'images');
+fs.mkdirSync(A, { recursive: true });
+const hex = (h) => h.replace('#', '');
+const rgb = (h) => { const n = parseInt(hex(h), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+const CT = { '.html': 'text/html', '.js': 'application/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const save = (file, dataUrl) => fs.writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
+
+(async () => {
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  async function page(vp) {
+    const p = await b.newPage({ viewport: vp || { width: 800, height: 800 } });
+    p.on('pageerror', (e) => console.log('page error:', e.message));
+    if (process.env.LIBS) await p.route(/three\.min\.js$/, (r) => r.fulfill({ path: path.join(process.env.LIBS, 'three.min.js'), contentType: CT['.js'] }));
+    /* one origin, so canvases stay exportable: /kit/ is the kit folder, /site/ the site, /src/ the config folder */
+    await p.route(/^http:\/\/assets\.local\//, (r) => {
+      const u = new URL(r.request().url()), m = u.pathname.match(/^\/(kit|site|src)(\/.*)$/);
+      if (!m) return r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><meta charset="utf-8">' });
+      const f = path.join({ kit: KIT, site: SITE, src: base }[m[1]], decodeURIComponent(m[2]));
+      if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
+      return r.fulfill({ path: f, contentType: CT[path.extname(f).toLowerCase()] || 'application/octet-stream' });
+    });
+    await p.goto('http://assets.local/');
+    return p;
+  }
+  const fontUrl = (f) => (f ? 'http://assets.local/site/' + f.replace(/^\.?\//, '') : '');
+  const [lr, lg, lb] = rgb(cfg.light);
+
+  /* 1. background blob, in the light colour */
+  {
+    const p = await page();
+    const url = await p.evaluate(([lr, lg, lb]) => {
+      const S = 600, D = 2, off = document.createElement('canvas'); off.width = off.height = S * D;
+      const o = off.getContext('2d'); o.scale(D, D);
+      const c = S / 2, R = 255; o.fillStyle = '#000'; o.beginPath(); o.arc(c, c, R, 0, 7); o.fill();
+      o.globalCompositeOperation = 'destination-out';
+      for (let k = 0; k < 7; k++) {
+        const y0 = c - R + (k + 0.9) * (2 * R / 7.6), amp = 14 + ((k * 37) % 9), ph = k * 1.7, fr = 0.018 + ((k * 13) % 5) * 0.002;
+        const top = [], bot = [];
+        for (let px = -20; px <= S + 20; px += 6) { const yy = y0 + Math.sin(px * fr + ph) * amp + (px - c) * -0.13, w = 6 + 12 * Math.pow(Math.abs(Math.sin(px * 0.011 + k)), 2); top.push([px, yy - w]); bot.push([px, yy + w]); }
+        o.beginPath(); o.moveTo(top[0][0], top[0][1]); top.forEach((q) => o.lineTo(q[0], q[1])); bot.reverse().forEach((q) => o.lineTo(q[0], q[1])); o.closePath(); o.fill();
+      }
+      const g = document.createElement('canvas'); g.width = g.height = S * D; const gx = g.getContext('2d');
+      gx.filter = 'blur(14px)'; gx.drawImage(off, 0, 0);
+      const im = gx.getImageData(0, 0, g.width, g.height), d = im.data;
+      for (let i = 0; i < d.length; i += 4) { const v = Math.max(0, Math.min(1, (d[i + 3] - 118) / 8)); d[i] = lr; d[i + 1] = lg; d[i + 2] = lb; d[i + 3] = v * 255; }
+      gx.putImageData(im, 0, 0);
+      const out = document.createElement('canvas'); out.width = out.height = 900; out.getContext('2d').drawImage(g, 0, 0, 900, 900);
+      return out.toDataURL('image/webp', 0.9);
+    }, [lr, lg, lb]);
+    save(path.join(A, 'blob.webp'), url); await p.close(); console.log('blob.webp');
+  }
+
+  /* 2. icons: first letter of the brand in the italic font, light on a dark rounded square */
+  {
+    const letter = (cfg.iconLetter || cfg.brand[0]);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${cfg.dark}"/><text x="31" y="47" text-anchor="middle" font-family="${cfg.iconFontFamily || "'Bodoni Moda','Bodoni 72','Didot',Georgia,serif"}" font-style="italic" font-size="44" fill="${cfg.light}">${letter}</text></svg>\n`;
+    fs.writeFileSync(path.join(A, 'favicon.svg'), svg);
+    for (const [s, name] of [[32, 'favicon-32.png'], [180, 'apple-touch-icon.png']]) {
+      const p = await page({ width: s, height: s });
+      await p.setContent(`<html><head><style>@font-face{font-family:'Bodoni Moda';font-style:italic;src:url(${fontUrl(cfg.fonts.italic)})}body{margin:0}</style></head><body>${svg.replace('<svg ', `<svg width="${s}" height="${s}" style="display:block" `).replace(/font-family="[^"]*"/, `font-family="'Bodoni Moda',Georgia,serif"`)}</body></html>`);
+      await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+      await p.screenshot({ path: path.join(A, name), omitBackground: true }); await p.close(); console.log(name);
+    }
+  }
+
+  /* 3. product renders */
+  const ar = {};
+  if (cfg.product) {
+    const pr = cfg.product;
+    const q = (m) => new URLSearchParams({ mode: m, brand: pr.label || cfg.brand, sub: pr.sub || '', tag: pr.tag || '', body: hex(pr.body), cap: hex(pr.cap), label: hex(pr.labelColor || cfg.light), italic: fontUrl(cfg.fonts.italic), sans: fontUrl(cfg.fonts.sans500 || cfg.fonts.sans) }).toString();
+    for (const [m, name] of [['closed', 'bottle-closed'], ['open', 'bottle-open'], ['wand', 'bottle-wand']]) {
+      const p = await page({ width: 1400, height: 1800 });
+      await p.goto('http://assets.local/kit/render.html?' + q(m));
+      await p.waitForFunction(() => document.title === 'done', null, { timeout: 180000 });
+      const out = await p.evaluate(() => window.OUT);
+      save(path.join(A, name + '.webp'), out.webp); ar[name] = out.w + ' / ' + out.h; await p.close();
+      console.log(name + '.webp', out.w + 'x' + out.h);
+    }
+  }
+
+  /* 4. share image 1200x630 */
+  {
+    const p = await page({ width: 1200, height: 630 });
+    const prod = fs.existsSync(path.join(A, 'bottle-closed.webp')) ? 'http://assets.local/site/assets/bottle-closed.webp' : '';
+    await p.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Ital;font-style:italic;src:url(${fontUrl(cfg.fonts.italic)})}
+@font-face{font-family:Disp;src:url(${fontUrl(cfg.fonts.display)})}
+@font-face{font-family:Sans;font-weight:300;src:url(${fontUrl(cfg.fonts.sans)})}
+@font-face{font-family:Sans;font-weight:500;src:url(${fontUrl(cfg.fonts.sans500 || cfg.fonts.sans)})}
+html,body{margin:0}
+#c{width:1200px;height:630px;position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 30% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),${cfg.light};color:${cfg.dark}}
+.arch{position:absolute;left:120px;bottom:-40px;width:360px;height:560px;border-radius:180px 180px 0 0;background:${cfg.dark}}
+.bot{position:absolute;left:228px;bottom:70px;height:430px;transform:rotate(-4deg)}
+.sh{position:absolute;left:210px;bottom:56px;width:180px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.mono{position:absolute;left:120px;bottom:120px;width:360px;text-align:center;font:italic 400 220px/1 Ital;color:${cfg.light};direction:ltr}
+.t{position:absolute;right:90px;top:150px;width:560px;text-align:right}
+.b{font:italic 400 150px/1 Ital;direction:ltr;text-align:right;letter-spacing:-.02em;white-space:nowrap}
+.e{font:500 18px Sans;letter-spacing:.9em;direction:ltr;text-align:right;margin:8px 0 0;padding-right:4px}
+.h{font:400 40px/1.25 Disp;margin-top:44px}
+.s{font:300 22px Sans;margin-top:16px;opacity:.7}
+</style></head><body><div id="c"><div class="arch"></div>${prod ? `<div class="sh"></div><img class="bot" src="${prod}">` : `<div class="mono">${cfg.iconLetter || cfg.brand[0]}</div>`}
+<div class="t"><div class="b">${cfg.brand}</div><div class="e">${cfg.sub || ''}</div><div class="h">${cfg.tagline || ''}</div><div class="s">${cfg.line || ''}</div></div></div></body></html>`);
+    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(600);
+    const fit = await p.evaluate(() => { const b = document.querySelector('.b'); let s = 150; while (b.scrollWidth > 560 && s > 60) { s -= 4; b.style.fontSize = s + 'px'; } return s; });
+    const png = await p.locator('#c').screenshot({ type: 'jpeg', quality: 88 });
+    fs.writeFileSync(path.join(A, 'og.jpg'), png); await p.close(); console.log('og.jpg (brand size ' + fit + 'px)');
+  }
+
+  /* 5. gallery: square crop from the centre, 900px jpg */
+  if (cfg.gallery) {
+    fs.mkdirSync(IMG, { recursive: true });
+    const dir = path.resolve(base, cfg.gallery);
+    const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
+    const p = await page();
+    for (const f of files) {
+      const url = await p.evaluate(async (src) => {
+        const im = new Image(); im.src = src; await im.decode();
+        const s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 900;
+        const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+        x.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 900, 900);
+        return c.toDataURL('image/jpeg', 0.82);
+      }, 'http://assets.local/src/' + path.relative(base, path.join(dir, f)).split(path.sep).map(encodeURIComponent).join('/'));
+      const name = f.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.jpg';
+      save(path.join(IMG, name), url); console.log('images/' + name);
+    }
+    await p.close();
+  }
+
+  await b.close();
+  if (Object.keys(ar).length) console.log('\nPaste into main.js:\n  var AR_C = ' + ar['bottle-closed'] + ', AR_O = ' + ar['bottle-open'] + ', AR_W = ' + ar['bottle-wand'] + ';');
+})();
+````
+
+### `kit/render.html`
+
+סצנת התלת ממד של המוצר. מקבלת פרמטרים: mode, brand, sub, tag, body, cap, label, italic, sans. דורשת three.js r128 (בגרסאות חדשות יותר outputEncoding הוחלף ב outputColorSpace)
 
 ````html
 <!doctype html><html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;src:url(bodoni-moda-latin-400-italic.woff2)}
-@font-face{font-family:"Plex";font-weight:500;src:url(ibm-plex-sans-hebrew-latin-500-normal.woff2)}
 html,body{margin:0;background:transparent}
 canvas{display:block}
 </style></head><body>
 <canvas id="c"></canvas>
-<script src="three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (async function(){
-await document.fonts.load('400 italic 200px "Bodoni Moda"'); await document.fonts.load('500 40px "Plex"');
-var mode=new URLSearchParams(location.search).get('mode')||'closed';
+/* Product render. Query: mode=closed|open|wand, brand, sub, tag, body, cap, label (hex without #), italic, sans (font file urls) */
+var Q=new URLSearchParams(location.search), mode=Q.get('mode')||'closed';
+var BRAND=Q.get('brand')||'Bar', SUB=Q.get('sub')||'EYEBROWS', TAG=Q.get('tag')||'BROW   STUDIO';
+var BODY=parseInt(Q.get('body')||'34241F',16), CAP=parseInt(Q.get('cap')||'241915',16), LABEL='#'+(Q.get('label')||'F3ECE8');
+try{ if(Q.get('italic')){var f1=new FontFace('Brand Italic','url('+Q.get('italic')+')',{style:'italic'});document.fonts.add(await f1.load());}
+     if(Q.get('sans')){var f2=new FontFace('Brand Sans','url('+Q.get('sans')+')',{weight:'500'});document.fonts.add(await f2.load());} }catch(e){}
 var T=THREE, W=2800, H=3600;
 var cv=document.getElementById('c');
 var renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
@@ -2287,8 +2530,8 @@ scene.add(new T.AmbientLight(0xffffff,0.15));
 var key=new T.DirectionalLight(0xfff3ee,1.4); key.position.set(-4,6,6); scene.add(key);
 var rim=new T.DirectionalLight(lin(0xE8C9BE),1.8); rim.position.set(5,3,-4); scene.add(rim);
 
-var bodyMat=new T.MeshPhysicalMaterial({color:lin(0x34241F),metalness:.35,roughness:.22,clearcoat:1,clearcoatRoughness:.03});
-var capMat=new T.MeshPhysicalMaterial({color:lin(0x241915),metalness:.5,roughness:.16,clearcoat:1,clearcoatRoughness:.02});
+var bodyMat=new T.MeshPhysicalMaterial({color:lin(BODY),metalness:.35,roughness:.22,clearcoat:1,clearcoatRoughness:.03});
+var capMat=new T.MeshPhysicalMaterial({color:lin(CAP),metalness:.5,roughness:.16,clearcoat:1,clearcoatRoughness:.02});
 var gold=new T.MeshPhysicalMaterial({color:lin(0xEDE3DA),metalness:1,roughness:.18});
 var stemMat=new T.MeshPhysicalMaterial({color:lin(0x1E1512),metalness:.6,roughness:.25,clearcoat:.6});
 var brMat=new T.MeshPhysicalMaterial({color:lin(0x1a100c),roughness:.45,metalness:0,clearcoat:.35,clearcoatRoughness:.35});
@@ -2304,11 +2547,12 @@ function bottle(){
   var ring=new T.Mesh(new T.CylinderGeometry(.449,.449,.03,160,1,true),gold); ring.position.y=1.962; g.add(ring);
   var lc=document.createElement('canvas'); lc.width=1640; lc.height=2200; var x=lc.getContext("2d"); x.scale(2,2);
   x.translate(410,550); x.rotate(-Math.PI/2); x.textAlign='center';
-  x.fillStyle='#F3ECE8'; x.font='italic 400 270px "Bodoni Moda"'; x.fillText('Bar',-60,40);
-  x.fillStyle='#EDE3DA'; x.font='500 44px "Plex"';
-  var w='EYEBROWS',sp=26,tot=0,k; for(k=0;k<w.length;k++) tot+=x.measureText(w[k]).width+sp; var x0=-tot/2-60; x.textAlign='left';
+  x.fillStyle=LABEL; x.font='italic 400 270px "Brand Italic",Georgia,serif';
+  var bw=x.measureText(BRAND).width; if(bw>560){x.font='italic 400 '+Math.floor(270*560/bw)+'px "Brand Italic",Georgia,serif';} x.fillText(BRAND,-60,40);
+  x.fillStyle=LABEL; x.globalAlpha=.9; x.font='500 44px "Brand Sans",system-ui,sans-serif';
+  var w=SUB,sp=26,tot=0,k; for(k=0;k<w.length;k++) tot+=x.measureText(w[k]).width+sp; var x0=-tot/2-60; x.textAlign='left';
   for(k=0;k<w.length;k++){x.fillText(w[k],x0,140); x0+=x.measureText(w[k]).width+sp;}
-  x.fillStyle='rgba(243,236,232,.55)'; x.font='500 22px "Plex"'; x.textAlign='center'; x.fillText('BROW   STUDIO', -60, 196);
+  x.globalAlpha=.55; x.font='500 22px "Brand Sans",system-ui,sans-serif'; x.textAlign='center'; x.fillText(TAG, -60, 196); x.globalAlpha=1;
   var tex=new T.CanvasTexture(lc); tex.encoding=T.sRGBEncoding; tex.anisotropy=16;
   var lab=new T.Mesh(new T.CylinderGeometry(.4468,.4468,1.5,120,1,true,-.38*Math.PI,.76*Math.PI),new T.MeshStandardMaterial({map:tex,transparent:true,roughness:.35,metalness:.3,polygonOffset:true,polygonOffsetFactor:-2}));
   lab.position.y=.98; g.add(lab);
@@ -2340,14 +2584,22 @@ if(mode==='closed'){var b=bottle(); var c=capWand(true); c.position.y=1.962; b.a
 if(mode==='open'){var b=bottle(); b.position.y=-1.2; b.rotation.y=.28; root.add(b); cam.position.set(0,.5,12); cam.lookAt(0,0,0);}
 if(mode==='wand'){var c=capWand(); c.position.y=.5; c.rotation.y=.3; root.add(c); cam.position.set(0,0,14.5); cam.lookAt(0,0,0);}
 renderer.render(scene,cam);
+/* crop to the visible pixels so the page can size the image exactly */
+var g2=document.createElement('canvas');g2.width=W;g2.height=H;var c2=g2.getContext('2d');c2.drawImage(cv,0,0);
+var d=c2.getImageData(0,0,W,H).data,x0=W,y0=H,x1=0,y1=0;
+for(var yy=0;yy<H;yy+=2)for(var xx=0;xx<W;xx+=2){if(d[(yy*W+xx)*4+3]>8){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}}
+x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(W-1,x1+2);y1=Math.min(H-1,y1+2);
+var cw=x1-x0+1,ch=y1-y0+1,OH=Math.min(2400,ch),OW=Math.round(cw*OH/ch),o=document.createElement('canvas');o.width=OW;o.height=OH;
+var oc=o.getContext('2d');oc.imageSmoothingQuality='high';oc.drawImage(cv,x0,y0,cw,ch,0,0,OW,OH);
+window.OUT={webp:o.toDataURL('image/webp',.9),w:OW,h:OH};
 document.title='done';
 })();
 </script></body></html>
 ````
 
-### `qa.js` (בדיקות Playwright)
+### `kit/qa.js`
 
-שימוש: `INTRO_KEY=<מפתח הפתיחה> node qa.js <תיקיית האתר> mob|se|desk [intro]`. אם ה CDN חסום בסביבה, מגדירים `LIBS` לתיקייה עם gsap.min.js, ScrollTrigger.min.js ו lenis.min.js. במצב רגיל: צילום כל מסך, בדיקת גלילה לצדדים, ובדיקה שלא נשארה עברית במצב אנגלית. גרסאות ה CDN בדף צריכות להיות נגישות מהסביבה.
+בדיקות Playwright. שימוש: INTRO_KEY=<מפתח הפתיחה> node qa.js <תיקיית האתר> mob|se|desk [intro]
 
 ````js
 /* Playwright QA: node qa.js <site folder> [mob|desk] [intro]
@@ -2384,4 +2636,4 @@ const CT={'.html':'text/html','.css':'text/css','.js':'application/javascript','
 
 ---
 
-סוף המסמך. עכשיו בקש מהמשתמש את שאלון הלקוח (סעיף 3), אם הוא עוד לא צורף, והצע כיוון לפני שאתה בונה.
+סוף המסמך. עכשיו שאל את המשתמש בצ׳אט את השאלות מסעיף 3 (רק מה שעוד לא נמסר), ואחרי התשובות הצע כיוון לפני שאתה בונה.
