@@ -393,6 +393,8 @@
   function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
   lb.addEventListener('close', function () { if (lenis) lenis.start(); if (lbFrom) lbFrom.focus({ preventScroll: true }); });
   $('#lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('cancel', function (e) { e.preventDefault(); closeLb(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.open) { e.preventDefault(); closeLb(); } });
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
 
   /* ---------- scroll motion ---------- */
@@ -428,9 +430,7 @@
     gsap.to(hero, { lift: 1, ease: 'none', onUpdate: drawHero, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.fromTo('.treat-pat', { y: 0 }, { y: -120, ease: 'none', scrollTrigger: { trigger: '.treat', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.steps .ghost', { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.method .ghost', { xPercent: -42 }, { xPercent: -58, ease: 'none', scrollTrigger: { trigger: '.method', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('#cmpPen', { y: 70, rotate: -24 }, { y: -70, rotate: -12, ease: 'none', scrollTrigger: { trigger: '.compare', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.g-ghost', { xPercent: -40 }, { xPercent: -60, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     if (!mobile) gsap.utils.toArray('.card').forEach(function (c, i) {
       gsap.fromTo(c, { yPercent: 0 }, { yPercent: i % 2 ? -5 : 5, ease: 'none', scrollTrigger: { trigger: '.cards', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -461,7 +461,7 @@
 
   /* ---------- hero entrance: the lens and its glow, then the pen draws the brow ---------- */
   function heroIn() {
-    if (!hasGsap || reduce) { hero.p = 1; hero.m = 1; drawHero(); return; }
+    if (!hasGsap || reduce) { hero.p = 1; doc.classList.add('no-anim'); drawHero(); return; }
     var tl = gsap.timeline();
     tl.to('[data-hero]', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0)
       .to('#heroOrb, #heroBlob2', { opacity: 1, scale: 1, duration: 1.6, ease: 'expo.out', stagger: 0.15 }, 0)
@@ -695,9 +695,9 @@
         active = getComputedStyle(w.svg).display !== 'none';
         hw = w.svg.getBoundingClientRect().height; W = w.host.clientWidth;
         w.rise = mob ? 120 : 170;
-        var sr = w.svg.getBoundingClientRect(), hr = w.host.getBoundingClientRect();
-        top = sr.top - hr.top - w.host.clientTop + hw - (hw + w.rise);
-        w.cv.style.left = '0'; w.cv.style.top = top + 'px';
+        w.cv.style.left = '0';
+        if (w.svg.classList.contains('wave-t')) { w.cv.style.bottom = ''; w.cv.style.top = (1 - w.rise - hw) + 'px'; }
+        else { w.cv.style.top = 'auto'; w.cv.style.bottom = '-1px'; }
       }
       w.active = active && hw > 0;
       w.cv.style.display = w.active ? '' : 'none';
@@ -764,13 +764,13 @@
     if (!hasGsap || reduce) return;
     /* headings rise line by line out of a mask */
     $$('h2.h2[data-split]').forEach(function (h) {
-      gsap.fromTo($$('.li', h), { yPercent: 118, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+      gsap.fromTo($$('.li', h), { yPercent: 118, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: h, start: 'top 90%', once: true }, onComplete: function () { $$('.ln', h).forEach(function (l) { l.style.overflow = 'visible'; }); } });
     });
     $$('main section:not(.hero) .kick').forEach(function (k) {
       gsap.fromTo(k, { letterSpacing: '0.9em', opacity: 0 }, { letterSpacing: '', opacity: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: k, start: 'top 92%', once: true } });
     });
     /* jelly: blocks lean with the speed of the scroll and settle */
-    var jelly = $$('.cards, .pst, .compare-grid, .method-grid, .book-grid').map(function (el) { return gsap.quickTo(el, 'skewY', { duration: 0.6, ease: 'power3.out' }); });
+    var jelly = $$('.cards, .pst, .compare-grid, .book-grid').map(function (el) { return gsap.quickTo(el, 'skewY', { duration: 0.6, ease: 'power3.out' }); });
     gsap.ticker.add(function () { var sk = Math.max(-2.6, Math.min(2.6, -scrollV * 0.09)); jelly.forEach(function (q) { q(sk); }); });
     /* cards tilt toward the finger or mouse, with a moving glare */
     if (finePointer) {
@@ -807,6 +807,8 @@
     intro(heroIn);
     var rt, lastW = window.innerWidth;
     if (hasGsap) ScrollTrigger.config({ ignoreMobileResize: true });
+    window.addEventListener('load', function () { drawAll(); layoutWaves(); if (hasGsap) ScrollTrigger.refresh(); });
+    if (document.readyState === 'complete' && hasGsap) setTimeout(function () { ScrollTrigger.refresh(); }, 50);
     window.addEventListener('resize', function () {
       if (window.innerWidth === lastW) return;
       lastW = window.innerWidth;
