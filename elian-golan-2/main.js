@@ -218,9 +218,10 @@
       if (+co.dataset.pt === 3) by += method.o.width * 0.04;
       var dx = d.left - g.left + d.width / 2, dy = d.top - g.top + d.height / 2;
       var a = Math.max(0, Math.min(1, (method.p - t * 0.8) / 0.2));
-      var ex = dx + (bx - dx) * a, ey = dy + (by - dy) * a;
-      out += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="rgba(237,233,225,.28)" stroke-width="1"/>';
-      if (a >= 1) out += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3.5" fill="none" stroke="rgba(237,233,225,.7)"/>';
+      /* a soft elbow: leaves the words level, then bends down onto the brow */
+      var vert = window.innerWidth <= 820, qx = vert ? dx : bx + (dx - bx) * 0.35, qy = vert ? dy + (by - dy) * 0.75 : dy;
+      out += '<path d="M' + dx.toFixed(1) + ' ' + dy.toFixed(1) + ' Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + bx.toFixed(1) + ' ' + by.toFixed(1) + '" pathLength="1" stroke-dasharray="1" stroke-dashoffset="' + (1 - a).toFixed(3) + '" fill="none" stroke="rgba(237,233,225,.38)" stroke-width="1" stroke-linecap="round"/>';
+      if (a >= 1) out += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="9" fill="rgba(237,233,225,.08)"/><circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="3" fill="#EDE9E1"/>';
     });
     svg.innerHTML = out;
   }
