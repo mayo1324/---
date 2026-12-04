@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elian Golan | עיצוב גבות והרמת ריסים בטבריה</title>
+<meta name="description" content="אליאן גולן, עיצוב גבות טבעיות בטבריה. מיקרובליידינג, שיטת הפודרה, איפור קבוע, הרמת גבות והרמת ריסים. ייעוץ ותיאום בוואטסאפ.">
+<meta name="theme-color" content="#EDE9E1">
+<meta property="og:title" content="Elian Golan | עיצוב גבות והרמת ריסים בטבריה">
+<meta property="og:description" content="גבות שנראות כאילו נולדת איתן. ייעוץ ותיאום תור בוואטסאפ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/noto-serif-hebrew-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pen.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">דלגי לתוכן</a>
+
+<!-- intro: a mapping thread pulls taut, three points fall on it, and the pen draws the brow -->
+<div id="intro" aria-hidden="true">
+  <div class="ib-light"></div>
+  <canvas id="introCanvas"></canvas>
+  <div class="ib-shadow" id="ibShadow"></div>
+  <img class="ib" id="ibPen" src="assets/pen.webp" alt="">
+  <div class="ib ib-glint" id="ibGlint"></div>
+  <div class="ib-grain"></div>
+  <div class="ib-brand" id="ibBrand"><b>Elian Golan</b><span>BROW · LASH</span><em>עיצוב גבות והרמת ריסים</em></div>
+  <div class="ib-count" id="ibCount">000</div>
+  <button class="ib-skip glass" id="ibSkip" type="button">דלגי לאתר</button>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo glass" data-scroll aria-label="Elian Golan, חזרה להתחלה"><b>Elian</b><span>GOLAN</span></a>
+  <div class="nav-pill glass">
+  <nav class="links" aria-label="ניווט ראשי">
+    <a href="#method" data-scroll>הגישה</a>
+    <a href="#treatments" data-scroll>טיפולים</a>
+    <a href="#steps" data-scroll>איך זה עובד</a>
+    <a href="#work" data-scroll>עבודות</a>
+    <a href="#book" data-scroll>תיאום</a>
+  </nav>
+  <div class="nav-end">
+    <button class="lang" id="lang" type="button" lang="en" aria-label="English version">EN</button>
+    <button class="snd" data-snd type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צליל</span><span class="sr">צלילי ממשק</span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">תפריט</button>
+    <a class="btn btn-dark" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener">לתיאום</a>
+  </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="sheet glass" id="sheet" aria-label="תפריט">
+  <a href="#method" data-scroll>הגישה</a>
+  <a href="#treatments" data-scroll>טיפולים</a>
+  <a href="#steps" data-scroll>איך זה עובד</a>
+  <a href="#work" data-scroll>עבודות</a>
+  <a href="#book" data-scroll>תיאום</a>
+  <a class="btn btn-dark" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener">לתיאום בוואטסאפ</a>
+  <button class="snd sheet-snd" data-snd type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צלילי ממשק</span></button>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero cream" id="top" aria-labelledby="heroTitle">
+  <div class="hero-vis" aria-hidden="true">
+    <div class="hero-orb"><i class="ring r1"></i><i class="ring r2"></i></div>
+    <div class="ghost" style="left:6%;bottom:6%;color:rgba(237,233,225,.05);font-size:clamp(110px,15vw,230px)">מבט</div>
+    <canvas class="hero-brow" id="heroBrow"></canvas>
+    <div class="hero-pen" id="heroPen"><img src="assets/pen.webp" alt=""><i class="hero-glint"></i></div>
+    <svg class="badge" viewBox="0 0 170 170">
+      <circle cx="85" cy="85" r="84" fill="rgba(17,28,36,.55)" stroke="rgba(237,233,225,.3)"/>
+      <path id="cp" d="M85 85 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" fill="none"/>
+      <text><textPath href="#cp" id="badgeText">גבות וריסים • טבריה • אליאן גולן •</textPath></text>
+      <text x="85" y="99" text-anchor="middle" style="font:italic 400 42px 'Playfair Display';letter-spacing:0;fill:#EDE9E1;opacity:1">E</text>
+    </svg>
+    <div class="chip glass" style="left:8%;top:30%">מיקרובליידינג<i></i></div>
+    <div class="chip dk" style="left:10%;top:74%">הרמת ריסים<i></i></div>
+    <div class="chip dk" style="left:64%;top:86%">הרמת גבות<i></i></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kick" data-hero>גבות וריסים בטבריה</p>
+      <h1 class="h1" id="heroTitle" data-hero>גבות שנראות<br>כאילו נולדת<br>איתן.</h1>
+      <p class="lead" data-hero style="max-width:460px">עיצוב גבות טבעיות, מיקרובליידינג, שיטת הפודרה והרמת ריסים. הכל מותאם לפנים שלך, ונראה כמו שלך.</p>
+      <div class="row" data-hero>
+        <a class="btn btn-dark" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener">לתיאום בוואטסאפ<i class="arr" aria-hidden="true"></i></a>
+        <a class="btn glass" href="#treatments" data-scroll>לטיפולים</a>
+      </div>
+      <div class="stats" data-hero>
+        <div><b>ייעוץ אישי</b><small>לפני כל טיפול</small></div>
+        <div><b>שישה טיפולים</b><small>גבות וריסים</small></div>
+        <div><b>בתיאום מראש</b><small>ישירות בוואטסאפ</small></div>
+      </div>
+    </div>
+  </div>
+  <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V62 Q720 -18 1440 62 V80 Z" fill="#111C24"/></svg>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="method dark" id="method" aria-labelledby="methodTitle">
+  <svg class="thread" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <defs><clipPath id="thClip"><rect id="thReveal" x="0" y="0" width="1440" height="90"/></clipPath></defs>
+    <g clip-path="url(#thClip)">
+      <path d="M0 58 C260 40 520 30 760 34 C1000 38 1220 50 1440 44" fill="none" stroke="#EDE9E1" stroke-opacity=".7" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
+      <path d="M0 62 C260 44 520 34 760 38 C1000 42 1220 54 1440 48" fill="none" stroke="#EDE9E1" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      <g stroke="#EDE9E1" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke">
+        <path d="M240 34 V62"/><path d="M480 26 V54"/><path d="M960 26 V54"/><path d="M1200 34 V62"/>
+      </g>
+    </g>
+  </svg>
+  <span class="th-dot" style="left:23.6%;--y:.47"></span><span class="th-dot" style="left:52.8%;--y:.38"></span><span class="th-dot" style="left:79.2%;--y:.48"></span>
+  <div class="ghost" aria-hidden="true">מבט</div>
+  <div class="wrap">
+    <div class="method-head">
+      <p class="kick" data-reveal>הגישה</p>
+      <h2 class="h2" id="methodTitle" data-reveal>מותאם לפנים שלך,<br>לא לתבנית.</h2>
+    </div>
+    <div class="method-grid" id="methodGrid">
+      <svg class="method-lines" id="methodLines" aria-hidden="true"></svg>
+      <div class="callouts r">
+        <div class="co" data-reveal data-pt="0"><span class="n">01</span><h3>נקודת התחלה</h3><p>נמדדת מכנף האף, כדי שהגבה תפתח את המבט ולא תסגור אותו.</p><i class="dot"></i></div>
+        <div class="co" data-reveal data-pt="3"><span class="n">02</span><h3>מילוי טבעי</h3><p>שערה אחרי שערה, בעובי ובגוון של השיער שלך.</p><i class="dot"></i></div>
+      </div>
+      <div class="method-vis" aria-hidden="true">
+        <i class="iris"></i>
+        <canvas id="methodBrow"></canvas>
+      </div>
+      <div class="callouts l">
+        <div class="co" data-reveal data-pt="1"><span class="n">03</span><h3>הקשת</h3><p>הנקודה הגבוהה ביותר, שקובעת את הבעת הפנים כולה.</p><i class="dot"></i></div>
+        <div class="co" data-reveal data-pt="2"><span class="n">04</span><h3>הסיום</h3><p>דק ונקי, בגובה שמרים את העין. טבעי, לא מצויר.</p><i class="dot"></i></div>
+      </div>
+    </div>
+  </div>
+  <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V20 Q720 110 1440 20 V80 Z" fill="#EDE9E1"/></svg>
+</section>
+
+<!-- ============ TREATMENTS ============ -->
+<section class="treat cream" id="treatments" aria-labelledby="treatTitle">
+  <div class="dots-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="treat-head">
+      <div><p class="kick" data-reveal>הטיפולים</p><h2 class="h2" id="treatTitle" data-reveal>שישה טיפולים,<br>מבט אחד: שלך.</h2></div>
+      <p class="lead" data-reveal>כל טיפול מותאם לשיער, לעור ולמבנה הפנים. לא בטוחה מה מתאים לך? כתבי לאליאן, והיא תעזור לך לבחור.</p>
+    </div>
+  </div>
+  <div class="cards-scroll">
+    <div class="cards" id="cards">
+      <article class="card feat" data-reveal>
+        <div class="win"><span class="ftag">הייחוד של אליאן</span><canvas data-art="natural" aria-hidden="true"></canvas></div>
+        <h3>עיצוב גבות טבעיות</h3><p>סידור וניקוי עדין שמדגיש את הצורה הטבעית של הגבה שלך, בלי להפוך אותה למשהו אחר.</p>
+        <div class="row"><span class="t">01</span><a class="btn btn-cream" href="https://wa.me/972506762283" data-wa="עיצוב גבות טבעיות" target="_blank" rel="noopener" aria-label="פרטים על עיצוב גבות טבעיות בוואטסאפ">לפרטים</a></div>
+      </article>
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="lam" aria-hidden="true"></canvas></div>
+        <h3>הרמת גבות</h3><p>השערות מסודרות כלפי מעלה, לגבה מלאה ומסודרת גם בבוקר, בלי מוצרים.</p>
+        <div class="row"><span class="t">02</span><a class="btn btn-dark" href="https://wa.me/972506762283" data-wa="הרמת גבות" target="_blank" rel="noopener" aria-label="פרטים על הרמת גבות בוואטסאפ">לפרטים</a></div>
+      </article>
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="blade" aria-hidden="true"></canvas></div>
+        <h3>מיקרובליידינג</h3><p>שערה אחרי שערה בקווים דקים, לגבה מלאה שנראית אמיתית.</p>
+        <div class="row"><span class="t">03</span><a class="btn btn-dark" href="https://wa.me/972506762283" data-wa="מיקרובליידינג" target="_blank" rel="noopener" aria-label="פרטים על מיקרובליידינג בוואטסאפ">לפרטים</a></div>
+      </article>
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="powder" aria-hidden="true"></canvas></div>
+        <h3>שיטת הפודרה</h3><p>הצללה רכה ואחידה, למראה של גבה מאופרת בעדינות.</p>
+        <div class="row"><span class="t">04</span><a class="btn btn-dark" href="https://wa.me/972506762283" data-wa="שיטת הפודרה" target="_blank" rel="noopener" aria-label="פרטים על שיטת הפודרה בוואטסאפ">לפרטים</a></div>
+      </article>
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="pmu" aria-hidden="true"></canvas></div>
+        <h3>איפור קבוע</h3><p>השלמה עדינה שמחזיקה לאורך זמן, ומשאירה את הבוקר פשוט יותר.</p>
+        <div class="row"><span class="t">05</span><a class="btn btn-dark" href="https://wa.me/972506762283" data-wa="איפור קבוע" target="_blank" rel="noopener" aria-label="פרטים על איפור קבוע בוואטסאפ">לפרטים</a></div>
+      </article>
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="lash" aria-hidden="true"></canvas></div>
+        <h3>הרמת ריסים</h3><p>הריסים הטבעיים שלך, מורמים ומסולסלים מהשורש. בלי מסקרה.</p>
+        <div class="row"><span class="t">06</span><a class="btn btn-dark" href="https://wa.me/972506762283" data-wa="הרמת ריסים" target="_blank" rel="noopener" aria-label="פרטים על הרמת ריסים בוואטסאפ">לפרטים</a></div>
+      </article>
+    </div>
+  </div>
+  <p class="swipe" aria-hidden="true">החליקי לעוד טיפולים</p>
+  <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V62 Q720 -18 1440 62 V80 Z" fill="#111C24"/></svg>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="compare dark" id="why" aria-labelledby="whyTitle">
+  <div class="wrap compare-grid">
+    <div class="compare-copy">
+      <p class="kick" data-reveal>למה אליאן</p>
+      <h2 class="h2" id="whyTitle" data-reveal>את ההבדל<br>רואים מקרוב.</h2>
+      <p class="lead" data-reveal>גבות וריסים זה עניין של מילימטרים. אצל אליאן כל פרט נבדק, מהצורה ועד הגוון.</p>
+    </div>
+    <div class="table lgd" data-reveal role="table" aria-label="השוואה בין אליאן לטיפול רגיל">
+      <span class="hl" id="hl" aria-hidden="true"></span>
+      <div class="trow" role="row"><span role="columnheader"><span class="sr">מה מקבלים</span></span><span class="th bar" role="columnheader">אצל אליאן</span><span class="th" role="columnheader">בדרך כלל</span></div>
+      <div class="trow" role="row"><span role="cell">התאמה למבנה הפנים</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא תמיד"></span></div>
+      <div class="trow" role="row"><span role="cell">ייעוץ אישי לפני הטיפול</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא תמיד"></span></div>
+      <div class="trow" role="row"><span role="cell">גוון שנבחר לשיער ולעור שלך</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא תמיד"></span></div>
+      <div class="trow" role="row"><span role="cell">כלים סטריליים בכל טיפול</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא תמיד"></span></div>
+      <div class="trow" role="row"><span role="cell">הנחיות ברורות לשמירה בבית</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא תמיד"></span></div>
+    </div>
+    <div class="compare-pen" aria-hidden="true">
+      <i class="orb"></i>
+      <img src="assets/pen.webp" alt="" id="cmpPen">
+    </div>
+  </div>
+  <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V20 Q720 110 1440 20 V80 Z" fill="#EDE9E1"/></svg>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="steps cream" id="steps" aria-labelledby="stepsTitle">
+  <div class="steps-pin" id="stepsPin">
+    <div class="wrap steps-grid">
+      <div class="steps-copy">
+        <p class="kick" data-reveal>איך זה עובד</p>
+        <h2 class="h2" id="stepsTitle" data-reveal>ארבעה שלבים,<br>בלי הפתעות.</h2>
+        <ol class="slist" id="slist">
+          <li class="on"><span class="num">01</span><div><h3>ייעוץ</h3><p>כותבות לאליאן בוואטסאפ, מספרות מה רוצות, ומקבלות המלצה.</p></div></li>
+          <li><span class="num">02</span><div><h3>מיפוי</h3><p>מסמנות את הצורה על הפנים, ומאשרות אותה יחד לפני שמתחילים.</p></div></li>
+          <li><span class="num">03</span><div><h3>הטיפול</h3><p>עבודה רגועה ומדויקת, בקצב שלך.</p></div></li>
+          <li><span class="num">04</span><div><h3>שמירה</h3><p>הנחיות פשוטות לבית, ואפשר לשאול בוואטסאפ כל שאלה.</p></div></li>
+        </ol>
+      </div>
+      <div class="steps-vis" aria-hidden="true">
+        <div class="lens lg"><div class="in"><canvas id="stepArt"></canvas></div></div>
+        <span class="big-n" id="bigN">01</span>
+        <svg class="prog" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(17,28,36,.12)" stroke-width=".4"/><circle id="progArc" cx="50" cy="50" r="49" fill="none" stroke="#111C24" stroke-width=".6" pathLength="1" stroke-dasharray="1" stroke-dashoffset=".75" transform="rotate(-90 50 50)"/></svg>
+      </div>
+    </div>
+  </div>
+  <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V62 Q720 -18 1440 62 V80 Z" fill="#111C24"/></svg>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="gallery dark" id="work" aria-labelledby="workTitle">
+  <div class="ghost g-ghost" aria-hidden="true">Elian</div>
+  <div class="wrap gallery-head">
+    <div><p class="kick" data-reveal>עבודות</p>
+    <h2 class="h2" id="workTitle" data-reveal>תוצאות אמיתיות.<br>בלי פילטרים.</h2></div>
+    <a class="btn btn-line" data-reveal href="https://www.instagram.com/elian__eyebrows" target="_blank" rel="noopener">לכל העבודות באינסטגרם</a>
+  </div>
+  <div class="strip-wrap"><div class="strip" id="strip" role="list" aria-label="עבודות של אליאן. לחיצה על תמונה פותחת אותה בגדול"></div></div>
+</section>
+<dialog class="lightbox" id="lb" aria-label="תמונה מוגדלת">
+  <button type="button" id="lbClose">סגירה</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
+
+<!-- ============ BOOK ============ -->
+<section class="book dark" id="book" aria-labelledby="bookTitle">
+  <i class="book-orb" aria-hidden="true"></i>
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <canvas class="book-brow" id="bookBrow" aria-hidden="true"></canvas>
+      <p class="kick" data-reveal>תיאום</p>
+      <h2 class="h2" id="bookTitle" data-reveal>הצעד הראשון<br>הוא הודעה.</h2>
+      <p class="lead" data-reveal>את התורים אליאן מתאמת אישית בוואטסאפ. כתבי מה מעניין אותך, ותקבלי את כל הפרטים.</p>
+    </div>
+    <div class="book-card lgd" data-reveal>
+      <p class="kick">תיאום בוואטסאפ</p>
+      <p class="t">שלוש הודעות,<br>ואת בפנים.</p>
+      <ol class="stps" style="list-style:none;margin:0">
+        <li><i>01</i><b>כותבת</b><span>מה מעניין אותך</span></li>
+        <li><i>02</i><b>מתייעצת</b><span>ומקבלת את כל הפרטים</span></li>
+        <li><i>03</i><b>מתאמת</b><span>יום ושעה שנוחים לך</span></li>
+      </ol>
+      <div class="row">
+        <a class="btn btn-cream" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener" style="height:56px;padding:0 30px">לשליחת הודעה<i class="arr" aria-hidden="true"></i></a>
+        <small>נפתח בוואטסאפ<br><span class="ltr">050 676 2283</span></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot cream" aria-label="פרטי קשר">
+  <svg class="wave-t" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V62 Q720 -18 1440 62 V80 Z" fill="#EDE9E1"/></svg>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" data-scroll style="justify-content:flex-end" aria-label="Elian Golan"><b style="font-size:40px">Elian</b><span>GOLAN</span></a>
+        <p style="font:300 16px/1.7 var(--sans);color:var(--ink);margin-top:14px;max-width:280px">עיצוב גבות והרמת ריסים בטבריה. בתיאום מראש בוואטסאפ.</p>
+      </div>
+      <div><h4>האתר</h4><ul><li><a href="#method" data-scroll>הגישה</a></li><li><a href="#treatments" data-scroll>טיפולים</a></li><li><a href="#steps" data-scroll>איך זה עובד</a></li><li><a href="#work" data-scroll>עבודות</a></li></ul></div>
+      <div><h4>תיאום</h4><ul><li><span>בתיאום מראש בלבד</span></li></ul><h4 style="margin-top:22px">אינסטגרם</h4><ul><li><a class="ltr" href="https://www.instagram.com/elian__eyebrows" target="_blank" rel="noopener">@elian__eyebrows</a></li></ul></div>
+      <div>
+        <a class="fcard lg" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener"><span><small>וואטסאפ</small><b>050 676 2283</b></span><i class="go" aria-hidden="true"></i></a>
+        <a class="fcard lg" href="https://www.instagram.com/elian__eyebrows" target="_blank" rel="noopener"><span><small>אינסטגרם</small><b>elian__eyebrows</b></span><i class="go" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <p class="wordmark" aria-hidden="true">Elian Golan</p>
+    <div class="legal"><span class="legal-links"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></span><span>© 2026 Elian Golan. כל הזכויות שמורות.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="brow.js"></script>
+<script src="sound.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
