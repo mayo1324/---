@@ -65,6 +65,7 @@
       ctx.closePath(); ctx.fill();
       ctx.restore();
     }
+    if (o.onlyUnder) return null;
     ctx.save();
     for (var i = 0; i < list.length; i++) {
       var hr = list[i];
@@ -76,6 +77,7 @@
       var dx = ca * fr.tx + sa * fr.nx, dy = ca * fr.ty + sa * fr.ny;
       var L = hr.len, ex = rx + dx * L, ey = ry + dy * L;
       var mx = rx + dx * L * 0.5 + fr.tx * L * hr.bend, my = ry + dy * L * 0.5 + fr.ty * L * hr.bend;
+      if (o.bend) { var rs = P(rx, ry), bd = o.bend(rs[0], rs[1], i); if (bd) { var bx = bd[0] / (W * flip), by = bd[1] / W; ex += bx; ey += by; mx += bx * 0.45; my += by * 0.45; } }
       // tapered hair: thin root, fullest near a quarter of its length, fine tip
       var wpx = hr.w * W, S = 6, left = [], right = [];
       for (var k = 0; k <= S; k++) {

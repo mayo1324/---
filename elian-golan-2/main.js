@@ -133,31 +133,96 @@
     $('#pathDraw').style.strokeDasharray = len; $('#pathDraw').style.strokeDashoffset = len * (1 - pathP);
   }
 
-  /* ---------- hero: a measuring lens; the pen draws the brow inside it ---------- */
-  var hero = { p: reduce || !hasGsap ? 1 : 0, m: reduce || !hasGsap ? 1 : 0, lift: 0, g: null };
+  /* ---------- hero: a living ivory brow on a night stage; brush it and the hairs part ---------- */
+  var hero = { p: reduce || !hasGsap ? 1 : 0, g: null, t: 0, on: true, pen: 1, touched: false };
+  var ptr = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0, px: 0, py: 0 };
   function heroGeo() {
     var vis = $('#heroVis'); if (!vis) return null;
     var W = vis.clientWidth, H = vis.clientHeight, mob = window.innerWidth <= 820;
-    var R = mob ? Math.min(W * 0.43, 210) : Math.min(W * 0.36, H * 0.33, 330);
-    var cx = mob ? W * 0.5 : W * 0.47, cy = mob ? R * 1.18 : H * 0.53;
-    return { W: W, H: H, R: R, cx: cx, cy: cy, mob: mob, o: { x: cx, y: cy - R * 0.16, width: R * 1.5, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(R * 1.5 * 2.5) } };
+    var bw = mob ? W * 0.8 : Math.min(W * 0.8, 740);
+    var cx = mob ? W * 0.52 : W * 0.53, cy = mob ? H * 0.5 : H * 0.5;
+    return { W: W, H: H, mob: mob, o: { x: cx, y: cy - bw * 0.05, width: bw, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(bw * (mob ? 2.3 : 2.1)) } };
+  }
+  function heroBend(sx, sy, i) {
+    var o = hero.g.o, W = o.width, t = hero.t;
+    var bx = Math.sin(t * 0.9 + sx * 0.011 + i * 0.07) * W * 0.0032, by = Math.cos(t * 0.7 + sx * 0.008) * W * 0.0012;
+    if (ptr.s > 0.01) {
+      var dx = sx - ptr.x, dy = sy - ptr.y, d = Math.sqrt(dx * dx + dy * dy), R = W * 0.15;
+      if (d < R) { var f = (1 - d / R); f = f * f * W * 0.06 * ptr.s / (d || 1); bx += dx * f; by += dy * f; }
+    }
+    return [bx, by];
   }
   function drawHero() {
     var cv = $('#heroArt'); if (!cv) return;
     var g = heroGeo(); if (!g || !g.W) return; hero.g = g;
-    var orb = $('#heroOrb');
-    orb.style.width = orb.style.height = (g.R * 2) + 'px';
-    orb.style.left = (g.cx - g.R) + 'px'; orb.style.top = (g.cy - g.R) + 'px';
-    var b2 = $('#heroBlob2'); if (b2) { var r2 = g.R * 1.1; b2.style.width = b2.style.height = (r2 * 2) + 'px'; b2.style.left = (g.cx - r2) + 'px'; b2.style.top = (g.cy - r2 + g.R * 0.04) + 'px'; }
-    var hl = $('#heroHalo'); if (hl) { hl.style.setProperty('--hx', g.cx + 'px'); hl.style.setProperty('--hy', g.cy + 'px'); }
     var c = fit(cv), x = c.x, o = g.o;
-    var tip;
-    if (hero.p > 0) tip = drawBrow(x, Object.assign({}, o, { progress: hero.p, underlay: hero.p >= 1 }));
-    if (!tip || tip.x == null) { var h0 = browPoint(hero.p > 0 ? 1 : 0, o); tip = { x: h0[0], y: h0[1] }; }
-    var pen = $('#heroPen'), ph = g.R * (g.mob ? 1.85 : 1.9), pw = ph * 168 / 2400;
+    if (hero.p >= 1) {
+      var key = c.w + 'x' + c.h;
+      if (hero.uk !== key) {
+        var d = Math.min(2, window.devicePixelRatio || 1), off = document.createElement('canvas'); off.width = c.w * d; off.height = c.h * d;
+        var ox = off.getContext('2d'); ox.setTransform(d, 0, 0, d, 0, 0); drawBrow(ox, Object.assign({}, o, { progress: 1, onlyUnder: true }));
+        hero.under = off; hero.uk = key;
+      }
+      x.drawImage(hero.under, 0, 0, c.w, c.h);
+    }
+    var tip = drawBrow(x, Object.assign({}, o, { progress: Math.max(0.0001, hero.p), underlay: false, bend: heroBend }));
+    var pen = $('#heroPen'), ph = o.width * (g.mob ? 0.95 : 0.7), pw = ph * 168 / 2400;
     pen.style.height = ph + 'px'; pen.style.width = pw + 'px';
-    var rot = -30 + hero.p * 6 - hero.lift * 4;
-    pen.style.transform = 'translate(' + (tip.x - pw / 2).toFixed(1) + 'px,' + (tip.y - 2 - hero.lift * g.R * 0.25).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    var away = 1 - hero.pen;
+    pen.style.transform = 'translate(' + (tip.x - pw / 2 + away * o.width * 0.18).toFixed(1) + 'px,' + (tip.y - 2 + away * o.width * 0.32).toFixed(1) + 'px) rotate(' + (-28 + hero.p * 6 + away * 14).toFixed(2) + 'deg)';
+  }
+  /* slow sparkle dust: a few twinkling motes with depth, drifting up past the brow */
+  var dust = [];
+  function dustInit() {
+    var g = hero.g || heroGeo(); if (!g) return; dust = [];
+    var n = g.mob ? 46 : 80;
+    for (var i = 0; i < n; i++) dust.push(newMote(g, true));
+  }
+  function newMote(g, any) {
+    var z = 0.25 + Math.random() * 0.75, o = g.o;
+    var gx = (Math.random() + Math.random() + Math.random()) / 3 - 0.5, gy = (Math.random() + Math.random()) / 2 - 0.5;
+    return { x: o.x + gx * o.width * 1.5, y: any ? o.y + gy * g.H * 1.1 : g.H + 10, z: z, r: (0.5 + Math.random() * 1.3) * z + (Math.random() < 0.1 ? 1 : 0), vy: -(3 + Math.random() * 9) * z, ph: Math.random() * 7, tw: 0.6 + Math.random() * 1.6, sw: 4 + Math.random() * 10 };
+  }
+  function drawDust(dt) {
+    var cv = $('#heroDust'); if (!cv || !hero.g) return;
+    var c = fit(cv), x = c.x, g = hero.g;
+    if (!dust.length) dustInit();
+    for (var i = 0; i < dust.length; i++) {
+      var m = dust[i]; m.y += m.vy * dt;
+      if (m.y < -10) { dust[i] = newMote(g, false); continue; }
+      var px = m.x + Math.sin(hero.t * 0.3 + m.ph) * m.sw + ptr.px * m.z * 16, py = m.y + ptr.py * m.z * 10;
+      var a = (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(hero.t * m.tw + m.ph))) * (0.25 + m.z * 0.6) * Math.min(1, hero.d || 0);
+      x.fillStyle = 'rgba(237,233,225,' + a.toFixed(3) + ')';
+      x.beginPath(); x.arc(px, py, m.r, 0, 7); x.fill();
+      if (m.r > 1.5 && a > 0.45) {
+        var L = m.r * 4.5 * a; x.strokeStyle = 'rgba(237,233,225,' + (a * 0.35).toFixed(3) + ')'; x.lineWidth = 0.6;
+        x.beginPath(); x.moveTo(px - L, py); x.lineTo(px + L, py); x.moveTo(px, py - L); x.lineTo(px, py + L); x.stroke();
+      }
+    }
+  }
+  function heroLoop() {
+    if (!hero.on) return;
+    var dt = 1 / 60; hero.t += dt;
+    ptr.s += (ptr.ts - ptr.s) * 0.08; ptr.x += (ptr.tx - ptr.x) * 0.25; ptr.y += (ptr.ty - ptr.y) * 0.25;
+    if (hero.mobSkip = !hero.mobSkip, hero.g && hero.g.mob && hero.mobSkip) return;
+    drawHero(); drawDust(hero.g && hero.g.mob ? dt * 2 : dt);
+  }
+  function heroInteract() {
+    var vis = $('#heroVis'); if (!vis) return;
+    function at(cx, cy) {
+      var r = vis.getBoundingClientRect(); ptr.tx = cx - r.left; ptr.ty = cy - r.top;
+      if (ptr.x < -999) { ptr.x = ptr.tx; ptr.y = ptr.ty; }
+      ptr.ts = 1; ptr.px = (cx / window.innerWidth - 0.5); ptr.py = (cy / window.innerHeight - 0.5);
+      if (!hero.touched && hero.g) { var o = hero.g.o; if (Math.abs(ptr.tx - o.x) < o.width * 0.5 && Math.abs(ptr.ty - o.y) < o.width * 0.15) { hero.touched = true; if (hasGsap) gsap.to('#heroHint', { opacity: 0, duration: 0.8 }); } }
+    }
+    window.addEventListener('pointermove', function (e) { at(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) at(t.clientX, t.clientY); }, { passive: true });
+    window.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) { ptr.x = -9999; at(t.clientX, t.clientY); } }, { passive: true });
+    function off() { ptr.ts = 0; }
+    window.addEventListener('touchend', off, { passive: true });
+    document.addEventListener('mouseleave', off);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { hero.on = es[0].isIntersecting; }).observe(vis);
+    if (!reduce) { if (hasGsap) gsap.ticker.add(heroLoop); else (function l() { heroLoop(); requestAnimationFrame(l); })(); }
   }
 
   /* booking brow (ivory, on dark) */
@@ -167,46 +232,48 @@
     drawBrow(c.x, { x: c.w * 0.5, y: c.h * 0.5 + w * 0.06, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER });
   }
 
-  /* method: ivory brow drawn by scroll, mapping lines and connectors to the callouts */
-  var method = { p: reduce || !hasGsap ? 1 : 0, o: null };
-  var METHOD_T = [0.02, 0.5, 0.985, 0.24];
+  /* ---------- method: the brow stays, each part lights up as its words come into focus ---------- */
+  var SEG = [[0, 0.22], [0.12, 0.62], [0.5, 0.8], [0.74, 1]];
+  var method = { a: 0, b: 0.22, k: 0, o: null, vis: reduce || !hasGsap ? 1 : 0 };
   function drawMethod() {
     var cv = $('#methodBrow'); if (!cv) return;
-    var c = fit(cv), x = c.x, sm = c.w < 500, w = c.w * (sm ? 0.84 : 0.78);
-    var o = { x: c.w * 0.5, y: sm ? c.h * 0.47 : c.h * 0.5 + w * 0.06, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(w * 2.6) };
+    var c = fit(cv), x = c.x, w = c.w * (c.w < 500 ? 0.8 : 0.86);
+    var o = { x: c.w * 0.52, y: c.h * 0.5 + w * 0.04, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(w * 2.6) };
     method.o = o;
     var key = c.w + 'x' + c.h;
     if (method.key !== key) {
       var off = document.createElement('canvas'); off.width = c.w * DPR; off.height = c.h * DPR;
       var ox = off.getContext('2d'); ox.setTransform(DPR, 0, 0, DPR, 0, 0); drawBrow(ox, o);
       method.cache = off; method.key = key;
+      method.tmp = document.createElement('canvas'); method.tmp.width = off.width; method.tmp.height = off.height;
     }
-    var lp = Math.max(0, Math.min(1, (method.p - 0.15) / 0.5));
-    if (lp > 0) {
-      x.save(); x.globalAlpha = lp;
-      x.restore();
-    }
-    if (method.p > 0) {
-      if (method.p >= 1) x.drawImage(method.cache, 0, 0, c.w, c.h);
-      else {
-        var edge = browPoint(method.p, o)[0], fadeW = w * 0.08;
-        if (!method.tmp || method.tmp.width !== method.cache.width || method.tmp.height !== method.cache.height) {
-          method.tmp = document.createElement('canvas'); method.tmp.width = method.cache.width; method.tmp.height = method.cache.height;
-        }
-        var tx = method.tmp.getContext('2d');
-        tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over';
-        tx.clearRect(0, 0, method.tmp.width, method.tmp.height);
-        tx.drawImage(method.cache, 0, 0);
-        tx.globalCompositeOperation = 'destination-in';
-        var g = tx.createLinearGradient((edge - fadeW) * DPR, 0, edge * DPR, 0);
-        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
-        tx.fillStyle = g; tx.fillRect(0, 0, method.tmp.width, method.tmp.height);
-        tx.globalCompositeOperation = 'source-over';
-        x.drawImage(method.tmp, 0, 0, c.w, c.h);
-      }
-    }
-    drawConnectors();
+    var xa = browPoint(method.a, o), xb = browPoint(method.b, o), mid = browPoint((method.a + method.b) / 2, o);
+    var lo = Math.min(xa[0], xb[0]), hi = Math.max(xa[0], xb[0]), fw = w * 0.06;
+    /* soft light behind the part in focus */
+    var rg = x.createRadialGradient(mid[0], mid[1], 0, mid[0], mid[1], Math.max(80, (hi - lo) * 0.7));
+    rg.addColorStop(0, 'rgba(237,233,225,' + (0.09 * method.vis) + ')'); rg.addColorStop(1, 'rgba(237,233,225,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, c.w, c.h);
+    x.globalAlpha = 0.17 * method.vis; x.drawImage(method.cache, 0, 0, c.w, c.h); x.globalAlpha = 1;
+    var tx = method.tmp.getContext('2d');
+    tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over';
+    tx.clearRect(0, 0, method.tmp.width, method.tmp.height); tx.drawImage(method.cache, 0, 0);
+    tx.globalCompositeOperation = 'destination-in';
+    var g = tx.createLinearGradient((lo - fw) * DPR, 0, (hi + fw) * DPR, 0), span = hi - lo + fw * 2, e = fw / span;
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(e, 'rgba(0,0,0,1)'); g.addColorStop(1 - e, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    tx.fillStyle = g; tx.fillRect(0, 0, method.tmp.width, method.tmp.height);
+    tx.globalCompositeOperation = 'source-over';
+    x.globalAlpha = method.vis; x.drawImage(method.tmp, 0, 0, c.w, c.h); x.globalAlpha = 1;
   }
+  function setSeg(k) {
+    if (k === method.k) return; method.k = k;
+    $$('.mstep').forEach(function (li, i) { li.classList.toggle('on', i === k); });
+    var big = $('#mbig');
+    if (hasGsap && !reduce) {
+      gsap.to(method, { a: SEG[k][0], b: SEG[k][1], duration: 1.1, ease: 'power3.inOut', onUpdate: drawMethod });
+      if (big) gsap.timeline().to(big, { opacity: 0, yPercent: -20, duration: 0.3, ease: 'power2.in', onComplete: function () { big.textContent = '0' + (k + 1); } }).fromTo(big, { yPercent: 20 }, { opacity: 1, yPercent: 0, duration: 0.6, ease: 'expo.out' });
+    } else { method.a = SEG[k][0]; method.b = SEG[k][1]; drawMethod(); if (big) big.textContent = '0' + (k + 1); }
+  }
+
   function drawConnectors() {
     var svg = $('#methodLines'), grid = $('#methodGrid'), cv = $('#methodBrow');
     if (!svg || !method.o || getComputedStyle(svg).display === 'none') return;
@@ -415,16 +482,19 @@
       gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
     });
     gsap.fromTo('.hero-copy > [data-hero]:not(.stats)', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero-orb', { scale: 1.07, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroArt, #heroPen', { y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroDust', { y: -140, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     /* the mapping thread draws itself from the right, then its three points land */
     var th = $('#thReveal');
     if (th) gsap.fromTo(th, { attr: { x: 1440, width: 0 } }, { attr: { x: 0, width: 1440 }, ease: 'power1.inOut', scrollTrigger: { trigger: '.method', start: 'top 98%', end: 'top 50%', scrub: 0.8 } });
     gsap.fromTo('.th-dot', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, ease: 'back.out(2)', stagger: 0.3, scrollTrigger: { trigger: '.method', start: 'top 72%', end: 'top 45%', scrub: 0.8 } });
-    gsap.to(method, { p: 1, ease: 'none', onUpdate: drawMethod, scrollTrigger: { trigger: '#methodGrid', start: 'top 80%', end: 'center 45%', scrub: 0.8 } });
+    gsap.to(method, { vis: 1, duration: 1.6, ease: 'power2.out', onUpdate: drawMethod, scrollTrigger: { trigger: '#mstory', start: 'top 75%', once: true } });
+    $$('.mstep').forEach(function (li, i) {
+      ScrollTrigger.create({ trigger: li, start: 'top 58%', end: 'bottom 58%', onToggle: function (s) { if (s.isActive) setSeg(i); } });
+    });
 
     /* parallax */
-    gsap.to(hero, { lift: 1, ease: 'none', onUpdate: drawHero, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.fromTo('.treat-pat', { y: 0 }, { y: -120, ease: 'none', scrollTrigger: { trigger: '.treat', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.steps .ghost', { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.method .ghost', { xPercent: -42 }, { xPercent: -58, ease: 'none', scrollTrigger: { trigger: '.method', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -458,25 +528,25 @@
     gsap.from('.wordmark', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.wordmark', start: 'top 95%', once: true } });
   }
 
-  /* ---------- hero entrance: the lens and its glow, then the pen draws the brow ---------- */
+  /* ---------- hero entrance: dust gathers, the pen draws the brow, then steps away ---------- */
   function heroIn() {
-    if (!hasGsap || reduce) { hero.p = 1; hero.m = 1; drawHero(); return; }
+    if (!hasGsap || reduce) { hero.p = 1; hero.pen = 0; hero.d = 1; drawHero(); drawDust(0); $('#heroPen').style.opacity = 0; return; }
     var tl = gsap.timeline();
     tl.to('[data-hero]', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0)
-      .to('#heroOrb, #heroBlob2', { opacity: 1, scale: 1, duration: 1.6, ease: 'expo.out', stagger: 0.15 }, 0)
-      .to('#heroHalo', { opacity: 1, scale: 1, duration: 2.4, ease: 'expo.out' }, 0.1)
-      .to('#heroPen', { opacity: 1, duration: 0.5 }, 0.7)
-      .add(function () { S.whoosh(); }, 0.9)
-      .to(hero, { p: 1, duration: 1.8, ease: 'sine.inOut', onUpdate: drawHero }, 0.9)
-      .to('.hero .chip', { opacity: 1, scale: 1, y: 0, duration: 1, ease: 'back.out(1.8)', stagger: 0.12 }, 1.6);
+      .to(hero, { d: 1, duration: 2.4, ease: 'power2.out' }, 0)
+      .to('#heroPen', { opacity: 1, duration: 0.5 }, 0.4)
+      .add(function () { S.whoosh(); }, 0.6)
+      .to(hero, { p: 1, duration: 2.1, ease: 'sine.inOut' }, 0.6)
+      .to(hero, { pen: 0, duration: 1.4, ease: 'power3.inOut' }, 2.8)
+      .to('#heroPen', { opacity: 0, duration: 1, ease: 'power2.in' }, 3)
+      .to('#heroHint', { opacity: 1, duration: 1.2, ease: 'power2.out' }, 3.4);
   }
   function heroPrep() {
+    hero.d = 0;
     if (!hasGsap || reduce) return;
     gsap.set('[data-hero]', { opacity: 0, y: 36 });
-    gsap.set('#heroOrb, #heroBlob2', { opacity: 0, scale: 0.88 });
-    gsap.set('#heroHalo', { opacity: 0, scale: 0.8 });
     gsap.set('#heroPen', { opacity: 0 });
-    gsap.set('.hero .chip', { opacity: 0, scale: 0.8, y: 14 });
+    gsap.set('#heroHint', { opacity: 0 });
   }
 
   /* ---------- intro: the mapping thread pulls taut, three points land, the pen draws the brow ---------- */
@@ -667,8 +737,6 @@
   function initWaves() {
     if (reduce) return;
     var list = $$('svg.arc-b, svg.wave-b, svg.wave-t').map(function (s) { return { svg: s, host: s.parentElement }; });
-    var st = $('.hero-copy .stats');
-    if (st) list.push({ stats: st, host: st });
     list.forEach(function (w, i) {
       var cv = document.createElement('canvas'); cv.className = 'wave-fx'; cv.setAttribute('aria-hidden', 'true');
       w.host.appendChild(cv);
@@ -769,7 +837,7 @@
       gsap.fromTo(k, { letterSpacing: '0.9em', opacity: 0 }, { letterSpacing: '', opacity: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: k, start: 'top 92%', once: true } });
     });
     /* jelly: blocks lean with the speed of the scroll and settle */
-    var jelly = $$('.cards, .pst, .compare-grid, .method-grid, .book-grid').map(function (el) { return gsap.quickTo(el, 'skewY', { duration: 0.6, ease: 'power3.out' }); });
+    var jelly = $$('.cards, .pst, .compare-grid, .book-grid').map(function (el) { return gsap.quickTo(el, 'skewY', { duration: 0.6, ease: 'power3.out' }); });
     gsap.ticker.add(function () { var sk = Math.max(-2.6, Math.min(2.6, -scrollV * 0.09)); jelly.forEach(function (q) { q(sk); }); });
     /* cards tilt toward the finger or mouse, with a moving glare */
     if (finePointer) {
@@ -800,6 +868,7 @@
     if (saved === 'en') setLang('en', true);
     heroPrep();
     drawAll();
+    heroInteract();
     splitHeads();
     scrollMotion();
     initFlow();

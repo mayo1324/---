@@ -71,16 +71,12 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero cream" id="top" aria-labelledby="heroTitle">
+<section class="hero dark" id="top" aria-labelledby="heroTitle">
   <div class="hero-vis" id="heroVis" aria-hidden="true">
-    <div class="hero-blob2" id="heroBlob2"></div>
-    <div class="hero-orb" id="heroOrb"><i class="sheen"></i></div>
-    <div class="hero-halo" id="heroHalo"></div>
+    <canvas class="hero-dust" id="heroDust"></canvas>
     <canvas class="hero-art" id="heroArt"></canvas>
     <div class="hero-pen" id="heroPen"><img src="assets/pen-up.webp" alt=""><i class="hero-glint"></i></div>
-    <div class="chip glass c1">מיקרובליידינג<i></i></div>
-    <div class="chip glass c2">הרמת ריסים<i></i></div>
-    <div class="chip glass c3">הרמת גבות<i></i></div>
+    <p class="hero-hint" id="heroHint">נסי לסרק את הגבה</p>
   </div>
   <div class="wrap">
     <div class="hero-copy">
@@ -88,8 +84,8 @@
       <h1 class="h1" id="heroTitle" data-hero>גבות שנראות<br>כאילו נולדת<br>איתן.</h1>
       <p class="lead" data-hero style="max-width:460px">עיצוב גבות טבעיות, מיקרובליידינג, שיטת הפודרה והרמת ריסים. הכל מותאם לפנים שלך, ונראה כמו שלך.</p>
       <div class="row" data-hero>
-        <a class="btn btn-dark" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener">לתיאום בוואטסאפ<i class="arr" aria-hidden="true"></i></a>
-        <a class="btn glass" href="#treatments" data-scroll>לטיפולים</a>
+        <a class="btn btn-cream" href="https://wa.me/972506762283" data-wa target="_blank" rel="noopener">לתיאום בוואטסאפ<i class="arr" aria-hidden="true"></i></a>
+        <a class="btn btn-line" href="#treatments" data-scroll>לטיפולים</a>
       </div>
       <div class="stats" data-hero>
         <div><b>ייעוץ אישי</b><small>לפני כל טיפול</small></div>
@@ -98,40 +94,23 @@
       </div>
     </div>
   </div>
-  <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V30 C180 6 380 4 600 26 C840 50 1080 62 1260 40 C1340 30 1400 22 1440 20 V80 Z" fill="#111C24" opacity=".22"/><path d="M0 80 V52 C220 20 420 14 640 34 C880 56 1120 64 1300 46 C1370 39 1410 34 1440 32 V80 Z" fill="#111C24"/></svg>
 </section>
 
 <!-- ============ METHOD ============ -->
 <section class="method dark" id="method" aria-labelledby="methodTitle">
-  <svg class="thread" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-    <defs><clipPath id="thClip"><rect id="thReveal" x="0" y="0" width="1440" height="90"/></clipPath></defs>
-    <g clip-path="url(#thClip)">
-      <path d="M0 58 C260 40 520 30 760 34 C1000 38 1220 50 1440 44" fill="none" stroke="#EDE9E1" stroke-opacity=".7" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
-      <path d="M0 62 C260 44 520 34 760 38 C1000 42 1220 54 1440 48" fill="none" stroke="#EDE9E1" stroke-opacity=".18" stroke-width="1" vector-effect="non-scaling-stroke"/>
-      <g stroke="#EDE9E1" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke">
-        <path d="M240 34 V62"/><path d="M480 26 V54"/><path d="M960 26 V54"/><path d="M1200 34 V62"/>
-      </g>
-    </g>
-  </svg>
-  <span class="th-dot" style="left:23.6%;--y:.47"></span><span class="th-dot" style="left:52.8%;--y:.38"></span><span class="th-dot" style="left:79.2%;--y:.48"></span>
   <div class="wrap">
     <div class="method-head">
       <p class="kick" data-reveal>הגישה</p>
       <h2 class="h2" id="methodTitle" data-reveal>מותאם לפנים שלך,<br>לא לתבנית.</h2>
     </div>
-    <div class="method-grid" id="methodGrid">
-      <svg class="method-lines" id="methodLines" aria-hidden="true"></svg>
-      <div class="callouts r">
-        <div class="co" data-reveal data-pt="0"><span class="n">01</span><h3>נקודת התחלה</h3><p>נמדדת מכנף האף, כדי שהגבה תפתח את המבט ולא תסגור אותו.</p><i class="dot"></i></div>
-        <div class="co" data-reveal data-pt="3"><span class="n">02</span><h3>מילוי טבעי</h3><p>שערה אחרי שערה, בעובי ובגוון של השיער שלך.</p><i class="dot"></i></div>
-      </div>
-      <div class="method-vis" aria-hidden="true">
-        <canvas id="methodBrow"></canvas>
-      </div>
-      <div class="callouts l">
-        <div class="co" data-reveal data-pt="1"><span class="n">03</span><h3>הקשת</h3><p>הנקודה הגבוהה ביותר, שקובעת את הבעת הפנים כולה.</p><i class="dot"></i></div>
-        <div class="co" data-reveal data-pt="2"><span class="n">04</span><h3>הסיום</h3><p>דק ונקי, בגובה שמרים את העין. טבעי, לא מצויר.</p><i class="dot"></i></div>
-      </div>
+    <div class="mstory" id="mstory">
+      <div class="mstage" aria-hidden="true"><div class="mstage-in"><span class="mbig" id="mbig">01</span><canvas id="methodBrow"></canvas></div></div>
+      <ol class="msteps">
+        <li class="mstep on"><span class="n">01</span><h3>נקודת התחלה</h3><p>נמדדת מכנף האף, כדי שהגבה תפתח את המבט ולא תסגור אותו.</p></li>
+        <li class="mstep"><span class="n">02</span><h3>מילוי טבעי</h3><p>שערה אחרי שערה, בעובי ובגוון של השיער שלך.</p></li>
+        <li class="mstep"><span class="n">03</span><h3>הקשת</h3><p>הנקודה הגבוהה ביותר, שקובעת את הבעת הפנים כולה.</p></li>
+        <li class="mstep"><span class="n">04</span><h3>הסיום</h3><p>דק ונקי, בגובה שמרים את העין. טבעי, לא מצויר.</p></li>
+      </ol>
     </div>
   </div>
   <svg class="arc-b" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 V34 C200 58 430 66 680 44 C920 22 1150 12 1440 30 V80 Z" fill="#EDE9E1" opacity=".18"/><path d="M0 80 V50 C230 72 470 74 720 54 C960 34 1190 28 1440 46 V80 Z" fill="#EDE9E1"/></svg>
