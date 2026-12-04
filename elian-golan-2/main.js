@@ -192,13 +192,6 @@
     pen.style.transform = 'translate(' + (tip.x - pw / 2).toFixed(1) + 'px,' + (tip.y - 2 - hero.lift * g.R * 0.25).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
   }
 
-  /* treatments: a large ivory brow on the dark shape behind the glass */
-  function drawTreat() {
-    var cv = $('#treatBrow'); if (!cv) return;
-    var c = fit(cv), w = c.w * 0.9;
-    drawBrow(c.x, { x: c.w * 0.5, y: c.h * 0.5 + w * 0.05, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER });
-  }
-
   /* booking brow (ivory, on dark) */
   function drawBook() {
     var cv = $('#bookBrow'); if (!cv) return;
@@ -211,8 +204,8 @@
   var METHOD_T = [0.02, 0.5, 0.985, 0.24];
   function drawMethod() {
     var cv = $('#methodBrow'); if (!cv) return;
-    var c = fit(cv), x = c.x, w = c.w * (c.w < 500 ? 0.88 : 0.78);
-    var o = { x: c.w * 0.5, y: c.h * 0.5 + w * 0.06, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(w * 2.6) };
+    var c = fit(cv), x = c.x, sm = c.w < 500, w = c.w * (sm ? 0.84 : 0.78);
+    var o = { x: c.w * 0.5, y: sm ? c.h * 0.47 : c.h * 0.5 + w * 0.06, width: w, progress: 1, seed: 7, tones: IVORY, under: IVORY_UNDER, count: Math.round(w * 2.6) };
     method.o = o;
     var key = c.w + 'x' + c.h;
     if (method.key !== key) {
@@ -225,6 +218,7 @@
       x.save(); x.globalAlpha = lp;
       mapLines(x, o, 'rgba(237,233,225,.32)', 'rgba(237,233,225,.95)');
       thread(x, o, 'rgba(237,233,225,.22)');
+      blueprint(x, o, c.w, c.h);
       x.restore();
     }
     if (method.p > 0) {
@@ -247,6 +241,24 @@
       }
     }
     drawConnectors();
+  }
+  /* a quiet technical frame: corner marks and a millimetre scale under the brow */
+  function blueprint(x, o, W, H) {
+    var a = browPoint(0, o), b = browPoint(1, o), l = Math.min(a[0], b[0]), r = Math.max(a[0], b[0]);
+    var top = o.y - o.width * 0.3, bot = o.y + o.width * 0.2, pad = o.width * 0.06, L = l - pad, R = r + pad, k = Math.max(10, o.width * 0.035);
+    x.save(); x.strokeStyle = 'rgba(237,233,225,.4)'; x.lineWidth = 1;
+    [[L, top, 1, 1], [R, top, -1, 1], [L, bot, 1, -1], [R, bot, -1, -1]].forEach(function (q) {
+      x.beginPath(); x.moveTo(q[0], q[1] + q[3] * k); x.lineTo(q[0], q[1]); x.lineTo(q[0] + q[2] * k, q[1]); x.stroke();
+    });
+    var y = bot + o.width * 0.07, n = 60, step = (R - L) / n;
+    x.strokeStyle = 'rgba(237,233,225,.22)'; x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke();
+    for (var i = 0; i <= n; i++) {
+      var big = i % 10 === 0, mid = i % 5 === 0, h = big ? 9 : mid ? 6 : 3.5;
+      x.strokeStyle = 'rgba(237,233,225,' + (big ? '.55' : mid ? '.32' : '.18') + ')';
+      x.beginPath(); x.moveTo(L + i * step, y); x.lineTo(L + i * step, y + h); x.stroke();
+      if (big) { x.fillStyle = 'rgba(237,233,225,.4)'; x.font = 'italic 400 ' + Math.round(Math.max(10, o.width * 0.024)) + 'px "Playfair Display", Georgia, serif'; x.textAlign = 'center'; x.fillText(String(i), L + i * step, y + 22); }
+    }
+    x.restore();
   }
   function drawConnectors() {
     var svg = $('#methodLines'), grid = $('#methodGrid'), cv = $('#methodBrow');
@@ -274,7 +286,7 @@
     hl.style.left = (a.left - b.left) + 'px'; hl.style.width = a.width + 'px';
   }
 
-  function drawAll() { drawArt(); drawSteps(); drawHero(); drawTreat(); drawBook(); drawMethod(); buildPath(); placeHl(); }
+  function drawAll() { drawArt(); drawSteps(); drawHero(); drawBook(); drawMethod(); buildPath(); placeHl(); }
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
@@ -467,8 +479,7 @@
     /* parallax */
     gsap.to(hero, { lift: 1, ease: 'none', onUpdate: drawHero, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('#bzTicks', { rotation: 36, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.treat-orbs .o1, #treatBrow', { y: 80 }, { y: -80, ease: 'none', scrollTrigger: { trigger: '.treat', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.treat-orbs .o2', { y: 140 }, { y: -140, ease: 'none', scrollTrigger: { trigger: '.treat', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.treat-pat', { y: 0 }, { y: -120, ease: 'none', scrollTrigger: { trigger: '.treat', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.steps .ghost', { xPercent: 10 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('.method .ghost', { xPercent: -42 }, { xPercent: -58, ease: 'none', scrollTrigger: { trigger: '.method', start: 'top bottom', end: 'bottom top', scrub: true } });
     gsap.fromTo('#cmpPen', { y: 70, rotate: -24 }, { y: -70, rotate: -12, ease: 'none', scrollTrigger: { trigger: '.compare', start: 'top bottom', end: 'bottom top', scrub: true } });
