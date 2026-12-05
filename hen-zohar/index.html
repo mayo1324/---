@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hen Zohar | עיצוב ושיקום גבות והרמת ריסים בצפת</title>
+<meta name="description" content="חן זוהר, עיצוב ושיקום גבות טבעיות והרמת ריסים מקסימלית בצפת. כל גבה מתחילה בתכנון ושרטוט מדויק. תיאום תורים בוואטסאפ.">
+<meta name="theme-color" content="#F3E8E4">
+<meta property="og:title" content="Hen Zohar | עיצוב ושיקום גבות והרמת ריסים בצפת">
+<meta property="og:description" content="גבות טבעיות, מתוכננות עד השערה. עיצוב ושיקום גבות והרמת ריסים מקסימלית בצפת.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/bona-nova-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/pencil-closed.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">דלגי לתוכן</a>
+
+<!-- shared shapes: the squircle, between a square and a circle -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><clipPath id="sq" clipPathUnits="objectBoundingBox"><path id="sqPath" d=""/></clipPath></defs>
+</svg>
+
+<!-- intro: the mapping pencil draws the lines, then the brow, then her name -->
+<div id="intro" aria-hidden="true">
+  <div class="ib-light"></div>
+  <canvas id="introCanvas"></canvas>
+  <div class="ib-shadow" id="ibShadow"></div>
+  <img class="ib" id="ibPencil" src="assets/pencil.webp" alt="">
+  <img class="ib" id="ibCap" src="assets/pencil-cap.webp" alt="">
+  <img class="ib" id="ibClosed" src="assets/pencil-closed.webp" alt="">
+  <div class="ib ib-glint" id="ibGlint"></div>
+  <div class="ib-grain"></div>
+  <div class="ib-brand" id="ibBrand"><b>Hen Zohar</b></div>
+  <div class="ib-count" id="ibCount">000</div>
+  <button class="ib-skip glass" id="ibSkip" type="button">דלגי לאתר</button>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo glass" data-scroll aria-label="Hen Zohar, חזרה להתחלה"><b>Hen Zohar</b></a>
+  <div class="nav-pill glass">
+  <nav class="links" aria-label="ניווט ראשי">
+    <a href="#method" data-scroll>השיטה</a>
+    <a href="#treatments" data-scroll>טיפולים</a>
+    <a href="#steps" data-scroll>התור שלך</a>
+    <a href="#work" data-scroll>עבודות</a>
+    <a href="#book" data-scroll>קביעת תור</a>
+  </nav>
+  <div class="nav-end">
+    <button class="lang" id="lang" type="button" lang="en" aria-label="English version">EN</button>
+    <button class="snd" data-snd type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צליל</span><span class="sr">צלילי ממשק</span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">תפריט</button>
+    <a class="btn btn-dark" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener">קביעת תור</a>
+  </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="sheet glass" id="sheet" aria-label="תפריט">
+  <a href="#method" data-scroll>השיטה</a>
+  <a href="#treatments" data-scroll>טיפולים</a>
+  <a href="#steps" data-scroll>התור שלך</a>
+  <a href="#work" data-scroll>עבודות</a>
+  <a href="#book" data-scroll>קביעת תור</a>
+  <a class="btn btn-dark" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener">לקביעת תור בוואטסאפ</a>
+  <button class="snd sheet-snd" data-snd type="button" aria-pressed="false"><s aria-hidden="true"><i></i><i></i><i></i></s><span>צלילי ממשק</span></button>
+</nav>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero light" id="top" aria-labelledby="heroTitle">
+  <div class="hero-grid wrap">
+    <div class="hero-a">
+      <p class="kick" data-hero>עיצוב ושיקום גבות · הרמת ריסים · צפת</p>
+      <h1 class="h1" id="heroTitle"><span class="l1" data-hero>גבות טבעיות,</span> <span class="h1b" data-hero><span>מתוכננות</span> <span>עד השערה.</span></span></h1>
+    </div>
+    <div class="hero-vis" aria-hidden="true">
+      <svg class="hero-sq" viewBox="0 0 1 1" preserveAspectRatio="none"><path class="sqp" data-n="3.1" d="" fill="#2A1519"/></svg>
+      <svg class="hero-ring" viewBox="0 0 1 1" preserveAspectRatio="none"><path class="sqp" data-n="3.4" d="" fill="none" stroke="rgba(42,21,25,.16)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      <canvas class="hero-brow" id="heroBrow"></canvas>
+      <img class="hero-pencil" id="heroPencil" src="assets/pencil-closed.webp" alt="">
+      <div class="hero-glint" id="heroGlint"></div>
+      <svg class="badge" viewBox="0 0 170 170">
+        <path class="sqp" data-n="3.6" d="" fill="#2A1519" transform="translate(6 6) scale(158)" stroke="rgba(243,232,228,.2)" stroke-width=".006"/>
+        <path id="cp" class="sqtext" d="" fill="none"/>
+        <text><textPath href="#cp" id="badgeText" textLength="400" lengthAdjust="spacing">חן זוהר • גבות וריסים • צפת •</textPath></text>
+        <path d="M64 93 C73 80 93 74 108 78" fill="none" stroke="#F3E8E4" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M69 98 C79 87 95 83 105 85" fill="none" stroke="#F3E8E4" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <div class="chip glass" style="right:4%;top:20%">עיצוב גבות<i></i></div>
+      <div class="chip dk" style="left:2%;top:62%">שיקום גבות<i></i></div>
+      <div class="chip dk" style="right:8%;top:80%">הרמת ריסים<i></i></div>
+    </div>
+    <div class="hero-b">
+      <p class="lead" data-hero>חן זוהר משרטטת כל גבה לפי מבנה הפנים שלך, ושומרת על מה שכבר יפה בה.</p>
+      <div class="row" data-hero>
+        <a class="btn btn-dark" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener">לקביעת תור בוואטסאפ</a>
+        <a class="btn glass" href="#treatments" data-scroll>לטיפולים</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats wrap" data-hero>
+    <div><b>שרטוט מדויק</b><small>לפני כל גבה</small></div>
+    <div><b>טבעי</b><small>מדייקים את מה שקיים</small></div>
+    <div><b>צפת</b><small>תיאום בוואטסאפ</small></div>
+  </div>
+  <svg class="wv wv-b" data-wave="b" data-fill="#2A1519" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="method dark" id="method" aria-labelledby="methodTitle">
+  <div class="wrap">
+    <div class="method-head">
+      <p class="kick" data-reveal>השיטה</p>
+      <h2 class="h2" id="methodTitle" data-reveal>כל גבה מתחילה<br>בשרטוט.</h2>
+    </div>
+    <div class="method-vis" id="methodVis" aria-hidden="true">
+      <canvas id="methodBrow"></canvas>
+      <svg class="method-lines" id="methodLines"></svg>
+    </div>
+    <ol class="method-points" id="methodPoints">
+      <li class="mp" data-reveal data-pt="0"><i class="dot"></i><span class="n">01</span><h3>שרטוט לפני הכל</h3><p>חן מתחילה כל גבה בשרטוט מדויק, עוד לפני שנוגעים בשערה.</p></li>
+      <li class="mp" data-reveal data-pt="1"><i class="dot"></i><span class="n">02</span><h3>שומרת על הטבעי</h3><p>הצורה שלך נשארת שלך. חן רק מדייקת את מה שכבר קיים.</p></li>
+      <li class="mp" data-reveal data-pt="2"><i class="dot"></i><span class="n">03</span><h3>שיקום בסבלנות</h3><p>לגבות שנפגעו מהורדה יתרה, שיקום הדרגתי עד שהן חוזרות להיות מלאות.</p></li>
+    </ol>
+  </div>
+  <svg class="wv wv-b" data-wave="b" data-fill="#F3E8E4" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ TREATMENTS ============ -->
+<section class="treat light" id="treatments" aria-labelledby="treatTitle">
+  <div class="wrap">
+    <div class="treat-head">
+      <div><p class="kick" data-reveal>הטיפולים</p><h2 class="h2" id="treatTitle" data-reveal>שלושה טיפולים,<br>מבט אחד שלם.</h2></div>
+      <p class="lead" data-reveal>לא בטוחה מה מתאים לך? כתבי לחן בוואטסאפ, והיא תכוון אותך.</p>
+    </div>
+    <div class="cards">
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="design" aria-hidden="true"></canvas></div>
+        <div class="card-t"><span class="num">01</span><h3>עיצוב גבות</h3></div>
+        <p>מיפוי, שרטוט ועיצוב לפי מבנה הפנים שלך.</p>
+        <a class="go-btn" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener" aria-label="תיאום עיצוב גבות בוואטסאפ"><span>לתיאום</span><i aria-hidden="true"></i></a>
+      </article>
+      <article class="card lg featured" data-reveal>
+        <span class="ftag">ההתמחות של חן</span>
+        <div class="win"><canvas data-art="restore" aria-hidden="true"></canvas></div>
+        <div class="card-t"><span class="num">02</span><h3>שיקום גבות</h3></div>
+        <p>לגבות דלילות או שנפגעו. מחזירים להן את המלאות, בהדרגה.</p>
+        <a class="go-btn" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener" aria-label="תיאום שיקום גבות בוואטסאפ"><span>לתיאום</span><i aria-hidden="true"></i></a>
+      </article>
+      <article class="card lg" data-reveal>
+        <div class="win"><canvas data-art="lash" aria-hidden="true"></canvas></div>
+        <div class="card-t"><span class="num">03</span><h3>הרמת ריסים מקסימלית</h3></div>
+        <p>הריסים שלך, מורמים מהשורש ומסולסלים. מבט פתוח בלי מסקרה.</p>
+        <a class="go-btn" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener" aria-label="תיאום הרמת ריסים בוואטסאפ"><span>לתיאום</span><i aria-hidden="true"></i></a>
+      </article>
+    </div>
+  </div>
+  <svg class="wv wv-b" data-wave="b" data-fill="#2A1519" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="compare dark" id="why" aria-labelledby="whyTitle">
+  <div class="wrap compare-grid">
+    <div class="compare-copy">
+      <p class="kick" data-reveal>למה חן</p>
+      <h2 class="h2" id="whyTitle" data-reveal>ההבדל מתחיל<br>בשרטוט.</h2>
+      <p class="lead" data-reveal>עיצוב רגיל מסדר את מה שרואים במראה. אצל חן קודם מתכננים, ורק אחר כך מעצבים.</p>
+    </div>
+    <div class="table lgd" data-reveal role="table" aria-label="השוואה בין חן לעיצוב רגיל">
+      <span class="hl" id="hl" aria-hidden="true"></span>
+      <div class="trow" role="row"><span role="columnheader"><span class="sr">מה מקבלים</span></span><span class="th me" role="columnheader">אצל חן</span><span class="th" role="columnheader">עיצוב רגיל</span></div>
+      <div class="trow" role="row"><span role="cell">שרטוט ומיפוי לפני העיצוב</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">צורה לפי מבנה הפנים שלך</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">שמירה על הקו הטבעי</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">שיקום לגבות שנפגעו</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">התייעצות בוואטסאפ לפני התור</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+    </div>
+  </div>
+  <img class="compare-pencil" id="cmpPencil" src="assets/pencil.webp" alt="" aria-hidden="true">
+  <svg class="wv wv-b" data-wave="b" data-fill="#F3E8E4" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="steps light" id="steps" aria-labelledby="stepsTitle">
+  <div class="steps-pin" id="stepsPin">
+    <div class="wrap steps-grid">
+      <div class="steps-copy">
+        <p class="kick">התור שלך</p>
+        <h2 class="h2" id="stepsTitle">ככה נראית<br>שעה אצל חן.</h2>
+        <ol class="step-list" id="stepList">
+          <li class="st on" data-step="0"><span class="num">01</span><div><h3>היכרות</h3><p>שיחה קצרה על מה שאת אוהבת בגבות שלך, ומה היית רוצה לשנות.</p></div></li>
+          <li class="st" data-step="1"><span class="num">02</span><div><h3>מיפוי ושרטוט</h3><p>קווי עזר עדינים על הפנים, לפי המבנה שלך. כך רואים את הגבה עוד לפני שמתחילים.</p></div></li>
+          <li class="st" data-step="2"><span class="num">03</span><div><h3>עיצוב</h3><p>מורידים רק את מה שמחוץ לשרטוט. כל השאר נשאר שלך.</p></div></li>
+          <li class="st" data-step="3"><span class="num">04</span><div><h3>התוצאה</h3><p>גבה מדויקת וטבעית, והסבר קצר איך לשמור עליה עד התור הבא.</p></div></li>
+        </ol>
+      </div>
+      <div class="steps-stage" aria-hidden="true">
+        <svg class="steps-sq" viewBox="0 0 1 1" preserveAspectRatio="none"><path class="sqp" d="" fill="#FBF6F4"/></svg>
+        <canvas id="stepsArt"></canvas>
+        <div class="steps-count"><span class="num" id="stepNum">01</span><i>/</i><span class="num">04</span></div>
+        <div class="steps-bar"><i id="stepBar"></i></div>
+      </div>
+    </div>
+  </div>
+  <svg class="wv wv-b" data-wave="b" data-fill="#2A1519" aria-hidden="true"></svg>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="gallery dark" id="work" aria-labelledby="workTitle">
+  <div class="wrap gallery-head">
+    <div><p class="kick" data-reveal>עבודות</p>
+    <h2 class="h2" id="workTitle" data-reveal>תוצאות אמיתיות,<br>ישר מהכיסא של חן.</h2></div>
+    <a class="btn btn-line" href="https://www.instagram.com/henzohar_" target="_blank" rel="noopener" data-reveal>לכל העבודות באינסטגרם</a>
+  </div>
+  <div class="strip" id="strip" role="list" aria-label="עבודות של חן. לחיצה על תמונה פותחת אותה בגדול"></div>
+  <svg class="wv wv-b" data-wave="b" data-fill="#F3E8E4" aria-hidden="true"></svg>
+</section>
+<dialog class="lightbox" id="lb" aria-label="תמונה מוגדלת">
+  <button type="button" id="lbClose">סגירה</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</dialog>
+
+<!-- ============ BOOK ============ -->
+<section class="book light" id="book" aria-labelledby="bookTitle">
+  <div class="wrap book-grid">
+    <div class="book-copy">
+      <canvas class="book-brow" id="bookBrow" aria-hidden="true"></canvas>
+      <p class="kick" data-reveal>קביעת תור</p>
+      <h2 class="h2" id="bookTitle" data-reveal>הגבות הבאות שלך<br>מתחילות בהודעה.</h2>
+      <p class="lead" data-reveal>התורים נקבעים בוואטסאפ. כתבי לחן מה תרצי לעשות, והיא תחזור אלייך עם מועד שנוח לשתיכן.</p>
+    </div>
+    <div class="book-card" data-reveal>
+      <svg class="book-sq" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path class="sqp" d="" fill="#2A1519"/></svg>
+      <div class="book-in">
+        <p class="kick">תיאום בוואטסאפ</p>
+        <p class="t">שלושה צעדים,<br>ואת בפנים.</p>
+        <ol class="stps">
+          <li><i>01</i><b>כותבת</b><span>איזה טיפול מעניין אותך</span></li>
+          <li><i>02</i><b>מתאמות</b><span>יום ושעה שנוחים לך</span></li>
+          <li><i>03</i><b>מגיעה</b><span>לסטודיו בצפת</span></li>
+        </ol>
+        <a class="btn btn-light" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener">לשליחת הודעה לחן</a>
+        <small class="ltr">053 332 8823</small>
+      </div>
+    </div>
+  </div>
+  <svg class="wv wv-b" data-wave="b" data-fill="#2A1519" aria-hidden="true"></svg>
+</section>
+
+</main>
+
+<footer class="foot dark" aria-label="פרטי קשר">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" data-scroll aria-label="Hen Zohar"><b style="font-size:40px">Hen Zohar</b></a>
+        <p class="foot-about">עיצוב ושיקום גבות טבעיות והרמת ריסים מקסימלית. בצפת, בתיאום מראש.</p>
+      </div>
+      <div><h4>האתר</h4><ul><li><a href="#method" data-scroll>השיטה</a></li><li><a href="#treatments" data-scroll>טיפולים</a></li><li><a href="#work" data-scroll>עבודות</a></li><li><a href="#book" data-scroll>קביעת תור</a></li></ul></div>
+      <div><h4>שעות פעילות</h4><ul><li><span>בתיאום מראש בוואטסאפ</span></li></ul><h4 style="margin-top:22px">אינסטגרם</h4><ul><li><a class="ltr" href="https://www.instagram.com/henzohar_" target="_blank" rel="noopener">@henzohar_</a></li></ul></div>
+      <div>
+        <a class="fcard lgd" data-wa href="https://wa.me/972533328823" target="_blank" rel="noopener"><span><small>וואטסאפ</small><b>053 332 8823</b></span><i class="go" aria-hidden="true"></i></a>
+        <a class="fcard lgd" href="https://www.instagram.com/henzohar_" target="_blank" rel="noopener"><span><small>אינסטגרם</small><b>henzohar_</b></span><i class="go" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <p class="wordmark" aria-hidden="true">Hen Zohar</p>
+    <div class="legal"><span class="legal-links"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a></span><span>© 2026 Hen Zohar. כל הזכויות שמורות.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="brow.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

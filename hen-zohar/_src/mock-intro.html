@@ -1,0 +1,33 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>#intro .ib{position:absolute;left:0;top:0}</style></head><body>
+<div id="intro">
+  <div class="ib-light"></div><canvas id="introCanvas"></canvas><div class="ib-shadow" id="ibShadow"></div>
+  <img class="ib" id="ibPencil" src="../assets/pencil.webp"><img class="ib" id="ibCap" src="../assets/pencil-cap.webp"><img class="ib" id="ibClosed" src="../assets/pencil-closed.webp">
+  <div class="ib-brand" id="ibBrand"><b>Hen Zohar</b></div>
+  <div class="ib-count" id="ibCount">000</div>
+  <button class="ib-skip glass" id="ibSkip" type="button">דלגי לאתר</button>
+</div>
+<script src="../brow.js"></script><script src="../art.js"></script>
+<script>
+document.fonts.ready.then(function(){
+var f=+new URLSearchParams(location.search).get('f')||1, W=innerWidth, H=innerHeight, mob=W<820, A=HZArt;
+var c=A.fit(document.getElementById('introCanvas')), x=c.x;
+var bo=mob?{x:W*.5,y:H*.32,width:W*.74}:{x:W*.5,y:H*.36,width:Math.min(W*.5,H*.95)};
+bo.seed=7;bo.tones=A.DARK;bo.count=Math.round(bo.width*2.3);
+var cl=document.getElementById('ibClosed'),pe=document.getElementById('ibPencil'),cp=document.getElementById('ibCap'),sh=document.getElementById('ibShadow'),br=document.getElementById('ibBrand');
+var PH=H*(mob?.5:.62);
+function put(el,cx,cy,h,ar,rot,op){var w=h*ar;el.style.height=h+'px';el.style.transform='translate('+(cx-w/2)+'px,'+(cy-h/2)+'px) rotate('+rot+'deg)';el.style.opacity=op;}
+function tip(el,tx,ty,h,ar,rot){var w=h*ar;el.style.height=h+'px';el.style.transformOrigin='50% 100%';el.style.transform='translate('+(tx-w/2)+'px,'+(ty-h)+'px) rotate('+rot+'deg)';el.style.opacity=1;}
+[cl,pe,cp].forEach(function(e){e.style.opacity=0});
+var cnt={1:'018',2:'034',3:'052',4:'071',5:'088',6:'100'}[f];document.getElementById('ibCount').textContent=cnt;
+function shadow(cx,y,w,op){sh.style.width=w+'px';sh.style.height=w*.16+'px';sh.style.transform='translate('+(cx-w/2)+'px,'+y+'px)';sh.style.opacity=op}
+var ARC=294/2400,ARP=271/2400,ARK=539/1465;
+if(f===1){put(cl,W/2,H*.5,PH,ARC,-6,1);shadow(W/2,H*.5+PH/2-8,PH*.32,.9);}
+if(f===2){put(pe,W/2,H*.53,PH*.94,ARP,-6,1);put(cp,W/2+PH*.16,H*.2,PH*.36,ARK,24,1);shadow(W/2,H*.53+PH*.47-8,PH*.3,.9);}
+var lines=function(p){x.save();x.globalAlpha=p;A.mapLines(x,bo,'rgba(42,21,25,.38)','#2A1519',.3);A.outline(x,bo,'rgba(42,21,25,.38)');x.restore();};
+if(f===3){var p=browPoint(.5,bo);x.save();x.beginPath();x.rect(p[0]-10,0,W,H);x.clip();lines(1);x.restore();tip(pe,p[0]-2,p[1]-bo.width*.02,PH*.6,ARP,30);}
+if(f===4){lines(.55);bo.progress=.55;bo.underlay=false;var t=drawBrow(x,bo);tip(pe,t.x,t.y,PH*.6,ARP,32);}
+if(f===5){lines(.25);bo.progress=1;drawBrow(x,bo);var t=browPoint(1,bo);tip(pe,t[0]-bo.width*.05,t[1]-bo.width*.22,PH*.6,ARP,40);pe.style.opacity=.45;}
+if(f===6){bo.progress=1;drawBrow(x,bo);A.gloss(x,bo);br.style.opacity=1;br.style.top=(mob?H*.5:H*.56)+'px';document.getElementById('ibSkip').style.opacity=0;}
+document.title='ready';});
+</script></body></html>

@@ -1,0 +1,23 @@
+{
+  "site": "..",
+  "brand": "Hen Zohar",
+  "sub": "",
+  "iconLetter": "H",
+  "tagline": "גבות טבעיות, מתוכננות עד השערה.",
+  "line": "עיצוב ושיקום גבות · הרמת ריסים · צפת",
+  "light": "#F3E8E4",
+  "dark": "#2A1519",
+  "iconFontFamily": "'Cormorant Garamond',Georgia,serif",
+  "fonts": {
+    "display": "fonts/bona-nova-hebrew-400-normal.woff2",
+    "italic": "fonts/cormorant-garamond-latin-400-italic.woff2",
+    "sans": "fonts/noto-sans-hebrew-hebrew-300-normal.woff2",
+    "sans500": "fonts/noto-sans-hebrew-latin-500-normal.woff2"
+  },
+  "product": {
+    "label": "Hen Zohar",
+    "sub": "BROW ARTIST",
+    "body": "#4A1823",
+    "cap": "#3B121B"
+  }
+}
