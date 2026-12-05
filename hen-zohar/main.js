@@ -91,10 +91,11 @@
     $$('.st').forEach(function (s, i) { s.classList.toggle('on', i === k); });
     $('#stepNum').textContent = '0' + (k + 1);
     var cv = $('#stepsArt');
+    if (hasGsap) gsap.killTweensOf(cv);
     if (!first && hasGsap && !reduce && !force) {
       gsap.to(cv, { opacity: 0, duration: 0.22, ease: 'power1.in', onComplete: function () { A.step(cv, k); gsap.to(cv, { opacity: 1, duration: 0.5, ease: 'power2.out' }); } });
       S.soft();
-    } else A.step(cv, k);
+    } else { A.step(cv, k); if (hasGsap) gsap.set(cv, { opacity: 1 }); }
   }
 
   /* the turning badge: size the words so they run once around the path, evenly, with no stretched gaps */
@@ -191,10 +192,19 @@
     }).join('');
     box.addEventListener('click', function (e) { var b = e.target.closest('.frame'); if (b) openLb(+b.dataset.i, b); });
     /* keyboard users: bring the focused photo into view */
+    /* only for keyboard focus: a tap also focuses the frame, and must never move the strip under the finger */
     box.addEventListener('focusin', function (e) {
-      var b = e.target.closest('.frame'); if (!b || !gal.tw) return;
-      var r = b.getBoundingClientRect();
-      if (r.left < 20 || r.right > window.innerWidth - 20) { gal.tw.scrollTrigger && gal.tw.scrollTrigger.disable(false); gsap.set(box, { x: 0 }); }
+      var b = e.target.closest('.frame'); if (!b || !gal.tw || !b.matches(':focus-visible')) return;
+      var r = b.getBoundingClientRect(), W = window.innerWidth, x = gsap.getProperty(box, 'x'), nx = x;
+      if (r.left < 16) nx = x + (16 - r.left);
+      else if (r.right > W - 16) nx = x - (r.right - (W - 16));
+      if (nx === x) return;
+      if (gal.tw.scrollTrigger) gal.tw.scrollTrigger.disable(false);
+      gsap.to(box, { x: Math.max(0, Math.min(galDist(), nx)), duration: reduce ? 0 : 0.5, ease: 'power2.out' });
+    });
+    /* leaving the strip hands it back to the scroll */
+    box.addEventListener('focusout', function (e) {
+      if (gal.tw && gal.tw.scrollTrigger && !gal.tw.scrollTrigger.enabled && !box.contains(e.relatedTarget)) { gal.tw.scrollTrigger.enable(); ScrollTrigger.refresh(); }
     });
   }
   var gal = { tw: null };
@@ -202,13 +212,12 @@
 
   var lb = $('#lb'), lbFrom = null;
   function openLb(i, from) {
-    var it = IM[i]; lbFrom = from;
+    var it = IM[i]; lbFrom = from; lb.dataset.i = i;
     $('#lbImg').src = 'images/lg/' + it[0] + '.webp'; $('#lbImg').alt = tr(it[1]);
     $('#lbCap').textContent = tr(it[1]);
     S.soft();
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
     if (lenis) lenis.stop();
-    if (hasGsap && !reduce) gsap.fromTo(lb, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' });
   }
   function closeLb() { if (lb.close) lb.close(); else lb.removeAttribute('open'); }
   lb.addEventListener('close', function () { if (lenis) lenis.start(); if (lbFrom) lbFrom.focus({ preventScroll: true }); });
@@ -265,7 +274,7 @@
     gsap.fromTo('.steps-copy, .steps-stage', { y: 70, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out', stagger: 0.1, scrollTrigger: { trigger: '.steps', start: 'top 90%', end: 'top 30%', scrub: 1 } });
 
     /* gallery strip */
-    gal.tw = gsap.fromTo('#strip', { x: 0 }, { x: function () { return galDist(); }, ease: 'none', scrollTrigger: { trigger: '#work', start: 'top 85%', end: 'bottom 15%', scrub: 0.9, invalidateOnRefresh: true } });
+    gal.tw = gsap.fromTo('#strip', { x: 0 }, { x: function () { return galDist(); }, ease: 'none', scrollTrigger: { trigger: '#strip', start: 'top 95%', end: 'bottom 50%', scrub: 0.9, invalidateOnRefresh: true } });
     $$('.frame').forEach(function (f, i) {
       gsap.fromTo(f, { y: (i % 3 - 1) * 26 }, { y: (1 - i % 3) * 26, ease: 'none', scrollTrigger: { trigger: '#work', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
@@ -431,6 +440,7 @@
       });
     });
     $$('.frame').forEach(function (b) { b.setAttribute('aria-label', frameLabel(+b.dataset.i)); });
+    if (lb.dataset.i != null && lb.dataset.i !== '') { var li = IM[+lb.dataset.i]; $('#lbImg').alt = tr(li[1]); $('#lbCap').textContent = tr(li[1]); }
     setWa();
     doc.lang = l;
     if (!setLang.he) setLang.he = document.title;
