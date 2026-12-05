@@ -1,0 +1,18 @@
+{
+  "site": "../hadas-nails",
+  "brand": "Hadas",
+  "sub": "NAILS",
+  "iconLetter": "H",
+  "iconFontFamily": "'Cormorant Garamond',Georgia,serif",
+  "tagline": "הציפורניים שלך, בקו נקי ומבנה מדויק.",
+  "line": "לק ג׳ל ובנייה בג׳ל · אזור טבריה",
+  "light": "#F4E9EA",
+  "dark": "#2A1418",
+  "fonts": {
+    "display": "fonts/frank-ruhl-libre-hebrew-400-normal.woff2",
+    "italic": "fonts/cormorant-garamond-latin-400-italic.woff2",
+    "sans": "fonts/assistant-hebrew-300-normal.woff2",
+    "sans500": "fonts/assistant-latin-500-normal.woff2"
+  },
+  "product": { "label": "Hadas", "sub": "NAILS", "tag": "GEL   POLISH", "body": "#3A121B", "cap": "#24100F" }
+}
