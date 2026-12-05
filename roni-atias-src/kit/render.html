@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:transparent}
+canvas{display:block}
+</style></head><body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(async function(){
+/* Product render: slanted tweezers with an enamel grip.
+   Query: mode=closed|open, brand, sub, tag, body (enamel hex), cap (metal hex), label (hex without #), italic, sans (font file urls) */
+var Q=new URLSearchParams(location.search), mode=Q.get('mode')||'closed';
+var BRAND=Q.get('brand')||'R', SUB=Q.get('sub')||'HOUSE OF BEAUTY', TAG=Q.get('tag')||'';
+var BODY=parseInt(Q.get('body')||'2A1B1E',16), METAL=parseInt(Q.get('cap')||'E4BCA6',16), LABEL='#'+(Q.get('label')||'EFE7E3');
+try{ if(Q.get('italic')){var f1=new FontFace('Brand Italic','url('+Q.get('italic')+')',{style:'italic'});document.fonts.add(await f1.load());}
+     if(Q.get('sans')){var f2=new FontFace('Brand Sans','url('+Q.get('sans')+')',{weight:'500'});document.fonts.add(await f2.load());} }catch(e){}
+var T=THREE, W=2800, H=3600;
+var cv=document.getElementById('c');
+var renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(W,H,false); cv.style.width=W+'px'; cv.style.height=H+'px';
+renderer.outputEncoding=T.sRGBEncoding; renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=0.95;
+renderer.setClearColor(0x000000,0);
+var scene=new T.Scene();
+function lin(h){return new T.Color(h).convertSRGBToLinear();}
+var pm=new T.PMREMGenerator(renderer), env=new T.Scene();
+env.add(new T.Mesh(new T.BoxGeometry(30,30,30),new T.MeshBasicMaterial({color:lin(0xE6DCD6),side:T.BackSide})));
+function box(w,h,x,y,z,hex,k){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:lin(hex).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m);}
+box(12,3,0,10,4,0xffffff,4); box(2.5,14,-10,1,5,0xffffff,3.4); box(1.6,14,10,1,3,0xfff4ef,2.2); box(10,4,0,-6,8,0x3a2427,0.6); box(4,10,7,2,-9,0xE9DFD8,1.5);
+box(.7,18,-5.2,0,9,0xffffff,7); box(.45,18,4.6,0,9.5,0xffffff,5); box(.25,18,1.6,0,10,0xffffff,3);
+box(3,14,-3.2,1,10,0x2A1B1E,0.15); box(2,14,6,1,9,0x2A1B1E,0.15); box(1.2,14,1.2,1,10.5,0x2A1B1E,0.12); box(2.2,14,-1.4,1,10.5,0x2A1B1E,0.1); box(6,14,-9,1,-2,0x2A1B1E,0.2);
+scene.environment=pm.fromScene(env,0.03).texture;
+scene.add(new T.AmbientLight(0xffffff,0.15));
+var key=new T.DirectionalLight(0xfff3ee,1.4); key.position.set(-4,6,6); scene.add(key);
+var rim=new T.DirectionalLight(lin(0xF0CFC2),1.8); rim.position.set(5,3,-4); scene.add(rim);
+
+var metal=new T.MeshPhysicalMaterial({color:lin(METAL),metalness:1,roughness:.13,clearcoat:.3,clearcoatRoughness:.05});
+var metalSoft=new T.MeshPhysicalMaterial({color:lin(METAL),metalness:1,roughness:.32});
+var enamel=new T.MeshPhysicalMaterial({color:lin(BODY),metalness:0,roughness:.38,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:.55});
+
+var L=3.4, G=0.085; /* arm length, half gap at the joint */
+function bladeShape(s,y0,y1){
+  /* face outline of one arm: wide at the joint, narrowing to a slanted tip */
+  var sh=new T.Shape(), pts=[];
+  function wAt(y){ if(y>3.1) return .15; if(y>0.6) return .105+.045*(y-0.6)/2.5; return .055+.05*(y/0.6); }
+  var top=Math.min(L,y1), bot=Math.max(0,y0), n=40, i, y;
+  for(i=0;i<=n;i++){ y=bot+(top-bot)*i/n; pts.push([-wAt(y)*s,y]); }
+  var right=[]; for(i=n;i>=0;i--){ y=bot+(top-bot)*i/n; right.push([wAt(y)*s,y]); }
+  /* slanted tip only on the full blade */
+  if(y0<=0){ pts[0]=[-wAt(0.16)*s,0.16]; right[right.length-1]=[wAt(0)*s,0]; }
+  sh.moveTo(pts[0][0],pts[0][1]); pts.forEach(function(p){sh.lineTo(p[0],p[1]);});
+  if(y1>=L){ sh.quadraticCurveTo(-.15*s,L+.06, 0,L+.06); sh.quadraticCurveTo(.15*s,L+.06,.15*s,L); }
+  right.forEach(function(p){sh.lineTo(p[0],p[1]);});
+  sh.closePath(); return sh;
+}
+function ext(sh,d,bev){var g=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:5,curveSegments:24,steps:1});g.translate(0,0,-d/2);return g;}
+
+var lc=document.createElement('canvas'); lc.width=600; lc.height=2400; var x=lc.getContext('2d');
+x.translate(300,1200); x.rotate(-Math.PI/2); x.textAlign='center'; x.textBaseline='middle';
+x.fillStyle=LABEL; x.font='italic 400 420px "Brand Italic",Georgia,serif'; x.fillText(BRAND,-640,30);
+x.globalAlpha=.85; x.font='500 78px "Brand Sans",system-ui,sans-serif';
+var w=SUB, sp=30, tot=0, k; for(k=0;k<w.length;k++) tot+=x.measureText(w[k]).width+sp; var x0=-tot/2+300; x.textAlign='left';
+for(k=0;k<w.length;k++){ x.fillText(w[k],x0,6); x0+=x.measureText(w[k]).width+sp; }
+var tex=new T.CanvasTexture(lc); tex.encoding=T.sRGBEncoding; tex.anisotropy=16;
+
+function arm(front){
+  var g=new T.Group();
+  g.add(new T.Mesh(ext(bladeShape(1,0,L),.04,.012),metal));
+  /* enamel grip, a raised coat on the outer face */
+  var grip=new T.Mesh(ext(bladeShape(.93,1.15,2.75),.03,.008),enamel); grip.position.z=front?.03:-.03; g.add(grip);
+  if(front){
+    var lab=new T.Mesh(new T.PlaneGeometry(.17,1.36),new T.MeshStandardMaterial({map:tex,transparent:true,roughness:.3,metalness:.2,polygonOffset:true,polygonOffsetFactor:-4}));
+    lab.position.set(0,1.95,.0545); g.add(lab);
+  }
+  return g;
+}
+function tweezers(open){
+  var root=new T.Group(), th=open?-.12:Math.atan(G/L)*.98;
+  [1,-1].forEach(function(sd){
+    var pivot=new T.Group(); pivot.position.set(0,L,sd*G);
+    var a=arm(sd>0); a.position.y=-L; pivot.add(a);
+    pivot.rotation.x=sd*th; /* tilt the tip toward (or away from) the other arm */
+    root.add(pivot);
+  });
+  /* the joint between the arms */
+  var js=new T.Shape(); js.moveTo(-.15,0); js.lineTo(.15,0); js.lineTo(.15,.3); js.quadraticCurveTo(.15,.36,0,.36); js.quadraticCurveTo(-.15,.36,-.15,.3); js.closePath();
+  var joint=new T.Mesh(ext(js,G*2,.01),metalSoft); joint.position.y=L-.3; root.add(joint);
+  return root;
+}
+var cam=new T.PerspectiveCamera(16,W/H,.1,100);
+var tw=tweezers(mode==='open'); tw.position.y=-1.8; tw.rotation.y=-.62; tw.rotation.x=.06; scene.add(tw);
+cam.position.set(0,.2,14.5); cam.lookAt(0,0,0);
+renderer.render(scene,cam);
+/* tip point in screen space, so the page can follow it */
+scene.updateMatrixWorld(true);
+var tipW=new T.Vector3(0,0.02,0).applyMatrix4(tw.children[0].children[0].matrixWorld);
+var tp=tipW.clone().project(cam), tipPx=[(tp.x+1)/2*W,(1-tp.y)/2*H];
+var g2=document.createElement('canvas');g2.width=W;g2.height=H;var c2=g2.getContext('2d');c2.drawImage(cv,0,0);
+var d=c2.getImageData(0,0,W,H).data,x0=W,y0=H,x1=0,y1=0,xx,yy;
+for(yy=0;yy<H;yy+=2)for(xx=0;xx<W;xx+=2){if(d[(yy*W+xx)*4+3]>8){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}}
+x0=Math.max(0,x0-2);y0=Math.max(0,y0-2);x1=Math.min(W-1,x1+2);y1=Math.min(H-1,y1+2);
+var cw=x1-x0+1,ch=y1-y0+1,OH=Math.min(2400,ch),OW=Math.round(cw*OH/ch),o=document.createElement('canvas');o.width=OW;o.height=OH;
+var oc=o.getContext('2d');oc.imageSmoothingQuality='high';oc.drawImage(cv,x0,y0,cw,ch,0,0,OW,OH);
+window.OUT={webp:o.toDataURL('image/webp',.9),w:OW,h:OH,tip:[(tipPx[0]-x0)/cw,(tipPx[1]-y0)/ch]};
+document.title='done';
+})();
+</script></body></html>

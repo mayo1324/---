@@ -1,0 +1,24 @@
+{
+  "site": "../roni-atias",
+  "brand": "Roni Atias",
+  "sub": "HOUSE OF BEAUTY",
+  "iconLetter": "R",
+  "iconFontFamily": "'Cormorant Garamond',Georgia,serif",
+  "tagline": "המבט שלך, רק מדויק יותר.",
+  "line": "עיצוב גבות · מיקרובליידינג · הרמת ריסים",
+  "light": "#EFE7E3",
+  "dark": "#2A1B1E",
+  "fonts": {
+    "display": "fonts/frank-ruhl-libre-hebrew-300-normal.woff2",
+    "italic": "fonts/cormorant-garamond-latin-400-italic.woff2",
+    "sans": "fonts/assistant-hebrew-300-normal.woff2",
+    "sans500": "fonts/assistant-latin-500-normal.woff2"
+  },
+  "product": {
+    "label": "R",
+    "sub": "HOUSE OF BEAUTY",
+    "tag": "",
+    "body": "#2A1B1E",
+    "cap": "#D6A48C"
+  }
+}

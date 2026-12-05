@@ -1,0 +1,39 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="../roni-atias/styles.css">
+<style>body{background:#d6cfcb;margin:0;padding:40px;display:grid;grid-template-columns:repeat(3,640px);gap:36px 30px}
+.f{position:relative;width:640px;height:400px;overflow:hidden;background:var(--cream);border-radius:6px}
+.f .ib-light{position:absolute;inset:0}.f::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 110px rgba(42,27,30,.08)}
+.f canvas{position:absolute;inset:0;width:100%;height:100%}
+.f img{position:absolute;left:0;top:0;max-width:none;filter:drop-shadow(10px -20px 20px rgba(42,27,30,.35))}
+.cnt{position:absolute;top:16px;left:20px;font:italic 400 17px var(--bodoni);color:var(--ink-soft);direction:ltr}
+.cap{position:absolute;bottom:-28px;right:0;font:500 15px var(--sans);color:#2A1B1E}
+.no{position:absolute;top:12px;right:16px;font:500 13px var(--sans);color:var(--ink-soft)}
+.sk{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);height:32px;padding:0 16px;border-radius:9px;font:400 12px var(--sans);display:flex;align-items:center}
+.br{position:absolute;left:0;right:0;text-align:center;direction:ltr}
+.br b{display:block;font:italic 400 70px/1 var(--bodoni)}.br span{display:block;font:500 10px var(--sans);letter-spacing:.7em;margin-top:8px}.br em{display:block;font:300 12px var(--sans);font-style:normal;color:var(--ink-soft);margin-top:10px;direction:rtl}
+.wrapf{position:relative}
+</style></head><body></body>
+<script src="../roni-atias/brow.js"></script><script src="../roni-atias/lash.js"></script><script>
+var F=[
+ {n:'000',t:'הפינצטה עולה מהאור, וברק עובר עליה',tw:'closed',tx:320,ty:345,rot:-6,h:310},
+ {n:'024',t:'היא נפתחת, צליל פופ קטן',tw:'open',tx:300,ty:345,rot:4,h:310},
+ {n:'046',t:'הקצה נוגע בעפעף, והריסים נשתלים אחד אחד',tw:'closed',lash:.5,lift:.2,tipFollow:1,h:260,rot:158},
+ {n:'068',t:'הריסים מתרוממים ומסתלסלים: הרמת ריסים',tw:'closed',lash:1,lift:.7,tipFollow:1,h:260,rot:150,brow:.35},
+ {n:'086',t:'הגבה נמשכת מעל, שערה אחרי שערה',tw:'closed',lash:1,lift:1,brow:1,h:260,rot:140,tx:560,ty:330},
+ {n:'100',t:'הכל מתכנס ללוגו, והאתר נפתח מלמעלה',logo:1,lash:1,lift:1,brow:1,small:1}
+];
+var AR={closed:272/2400,open:478/2400},TIP={closed:[.4954,.9865],open:[.1018,.9866]};
+F.forEach(function(f,i){
+ var w=document.createElement('div');w.className='wrapf';
+ w.innerHTML='<div class="f"><div class="ib-light"></div><canvas></canvas><span class="cnt">'+f.n+'</span>'+(f.logo?'':'<span class="sk glass">דלגי לאתר</span>')+'</div><span class="cap">'+(i+1)+'. '+f.t+'</span>';
+ document.body.appendChild(w);
+ var box=w.firstChild,cv=box.querySelector('canvas');cv.width=1280;cv.height=800;var x=cv.getContext('2d');x.scale(2,2);
+ var lo={x:330,y:f.logo?118:235,width:f.logo?150:300,lift:f.lift,progress:f.lash,seed:5};
+ var tip=null;
+ if(f.brow) drawBrow(x,{x:325,y:f.logo?72:140,width:f.logo?170:320,progress:f.brow,seed:7,underlay:f.brow>=1});
+ if(f.lash) tip=drawLashes(x,lo);
+ if(f.tw){var im=document.createElement('img');im.src='../roni-atias/assets/tweezers-'+f.tw+'.webp';var h=f.h,ww=h*AR[f.tw],tp=TIP[f.tw];
+   var tx=f.tipFollow&&tip?tip.x:f.tx, ty=f.tipFollow&&tip?tip.y+4:f.ty;
+   im.style.cssText='height:'+h+'px;width:'+ww+'px;left:'+(tx-tp[0]*ww)+'px;top:'+(ty-tp[1]*h)+'px;transform-origin:'+(tp[0]*100)+'% '+(tp[1]*100)+'%;rotate:'+f.rot+'deg';box.appendChild(im);}
+ if(f.logo){var b=document.createElement('div');b.className='br';b.style.top='205px';b.innerHTML='<b>Roni Atias</b><span>HOUSE OF BEAUTY</span><em>עיצוב גבות · מיקרובליידינג · הרמת ריסים</em>';box.appendChild(b);}
+});
+</script></html>
