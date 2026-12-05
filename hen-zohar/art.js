@@ -138,7 +138,7 @@
         var c = fit(cv), x = c.x, W = c.w, H = c.h, k = cv.dataset.art;
         var o = { x: W * 0.5, y: H * 0.56, width: W * 0.74, progress: 1, seed: k === 'restore' ? 5 : 11, tones: DARK };
         if (k === 'design') { drawBrow(x, o); mapLines(x, o, 'rgba(42,21,25,.38)', '#2A1519', 0.2); }
-        if (k === 'restore') { outline(x, o, 'rgba(42,21,25,.4)'); o.count = Math.round(W * 0.9); o.underlay = false; drawBrow(x, o); }
+        if (k === 'restore') { outline(x, o, 'rgba(42,21,25,.4)'); o.count = Math.round(W * 1.7); o.underlay = false; drawBrow(x, o); }
         if (k === 'lash') { lashes(x, W * 0.5, H * 0.74, W * 0.3, { n: 46, seed: 4 }); drawBrow(x, { x: W * 0.5, y: H * 0.34, width: W * 0.6, progress: 1, seed: 11, tones: DARK, count: Math.round(W * 1.1) }); }
       });
     },
