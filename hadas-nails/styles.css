@@ -560,3 +560,14 @@ html[lang="en"] .arr::after{transform:translateX(-1.5px) rotate(-135deg)}
   .gallery-cta{left:var(--gutter);right:var(--gutter);bottom:56px}
   .gallery-cta .btn{width:100%}
 }
+
+/* ---------- build: steps pinned on short phones ---------- */
+@media (max-width:820px) and (max-height:760px){ .steps-vis{width:54%} }
+/* the compare bottle peeks up from the bottom edge, and never spills into the steps */
+.compare{clip-path:inset(-80px 0 0 0)}
+/* the photo popup always sits in the middle of the screen */
+.lightbox[open]{position:fixed;inset:0;margin:auto;height:fit-content;max-height:96vh}
+.lightbox img{display:block}
+/* English hero buttons are longer: let them wrap instead of touching the screen edge */
+html[lang="en"] .hero-b .row{flex-wrap:wrap}
+.lightbox button{z-index:2}
