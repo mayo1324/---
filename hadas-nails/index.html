@@ -95,8 +95,7 @@
     <div class="hero-shadow"></div>
     <svg class="badge" viewBox="0 0 170 170">
       <circle cx="85" cy="85" r="84" fill="rgba(244,233,234,.9)" stroke="rgba(42,20,24,.14)"/>
-      <path id="cp" d="M85 85 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0" fill="none"/>
-      <text text-anchor="middle"><textPath href="#cp" startOffset="50%" id="badgeText">לק ג׳ל • אזור טבריה • הדס פרץ •</textPath></text>
+      <g id="badgeRing" data-he="לק ג׳ל • אזור טבריה • הדס פרץ • " data-en="GEL POLISH • TIBERIAS AREA • HADAS PERETZ • "></g>
       <text x="85" y="101" text-anchor="middle" class="badge-h">H</text>
     </svg>
     <div class="chip glass c1">לק ג׳ל<i></i></div>
@@ -225,25 +224,25 @@
       <div><p class="kick" data-reveal>התור שלך</p><h2 class="h2" id="stepsTitle" data-reveal>מהודעה אחת<br>עד ברק מלא.</h2></div>
       <p class="lead" data-reveal>שעה שקטה רק בשבילך. ככה נראה תור אצל הדס.</p>
     </div>
-    <ol class="path" id="path">
+    <div class="path" id="path" role="list">
       <svg class="path-line" aria-hidden="true"><path id="pathLine" fill="none" stroke="#2A1418" stroke-width="1.2" opacity=".35"/></svg>
-      <li class="stop">
+      <div class="stop" role="listitem">
         <div class="drop" aria-hidden="true"><svg viewBox="0 0 600 760" preserveAspectRatio="none"><use href="#almond" fill="#2A1418"/></svg><canvas data-step="0"></canvas><b>01</b></div>
         <div class="cap"><span class="num">01</span><h3>הודעה בוואטסאפ</h3><p>מה בא לך, ותמונה להשראה אם יש.</p></div>
-      </li>
-      <li class="stop">
+      </div>
+      <div class="stop" role="listitem">
         <div class="drop" aria-hidden="true"><svg viewBox="0 0 600 760" preserveAspectRatio="none"><use href="#almond" fill="#2A1418"/></svg><canvas data-step="1"></canvas><b>02</b></div>
         <div class="cap"><span class="num">02</span><h3>הכנה</h3><p>ניקוי עדין של העור והכנת הציפורן.</p></div>
-      </li>
-      <li class="stop">
+      </div>
+      <div class="stop" role="listitem">
         <div class="drop" aria-hidden="true"><svg viewBox="0 0 600 760" preserveAspectRatio="none"><use href="#almond" fill="#2A1418"/></svg><canvas data-step="2"></canvas><b>03</b></div>
         <div class="cap"><span class="num">03</span><h3>מבנה וצבע</h3><p>בניית הקשת, ואז הצבע בשכבות דקות.</p></div>
-      </li>
-      <li class="stop">
+      </div>
+      <div class="stop" role="listitem">
         <div class="drop" aria-hidden="true"><svg viewBox="0 0 600 760" preserveAspectRatio="none"><use href="#almond" fill="#2A1418"/></svg><canvas data-step="3"></canvas><b>04</b></div>
         <div class="cap"><span class="num">04</span><h3>ברק</h3><p>טופ מבריק, ויוצאת מוכנה.</p></div>
-      </li>
-    </ol>
+      </div>
+    </div>
   </div>
   <svg class="arc-b" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 V52 C360 -2 1080 -2 1440 52 V60 Z" fill="#2A1418"/></svg>
 </section>

@@ -215,7 +215,7 @@ section{position:relative}
 @media (max-width:820px){.method{--ro:-.42}.hero-wave{display:none}}
 .hero-wave{z-index:2}
 .ribbon{position:absolute;left:0;right:0;top:calc(var(--ro) * var(--rh));width:100%;height:var(--rh);z-index:6;pointer-events:none;overflow:visible}
-.rib-dot{position:absolute;z-index:6;top:calc(var(--ro) * var(--rh) + var(--y) * var(--rh));width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 5px rgba(244,233,234,.1);pointer-events:none;opacity:0}
+.rib-dot{position:absolute;z-index:6;top:calc(var(--ro) * var(--rh) + var(--y) * var(--rh));width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--cream);box-shadow:0 0 0 5px rgba(244,233,234,.1);pointer-events:none}
 
 /* compare: the column glow sits exactly on the Bar column */
 .table .hl{border-inline:1px solid rgba(244,233,234,.12)}
@@ -606,7 +606,7 @@ html[lang="en"] .hero-b .row{flex-wrap:wrap}
 .path{position:relative;z-index:2;list-style:none;margin:clamp(40px,5vw,70px) auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,44px);max-width:1120px}
 .path-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
 .stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.path li:nth-of-type(even){margin-top:120px}
+.path .stop:nth-of-type(even){margin-top:120px}
 .drop{position:relative;width:min(100%,200px);aspect-ratio:600/760;filter:drop-shadow(0 30px 40px rgba(42,20,24,.28))}
 .drop svg,.drop canvas{position:absolute;inset:0;width:100%;height:100%}
 .drop b{position:absolute;left:0;right:0;bottom:8%;text-align:center;font:italic 400 24px var(--bodoni);color:var(--cream);direction:ltr}
@@ -616,10 +616,10 @@ html[lang="en"] .hero-b .row{flex-wrap:wrap}
 .cap p{font:300 14.5px/1.6 var(--sans);color:var(--ink)}
 @media (max-width:820px){
   .path{grid-template-columns:1fr;gap:0;margin-top:34px}
-  .path li{width:50%}
-  .path li:nth-of-type(odd){justify-self:start}
-  .path li:nth-of-type(even){justify-self:end;margin-top:0}
-  .path li+li{margin-top:-58px}
+  .path .stop{width:50%}
+  .path .stop:nth-of-type(odd){justify-self:start}
+  .path .stop:nth-of-type(even){justify-self:end;margin-top:0}
+  .path .stop+.stop{margin-top:-58px}
   .drop{width:min(100%,150px)}
   .cap{margin-top:10px;max-width:170px}
   .cap h3{font-size:20px}
@@ -633,3 +633,11 @@ html[lang="en"] .hero-b .row{flex-wrap:wrap}
   .book-card .row{align-items:center}
   .book-card .row .btn{width:auto}
 }
+
+/* ===================== audit fixes ===================== */
+/* the ribbon dots only wait for the animation when it will run */
+.js .rib-dot{opacity:0}
+@media (prefers-reduced-motion:reduce){ .js .rib-dot{opacity:1} }
+/* nothing may ever widen the page sideways */
+html,body{overflow-x:clip}
+.badge #badgeRing text{letter-spacing:0}

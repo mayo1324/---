@@ -73,6 +73,7 @@
     else if (down && !sheet.classList.contains('open')) nav.classList.add('away');
     lastY = y;
   }
+  nav.addEventListener('focusin', function () { nav.classList.remove('away'); });
   if (lenis) lenis.on('scroll', function (l) { onScroll(l.scroll); });
   else window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
 
@@ -383,6 +384,7 @@
     $$('.bead').forEach(function (b) { b.setAttribute('aria-label', beadLabel(+b.dataset.i)); });
     $$('a[data-wa]').forEach(function (a) { a.href = l === 'en' ? WA_EN : WA_HE; });
     doc.lang = l;
+    A.buildBadge(l);
     if (!setLang.he) setLang.he = document.title;
     document.title = l === 'en' ? EN.title : setLang.he;
     var lb2 = $('#lang');

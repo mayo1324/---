@@ -42,23 +42,50 @@
   /* ---------- method: one large cream nail with the structure mapped on it ---------- */
   var method = { p: 1, o: null };
   var METHOD_V = [[0.62, 0.7], [0, 0.46], [-0.45, 0.28], [0.72, 0.22]];
-  function drawMethod() {
-    var cv = $('#methodNail'); if (!cv) return;
-    var c = fit(cv), x = c.x, small = c.w < 500;
-    var L = Math.min(c.h * 0.8, c.w * (small ? 0.95 : 0.9));
-    var o = Object.assign({ x: c.w * 0.5, y: c.h * 0.5 + L * 0.5, len: L, width: L * 0.5, angle: 0, seed: 11, progress: method.p, strokes: 520 }, ON_DARK);
-    method.o = o;
+  function methodScene(w, h, o, prog) {
+    var off = document.createElement('canvas'); off.width = Math.round(w * DPR); off.height = Math.round(h * DPR);
+    var x = off.getContext('2d'); x.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var L = o.len;
     /* the structure layer, dashed, a little larger than the nail */
     outlineNail(x, o, 'rgba(244,233,234,.32)', 1.14);
     [0.06, 0.46, 0.88].forEach(function (v) { dashed(x, [nailPt(o, -1.5, v), nailPt(o, 1.5, v)], 'rgba(244,233,234,.2)'); });
-    drawNail(x, o);
+    drawNail(x, Object.assign({}, o, { progress: prog }));
     /* the apex: a side view of the curve next to the nail */
     var s0 = nailPt(o, 1.75, 0.02), s1 = nailPt(o, 1.75, 1.0);
     x.save(); x.strokeStyle = 'rgba(244,233,234,.55)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(s0[0], s0[1]);
     x.bezierCurveTo(s0[0] + L * 0.14, s0[1] - L * 0.3, s0[0] + L * 0.1, s1[1] + L * 0.25, s1[0], s1[1]); x.stroke();
     x.fillStyle = '#F4E9EA'; x.beginPath(); x.arc(s0[0] + L * 0.1, s0[1] - L * 0.46, 3.5, 0, 7); x.fill(); x.restore();
     METHOD_V.forEach(function (q) { var p = nailPt(o, q[0], q[1]); x.beginPath(); x.arc(p[0], p[1], 3.5, 0, 7); x.strokeStyle = 'rgba(42,20,24,.8)'; x.lineWidth = 1.5; x.fillStyle = '#F4E9EA'; x.fill(); x.stroke(); });
-    drawConnectors();
+    return off;
+  }
+  /* painted once per size (bare and finished), then each scroll frame only reveals the finished one from the cuticle up */
+  function drawMethod() {
+    var cv = $('#methodNail'); if (!cv) return;
+    var c = fit(cv), x = c.x, small = c.w < 500;
+    var L = Math.min(c.h * 0.8, c.w * (small ? 0.95 : 0.9));
+    var key = c.w + 'x' + c.h;
+    if (method.key !== key) {
+      var o = Object.assign({ x: c.w * 0.5, y: c.h * 0.5 + L * 0.5, len: L, width: L * 0.5, angle: 0, seed: 11, strokes: 520 }, ON_DARK);
+      method.o = o; method.key = key;
+      method.bare = methodScene(c.w, c.h, o, 0);
+      method.done = methodScene(c.w, c.h, o, 1);
+      method.tmp = document.createElement('canvas'); method.tmp.width = method.done.width; method.tmp.height = method.done.height;
+      drawConnectors();
+    }
+    var p = Math.max(0, Math.min(1, method.p));
+    if (p >= 1) { x.drawImage(method.done, 0, 0, c.w, c.h); return; }
+    x.drawImage(method.bare, 0, 0, c.w, c.h);
+    if (p <= 0) return;
+    var mo = method.o, edge = mo.y - mo.len * Math.min(1.02, p * 1.04), fade = mo.len * 0.06;
+    var t = method.tmp, tx = t.getContext('2d');
+    tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalCompositeOperation = 'source-over';
+    tx.clearRect(0, 0, t.width, t.height); tx.drawImage(method.done, 0, 0);
+    tx.globalCompositeOperation = 'destination-in';
+    var g = tx.createLinearGradient(0, (edge - fade) * DPR, 0, edge * DPR);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    tx.fillStyle = g; tx.fillRect(0, 0, t.width, t.height);
+    tx.globalCompositeOperation = 'source-over';
+    x.drawImage(t, 0, 0, c.w, c.h);
   }
   function drawConnectors() {
     var svg = $('#methodLines'), grid = $('#methodGrid'), cv = $('#methodNail');
@@ -204,7 +231,9 @@
 
   function drawPath() {
     var box = $('#path'), line = $('#pathLine'); if (!box || !line) return;
-    var r = box.getBoundingClientRect(), R = $$('.drop', box).map(function (d) { return d.getBoundingClientRect(); });
+    /* layout boxes (offsets), so the pop in scale of a drop never shifts the line */
+    var r = { left: 0, top: 0, width: box.clientWidth, height: box.clientHeight };
+    var R = $$('.drop', box).map(function (d) { var st = d.parentNode, l = st.offsetLeft + d.offsetLeft, t = st.offsetTop + d.offsetTop; return { left: l, top: t, width: d.offsetWidth, height: d.offsetHeight, right: l + d.offsetWidth }; });
     line.parentNode.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
     /* each link leaves a drop from the side that faces the next one, and curves down into the next drop's tip,
        so it only runs through empty space and never under the text */
@@ -225,8 +254,23 @@
     hl.style.left = (a.left - b.left) + 'px'; hl.style.width = a.width + 'px';
   }
 
-  function drawAll() { buildGallery(); drawHero(); drawMethod(); drawCards(); drawStep(); drawPath(); drawBook(); placeHl(); }
-  window.HadasArt = { drawAll: drawAll, drawHero: drawHero, drawMethod: drawMethod, drawCards: drawCards, drawStep: drawStep, drawPath: drawPath, drawConnectors: drawConnectors, placeHl: placeHl, hero: hero, method: method, steps: steps, IM: IM, gal: gal, galFrame: galFrame, nailPt: nailPt };
+  /* ---------- the spinning badge: every letter placed by hand around the ring.
+     Safari draws Hebrew on an SVG textPath with the letters reversed, so no textPath here. ---------- */
+  function buildBadge(lang) {
+    var g = $('#badgeRing'); if (!g) return;
+    var en = lang === 'en', txt = g.getAttribute(en ? 'data-en' : 'data-he'), chars = Array.from(txt), n = chars.length, step = 360 / n, out = '';
+    chars.forEach(function (ch, i) {
+      if (ch === ' ') return;
+      /* Hebrew reads right to left, so it runs counter clockwise around the top; English runs clockwise */
+      var a = (en ? 1 : -1) * i * step;
+      out += '<text x="85" y="23" text-anchor="middle" transform="rotate(' + a.toFixed(2) + ' 85 85)">' + (ch === '<' ? '&lt;' : ch) + '</text>';
+    });
+    g.innerHTML = out;
+  }
+  buildBadge('he');
+
+  function drawAll() { buildGallery(); drawHero(); method.key = null; drawMethod(); drawConnectors(); drawCards(); drawStep(); drawPath(); drawBook(); placeHl(); }
+  window.HadasArt = { buildBadge: buildBadge, drawAll: drawAll, drawHero: drawHero, drawMethod: drawMethod, drawCards: drawCards, drawStep: drawStep, drawPath: drawPath, drawConnectors: drawConnectors, placeHl: placeHl, hero: hero, method: method, steps: steps, IM: IM, gal: gal, galFrame: galFrame, nailPt: nailPt };
   if (!window.HADAS_MAIN) {
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     ready.then(drawAll);
