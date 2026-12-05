@@ -102,17 +102,18 @@
     });
   }
 
-  /* ---------- steps: one nail that changes with each step ---------- */
-  var steps = { i: 2 };
+  /* ---------- steps: each drop shows the nail at that stage ---------- */
+  var steps = { i: 0 };
   function drawStep() {
-    var cv = $('#stepNail'); if (!cv) return;
-    var c = fit(cv), x = c.x, L = Math.min(c.h * 0.62, c.w * 0.95);
-    var o = Object.assign({ x: c.w * 0.5, y: c.h * 0.5 + L * 0.5, len: L, width: L * 0.5, seed: 4, strokes: 420 }, ON_DARK);
-    var i = steps.i;
-    if (i === 0) { x.save(); x.globalAlpha = 0.45; drawNail(x, Object.assign({}, o, { ink: [96, 64, 70], light: [150, 120, 126], texture: 0.2, gloss: false })); x.restore(); outlineNail(x, o, 'rgba(244,233,234,.5)', 1); }
-    if (i === 1) { outlineNail(x, o, 'rgba(244,233,234,.3)', 1.14); drawNail(x, Object.assign({}, o, { ink: [112, 80, 86], light: [200, 175, 180], texture: 0.25 })); }
-    if (i === 2) { drawNail(x, Object.assign({}, o, { ink: [96, 64, 70], light: [150, 120, 126], texture: 0.2, gloss: false })); drawNail(x, Object.assign({}, o, { progress: 0.62, gloss: false, shadow: false })); outlineNail(x, o, 'rgba(244,233,234,.35)', 1.14); }
-    if (i === 3) { drawNail(x, o); sparkle(x, nailPt(o, -0.55, 0.78), L * 0.07); sparkle(x, nailPt(o, 0.9, 0.3), L * 0.045); }
+    $$('canvas[data-step]').forEach(function (cv) {
+      var c = fit(cv), x = c.x, L = Math.min(c.h * 0.56, c.w * 0.9);
+      var o = Object.assign({ x: c.w * 0.5, y: c.h * 0.47 + L * 0.5, len: L, width: L * 0.5, seed: 4, strokes: 320 }, ON_DARK);
+      var i = +cv.dataset.step;
+      if (i === 0) { x.save(); x.globalAlpha = 0.45; drawNail(x, Object.assign({}, o, { ink: [96, 64, 70], light: [150, 120, 126], texture: 0.2, gloss: false })); x.restore(); outlineNail(x, o, 'rgba(244,233,234,.5)', 1); }
+      if (i === 1) { outlineNail(x, o, 'rgba(244,233,234,.3)', 1.14); drawNail(x, Object.assign({}, o, { ink: [112, 80, 86], light: [200, 175, 180], texture: 0.25 })); }
+      if (i === 2) { drawNail(x, Object.assign({}, o, { ink: [96, 64, 70], light: [150, 120, 126], texture: 0.2, gloss: false })); drawNail(x, Object.assign({}, o, { progress: 0.62, gloss: false, shadow: false })); outlineNail(x, o, 'rgba(244,233,234,.35)', 1.14); }
+      if (i === 3) { drawNail(x, o); sparkle(x, nailPt(o, -0.55, 0.78), L * 0.07); sparkle(x, nailPt(o, 0.9, 0.3), L * 0.045); }
+    });
   }
   function sparkle(x, p, r) {
     x.save(); x.fillStyle = '#F4E9EA'; x.beginPath();
@@ -201,6 +202,22 @@
     }
   }
 
+  function drawPath() {
+    var box = $('#path'), line = $('#pathLine'); if (!box || !line) return;
+    var r = box.getBoundingClientRect(), R = $$('.drop', box).map(function (d) { return d.getBoundingClientRect(); });
+    line.parentNode.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+    /* each link leaves a drop from the side that faces the next one, and curves down into the next drop's tip,
+       so it only runs through empty space and never under the text */
+    var d = '', f = function (v) { return v.toFixed(1); };
+    for (var i = 0; i < R.length - 1; i++) {
+      var a = R[i], b = R[i + 1], left = b.left + b.width / 2 < a.left + a.width / 2;
+      var sx = (left ? a.left : a.right) - r.left, sy = a.top - r.top + a.height * 0.62;
+      var ex = b.left - r.left + b.width / 2, ey = b.top - r.top + 2;
+      d += 'M' + f(sx) + ' ' + f(sy) + ' C' + f(ex) + ' ' + f(sy) + ' ' + f(ex) + ' ' + f(sy) + ' ' + f(ex) + ' ' + f(ey) + ' ';
+    }
+    line.setAttribute('d', d.trim());
+  }
+
   function placeHl() {
     var hl = $('#hl'), th = $('.table .th.bar'), tb = $('.table');
     if (!hl || !th) return;
@@ -208,8 +225,8 @@
     hl.style.left = (a.left - b.left) + 'px'; hl.style.width = a.width + 'px';
   }
 
-  function drawAll() { buildGallery(); drawHero(); drawMethod(); drawCards(); drawStep(); drawBook(); placeHl(); }
-  window.HadasArt = { drawAll: drawAll, drawHero: drawHero, drawMethod: drawMethod, drawCards: drawCards, drawStep: drawStep, drawConnectors: drawConnectors, placeHl: placeHl, hero: hero, method: method, steps: steps, IM: IM, gal: gal, galFrame: galFrame, nailPt: nailPt };
+  function drawAll() { buildGallery(); drawHero(); drawMethod(); drawCards(); drawStep(); drawPath(); drawBook(); placeHl(); }
+  window.HadasArt = { drawAll: drawAll, drawHero: drawHero, drawMethod: drawMethod, drawCards: drawCards, drawStep: drawStep, drawPath: drawPath, drawConnectors: drawConnectors, placeHl: placeHl, hero: hero, method: method, steps: steps, IM: IM, gal: gal, galFrame: galFrame, nailPt: nailPt };
   if (!window.HADAS_MAIN) {
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     ready.then(drawAll);

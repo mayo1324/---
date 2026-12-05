@@ -127,38 +127,6 @@
   $('#lbClose').addEventListener('click', closeLb);
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
 
-  /* ---------- steps: the nail changes with the step you are reading ---------- */
-  var stepLis = $$('.steps-list li'), svNum = $('#svNum'), rail = $$('.sv-rail i');
-  function setStep(i) {
-    i = Math.max(0, Math.min(stepLis.length - 1, i));
-    if (steps.i === i && setStep.done) return;
-    setStep.done = true; steps.i = i;
-    stepLis.forEach(function (li, k) { li.classList.toggle('on', k === i); });
-    rail.forEach(function (r, k) { r.classList.toggle('on', k === i); });
-    if (svNum) svNum.textContent = String(i + 1).padStart(2, '0');
-    A.drawStep();
-    var cv = $('#stepNail');
-    if (hasGsap && !reduce && cv) gsap.fromTo(cv, { opacity: 0.35, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'expo.out', overwrite: true });
-  }
-  function stepMotion() {
-    if (!hasGsap) { setStep(2); return; }
-    setStep(0);
-    var mm = gsap.matchMedia();
-    /* the nail and the list stay pinned while the steps change (it fits on a phone screen too) */
-    mm.add('(prefers-reduced-motion: no-preference)', function () {
-      ScrollTrigger.create({
-        trigger: '#stepsStick', start: window.innerWidth > 820 ? 'center 52%' : 'center 54%', end: '+=' + Math.round(window.innerHeight * 1.5), pin: true, pinSpacing: true,
-        onUpdate: function (s) { setStep(Math.min(3, Math.floor(s.progress * 4))); }
-      });
-    });
-    /* with reduced motion: each step lights up as it reaches the middle of the screen */
-    mm.add('(prefers-reduced-motion: reduce)', function () {
-      stepLis.forEach(function (li, i) {
-        ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 62%', onToggle: function (s) { if (s.isActive) setStep(i); } });
-      });
-    });
-  }
-
   /* ---------- scroll motion ---------- */
   function scrollMotion() {
     if (!hasGsap) return;
@@ -173,7 +141,7 @@
       });
     });
     /* each section's content drifts in a little slower than the page, so the next part floats into place */
-    gsap.utils.toArray('main > section:not(.hero):not(.steps)').forEach(function (sec) {
+    gsap.utils.toArray('main > section:not(.hero)').forEach(function (sec) {
       var inner = sec.querySelectorAll(':scope > .wrap');
       if (!inner.length) return;
       gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
@@ -212,8 +180,23 @@
     });
     gsap.from('.cross-chip', { scale: 0.7, opacity: 0, duration: 1, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.compare', start: 'top 85%', once: true } });
 
-    /* steps: the almond rises behind the nail */
-    gsap.fromTo('.sv-almond', { y: 50, scale: 0.94 }, { y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#stepsStick', start: 'top bottom', end: 'top 40%', scrub: 1 } });
+    /* steps: the path draws itself, and each drop arrives as the path reaches it */
+    var pl = $('#pathLine');
+    if (pl && pl.getTotalLength) {
+      var len = pl.getTotalLength() || 1;
+      gsap.fromTo(pl, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#path', start: 'top 75%', end: 'bottom 75%', scrub: 0.8 } });
+    }
+    $$('#path .stop').forEach(function (st) {
+      var d = $('.drop', st), c = $('.cap', st);
+      gsap.set(d, { scale: 0.6, opacity: 0 }); gsap.set(c, { opacity: 0, y: 24 });
+      ScrollTrigger.create({
+        trigger: d, start: 'top 82%', once: true,
+        onEnter: function () {
+          gsap.to(d, { scale: 1, opacity: 1, duration: 1.1, ease: 'back.out(1.6)' });
+          gsap.to(c, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: 0.15 });
+        }
+      });
+    });
 
     /* gallery beads float up from the wave */
     gsap.fromTo('.beads', { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: '#work', start: 'top 85%', end: 'top 45%', scrub: 1 } });
@@ -428,7 +411,6 @@
     if (saved === 'en') setLang('en', true);
     heroPrep();
     A.drawHero();
-    stepMotion();
     scrollMotion();
     intro(heroIn);
     var rt, lastW = window.innerWidth;
@@ -441,7 +423,7 @@
     });
     if ('ResizeObserver' in window) {
       var first = true;
-      new ResizeObserver(function () { if (first) { first = false; return; } A.drawCards(); A.drawConnectors(); A.placeHl(); }).observe($('.cards'));
+      new ResizeObserver(function () { if (first) { first = false; return; } A.drawCards(); A.drawConnectors(); A.placeHl(); A.drawPath(); }).observe($('.cards'));
     }
   }
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
