@@ -14,7 +14,7 @@
     ['brow-eye', 'עיצוב גבות', 's1', 'hi'], ['lash-open', 'הרמת ריסים', 's3', 'lo'], ['brows-lashes', 'גבות וריסים', 's2', 'hi'], ['brows-natural', 'עיצוב גבות', 's1', 'lo']
   ];
   $('#strip').innerHTML = IM.map(function (it, i) {
-    return '<button type="button" class="frame ' + it[2] + ' ' + it[3] + '" role="listitem" data-i="' + i + '" aria-label="' + it[1] + ', תמונה ' + (i + 1) + ', לפתיחה בגדול"><span class="ph"><img src="images/' + it[0] + '.jpg" alt=""></span><span class="lab" aria-hidden="true"><i>' + String(i + 1).padStart(2, '0') + '</i>' + it[1] + '</span></button>';
+    return '<button type="button" class="frame ' + it[2] + ' ' + it[3] + '" role="listitem" data-i="' + i + '" aria-label="' + it[1] + ', תמונה ' + (i + 1) + ', לפתיחה בגדול"><span class="ph"><img src="images/sm/' + it[0] + '.webp" alt=""></span><span class="lab" aria-hidden="true"><i>' + String(i + 1).padStart(2, '0') + '</i>' + it[1] + '</span></button>';
   }).join('');
   var sx = Q.get('strip'); if (sx) $('#strip').style.transform = 'translateX(' + sx + 'px)';
 

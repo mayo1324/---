@@ -138,7 +138,7 @@ section{position:relative}
 .hero-glint{position:absolute;left:50%;top:14%;height:82%;aspect-ratio:294/2400;transform:translateX(-50%) rotate(-24deg);z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%) no-repeat;background-size:300% 100%;background-position:130% 0;-webkit-mask:url(assets/pencil-closed.webp) center/100% 100% no-repeat;mask:url(assets/pencil-closed.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:glint 7s var(--ease) 2.5s infinite}
 @keyframes glint{0%{background-position:130% 0}22%,100%{background-position:-30% 0}}
 .badge{position:absolute;right:-17%;top:58%;width:clamp(116px,10vw,150px);aspect-ratio:1;z-index:4;animation:spin 34s linear infinite;overflow:visible}
-.badge text{font:500 11.5px var(--sans);letter-spacing:.2em;fill:var(--light);opacity:.85;direction:ltr}
+.badge text{font:500 11px var(--sans);letter-spacing:.02em;fill:var(--light);opacity:.85;direction:ltr}
 @keyframes spin{to{transform:rotate(360deg)}}
 .stats{position:relative;z-index:5;margin-top:clamp(34px,5vh,56px);height:86px;border-radius:22px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;background:var(--dark);color:var(--light);max-width:820px;box-shadow:0 30px 60px -30px rgba(42,21,25,.6)}
 .stats div+div{border-inline-start:1px solid rgba(243,232,228,.12)}

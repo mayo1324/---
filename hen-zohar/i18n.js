@@ -18,7 +18,7 @@ window.HZ_EN = {
     'גבות טבעיות,': 'Natural brows,',
     'מתוכננות': 'planned',
     'עד השערה.': 'to the hair.',
-    'חן זוהר • גבות וריסים • צפת •': 'Hen Zohar • Brows & Lashes • Zefat •',
+    'חן זוהר • גבות וריסים • צפת • חן זוהר • גבות וריסים • צפת •': 'Hen Zohar • Brows & Lashes • Zefat • Hen Zohar • Brows & Lashes • Zefat •',
     'מיפוי לפי הפנים': 'Mapped to your face',
     'שערה אחרי שערה': 'Hair by hair',
     'תוצאה טבעית': 'A natural result',

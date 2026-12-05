@@ -97,7 +97,17 @@
     } else A.step(cv, k);
   }
 
-  function drawAll() { A.cards(); drawHero(); A.book($('#bookBrow')); drawMethod(); placeHl(); setStep(Math.max(0, step.k), true); }
+  /* the turning badge: size the words so they run once around the path, evenly, with no stretched gaps */
+  function fitBadge() {
+    var tp = $('#badgeText'), cp = $('#cp'); if (!tp || !cp || !cp.getTotalLength) return;
+    var L = cp.getTotalLength(), t = tp.parentNode;
+    tp.removeAttribute('textLength'); t.style.fontSize = '11px';
+    var nat = t.getComputedTextLength(); if (!nat) return;
+    t.style.fontSize = Math.max(8, Math.min(13, 11 * (L - 6) / nat)).toFixed(2) + 'px';
+    tp.setAttribute('textLength', (L - 6).toFixed(1));
+  }
+
+  function drawAll() { fitBadge(); A.cards(); drawHero(); A.book($('#bookBrow')); drawMethod(); placeHl(); setStep(Math.max(0, step.k), true); }
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
@@ -176,7 +186,7 @@
     var box = $('#strip'); if (!box) return;
     box.innerHTML = IM.map(function (it, i) {
       return '<button type="button" class="frame ' + it[2] + ' ' + it[3] + '" role="listitem" data-i="' + i + '" aria-label="' + frameLabel(i) + '">' +
-        '<span class="ph"><img src="images/' + it[0] + '.jpg" alt="" loading="lazy" decoding="async" width="300" height="300"></span>' +
+        '<span class="ph"><img src="images/sm/' + it[0] + '.webp" alt="" loading="lazy" decoding="async" width="360" height="360"></span>' +
         '<span class="lab" aria-hidden="true"><i>' + String(i + 1).padStart(2, '0') + '</i><span>' + it[1] + '</span></span></button>';
     }).join('');
     box.addEventListener('click', function (e) { var b = e.target.closest('.frame'); if (b) openLb(+b.dataset.i, b); });
@@ -193,7 +203,7 @@
   var lb = $('#lb'), lbFrom = null;
   function openLb(i, from) {
     var it = IM[i]; lbFrom = from;
-    $('#lbImg').src = 'images/' + it[0] + '.jpg'; $('#lbImg').alt = tr(it[1]);
+    $('#lbImg').src = 'images/lg/' + it[0] + '.webp'; $('#lbImg').alt = tr(it[1]);
     $('#lbCap').textContent = tr(it[1]);
     S.soft();
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
@@ -249,7 +259,7 @@
     /* steps: the section holds still while the picture walks through the four steps */
     var bar = $('#stepBar');
     ScrollTrigger.create({
-      trigger: '#stepsPin', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 2.2); }, pin: true, scrub: true,
+      trigger: '#stepsPin', start: 'top top', end: function () { return '+=' + Math.round(window.innerHeight * 1.3); }, pin: true, scrub: true,
       onUpdate: function (s) { setStep(Math.min(3, Math.floor(s.progress * 4))); bar.style.width = (25 + s.progress * 75).toFixed(1) + '%'; }
     });
     gsap.fromTo('.steps-copy, .steps-stage', { y: 70, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out', stagger: 0.1, scrollTrigger: { trigger: '.steps', start: 'top 90%', end: 'top 30%', scrub: 1 } });

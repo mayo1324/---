@@ -19,7 +19,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/bona-nova-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/pencil-closed.webp" as="image">
+<link rel="preload" href="assets/pencil-closed.webp" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -88,18 +90,18 @@
       <svg class="hero-sq" viewBox="0 0 1 1" preserveAspectRatio="none"><path class="sqp" data-n="3.1" d="" fill="#2A1519"/></svg>
       <svg class="hero-ring" viewBox="0 0 1 1" preserveAspectRatio="none"><path class="sqp" data-n="3.4" d="" fill="none" stroke="rgba(42,21,25,.16)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
       <canvas class="hero-brow" id="heroBrow"></canvas>
-      <img class="hero-pencil" id="heroPencil" src="assets/pencil-closed.webp" alt="">
+      <img class="hero-pencil" id="heroPencil" src="assets/pencil-closed.webp" alt="" fetchpriority="high" decoding="async">
       <div class="hero-glint" id="heroGlint"></div>
       <svg class="badge" viewBox="0 0 170 170">
         <path class="sqp" data-n="3.6" d="" fill="#2A1519" transform="translate(6 6) scale(158)" stroke="rgba(243,232,228,.2)" stroke-width=".006"/>
         <path id="cp" class="sqtext" d="" fill="none"/>
-        <text><textPath href="#cp" id="badgeText" textLength="400" lengthAdjust="spacing">חן זוהר • גבות וריסים • צפת •</textPath></text>
+        <text><textPath href="#cp" id="badgeText" lengthAdjust="spacing">חן זוהר • גבות וריסים • צפת • חן זוהר • גבות וריסים • צפת •</textPath></text>
         <path d="M64 93 C73 80 93 74 108 78" fill="none" stroke="#F3E8E4" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M69 98 C79 87 95 83 105 85" fill="none" stroke="#F3E8E4" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>
       </svg>
       <div class="chip glass" style="right:4%;top:20%">מיפוי לפי הפנים<i></i></div>
       <div class="chip dk" style="left:2%;top:62%">שערה אחרי שערה<i></i></div>
-      <div class="chip dk" style="right:8%;top:80%">תוצאה טבעית<i></i></div>
+      <div class="chip dk" style="left:16%;top:87%">תוצאה טבעית<i></i></div>
     </div>
     <div class="hero-b">
       <p class="lead" data-hero>חן זוהר משרטטת כל גבה לפי מבנה הפנים שלך, ושומרת על מה שכבר יפה בה.</p>
@@ -280,13 +282,13 @@
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="brow.js"></script>
-<script src="art.js"></script>
-<script src="sound.js"></script>
-<script src="i18n.js"></script>
-<script src="main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="brow.js" defer></script>
+<script src="art.js" defer></script>
+<script src="sound.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="main.js" defer></script>
 </body>
 </html>
