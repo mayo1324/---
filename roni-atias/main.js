@@ -413,8 +413,99 @@
     gsap.set('.hero .chip', { opacity: 0, scale: 0.8, y: 14 });
   }
 
-  /* ---------- intro: the tweezers open and lift a lash line ---------- */
-  function intro(done) { var box = $('#intro'); if (box) box.hidden = true; done(); }
+  /* ---------- intro: the tweezers open, set a lash line, the lashes lift, a brow is drawn, then the logo ---------- */
+  function intro(done) {
+    var box = $('#intro');
+    var seen = false; try { seen = sessionStorage.getItem('roni-intro') === '1'; } catch (e) {}
+    if (!box || !hasGsap || reduce || seen) { if (box) box.hidden = true; done(); return; }
+    try { sessionStorage.setItem('roni-intro', '1'); } catch (e) {}
+    box.hidden = false;
+    if (lenis) lenis.stop();
+    doc.style.overflow = 'hidden';
+
+    var cv = $('#introCanvas'), closed = $('#ibClosed'), open = $('#ibOpen'), glint = $('#ibGlint');
+    var brand = $('#ibBrand'), count = $('#ibCount'), skip = $('#ibSkip'), grain = $('.ib-grain', box);
+    var IMG = { c: { el: closed, ar: 272 / 2400, tip: [0.4954, 0.9865] }, o: { el: open, ar: 478 / 2400, tip: [0.1018, 0.9866] } };
+    var W, H, mob, th, lo, bo;
+    var st = { n: 0, op: 0, which: 'c', tx: 0, ty: 0, rot: -6, g: 0, lash: 0, lift: 0, brow: 0, follow: false, y0: 40 };
+
+    function layout() {
+      W = window.innerWidth; H = window.innerHeight; mob = W < 820;
+      var lw = mob ? Math.min(W * 0.84, H * 0.5) : Math.min(W * 0.42, H * 0.78);
+      lo = { x: W * 0.5, y: mob ? H * 0.43 : H * 0.47, width: lw, seed: 5 };
+      bo = { x: W * 0.5, y: lo.y - lw * 0.36, width: lw * 1.08, seed: 7 };
+      th = mob ? H * 0.4 : H * 0.52;
+      gsap.set(brand, { top: lo.y + lw * (mob ? 0.2 : 0.16) });
+    }
+    function place(k, tx, ty, rot, op) {
+      var m = IMG[k], h = th, w = h * m.ar, el = m.el;
+      el.style.height = h + 'px'; el.style.width = w + 'px';
+      el.style.transformOrigin = (m.tip[0] * 100) + '% ' + (m.tip[1] * 100) + '%';
+      el.style.transform = 'translate(' + (tx - m.tip[0] * w).toFixed(1) + 'px,' + (ty - m.tip[1] * h).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+      el.style.opacity = op;
+      if (k === 'c') {
+        glint.style.height = h + 'px'; glint.style.width = w + 'px';
+        glint.style.transformOrigin = el.style.transformOrigin; glint.style.transform = el.style.transform;
+        glint.style.backgroundPosition = (125 - 160 * st.g) + '% 0';
+        glint.style.opacity = st.g > 0 && st.g < 1 ? op : 0;
+      }
+    }
+    function render() {
+      var c = fit(cv);
+      if (st.brow > 0) drawBrow(c.x, Object.assign({}, bo, { progress: st.brow, underlay: st.brow >= 1, count: Math.round(bo.width * 2) }));
+      if (st.lash > 0) {
+        var tip = drawLashes(c.x, Object.assign({}, lo, { progress: st.lash, lift: st.lift }));
+        if (st.follow) { st.tx = tip.x; st.ty = tip.y + 3; }
+      }
+      place('c', st.tx, st.ty + st.y0, st.rot, st.which === 'c' ? st.op : 0);
+      place('o', st.tx, st.ty + st.y0, st.rot, st.which === 'o' ? st.op : 0);
+      count.textContent = String(Math.round(st.n)).padStart(3, '0');
+    }
+    layout();
+    st.tx = W * 0.5; st.ty = mob ? H * 0.74 : H * 0.8;
+    var start = lashPoint(0.001, lo);
+    try {
+      var gc = document.createElement('canvas'); gc.width = gc.height = 180; var gx = gc.getContext('2d'), id = gx.createImageData(180, 180);
+      for (var q = 0; q < id.data.length; q += 4) { var v = Math.random() * 255; id.data[q] = id.data[q + 1] = id.data[q + 2] = v; id.data[q + 3] = 255; }
+      gx.putImageData(id, 0, 0); grain.style.backgroundImage = 'url(' + gc.toDataURL() + ')';
+    } catch (e) {}
+    gsap.set(brand, { opacity: 0, y: 26 });
+    render();
+
+    var tl = gsap.timeline({ onUpdate: render, onComplete: finish });
+    tl.to(st, { n: 100, duration: 5.9, ease: 'power1.inOut' }, 0)
+      .to(st, { op: 1, y0: 0, duration: 1, ease: 'expo.out' }, 0.1)
+      .to(st, { g: 1, duration: 0.9, ease: 'power2.inOut' }, 0.35)
+      .set(st, { g: 0 }, 1.25)
+      .add(function () { S.pop(); }, 1.2)
+      .set(st, { which: 'o' }, 1.2)
+      .set(st, { which: 'c' }, 1.6)
+      .to(st, { tx: start[0], ty: start[1] + 3, rot: mob ? 162 : 158, duration: 0.9, ease: 'power3.inOut' }, 1.55)
+      .add(function () { st.follow = true; S.whoosh(); }, 2.45)
+      .to(st, { lash: 1, duration: 1.35, ease: 'sine.inOut' }, 2.45)
+      .add(function () { st.follow = false; }, 3.8)
+      .to(st, { tx: '+=' + (W * 0.35), ty: '+=' + (H * 0.5), rot: '+=14', op: 0, duration: 0.8, ease: 'power2.in' }, 3.8)
+      .to(st, { lift: 1, duration: 0.9, ease: 'back.out(1.4)' }, 3.85)
+      .to(st, { brow: 1, duration: 1.1, ease: 'sine.inOut' }, 4.1)
+      .to(brand, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out' }, 4.75)
+      .add(function () { S.chime(); }, 4.9)
+      .to(skip, { opacity: 0, duration: 0.4 }, 4.7)
+      .to(count, { opacity: 0, duration: 0.4 }, 5.6)
+      .to({}, { duration: 0.5 }, 5.9);
+
+    var ended = false;
+    function finish() {
+      if (ended) return; ended = true;
+      tl.kill();
+      gsap.to(box, {
+        clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut',
+        onComplete: function () { box.hidden = true; doc.style.overflow = ''; if (lenis) lenis.start(); }
+      });
+      setTimeout(done, 350);
+    }
+    skip.addEventListener('click', function () { S.unlock(); finish(); });
+    window.addEventListener('resize', function () { if (!ended) { layout(); render(); } });
+  }
 
   /* ---------- language ---------- */
   var EN = window.BAR_EN || { text: {}, attr: {} }, lang = 'he';

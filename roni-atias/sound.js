@@ -2,7 +2,7 @@
    Browsers only allow sound after the first tap or click, so nothing plays before that. */
 window.BarSound = (function () {
   var ctx = null, master = null, on = true, last = 0, unlocked = false;
-  try { if (localStorage.getItem('bar-sound') === 'off') on = false; } catch (e) {}
+  try { if (localStorage.getItem('roni-sound') === 'off') on = false; } catch (e) {}
 
   function ensure() {
     if (!on || !unlocked) return null;
@@ -56,7 +56,7 @@ window.BarSound = (function () {
     isOn: function () { return on; },
     set: function (v) {
       on = !!v; unlocked = true;
-      try { localStorage.setItem('bar-sound', on ? 'on' : 'off'); } catch (e) {}
+      try { localStorage.setItem('roni-sound', on ? 'on' : 'off'); } catch (e) {}
       if (on) this.soft();
     },
     unlock: function () { unlocked = true; ensure(); },

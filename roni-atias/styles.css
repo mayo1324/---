@@ -83,7 +83,7 @@ section,footer{position:relative;overflow-x:clip}
 
 /* ============ intro ============ */
 #intro{position:fixed;inset:0;z-index:100;background:var(--cream);overflow:hidden;display:block}
-#intro[hidden]{display:none}
+#intro[hidden],html:not(.js) #intro{display:none}
 #intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #intro .ib{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
 .ib-light{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 46%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none}
@@ -100,7 +100,7 @@ section,footer{position:relative;overflow-x:clip}
 .ib-glint{z-index:3;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.75) 49%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.75) 51%,rgba(255,255,255,0) 62%) no-repeat;background-size:300% 100%;background-position:120% 0;-webkit-mask:url(assets/tweezers-closed.webp) center/100% 100% no-repeat;mask:url(assets/tweezers-closed.webp) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:0}
 
 /* ============ nav ============ */
-.nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);max-width:1240px;margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:transform .7s var(--ease),opacity .4s}
+.nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);max-width:1240px;margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:10px;transition:transform .7s var(--ease),opacity .4s}
 .nav .logo{height:60px;padding:0 22px;border-radius:18px;align-items:center}
 .nav-pill{height:60px;border-radius:18px;display:flex;align-items:center;gap:26px;padding-block:0;padding-inline:26px 6px;min-width:0}
 .lang{height:40px;min-width:42px;padding:0 12px;border-radius:10px;font:500 13px var(--sans);letter-spacing:.08em;color:var(--cacao);box-shadow:inset 0 0 0 1px rgba(42,27,30,.16);transition:background .3s}
