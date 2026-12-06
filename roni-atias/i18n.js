@@ -1,6 +1,14 @@
 /* Hebrew is the page's own language. English swaps every visible string, label and the page title. */
 window.BAR_EN = {
   text: {
+    'רוני אטיאס': 'Roni Atias',
+    'שערה': 'Hair',
+    'אחרי שערה.': 'by hair.',
+    'עיצוב גבות, מיקרובליידינג והרמת ריסים. כל טיפול נעשה ביד, לפי הפנים שלך.': 'Brow shaping, microblading and lash lifts. Every treatment by hand, fitted to your face.',
+    '4 טיפולים': '4 treatments',
+    'גבות וריסים': 'Brows and lashes',
+    'מההתחלה ועד הסוף': 'From start to finish',
+    'קובעות בהודעה': 'Book with a message',
     'גבות וריסים בעבודת יד של רוני אטיאס. טבעי, מדויק, שלך.': 'Brows and lashes by the hand of Roni Atias. Natural, precise, yours.',
     'בקו ישר מכנף האף.': 'In line with the side of the nose.',
     'השערות בכיוון הטבעי שלהן.': 'Every hair in its natural direction.',

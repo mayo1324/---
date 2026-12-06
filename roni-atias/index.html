@@ -83,53 +83,46 @@
 <canvas class="thread" id="thread" aria-hidden="true"></canvas>
 <main id="main">
 
-<!-- ============ HERO (dark) ============ -->
-<section class="hero dark" id="top" aria-labelledby="heroTitle">
-  <svg class="pattern" aria-hidden="true" style="color:#EFE7E3;opacity:.035"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
-  <div class="ghost" aria-hidden="true">יופי</div>
-  <div class="wrap hero-grid">
-    <div class="hero-a">
-      <p class="kick" data-hero>עיצוב גבות · מיקרובליידינג · הרמת ריסים</p>
-      <h1 class="h1" id="heroTitle" data-hero><span class="l1">המבט שלך,</span> <span class="l2">רק מדויק יותר.</span></h1>
-    </div>
-    <div class="hero-vis" aria-hidden="true">
-      <div class="panel" id="heroPanel">
-        <canvas class="hero-lash" id="heroLash"></canvas>
-        <img class="hero-tw" id="heroTw" src="assets/tweezers-closed.webp" alt="">
-        <div class="hero-glint" id="heroGlint"></div>
-      </div>
-      <div class="vtag">HOUSE OF BEAUTY <i></i> BY RONI ATIAS</div>
-      <div class="chip glass" style="--x:-14%;--y:14%">גבות טבעיות<i></i></div>
-      <div class="chip dk" style="--x:74%;--y:84%">הרמת ריסים<i></i></div>
-      <div class="chip glass" style="--x:-7%;--y:68%">מיקרובליידינג<i></i></div>
-    </div>
-    <div class="hero-b">
-      <p class="lead" data-hero>גבות וריסים בעבודת יד של רוני אטיאס. טבעי, מדויק, שלך.</p>
+<!-- ============ HERO (light): a dark eyelid rises from the page, lashes on its crest ============ -->
+<section class="hero cream" id="top" aria-labelledby="heroTitle">
+  <svg class="pattern" aria-hidden="true" style="color:#2A1B1E;opacity:.03"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
+  <div class="hero-vis" aria-hidden="true">
+    <canvas class="hero-shape" id="heroShape"></canvas>
+    <div class="ghost">יופי</div>
+    <img class="hero-tw" id="heroTw" src="assets/tweezers-closed.webp" alt="">
+    <div class="hero-glint" id="heroGlint"></div>
+    <div class="chip glass" style="--x:64%;--y:27%">גבות טבעיות<i></i></div>
+    <div class="chip dk" style="--x:9%;--y:74%">מיקרובליידינג<i></i></div>
+    <div class="chip dk" style="--x:60%;--y:86%">הרמת ריסים<i></i></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kick" data-hero>רוני אטיאס <i class="kd"></i> <span class="ltr">HOUSE OF BEAUTY</span></p>
+      <h1 class="h1" id="heroTitle" data-hero><span>שערה</span> <span>אחרי שערה.</span></h1>
+      <p class="lead" data-hero>עיצוב גבות, מיקרובליידינג והרמת ריסים. כל טיפול נעשה ביד, לפי הפנים שלך.</p>
       <div class="row" data-hero>
-        <a class="btn btn-cream" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור</a>
-        <a class="btn btn-line" href="#treatments" data-scroll>לטיפולים</a>
+        <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור</a>
+        <a class="btn glass" href="#treatments" data-scroll>לטיפולים</a>
       </div>
       <div class="stats" data-hero>
-    <div><b>גבות</b><small>עיצוב ומיקרובליידינג</small></div>
-    <div><b>ריסים</b><small>הרמה וסלסול</small></div>
-    <div><b>בוואטסאפ</b><small>קובעות תור בהודעה</small></div>
-  </div>
+        <div><b>4 טיפולים</b><small>גבות וריסים</small></div>
+        <div><b>ביד אחת</b><small>מההתחלה ועד הסוף</small></div>
+        <div><b>בוואטסאפ</b><small>קובעות בהודעה</small></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ WORK (light) ============ -->
-<section class="gallery cream" id="work" aria-labelledby="workTitle">
+<!-- ============ WORK (dark): the photos ride a cream wave ============ -->
+<section class="gallery dark" id="work" aria-labelledby="workTitle">
   <canvas class="seam" data-seam="3,r" aria-hidden="true"></canvas>
-  <svg class="pattern" aria-hidden="true" style="color:#2A1B1E"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
+  <svg class="gallery-wave" id="gWave" aria-hidden="true"></svg>
   <div class="wrap gallery-head">
-    <div><p class="kick" data-reveal>עבודות</p>
-    <h2 class="h2" id="workTitle" data-reveal>לקוחות אמיתיות.<br>בלי פילטרים.</h2></div>
-    <a class="btn btn-dark" data-reveal href="https://www.instagram.com/roniatias_cosmetics" target="_blank" rel="noopener">לכל העבודות באינסטגרם</a>
+    <p class="kick" data-reveal>עבודות</p>
+    <h2 class="h2" id="workTitle" data-reveal>לקוחות אמיתיות.<br>בלי פילטרים.</h2>
   </div>
-  <div class="strip-wrap">
-    <div class="strip" id="strip" role="list" aria-label="עבודות של רוני. לחיצה על תמונה פותחת אותה בגדול"></div>
-  </div>
+  <div class="beads" id="beads" role="list" aria-label="עבודות של רוני. לחיצה על תמונה פותחת אותה בגדול"></div>
+  <div class="gallery-cta"><a class="btn btn-dark" href="https://www.instagram.com/roniatias_cosmetics" target="_blank" rel="noopener">לכל העבודות באינסטגרם</a></div>
 </section>
 <dialog class="lightbox" id="lb" aria-label="תמונה מוגדלת">
   <button type="button" id="lbClose">סגירה</button>
@@ -138,9 +131,8 @@
 </dialog>
 
 <!-- ============ TREATMENTS (dark) ============ -->
-<section class="treat dark" id="treatments" aria-labelledby="treatTitle">
-  <canvas class="seam" data-seam="8,l" aria-hidden="true"></canvas>
-  <svg class="pattern" aria-hidden="true" style="color:#EFE7E3"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
+<section class="treat cream" id="treatments" aria-labelledby="treatTitle">
+  <svg class="pattern" aria-hidden="true" style="color:#2A1B1E"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
   <div class="wrap treat-grid">
     <div class="treat-head">
       <p class="kick" data-reveal>הטיפולים</p>
@@ -148,32 +140,32 @@
       <p class="lead" data-reveal>לא בטוחה מה מתאים לך? רוני תכוון אותך.</p>
     </div>
     <div class="cards">
-      <article class="card lgd" data-reveal>
+      <article class="card lg" data-reveal>
         <div class="win"><canvas data-art="nat" aria-hidden="true"></canvas></div>
         <h3>עיצוב גבות טבעיות</h3><p>לפי מבנה הפנים שלך.</p>
-        <a class="btn btn-cream" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור לעיצוב גבות טבעיות">לקביעה</a>
+        <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור לעיצוב גבות טבעיות">לקביעה</a>
       </article>
-      <article class="card lgd" data-reveal>
+      <article class="card lg" data-reveal>
         <div class="win"><span class="ftag">איפור קבוע</span><canvas data-art="micro" aria-hidden="true"></canvas></div>
         <h3>מיקרובליידינג</h3><p>שערות דקות שנראות אמיתיות.</p>
-        <a class="btn btn-cream" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור למיקרובליידינג">לקביעה</a>
+        <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור למיקרובליידינג">לקביעה</a>
       </article>
-      <article class="card lgd" data-reveal>
+      <article class="card lg" data-reveal>
         <div class="win"><canvas data-art="lash" aria-hidden="true"></canvas></div>
         <h3>הרמת ריסים</h3><p>מורמים מהשורש. בלי מסקרה.</p>
-        <a class="btn btn-cream" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור להרמת ריסים">לקביעה</a>
+        <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור להרמת ריסים">לקביעה</a>
       </article>
-      <article class="card lgd" data-reveal>
+      <article class="card lg" data-reveal>
         <div class="win"><canvas data-art="lift" aria-hidden="true"></canvas></div>
         <h3>הרמת גבות</h3><p>מסורקות למעלה, מלאות ומסודרות.</p>
-        <a class="btn btn-cream" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור להרמת גבות">לקביעה</a>
+        <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener" aria-label="קביעת תור להרמת גבות">לקביעה</a>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============ METHOD (light) ============ -->
-<section class="method cream" id="method" aria-labelledby="methodTitle">
+<section class="method dark" id="method" aria-labelledby="methodTitle">
   <canvas class="seam" data-seam="13,r" aria-hidden="true"></canvas>
   <div class="ghost" aria-hidden="true">מיפוי</div>
   <div class="wrap">
@@ -199,7 +191,7 @@
 </section>
 
 <!-- ============ ABOUT (dark): the line on her studio wall ============ -->
-<section class="about dark" id="about" aria-labelledby="aboutTitle">
+<section class="about cream" id="about" aria-labelledby="aboutTitle">
   <canvas class="seam" data-seam="21,l" aria-hidden="true"></canvas>
   <div class="ghost" aria-hidden="true">רוני</div>
   <div class="wrap about-grid">
@@ -221,7 +213,7 @@
 </section>
 
 <!-- ============ BOOK (light): the visit, step by step, and the way in ============ -->
-<section class="book cream" id="book" aria-labelledby="bookTitle">
+<section class="book dark" id="book" aria-labelledby="bookTitle">
   <canvas class="seam" data-seam="34,r" aria-hidden="true"></canvas>
   <div class="ghost" aria-hidden="true">תור</div>
   <div class="wrap book-grid">
@@ -230,9 +222,9 @@
       <p class="kick" data-reveal>קביעת תור</p>
       <h2 class="h2" id="bookTitle" data-reveal>השעה שלך<br>מחכה לך.</h2>
       <p class="lead" data-reveal>שלחי הודעה בוואטסאפ, ותקבעו יחד יום ושעה.</p>
-      <div data-reveal><a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור בוואטסאפ</a></div>
+      <div data-reveal><a class="btn btn-cream" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור בוואטסאפ</a></div>
     </div>
-    <div class="book-card" data-reveal>
+    <div class="book-card lgd" data-reveal>
       <div class="stage" aria-hidden="true">
         <canvas id="stepArt"></canvas>
         <span class="stage-num" id="stageNum">01</span>
@@ -250,9 +242,9 @@
 
 </main>
 
-<footer class="foot dark" aria-label="פרטי קשר">
+<footer class="foot cream" aria-label="פרטי קשר">
   <canvas class="seam" data-seam="55,l" aria-hidden="true"></canvas>
-  <svg class="pattern" aria-hidden="true" style="color:#EFE7E3"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
+  <svg class="pattern" aria-hidden="true" style="color:#2A1B1E"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -262,8 +254,8 @@
       <div><h4>האתר</h4><ul><li><a href="#work" data-scroll>עבודות</a></li><li><a href="#treatments" data-scroll>טיפולים</a></li><li><a href="#method" data-scroll>השיטה</a></li><li><a href="#about" data-scroll>על רוני</a></li></ul></div>
       <div><h4>קביעת תור</h4><ul><li><span>בתיאום מראש, בוואטסאפ</span></li></ul><h4 style="margin-top:22px">אינסטגרם</h4><ul><li><a class="ltr" href="https://www.instagram.com/roniatias_cosmetics" target="_blank" rel="noopener">@roniatias_cosmetics</a></li></ul></div>
       <div>
-        <a class="fcard lgd" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener"><span><small>וואטסאפ</small><b>054 735 7656</b></span><i class="go" aria-hidden="true"></i></a>
-        <a class="fcard lgd" href="https://www.instagram.com/roniatias_cosmetics" target="_blank" rel="noopener"><span><small>אינסטגרם</small><b>roniatias_cosmetics</b></span><i class="go" aria-hidden="true"></i></a>
+        <a class="fcard lg" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener"><span><small>וואטסאפ</small><b>054 735 7656</b></span><i class="go" aria-hidden="true"></i></a>
+        <a class="fcard lg" href="https://www.instagram.com/roniatias_cosmetics" target="_blank" rel="noopener"><span><small>אינסטגרם</small><b>roniatias_cosmetics</b></span><i class="go" aria-hidden="true"></i></a>
       </div>
     </div>
     <p class="wordmark" aria-hidden="true">Roni Atias</p>

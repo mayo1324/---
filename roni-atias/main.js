@@ -118,27 +118,42 @@
     if (k === 3) { drawBrow(x, o); gloss(x, o); L.lift = 1; drawLashes(x, L); }
   }
 
-  /* hero panel: a brow and a lifted lash line, drawn in */
+  /* hero: a dark eyelid rises from the cream page, lashes on its crest and a brow above it */
   var hero = { p: reduce || !hasGsap ? 1 : 0 };
-  function drawHero() {
-    var cv = $('#heroLash'); if (!cv) return;
-    var c = fit(cv), W = c.w, H = c.h, bw = W * 0.7, lw = W * 0.6;
-    drawBrow(c.x, { x: W * 0.5, y: H * 0.3, width: bw, progress: Math.min(1, hero.p * 1.6), seed: 7, count: Math.round(bw * 2), underlay: hero.p >= 1 });
-    var lp = Math.max(0, Math.min(1, (hero.p - 0.35) / 0.65));
-    if (lp > 0) drawLashes(c.x, { x: W * 0.52, y: H * 0.76, width: lw, lift: lp, progress: Math.min(1, lp * 1.4), seed: 5 });
-    placeTweezers(W, H, lw);
+  function heroGeom(W, H) {
+    var mob = W < 600;
+    var Wl = mob ? W * 1.55 : W * 0.95, cx = mob ? W * 0.5 : W * 0.46, base = mob ? H * 0.72 : H * 0.75;
+    var K = mob ? 0.44 : 0.5, peak = base - 0.15 * Wl, lash = 0.2 * Wl * K;
+    var bw = mob ? W * 0.62 : W * 0.5;
+    return { mob: mob, Wl: Wl, cx: cx, base: base, K: K, peak: peak, bw: bw, bx: cx - Wl * 0.03, by: peak - lash - bw * 0.1 };
   }
-  /* the tweezers' tip rests on the outer corner of the lash line; the body crosses out of the panel */
+  function drawHero() {
+    var cv = $('#heroShape'); if (!cv) return;
+    var c = fit(cv), x = c.x, W = c.w, H = c.h, g = heroGeom(W, H);
+    var L = { x: g.cx, y: g.base, width: g.Wl };
+    /* the lid: lash line on top, falling away into a soft tail at the outer side */
+    x.fillStyle = DARK; x.beginPath();
+    x.moveTo(Math.min(0, g.cx - g.Wl / 2) - 2, H + 2);
+    for (var i = 0; i <= 90; i++) { var p = lashPoint(1 - i / 90, L); i ? x.lineTo(p[0], p[1]) : x.lineTo(p[0], p[1]); }
+    var ex = g.cx + g.Wl / 2;
+    x.bezierCurveTo(ex + W * 0.02, g.base + (H - g.base) * 0.3, ex + W * 0.035, H * 0.94, ex + W * 0.03, H + 2);
+    x.closePath(); x.fill();
+    drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: 1, progress: Math.min(1, hero.p * 1.15), seed: 5, lid: false, lower: false, tones: MOCHA, len: g.K, weight: 1.15 });
+    /* the brow above, hair by hair */
+    drawBrow(x, { x: g.bx, y: g.by, width: g.bw, progress: Math.max(0, Math.min(1, (hero.p - 0.25) / 0.75)), seed: 7, count: Math.round(g.bw * 2.2), underlay: hero.p >= 1 });
+    placeTweezers(W, H, g);
+  }
+  /* the closed tweezers rest on the lid, tip among the lashes */
   var TW_AR = 272 / 2400, TW_TIP = [0.4954, 0.9865];
-  function placeTweezers(W, H, lw) {
-    var panel = $('#heroPanel'), tw = $('#heroTw'), gl = $('#heroGlint'); if (!panel || !tw) return;
-    var ph = panel.clientHeight, end = lashPoint(1, { x: W * 0.52, y: H * 0.76, width: lw });
-    var h = ph * (W < 420 ? 0.8 : 0.78), w = h * TW_AR, tx = end[0] - 2, ty = end[1] + 8;
+  function placeTweezers(W, H, g) {
+    var tw = $('#heroTw'), gl = $('#heroGlint'); if (!tw) return;
+    var tip = lashPoint(g.mob ? 0.62 : 0.6, { x: g.cx, y: g.base, width: g.Wl });
+    var h = H * (g.mob ? 0.5 : 0.48), w = h * TW_AR, tx = tip[0], ty = tip[1] - g.Wl * 0.035;
     [tw, gl].forEach(function (el) {
       if (!el) return;
       el.style.height = h + 'px'; el.style.width = w + 'px';
       el.style.left = (tx - TW_TIP[0] * w) + 'px'; el.style.top = (ty - TW_TIP[1] * h) + 'px';
-      el.style.rotate = '158deg';
+      el.style.rotate = (g.mob ? 146 : 150) + 'deg';
     });
   }
 
@@ -146,32 +161,23 @@
   function drawBook() {
     var cv = $('#bookLash'); if (!cv) return;
     var c = fit(cv);
-    drawLashes(c.x, { x: c.w * 0.5, y: c.h * 0.78, width: c.w * 0.88, lift: 1, seed: 9 });
+    drawLashes(c.x, { x: c.w * 0.5, y: c.h * 0.78, width: c.w * 0.88, lift: 1, seed: 9, tones: CREAM });
   }
 
   /* seams: each section rises into the one above as a wave of its own colour, with a lash line on its crest */
   function seamGeom(cv, w, h) {
     var a = (cv.dataset.seam || '3,r').split(','), seed = +a[0], flip = a[1] === 'l';
-    var mob = w < 820, vz = 0.86 + (seed * 37 % 15) / 100, Wl = (mob ? Math.min(w * 0.64, h * 2.05) : Math.min(w * 0.3, h * 2.0)) * vz;
-    var sh = ((seed * 53) % 11 - 5) / 100, cx = flip ? w * ((mob ? 0.34 : 0.26) + sh) : w * ((mob ? 0.66 : 0.74) + sh), base = h * 0.84;
-    var A = h * (mob ? 0.05 : 0.07), f = (mob ? 2.2 : 3.2) * Math.PI / w, ph = seed * 0.9;
-    function lidY(xx) {
-      var u = flip ? 0.5 + (xx - cx) / Wl : 0.5 - (xx - cx) / Wl;
-      if (u < 0 || u > 1) return 0;
-      return lashPoint(u, { x: 0, y: 0, width: Wl, flip: flip })[1];
-    }
-    function calm(xx) { var d = Math.abs(xx - cx) / (Wl * 0.5); return d < 1 ? 0 : Math.min(1, (d - 1) / 0.6); }
-    return { seed: seed, flip: flip, cx: cx, Wl: Wl, base: base, yAt: function (xx) { return base + A * Math.sin(xx * f + ph) * calm(xx) + lidY(xx); } };
+    var p1 = seed * 0.77, p2 = seed * 1.31, f1 = Math.PI * 2 * 1.15 / w, f2 = Math.PI * 2 * 2.3 / w;
+    var cx = w * (flip ? 0.3 : 0.7);
+    return { seed: seed, flip: flip, cx: cx, Wl: w * 0.3, base: 0, yAt: function (xx) { return h * (0.56 + 0.26 * (0.62 * Math.sin(xx * f1 + p1) + 0.38 * Math.sin(xx * f2 + p2))); } };
   }
   function drawSeams() {
     $$('canvas.seam').forEach(function (cv) {
       var c = fit(cv), x = c.x, w = c.w, h = c.h, g = seamGeom(cv, w, h);
-      var dark = cv.parentElement.classList.contains('dark');
-      x.fillStyle = dark ? DARK : LIGHT;
+      x.fillStyle = cv.parentElement.classList.contains('dark') ? DARK : LIGHT;
       x.beginPath(); x.moveTo(0, h + 1);
       for (var xx = 0; xx <= w + 4; xx += 4) x.lineTo(xx, g.yAt(xx));
       x.lineTo(w + 4, h + 1); x.closePath(); x.fill();
-      drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: 1, seed: g.seed, flip: g.flip, lid: false, lower: false, tones: dark ? MOCHA : CREAM, weight: 1.25 });
     });
   }
 
@@ -191,7 +197,7 @@
     var side = Math.round(Math.max(9, Math.min(70, wl * 0.42)));
     var nodes = $$('canvas.seam').map(function (sc) {
       var r = sc.getBoundingClientRect(), g = seamGeom(sc, r.width, r.height), top = r.top + sy;
-      var cy = top + g.base + g.yAt(g.cx) - g.base - g.Wl * 0.07;
+      var cy = top + g.yAt(g.cx);
       return { g: g, top: top, h: r.height, cx: g.cx, cy: cy, xs: g.flip ? side : vw - side, dark: sc.parentElement.classList.contains('dark'), y: function (xx) { return top + g.yAt(xx); } };
     });
     if (!nodes.length) return;
@@ -200,16 +206,16 @@
       n = nodes[i]; nx = nodes[i + 1];
       var secTop = n.top + n.h, dir = n.xs > n.cx ? 1 : -1;
       /* out of the lashes and down to this section's margin */
-      bez(pts, [n.cx, n.cy], [n.cx + dir * n.g.Wl * 0.18, n.cy + n.h * 0.25], [n.xs, secTop - n.h * 0.2], [n.xs, secTop + 70]);
+      bez(pts, [n.cx, n.cy], [n.cx + dir * n.g.Wl * 0.4, n.cy + 10], [n.xs, secTop - 10], [n.xs, secTop + 90]);
       var end;
-      if (nx) end = nx.top + nx.h * 0.3 - 30;
+      if (nx) end = nx.top - 30;
       else { var wm = $('.wordmark'); end = wm ? wm.getBoundingClientRect().top + sy - 20 : secTop + 300; }
       /* along the margin, with a soft sway */
-      var y0 = secTop + 70, run = Math.max(0, end - y0), steps = Math.ceil(run / 6);
+      var y0 = secTop + 90, run = Math.max(0, end - y0), steps = Math.ceil(run / 6);
       for (var k = 1; k <= steps; k++) { var yy = y0 + run * k / steps; pts.push([n.xs + Math.sin((yy - y0) / 260) * 5 * Math.min(1, (yy - y0) / 120, (end - yy) / 120), yy]); }
       if (nx) { /* across, into the next wave's lashes */
         var d2 = nx.cx > n.xs ? 1 : -1;
-        bez(pts, [n.xs, end], [n.xs, end + nx.h * 0.25], [nx.cx - d2 * nx.g.Wl * 0.5, nx.cy + nx.h * 0.08], [nx.cx, nx.cy]);
+        bez(pts, [n.xs, end], [n.xs, end + 30], [nx.cx - d2 * nx.g.Wl * 0.6, nx.cy - 4], [nx.cx, nx.cy]);
       } else {
         /* the last stretch underlines the name in the footer */
         var t = $('.wordmark'), rr = null;
@@ -223,7 +229,7 @@
       }
     }
     /* colour: opposite to the ground under each point; gaps where the gallery strip passes */
-    var hides = $$('.strip-wrap').map(function (el) { var r = el.getBoundingClientRect(); return [r.top + sy + 6, r.bottom + sy - 4]; });
+    var hides = $$('.gallery').map(function (el) { var r = el.getBoundingClientRect(), hd = $('.gallery-head', el).getBoundingClientRect(); return [hd.bottom + sy + 10, r.bottom + sy]; });
     var mx = -1e9;
     thread.pts = pts.map(function (p) {
       var j = -1; for (var q = 0; q < nodes.length; q++) if (p[1] >= nodes[q].y(p[0])) j = q;
@@ -265,7 +271,7 @@
   function drawMethod() {
     var cv = $('#methodBrow'); if (!cv) return;
     var c = fit(cv), x = c.x, w = c.w * (c.w < 500 ? 0.86 : 0.78);
-    var o = { x: c.w * 0.5, y: c.h * 0.5 + w * 0.06, width: w, progress: 1, seed: 7, count: Math.round(w * 2.6) };
+    var o = { x: c.w * 0.5, y: c.h * 0.5 + w * 0.06, width: w, progress: 1, seed: 7, count: Math.round(w * 2.6), tones: CREAM, under: CREAM_UNDER };
     method.o = o;
     var key = c.w + 'x' + c.h;
     if (method.key !== key) {
@@ -274,7 +280,7 @@
       method.cache = off; method.key = key;
     }
     var lp = Math.max(0, Math.min(1, (method.p - 0.15) / 0.5));
-    if (lp > 0) { x.save(); x.globalAlpha = lp; mapLines(x, o, 'rgba(42,27,30,.3)', DARK); x.restore(); }
+    if (lp > 0) { x.save(); x.globalAlpha = lp; mapLines(x, o, 'rgba(239,231,227,.3)', LIGHT); x.restore(); }
     if (method.p > 0) {
       if (method.p >= 1) x.drawImage(method.cache, 0, 0, c.w, c.h);
       else {
@@ -308,8 +314,8 @@
       var dx = d.left - g.left + d.width / 2, dy = d.top - g.top + d.height / 2;
       var a = Math.max(0, Math.min(1, (method.p - t * 0.8) / 0.2));
       var ex = dx + (bx - dx) * a, ey = dy + (by - dy) * a;
-      out += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="rgba(42,27,30,.28)" stroke-width="1"/>';
-      if (a >= 1) out += '<rect x="' + (bx - 3.5).toFixed(1) + '" y="' + (by - 3.5).toFixed(1) + '" width="7" height="7" fill="none" stroke="rgba(42,27,30,.7)" transform="rotate(45 ' + bx.toFixed(1) + ' ' + by.toFixed(1) + ')"/>';
+      out += '<line x1="' + dx.toFixed(1) + '" y1="' + dy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="rgba(239,231,227,.3)" stroke-width="1"/>';
+      if (a >= 1) out += '<rect x="' + (bx - 3.5).toFixed(1) + '" y="' + (by - 3.5).toFixed(1) + '" width="7" height="7" fill="none" stroke="rgba(239,231,227,.8)" transform="rotate(45 ' + bx.toFixed(1) + ' ' + by.toFixed(1) + ')"/>';
     });
     svg.innerHTML = out;
   }
@@ -387,19 +393,69 @@
     });
   }
 
-  /* ---------- gallery: a strip of round frames that slides with the scroll ---------- */
+  /* ---------- gallery: the photos ride a moving cream wave, all the same size ---------- */
   var IM = [['lash-brown', 'הרמת ריסים'], ['brow-soft', 'עיצוב גבות'], ['lash-lift', 'הרמת ריסים'], ['microblading', 'עיצוב גבות'], ['lash-blue', 'הרמת ריסים'], ['brow-spoolie', 'גבות טבעיות'], ['lash-green', 'הרמת ריסים'], ['brow-define', 'עיצוב גבות'], ['lash-hazel', 'הרמת ריסים'], ['brow-face', 'גבות טבעיות']];
+  var gal = { sec: $('#work'), box: $('#beads'), svg: $('#gWave'), beads: [], W: 0, H: 0, cfg: null, t: 0, off: 0, run: false, last: 0, held: false };
+  function galCfg() {
+    var W = gal.sec.clientWidth, H = gal.sec.clientHeight, m = W < 820;
+    gal.W = W; gal.H = H;
+    gal.cfg = m
+      ? { base: H * 0.56, A: 20, f: 0.016 * 390 / Math.max(W, 320), D: 112, step: 140, speed: 22 }
+      : { base: H * 0.55, A: 32, f: 0.0062 * 1440 / Math.max(W, 900), D: Math.min(150, W * 0.104), step: Math.min(200, W * 0.14), speed: 30 };
+    gal.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    gal.beads.forEach(function (b) { b.d = gal.cfg.D; b.el.style.width = b.d + 'px'; b.el.style.height = b.d + 'px'; });
+  }
+  function galY(x) { var c = gal.cfg; return c.base + c.A * Math.sin(x * c.f + 0.6 + gal.t * 0.35); }
+  function galFrame() {
+    var c = gal.cfg, W = gal.W, H = gal.H, L = Math.max(IM.length * c.step, W + c.D * 2), d = 'M0 ' + H + ' L0 ' + galY(0).toFixed(1), line = 'M0 ' + galY(0).toFixed(1);
+    for (var x = 12; x <= W + 12; x += 12) { var y = galY(x).toFixed(1); d += ' L' + x + ' ' + y; line += ' L' + x + ' ' + y; }
+    d += ' L' + (W + 12) + ' ' + H + ' Z';
+    if (!gal.p1) {
+      gal.svg.innerHTML = '<path fill="' + LIGHT + '"/><path fill="none" stroke="' + LIGHT + '" stroke-width="1" transform="translate(0 -14)" opacity=".35"/>';
+      gal.p1 = gal.svg.firstChild; gal.p2 = gal.svg.lastChild;
+    }
+    gal.p1.setAttribute('d', d); gal.p2.setAttribute('d', line);
+    var start = W + c.D * 0.6;
+    gal.beads.forEach(function (b, i) {
+      var pos = ((i * c.step + gal.off) % L + L) % L, cx = start - pos;
+      var out = cx < -c.D || cx > W + c.D;
+      if (out !== b.out) { b.out = out; b.el.style.visibility = out ? 'hidden' : ''; b.el.tabIndex = out ? -1 : 0; }
+      if (out) return;
+      b.el.style.transform = 'translate3d(' + (cx - b.d / 2).toFixed(1) + 'px,' + (galY(cx) - b.d / 2).toFixed(1) + 'px,0)';
+    });
+  }
+  function galLoop(now) {
+    if (!gal.run) return;
+    var dt = Math.min(0.05, (now - (gal.last || now)) / 1000); gal.last = now;
+    if (!gal.held) { gal.t += dt; gal.off += gal.cfg.speed * dt; }
+    galFrame();
+    requestAnimationFrame(galLoop);
+  }
   function buildGallery() {
-    var box = $('#strip'); if (!box) return;
+    if (!gal.box) return;
     var h = '';
     IM.forEach(function (it, i) {
       h += '<button type="button" class="bead" role="listitem" data-i="' + i + '" aria-label="' + beadLabel(i) + '">' +
-        '<span class="ph"><img src="images/' + it[0] + '.jpg" alt="" decoding="async" width="600" height="600"></span>' +
+        '<img src="images/' + it[0] + '.jpg" alt="" decoding="async" width="600" height="600">' +
         '<span class="lab" aria-hidden="true"><i>' + String(i + 1).padStart(2, '0') + '</i>' + it[1] + '</span></button>';
     });
-    box.innerHTML = h;
+    gal.box.innerHTML = h;
+    gal.beads = $$('.bead', gal.box).map(function (el) { return { el: el, d: 0 }; });
+    galCfg();
+    gal.off = gal.cfg.D * 1.1 + 30;
+    galFrame();
+    gal.box.addEventListener('focusin', function () { gal.held = true; });
+    gal.box.addEventListener('focusout', function () { gal.held = false; });
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !gal.run) { gal.run = true; gal.last = 0; requestAnimationFrame(galLoop); }
+          if (!e.isIntersecting) gal.run = false;
+        });
+      }, { rootMargin: '100px' }).observe(gal.sec);
+    }
     if (finePointer) $$('.btn, .fcard, .bead').forEach(function (b) { b.addEventListener('mouseenter', function () { S.hover(); }); });
-    box.addEventListener('click', function (e) {
+    gal.box.addEventListener('click', function (e) {
       var b = e.target.closest('.bead'); if (!b) return;
       openLb(+b.dataset.i, b);
     });
@@ -441,8 +497,8 @@
       gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
     });
     /* the hero sinks softly as you leave it */
-    gsap.fromTo('.hero-a, .hero-b .lead, .hero-b .row', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('#heroPanel', { scale: 1.04, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.hero-copy .kick, .hero-copy .h1, .hero-copy .lead, .hero-copy .row', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroShape', { y: 30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     gsap.to(method, {
       p: 1, ease: 'none', onUpdate: drawMethod,
@@ -477,13 +533,6 @@
     gsap.ticker.add(function () { renderThread(false); });
     ScrollTrigger.addEventListener('refresh', buildThread);
 
-    /* gallery strip slides sideways with the scroll */
-    var strip = $('#strip');
-    if (strip) gsap.fromTo(strip, { x: function () { return -window.innerWidth * 0.1; } }, {
-      x: function () { return Math.max(0, strip.scrollWidth - window.innerWidth) * 0.9; }, ease: 'none',
-      scrollTrigger: { trigger: '#work', start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true }
-    });
-
     gsap.from('.wordmark', { yPercent: 40, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.wordmark', start: 'top 95%', once: true } });
   }
   function setStep(k) {
@@ -502,18 +551,16 @@
     if (!hasGsap || reduce) { hero.p = 1; drawHero(); return; }
     var tl = gsap.timeline();
     tl.to('[data-hero]', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0)
-      .to('#heroPanel', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0)
+      .to('#heroShape', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0)
       .to('#heroTw, #heroGlint', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0.15)
-      .to('.hero .vtag', { opacity: 1, x: 0, duration: 1.2, ease: 'expo.out' }, 0.5)
       .to('.hero .chip', { opacity: 1, scale: 1, y: 0, duration: 1, ease: 'back.out(1.8)', stagger: 0.12 }, 0.6)
       .to(hero, { p: 1, duration: 2, ease: 'power2.inOut', onUpdate: drawHero }, 0.35);
   }
   function heroPrep() {
     if (!hasGsap || reduce) return;
     gsap.set('[data-hero]', { opacity: 0, y: 36 });
-    gsap.set('#heroPanel', { opacity: 0, y: 60 });
+    gsap.set('#heroShape', { opacity: 0, y: 60 });
     gsap.set('#heroTw, #heroGlint', { opacity: 0, y: 80 });
-    gsap.set('.hero .vtag', { opacity: 0, x: 20 });
     gsap.set('.hero .chip', { opacity: 0, scale: 0.8, y: 14 });
   }
 
@@ -679,7 +726,7 @@
       if (window.innerWidth === lastW) return;
       lastW = window.innerWidth;
       clearTimeout(rt);
-      rt = setTimeout(function () { drawAll(); if (hasGsap) ScrollTrigger.refresh(); }, 160);
+      rt = setTimeout(function () { drawAll(); if (gal.cfg) { galCfg(); galFrame(); } if (hasGsap) ScrollTrigger.refresh(); }, 160);
     });
   }
   window.__drawAll = function () { drawAll(); };

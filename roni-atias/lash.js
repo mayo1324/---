@@ -84,7 +84,7 @@
       var phi = 8 + 52 * Math.pow(h.u, 1.25) + h.ang + h.c.j;
       phi += (1 - lift) * 24;
       var d = rot([0, -1], -phi);
-      var L = h.len * (0.82 + 0.18 * lift);
+      var L = h.len * (0.82 + 0.18 * lift) * (o.len || 1);
       var curl = lift * (-30 - 14 * h.u) + (1 - lift) * 20;
       var d2 = rot(d, -curl);
       var e = [b[0] + d2[0] * L, b[1] + d2[1] * L];
