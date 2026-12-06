@@ -19,7 +19,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/frank-ruhl-libre-hebrew-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/tweezers-closed.webp" as="image">
+<link rel="preload" href="assets/tw-spin-00.webp" as="image">
+<link rel="preload" href="assets/tw-closed.webp" as="image">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -39,17 +40,11 @@
   </defs>
 </svg>
 
-<!-- intro: the tweezers open and lift a lash line -->
-<div id="intro" aria-hidden="true">
-  <div class="ib-light"></div>
-  <canvas id="introCanvas"></canvas>
-  <img class="ib" id="ibOpen" src="assets/tweezers-open.webp" alt="">
-  <img class="ib" id="ibClosed" src="assets/tweezers-closed.webp" alt="">
-  <div class="ib ib-glint" id="ibGlint"></div>
-  <div class="ib-grain"></div>
-  <div class="ib-brand" id="ibBrand"><b>Roni Atias</b><span>HOUSE OF BEAUTY</span><em>עיצוב גבות · מיקרובליידינג · הרמת ריסים</em></div>
-  <div class="ib-count" id="ibCount">000</div>
-  <button class="ib-skip glass" id="ibSkip" type="button">דלגי לאתר</button>
+<!-- opening: a counter, a skip button and film grain laid over the hero, which plays the whole moment itself -->
+<div id="intro">
+  <div class="ib-grain" aria-hidden="true"></div>
+  <div class="ib-count" id="ibCount" aria-hidden="true">000</div>
+  <button class="ib-skip glass" id="ibSkip" type="button">דלגי</button>
 </div>
 
 <header class="nav" id="nav">
@@ -83,32 +78,20 @@
 <canvas class="thread" id="thread" aria-hidden="true"></canvas>
 <main id="main">
 
-<!-- ============ HERO (light): a dark eyelid rises from the page, lashes on its crest ============ -->
+<!-- ============ HERO (light): the tweezers, the brow they set, the line and two buttons ============ -->
 <section class="hero cream" id="top" aria-labelledby="heroTitle">
-  <svg class="pattern" aria-hidden="true" style="color:#2A1B1E;opacity:.03"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
-  <div class="hero-vis" aria-hidden="true">
-    <canvas class="hero-shape" id="heroShape"></canvas>
-    <div class="ghost">יופי</div>
-    <img class="hero-tw" id="heroTw" src="assets/tweezers-closed.webp" alt="">
+  <div class="hero-art" id="heroArt" aria-hidden="true">
+    <div class="hero-lt" id="heroLt"></div>
+    <div class="hero-sh" id="heroSh"></div>
+    <canvas class="hero-brow" id="heroBrow"></canvas>
+    <img class="hero-tw" id="heroTw" src="assets/tw-closed.webp" alt="">
     <div class="hero-glint" id="heroGlint"></div>
-    <div class="chip glass" style="--x:64%;--y:27%">גבות טבעיות<i></i></div>
-    <div class="chip dk" style="--x:9%;--y:74%">מיקרובליידינג<i></i></div>
-    <div class="chip dk" style="--x:60%;--y:86%">הרמת ריסים<i></i></div>
   </div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="kick" data-hero>רוני אטיאס <i class="kd"></i> <span class="ltr">HOUSE OF BEAUTY</span></p>
-      <h1 class="h1" id="heroTitle" data-hero><span>המבט שלך,</span> <span>רק מדויק יותר.</span></h1>
-      <p class="lead" data-hero>עיצוב גבות, מיקרובליידינג והרמת ריסים. כל טיפול נעשה ביד, לפי הפנים שלך.</p>
-      <div class="row" data-hero>
-        <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור</a>
-        <a class="btn glass" href="#treatments" data-scroll>לטיפולים</a>
-      </div>
-      <div class="stats" data-hero>
-        <div><b>4 טיפולים</b><small>גבות וריסים</small></div>
-        <div><b>ביד אחת</b><small>מההתחלה ועד הסוף</small></div>
-        <div><b>בוואטסאפ</b><small>קובעות בהודעה</small></div>
-      </div>
+  <div class="hero-copy" id="heroCopy">
+    <h1 class="h1" id="heroTitle"><span class="ln"><span class="w">המבט</span> <span class="w">שלך,</span></span> <span class="ln"><span class="w">רק</span> <span class="w">מדויק</span> <span class="w">יותר.</span></span></h1>
+    <div class="row" id="heroRow">
+      <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור</a>
+      <a class="btn glass" href="#work" data-scroll>לעבודות</a>
     </div>
   </div>
 </section>
@@ -212,7 +195,7 @@
     </div>
     <div class="about-tw" aria-hidden="true">
       <div class="frame"></div>
-      <img src="assets/tweezers-open.webp" alt="" id="cmpTw">
+      <img src="assets/tw-open-3.webp" alt="" id="cmpTw">
     </div>
   </div>
 </section>

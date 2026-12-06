@@ -83,22 +83,7 @@ section,footer{position:relative;overflow-x:clip}
 .seam.cwave{top:calc(-1 * var(--sh));height:calc(var(--sh) * 2.2)}
 
 /* ============ intro ============ */
-#intro{position:fixed;inset:0;z-index:100;background:var(--cream);overflow:hidden;display:block}
-#intro[hidden],html:not(.js) #intro{display:none}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro .ib{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
-.ib-light{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 46%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);pointer-events:none}
-#intro::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22vmax rgba(42,27,30,.08);pointer-events:none;z-index:4}
-.ib-count{position:absolute;top:28px;left:32px;font:italic 400 20px var(--bodoni);color:var(--ink-soft);direction:ltr;z-index:6}
-.ib-brand{position:absolute;left:0;right:0;text-align:center;direction:ltr;opacity:0}
-.ib-brand b{display:block;font:italic 400 clamp(64px,9vw,132px)/1 var(--bodoni);letter-spacing:-.01em;font-weight:400}
-.ib-brand span{display:block;font:500 clamp(11px,1vw,14px) var(--sans);letter-spacing:.7em;padding-left:.7em;margin-top:12px}
-.ib-brand em{display:block;font:300 clamp(13px,1.2vw,16px) var(--sans);font-style:normal;margin-top:14px;color:var(--ink-soft);direction:rtl;letter-spacing:.06em}
-.ib-skip{position:absolute;z-index:6;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);height:44px;padding:0 22px;border-radius:var(--r-btn);font:400 14px var(--sans);color:var(--ink)}
-.ib-shadow{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(42,27,30,.3),rgba(42,27,30,0));filter:blur(4px);pointer-events:none}
-.ib-grain{position:absolute;inset:-50%;z-index:4;opacity:.03;pointer-events:none;background-size:180px 180px;animation:grain .9s steps(5) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-6%,4%)}40%{transform:translate(5%,-7%)}60%{transform:translate(-3%,8%)}80%{transform:translate(7%,2%)}100%{transform:translate(0,0)}}
-.ib-glint{z-index:3;background:linear-gradient(100deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.75) 49%,rgba(255,255,255,.9) 50%,rgba(255,255,255,.75) 51%,rgba(255,255,255,0) 62%) no-repeat;background-size:300% 100%;background-position:120% 0;-webkit-mask:url(assets/tweezers-closed.webp) center/100% 100% no-repeat;mask:url(assets/tweezers-closed.webp) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:0}
 
 /* ============ nav ============ */
 .nav{position:fixed;z-index:50;top:max(16px,env(safe-area-inset-top));left:var(--gutter);right:var(--gutter);max-width:1240px;margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:flex-end;gap:10px;transition:transform .7s var(--ease),opacity .4s}
@@ -122,6 +107,7 @@ section,footer{position:relative;overflow-x:clip}
 .snd s i{width:2px;background:currentColor;border-radius:1px;height:40%;transition:height .3s}
 .snd[aria-pressed="true"] s i{animation:eq 1.2s ease-in-out infinite}
 .snd s i:nth-child(2){animation-delay:.2s}.snd s i:nth-child(3){animation-delay:.4s}
+@keyframes glint{0%{background-position:130% 0}22%,100%{background-position:-40% 0}}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
 .menu-btn{display:none;height:44px;padding:0 16px;border-radius:10px;font:500 14px var(--sans)}
 .nav .btn{height:48px;padding:0 22px}
@@ -132,25 +118,30 @@ section,footer{position:relative;overflow-x:clip}
 .scrim{position:fixed;inset:0;z-index:55;background:rgba(42,27,30,.35);opacity:0;pointer-events:none;transition:opacity .5s}
 .scrim.on{opacity:1;pointer-events:auto}
 
-/* ============ hero (light): copy on cream, a dark eyelid with lashes rising from the page ============ */
-.hero{min-height:max(100svh,740px);overflow:hidden}
-.hero-vis{position:absolute;left:0;bottom:0;width:60%;height:100%}
-.hero-shape{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0}
-.hero .ghost{left:4%;bottom:3%;top:auto;color:rgba(239,231,227,.04);font-size:clamp(130px,20vw,300px);z-index:1}
-.hero-tw{position:absolute;left:0;top:0;height:50%;width:auto;max-width:none;transform-origin:49.54% 98.65%;filter:drop-shadow(-6px 14px 12px rgba(20,12,14,.45));z-index:2}
-.hero-glint{position:absolute;left:0;top:0;height:50%;aspect-ratio:272/2400;transform-origin:49.54% 98.65%;z-index:2;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 60%) no-repeat;background-size:300% 100%;background-position:130% 0;-webkit-mask:url(assets/tweezers-closed.webp) center/100% 100% no-repeat;mask:url(assets/tweezers-closed.webp) center/100% 100% no-repeat;mix-blend-mode:screen;animation:glint 7s var(--ease) 2.5s infinite}
-.hero-copy{position:relative;z-index:3;margin-inline-end:auto;width:min(560px,40%);padding:clamp(150px,20vh,210px) 0 calc(var(--sh) + 40px);display:grid;gap:24px;min-height:max(100svh,740px);align-content:center}
-.hero-copy .h1{font-size:clamp(54px,5.6vw,92px);line-height:1}
-.hero-copy .h1 span{white-space:nowrap}
-.hero-copy .h1 span{display:block}
-.hero-copy .h1 span+span{font-family:var(--bodoni),var(--serif);font-style:italic;padding-inline-start:.5em}
-.hero-copy .lead{max-width:420px}
-.hero-copy .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
-.kick .kd{display:inline-block;width:5px;height:5px;margin:0 8px 2px;background:currentColor;transform:rotate(45deg);vertical-align:middle}
-.stats{margin-top:20px;height:84px;border-radius:26px;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;text-align:center;background:var(--cacao);color:var(--cream);box-shadow:0 30px 50px -30px rgba(42,27,30,.7)}
-.stats div+div{border-inline-start:1px solid rgba(239,231,227,.1)}
-.stats b{display:block;font:400 clamp(19px,1.7vw,25px) var(--serif)}
-.stats small{display:block;font:300 12.5px var(--sans);color:var(--milk-soft);margin-top:3px}
+/* ============ opening: a counter, a skip button and grain over the hero ============ */
+#intro{position:fixed;inset:0;z-index:100;pointer-events:none;display:block}
+#intro[hidden],html:not(.js) #intro{display:none}
+#intro::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22vmax rgba(42,27,30,.08);pointer-events:none}
+.ib-count{position:absolute;top:28px;left:32px;font:italic 400 20px var(--bodoni);color:var(--ink-soft);direction:ltr;z-index:2}
+.ib-skip{position:absolute;z-index:2;pointer-events:auto;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);height:44px;padding:0 24px;border-radius:var(--r-btn);font:400 14px var(--sans);color:var(--ink)}
+.ib-grain{position:absolute;inset:-50%;opacity:.03;pointer-events:none;background-size:180px 180px;animation:grain .9s steps(5) infinite}
+
+/* ============ hero (light): the tweezers, the brow, the line, two buttons ============ */
+.hero{height:100svh;min-height:600px;max-height:1100px;overflow:hidden}
+.hero-art{position:absolute;inset:0;z-index:1}
+.hero-brow{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.hero-lt{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 45%,rgba(255,255,255,0));pointer-events:none;z-index:0}
+.hero-sh{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(42,27,30,.42),rgba(42,27,30,0));filter:blur(6px);pointer-events:none;z-index:1}
+.hero-tw{position:absolute;left:0;top:0;max-width:none;z-index:3;pointer-events:none}
+.hero-glint{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 60%) no-repeat;background-size:320% 100%;background-position:130% 0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:screen;opacity:0}
+.hero.idle .hero-glint{opacity:1;animation:glint 7s var(--ease) 1.5s infinite}
+.hero-copy{position:absolute;z-index:3;top:36%;right:8%;width:44%;text-align:right;transform-origin:100% 0}
+.hero-copy .h1{font-size:min(6vw,92px);line-height:1.05}
+.hero-copy .ln{display:block;white-space:nowrap}
+.hero-copy .w{display:inline-block}
+.hero-copy .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(22px,3vh,34px)}
+html[lang="en"] .hero-copy .h1{direction:ltr;font-size:min(5.2vw,80px)}
+
 
 /* ============ method (light) ============ */
 .method{padding:clamp(70px,8vw,110px) 0 calc(var(--sh) * .7 + 40px)}
@@ -277,8 +268,6 @@ html:not(.js) .thread{display:none}
   .about-grid{grid-template-columns:minmax(0,1fr) minmax(0,480px)}
   .about-tw{display:none}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .hero-vis{width:56%}
-  .hero-copy{width:44%}
 }
 /* ============ phone ============ */
 @media (max-width:820px){
@@ -299,23 +288,13 @@ html:not(.js) .thread{display:none}
   .fcard.lg{background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.34))}
   .chip.dk{background:rgba(62,44,48,.96)}
 
-  /* hero: copy first, then the eyelid scene, then the facts on the dark */
-  .hero{min-height:0;display:flex;flex-direction:column}
-  .hero>.wrap{display:contents}
-  .hero-copy{display:contents}
-  .hero-copy>[data-hero]{margin-inline:var(--gutter)}
-  .hero-copy .kick{order:1;padding-top:96px;font-size:11px;letter-spacing:.16em}
-  .hero-copy .h1{order:2;margin-top:12px;font-size:clamp(42px,12vw,54px)}
-  .hero-copy .h1 span{white-space:normal}
-  .hero-copy .lead{display:none}
-  .hero-copy .row{order:4;margin-top:22px}
-  .hero-copy .row .btn{flex:1}
-  .hero-vis{position:relative;order:5;flex:none;width:100%;height:min(470px,120vw);margin-top:6px}
-  .hero .ghost{font-size:150px;left:2%;bottom:0}
-  .chip{height:36px;padding:0 12px;font-size:12.5px}
-  .hero-vis .chip:nth-of-type(1){--x:8%!important;--y:4%!important}
-  .stats{order:6;margin:-1px 0 0!important;border-radius:0;height:80px;box-shadow:none;padding-inline:calc(var(--gutter) - 10px) var(--gutter)}
-  .stats b{font-size:18px}.stats small{font-size:11.5px}
+  /* hero on the phone: the brow on top, the tweezers through the middle, the line and buttons below */
+  .hero-copy{top:63%;left:0;right:0;width:auto;text-align:center;transform-origin:50% 0}
+  .hero-copy .h1{font-size:min(11.5vw,52px)}
+  .hero-copy .row{justify-content:center;margin-top:20px;padding-inline:var(--gutter)}
+  .hero-copy .row{flex-wrap:nowrap}
+  .hero-copy .row .btn{flex:1;max-width:190px;padding:0 12px}
+  html[lang="en"] .hero-copy .h1{font-size:min(11vw,48px)}
 
   /* method: the brow first, numbered, then the four notes in order */
   .method-grid{grid-template-columns:1fr 1fr;gap:22px 16px}
@@ -364,8 +343,8 @@ html:not(.js) .thread{display:none}
 @media (max-width:440px){ .nav .logo span{display:none} .nav .logo{padding:0 14px} .nav .logo b{font-size:21px} }
 @media (prefers-reduced-motion:reduce){
   .snd[aria-pressed="true"] s i{animation:none;height:70%}
-  .hero-glint,.ib-grain{animation:none}
   *{transition-duration:.01ms!important}
+  .hero.idle .hero-glint,.ib-grain{animation:none}
 }
 
 /* english */

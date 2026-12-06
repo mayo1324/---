@@ -120,50 +120,77 @@
     if (k === 3) { drawBrow(x, o); gloss(x, o); L.lift = 1; drawLashes(x, L); }
   }
 
-  /* hero: a dark eyelid rises from the cream page, lashes on its crest and a brow above it */
-  var hero = { p: reduce || !hasGsap ? 1 : 0, l: reduce || !hasGsap ? 1 : 0 };
-  function heroGeom(W, H) {
-    var mob = W < 600;
-    var Wl = mob ? W * 1.55 : W * 0.95, cx = mob ? W * 0.5 : W * 0.46, base = mob ? H * 0.72 : H * 0.75;
-    var K = mob ? 0.44 : 0.5, peak = base - 0.15 * Wl, lash = 0.2 * Wl * K;
-    var bw = mob ? W * 0.62 : W * 0.5;
-    return { mob: mob, Wl: Wl, cx: cx, base: base, K: K, peak: peak, bw: bw, bx: cx - Wl * 0.03, by: peak - lash - bw * 0.1 };
+  /* ---------- hero: the tweezers and the brow they set. one state drives both the opening and the resting page ---------- */
+  /* rendered frames: [width, height, tip x, tip y] with the tip as a fraction of the frame. every frame shares one crop */
+  var TWF = {"tw-spin-00":[226,1600,0.5499,0.9805],"tw-spin-01":[226,1600,0.5494,0.9805],"tw-spin-02":[226,1600,0.549,0.9805],"tw-spin-03":[226,1600,0.5486,0.9805],"tw-spin-04":[226,1600,0.5482,0.9805],"tw-spin-05":[226,1600,0.5479,0.9806],"tw-spin-06":[226,1600,0.5477,0.9806],"tw-spin-07":[226,1600,0.5476,0.9806],"tw-spin-08":[226,1600,0.5475,0.9806],"tw-spin-09":[226,1600,0.5475,0.9806],"tw-spin-10":[226,1600,0.5476,0.9806],"tw-spin-11":[226,1600,0.5477,0.9806],"tw-spin-12":[226,1600,0.5479,0.9806],"tw-spin-13":[226,1600,0.5482,0.9806],"tw-spin-14":[226,1600,0.5486,0.9806],"tw-spin-15":[226,1600,0.5489,0.9807],"tw-open-1":[226,1600,0.4125,0.9866],"tw-open-2":[226,1600,0.2739,0.9915],"tw-open-3":[226,1600,0.1535,0.9948],"tw-closed":[339,2400,0.5489,0.9807]};
+  var hs = { frame: 'tw-closed', k: 1, land: 1, brow: 1, follow: false, restAt: 0.5, fy: 0, frot: 0, op: 1, o: 0, g: 0, words: 5, cta: 1 };
+  var twImgs = {};
+  function twLoad() {
+    return Promise.all(Object.keys(TWF).map(function (n) {
+      var im = new Image(); im.decoding = 'async'; im.src = 'assets/' + n + '.webp'; twImgs[n] = im;
+      return (im.decode ? im.decode() : new Promise(function (r) { im.onload = r; })).catch(function () {});
+    }));
   }
+  function heroGeo(W, H, fin) {
+    var mob = W < 820, g = { mob: mob };
+    if (mob) {
+      g.brow = { x: W * 0.5, y: H * (fin ? 0.24 : 0.26), width: Math.min(W * 0.9, H * 0.46) };
+      g.th = Math.min(H * 0.42, W * 0.95); g.th0 = Math.min(H * 0.56, W * 1.25); g.rot = 150;
+      g.cy = H * 0.02; g.cs = 1;
+    } else if (fin) {
+      g.brow = { x: W * 0.3, y: H * 0.4, width: Math.min(W * 0.38, H * 0.74) };
+      g.th = H * 0.5; g.th0 = H * 0.66; g.rot = 148; g.cy = 0; g.cs = 1;
+    } else {
+      g.brow = { x: W * 0.5, y: H * 0.3, width: Math.min(W * 0.42, H * 0.8) };
+      g.th = H * 0.48; g.th0 = H * 0.66; g.rot = 148; g.cy = H * 0.24; g.cs = 0.83;
+    }
+    return g;
+  }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  var lastFrame = '';
   function drawHero() {
-    var cv = $('#heroShape'); if (!cv) return;
-    var c = fit(cv), x = c.x, W = c.w, H = c.h, g = heroGeom(W, H);
-    var L = { x: g.cx, y: g.base, width: g.Wl };
-    /* the lid: lash line on top, falling away into a soft tail at the outer side */
-    x.fillStyle = DARK; x.beginPath();
-    x.moveTo(Math.min(0, g.cx - g.Wl / 2) - 2, H + 2);
-    for (var i = 0; i <= 90; i++) { var p = lashPoint(1 - i / 90, L); i ? x.lineTo(p[0], p[1]) : x.lineTo(p[0], p[1]); }
-    var ex = g.cx + g.Wl / 2;
-    x.bezierCurveTo(ex + W * 0.02, g.base + (H - g.base) * 0.3, ex + W * 0.035, H * 0.94, ex + W * 0.03, H + 2);
-    x.closePath(); x.fill();
-    /* two fine cream lines that follow the lid's curve */
-    [[18, 0.26], [32, 0.12]].forEach(function (r) {
-      var d = r[0] * (g.mob ? 0.8 : 1), n = Math.round(90 * Math.min(1, hero.p * 1.2));
-      x.save(); x.strokeStyle = 'rgba(239,231,227,' + r[1] + ')'; x.lineWidth = 1; x.beginPath();
-      for (var k = 0; k <= n; k++) { var q = lashPoint(0.04 + 0.92 * k / 90, L); k ? x.lineTo(q[0], q[1] + d) : x.moveTo(q[0], q[1] + d); }
-      x.stroke(); x.restore();
-    });
-    drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: hero.l, progress: Math.min(1, hero.p * 1.15), seed: 5, lid: false, lower: false, tones: MOCHA, len: g.K, weight: 1.15 });
-    /* the brow above, hair by hair */
-    drawBrow(x, { x: g.bx, y: g.by, width: g.bw, progress: Math.max(0, Math.min(1, (hero.p - 0.25) / 0.75)), seed: 7, count: Math.round(g.bw * 2.2), underlay: false });
-    placeTweezers(W, H, g);
-  }
-  /* the closed tweezers rest on the lid, tip among the lashes */
-  var TW_AR = 272 / 2400, TW_TIP = [0.4954, 0.9865];
-  function placeTweezers(W, H, g) {
-    var tw = $('#heroTw'), gl = $('#heroGlint'); if (!tw) return;
-    var tip = lashPoint(g.mob ? 0.62 : 0.6, { x: g.cx, y: g.base, width: g.Wl });
-    var h = H * (g.mob ? 0.5 : 0.48), w = h * TW_AR, tx = tip[0], ty = tip[1] - g.Wl * 0.035;
-    [tw, gl].forEach(function (el) {
+    var cv = $('#heroBrow'), tw = $('#heroTw'); if (!cv || !tw) return;
+    var c = fit(cv), W = c.w, H = c.h, a = heroGeo(W, H, false), b = heroGeo(W, H, true), k = hs.k;
+    var bo = { x: mix(a.brow.x, b.brow.x, k), y: mix(a.brow.y, b.brow.y, k), width: mix(a.brow.width, b.brow.width, k), seed: 7 };
+    if (hs.brow > 0) drawBrow(c.x, Object.assign({}, bo, { progress: hs.brow, underlay: hs.brow >= 1, count: Math.round(bo.width * 2.1) }));
+    /* two poses: floating in the middle, or resting with the tip in the brow. the move between them turns about the middle */
+    /* the hand follows the brow: body leaning one way at the head and the other way at the tail, so it never leaves the frame */
+    var tt = hs.follow ? Math.max(0.02, hs.brow) : hs.restAt, h1 = mix(a.th, b.th, k), p = browPoint(tt, bo);
+    var rot1 = mix(-150 - 60 * tt, b.rot - 360, k);
+    var t1 = [p[0], p[1] - bo.width * 0.012], r1 = rot1 * Math.PI / 180;
+    var c1 = [t1[0] + Math.sin(r1) * h1 * 0.5, t1[1] - Math.cos(r1) * h1 * 0.5];
+    var h0 = a.th0, c0 = [W / 2 + Math.sin(hs.frot * Math.PI / 180) * h0 * 0.5, H * 0.5 + hs.fy];
+    var L = hs.land, h = mix(h0, h1, L), rot = mix(hs.frot, rot1, L), r = rot * Math.PI / 180;
+    var cx = mix(c0[0], c1[0], L), cy = mix(c0[1], c1[1], L), tx = cx - Math.sin(r) * h * 0.5, ty = cy + Math.cos(r) * h * 0.5;
+    var name = hs.frame;
+    if (hs.o > 0.12) name = hs.o < 0.45 ? 'tw-open-1' : hs.o < 0.8 ? 'tw-open-2' : 'tw-open-3';
+    var f = TWF[name], w = h * f[0] / f[1];
+    if (name !== lastFrame) {
+      lastFrame = name; tw.src = (twImgs[name] && twImgs[name].src) || 'assets/' + name + '.webp';
+      var gl0 = $('#heroGlint'); if (gl0) { gl0.style.webkitMaskImage = gl0.style.maskImage = 'url(assets/' + name + '.webp)'; }
+    }
+    var css = 'translate(' + (tx - f[2] * w).toFixed(1) + 'px,' + (ty - f[3] * h).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    [tw, $('#heroGlint')].forEach(function (el) {
       if (!el) return;
-      el.style.height = h + 'px'; el.style.width = w + 'px';
-      el.style.left = (tx - TW_TIP[0] * w) + 'px'; el.style.top = (ty - TW_TIP[1] * h) + 'px';
-      el.style.rotate = (g.mob ? 146 : 150) + 'deg';
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      el.style.transformOrigin = (f[2] * 100) + '% ' + (f[3] * 100) + '%'; el.style.transform = css;
     });
+    tw.style.opacity = hs.op;
+    var gl = $('#heroGlint');
+    if (gl && !$('#top').classList.contains('idle')) { gl.style.backgroundPosition = (130 - 170 * hs.g) + '% 0'; gl.style.opacity = hs.g > 0 && hs.g < 1 ? hs.op : 0; }
+    /* light behind, contact shadow below: wide and soft in the air, close and darker at rest */
+    var lt = $('#heroLt'), sh = $('#heroSh'), LS = h * 1.25, SW = h * 0.86;
+    lt.style.cssText = 'width:' + LS + 'px;height:' + LS + 'px;transform:translate(' + (cx - LS / 2) + 'px,' + (cy - LS / 2) + 'px);opacity:' + hs.op;
+    var sx = mix(cx - SW / 2 + h * 0.04, cx - SW / 2 + 14, L), sy = mix(cy + h * 0.22, cy + h * 0.07, L);
+    sh.style.cssText = 'width:' + SW + 'px;height:' + (h * 0.06) + 'px;opacity:' + (mix(0.32, 0.5, L) * hs.op) + ';transform:translate(' + sx + 'px,' + sy + 'px) rotate(' + (rot - 90) + 'deg) scale(' + mix(1.2, 1, L) + ')';
+    /* the line and the buttons */
+    var cp = $('#heroCopy');
+    if (cp) {
+      cp.style.transform = k >= 1 ? '' : 'translateY(' + mix(a.cy, b.cy, k).toFixed(1) + 'px) scale(' + mix(a.cs, b.cs, k).toFixed(4) + ')';
+      $$('.w', cp).forEach(function (sp, i) { var q = Math.max(0, Math.min(1, hs.words - i)); sp.style.opacity = q; sp.style.transform = q >= 1 ? '' : 'translateY(' + ((1 - q) * 0.5) + 'em)'; });
+      var row = $('#heroRow'); row.style.opacity = hs.cta; row.style.transform = hs.cta >= 1 ? '' : 'translateY(' + ((1 - hs.cta) * 18) + 'px)';
+      row.style.visibility = hs.cta > 0 ? '' : 'hidden';
+    }
   }
 
   /* booking: lifted lashes over the title */
@@ -183,11 +210,11 @@
   function drawSeams() {
     $$('canvas.seam').forEach(function (cv) {
       var c = fit(cv), x = c.x, w = c.w, h = c.h, g = seamGeom(cv, w, h);
-      if (cv.classList.contains('cwave')) { /* one bold cream wave between the hero and the work */
+      if (cv.classList.contains('cwave')) { /* the hero's cream ends in one bold wave over the work */
         var f4 = Math.PI * 2 * 0.9 / w, f5 = Math.PI * 2 * 1.7 / w;
         x.fillStyle = LIGHT; x.beginPath();
-        for (var cx2 = 0; cx2 <= w + 4; cx2 += 4) { var ty = h * (0.2 + 0.14 * Math.sin(cx2 * f4 + 0.6)); cx2 ? x.lineTo(cx2, ty) : x.moveTo(cx2, ty); }
-        for (cx2 = w + 4; cx2 >= 0; cx2 -= 4) x.lineTo(cx2, h * (0.66 + 0.16 * (0.65 * Math.sin(cx2 * f4 + 2.4) + 0.35 * Math.sin(cx2 * f5 + 1.1))));
+        x.moveTo(0, 0); x.lineTo(w + 4, 0); /* the hero above is cream all the way down, so the wave only needs its lower edge */
+        for (var cx2 = w + 4; cx2 > -4; cx2 -= 4) x.lineTo(Math.max(0, cx2), h * (0.66 + 0.16 * (0.65 * Math.sin(cx2 * f4 + 2.4) + 0.35 * Math.sin(cx2 * f5 + 1.1))));
         x.closePath(); x.fill();
         return;
       }
@@ -539,7 +566,7 @@
       gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
     });
     /* the hero sinks softly as you leave it */
-    gsap.fromTo('.hero-copy .kick, .hero-copy .h1, .hero-copy .lead, .hero-copy .row', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.hero-copy .h1, .hero-copy .row', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     gsap.to(method, {
       p: 1, ease: 'none', onUpdate: drawMethod,
@@ -547,7 +574,7 @@
     });
 
     /* parallax */
-    gsap.to('#heroTw, #heroGlint', { y: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroArt', { y: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     $$('.ghost').forEach(function (g) {
       gsap.fromTo(g, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: g.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
@@ -590,119 +617,82 @@
     else drawStep();
   }
 
-  /* ---------- hero entrance ---------- */
-  function heroIn() {
-    if (!hasGsap || reduce) { hero.p = 1; drawHero(); return; }
-    var tl = gsap.timeline();
-    tl.to('[data-hero]', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.1 }, 0)
-      .to('#heroShape', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0)
-      .to('#heroTw, #heroGlint', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0.15)
-      .to('.hero .chip', { opacity: 1, scale: 1, y: 0, duration: 1, ease: 'back.out(1.8)', stagger: 0.12 }, 0.6)
-      .to(hero, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: drawHero }, 0.35)
-      /* then the lash lift happens in front of you, and the tweezers follow it up */
-      .to(hero, { l: 1, duration: 1.7, ease: 'power3.inOut', onUpdate: drawHero }, 1.55)
-      .fromTo('#heroTw, #heroGlint', { rotation: -9 }, { rotation: 0, duration: 1.7, ease: 'power3.inOut' }, 1.55);
-  }
-  function heroPrep() {
-    if (!hasGsap || reduce) return;
-    gsap.set('[data-hero]', { opacity: 0, y: 36 });
-    gsap.set('#heroShape', { opacity: 0, y: 60 });
-    gsap.set('#heroTw, #heroGlint', { opacity: 0, y: 80 });
-    gsap.set('.hero .chip', { opacity: 0, scale: 0.8, y: 14 });
-  }
-
-  /* ---------- intro: the tweezers open, set a lash line, the lashes lift, a brow is drawn, then the logo ---------- */
-  function intro(done) {
-    var box = $('#intro');
+  /* ---------- the opening: the tweezers come down turning, open and close once, land, set the brow, then the line ---------- */
+  function intro() {
+    var box = $('#intro'), hero = $('#top');
     var seen = false; try { seen = sessionStorage.getItem('roni-intro') === '1'; } catch (e) {}
-    if (!box || !hasGsap || reduce || seen) { if (box) box.hidden = true; done(); return; }
+    function rest() { hero.classList.add('idle'); drawHero(); }
+    if (!box || !hasGsap || reduce) { if (box) box.hidden = true; rest(); return; }
+    if (seen) {
+      /* second visit: no sequence, the page simply settles in */
+      box.hidden = true; rest();
+      gsap.from('#heroArt', { opacity: 0, y: 30, duration: 1.2, ease: 'expo.out' });
+      gsap.from('#heroCopy .w, #heroRow', { opacity: 0, y: 24, duration: 1.1, ease: 'expo.out', stagger: 0.05, delay: 0.1, clearProps: 'opacity,transform' });
+      return;
+    }
     try { sessionStorage.setItem('roni-intro', '1'); } catch (e) {}
     box.hidden = false;
     if (lenis) lenis.stop();
-    doc.style.overflow = 'hidden';
-
-    var cv = $('#introCanvas'), closed = $('#ibClosed'), open = $('#ibOpen'), glint = $('#ibGlint');
-    var brand = $('#ibBrand'), count = $('#ibCount'), skip = $('#ibSkip'), grain = $('.ib-grain', box);
-    var IMG = { c: { el: closed, ar: 272 / 2400, tip: [0.4954, 0.9865] }, o: { el: open, ar: 478 / 2400, tip: [0.1018, 0.9866] } };
-    var W, H, mob, th, lo, bo;
-    var st = { n: 0, op: 0, which: 'c', tx: 0, ty: 0, rot: -6, g: 0, lash: 0, lift: 0, brow: 0, follow: false, y0: 40 };
-
-    function layout() {
-      W = window.innerWidth; H = window.innerHeight; mob = W < 820;
-      var lw = mob ? Math.min(W * 0.84, H * 0.5) : Math.min(W * 0.42, H * 0.78);
-      lo = { x: W * 0.5, y: mob ? H * 0.43 : H * 0.47, width: lw, seed: 5 };
-      bo = { x: W * 0.5, y: lo.y - lw * 0.36, width: lw * 1.08, seed: 7 };
-      th = mob ? H * 0.4 : H * 0.52;
-      gsap.set(brand, { top: lo.y + lw * (mob ? 0.2 : 0.16) });
-    }
-    function place(k, tx, ty, rot, op) {
-      var m = IMG[k], h = th, w = h * m.ar, el = m.el;
-      el.style.height = h + 'px'; el.style.width = w + 'px';
-      el.style.transformOrigin = (m.tip[0] * 100) + '% ' + (m.tip[1] * 100) + '%';
-      el.style.transform = 'translate(' + (tx - m.tip[0] * w).toFixed(1) + 'px,' + (ty - m.tip[1] * h).toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
-      el.style.opacity = op;
-      if (k === 'c') {
-        glint.style.height = h + 'px'; glint.style.width = w + 'px';
-        glint.style.transformOrigin = el.style.transformOrigin; glint.style.transform = el.style.transform;
-        glint.style.backgroundPosition = (125 - 160 * st.g) + '% 0';
-        glint.style.opacity = st.g > 0 && st.g < 1 ? op : 0;
-      }
-    }
-    function render() {
-      var c = fit(cv);
-      if (st.brow > 0) drawBrow(c.x, Object.assign({}, bo, { progress: st.brow, underlay: st.brow >= 1, count: Math.round(bo.width * 2) }));
-      if (st.lash > 0) {
-        var tip = drawLashes(c.x, Object.assign({}, lo, { progress: st.lash, lift: st.lift }));
-        if (st.follow) { st.tx = tip.x; st.ty = tip.y + 3; }
-      }
-      place('c', st.tx, st.ty + st.y0, st.rot, st.which === 'c' ? st.op : 0);
-      place('o', st.tx, st.ty + st.y0, st.rot, st.which === 'o' ? st.op : 0);
-      count.textContent = String(Math.round(st.n)).padStart(3, '0');
-    }
-    layout();
-    st.tx = W * 0.5; st.ty = mob ? H * 0.74 : H * 0.8;
-    var start = lashPoint(0.001, lo);
+    doc.style.overflow = 'hidden'; window.scrollTo(0, 0);
+    var count = $('#ibCount'), skip = $('#ibSkip'), grain = $('.ib-grain', box), nav = $('#nav');
     try {
       var gc = document.createElement('canvas'); gc.width = gc.height = 180; var gx = gc.getContext('2d'), id = gx.createImageData(180, 180);
       for (var q = 0; q < id.data.length; q += 4) { var v = Math.random() * 255; id.data[q] = id.data[q + 1] = id.data[q + 2] = v; id.data[q + 3] = 255; }
       gx.putImageData(id, 0, 0); grain.style.backgroundImage = 'url(' + gc.toDataURL() + ')';
     } catch (e) {}
-    gsap.set(brand, { opacity: 0, y: 26 });
-    render();
-
-    var tl = gsap.timeline({ onUpdate: render, onComplete: finish });
-    tl.to(st, { n: 100, duration: 5.9, ease: 'power1.inOut' }, 0)
-      .to(st, { op: 1, y0: 0, duration: 1, ease: 'expo.out' }, 0.1)
-      .to(st, { g: 1, duration: 0.9, ease: 'power2.inOut' }, 0.35)
-      .set(st, { g: 0 }, 1.25)
-      .add(function () { S.pop(); }, 1.2)
-      .set(st, { which: 'o' }, 1.2)
-      .set(st, { which: 'c' }, 1.6)
-      .to(st, { tx: start[0], ty: start[1] + 3, rot: mob ? 162 : 158, duration: 0.9, ease: 'power3.inOut' }, 1.55)
-      .add(function () { st.follow = true; S.whoosh(); }, 2.45)
-      .to(st, { lash: 1, duration: 1.35, ease: 'sine.inOut' }, 2.45)
-      .add(function () { st.follow = false; }, 3.8)
-      .to(st, { tx: '+=' + (W * 0.35), ty: '+=' + (H * 0.5), rot: '+=14', op: 0, duration: 0.8, ease: 'power2.in' }, 3.8)
-      .to(st, { lift: 1, duration: 0.9, ease: 'back.out(1.4)' }, 3.85)
-      .to(st, { brow: 1, duration: 1.1, ease: 'sine.inOut' }, 4.1)
-      .to(brand, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out' }, 4.75)
-      .add(function () { S.chime(); }, 4.9)
-      .to(skip, { opacity: 0, duration: 0.4 }, 4.7)
-      .to(count, { opacity: 0, duration: 0.4 }, 5.6)
-      .to({}, { duration: 0.5 }, 5.9);
-
+    var H = window.innerHeight, st = { n: 0, spin: 0 };
+    Object.assign(hs, { frame: 'tw-spin-00', k: 0, land: 0, brow: 0, follow: false, restAt: 0.02, fy: -H * 0.75, frot: -12, op: 0, o: 0, g: 0, words: 0, cta: 0 });
+    gsap.set(nav, { opacity: 0, y: -16 });
+    drawHero();
+    function upd() { hs.frame = st.spin < 15.5 ? 'tw-spin-' + String(Math.min(15, Math.round(st.spin))).padStart(2, '0') : 'tw-closed'; count.textContent = String(Math.round(st.n)).padStart(3, '0'); drawHero(); }
+    var tl = gsap.timeline({ paused: true, onUpdate: upd, onComplete: finish });
+    tl.to(st, { n: 100, duration: 4.7, ease: 'power1.inOut' }, 0)
+      /* 1. down from above, turning slowly in the air, a line of light along the metal */
+      .add(function () { S.soft(); }, 0.05)
+      .to(hs, { op: 1, duration: 0.45, ease: 'power1.out' }, 0)
+      .to(hs, { fy: 0, frot: 0, duration: 1.3, ease: 'power3.out' }, 0)
+      .to(st, { spin: 16, duration: 1.3, ease: 'power2.out' }, 0)
+      .to(hs, { g: 1, duration: 0.9, ease: 'power2.inOut' }, 0.45)
+      /* 2. open and close once, as before work */
+      .add(function () { S.pop(); }, 1.3)
+      .to(hs, { o: 1, duration: 0.24, ease: 'power2.out' }, 1.3)
+      .to(hs, { o: 0, duration: 0.3, ease: 'power2.in' }, 1.56)
+      /* 3. down at an angle, then the brow, hair by hair, with the tip on it */
+      .to(hs, { land: 1, k: 0, duration: 0.75, ease: 'power3.inOut' }, 1.9)
+      .add(function () { hs.follow = true; S.whoosh(); }, 2.5)
+      .to(hs, { brow: 1, duration: 1.15, ease: 'sine.inOut' }, 2.5)
+      .add(function () { hs.follow = false; hs.restAt = 1; }, 3.65)
+      /* 4. the line, word by word, then the buttons */
+      .add(function () { S.chime(); }, 3.55)
+      .to(hs, { words: 5, duration: 0.85, ease: 'none' }, 3.5)
+      .to(hs, { cta: 1, duration: 0.5, ease: 'expo.out' }, 4.15)
+      /* 5. everything settles into its place on the page */
+      .to(hs, { k: 1, restAt: 0.5, duration: 1, ease: 'expo.inOut' }, 3.75)
+      .to([skip, count], { opacity: 0, duration: 0.4 }, 4.1)
+      .to(nav, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out' }, 4.35)
+      .add(function () { S.tap(); }, 4.6)
+      .to({}, { duration: 0.2 }, 4.75);
     var ended = false;
     function finish() {
       if (ended) return; ended = true;
       tl.kill();
-      gsap.to(box, {
-        clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut',
-        onComplete: function () { box.hidden = true; doc.style.overflow = ''; if (lenis) lenis.start(); }
-      });
-      setTimeout(done, 350);
+      Object.assign(hs, { frame: 'tw-closed', k: 1, land: 1, brow: 1, follow: false, restAt: 0.5, fy: 0, frot: 0, op: 1, o: 0, g: 0, words: 5, cta: 1 });
+      gsap.set(nav, { clearProps: 'opacity,transform' });
+      box.hidden = true; doc.style.overflow = ''; if (lenis) lenis.start();
+      rest();
     }
-    skip.addEventListener('click', function () { S.unlock(); finish(); });
-    window.addEventListener('resize', function () { if (!ended) { layout(); render(); } });
+    skip.addEventListener('click', function () {
+      S.unlock(); if (ended) return;
+      /* skipping eases quickly into the resting page instead of cutting to it */
+      tl.pause(); hs.follow = false;
+      gsap.to([skip, count], { opacity: 0, duration: 0.3 });
+      gsap.to(nav, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' });
+      st.spin = 16; upd();
+      gsap.to(hs, { op: 1, fy: 0, frot: 0, o: 0, g: 0, land: 1, k: 1, brow: 1, restAt: 0.5, words: 5, cta: 1, duration: 0.7, ease: 'expo.inOut', onUpdate: drawHero, onComplete: finish });
+    });
+    window.addEventListener('resize', function () { if (!ended) drawHero(); });
+    /* start once the frames are ready, so nothing pops in half loaded */
+    Promise.race([twLoad(), new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { if (!ended) tl.play(); });
   }
 
   /* ---------- language ---------- */
@@ -762,10 +752,9 @@
     $$('a[data-wa]').forEach(function (a) { a.href = WA_HE; });
     var saved = 'he'; try { saved = localStorage.getItem('roni-lang') || 'he'; } catch (e) {}
     if (saved === 'en') setLang('en', true);
-    heroPrep();
     drawAll();
     scrollMotion();
-    intro(heroIn);
+    intro();
     if (reduce) window.addEventListener('scroll', function () { renderThread(true); }, { passive: true });
     var rt, lastW = window.innerWidth;
     if (hasGsap) ScrollTrigger.config({ ignoreMobileResize: true });
