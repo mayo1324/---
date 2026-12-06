@@ -185,7 +185,7 @@
       var c = fit(cv), x = c.x, w = c.w, h = c.h, g = seamGeom(cv, w, h);
       if (cv.classList.contains('band')) { /* a dark wave ribbon, thick and thin, laid over the cream */
         var f3 = Math.PI * 2 * 1.6 / w;
-        x.fillStyle = DARK; x.beginPath();
+        x.fillStyle = cv.classList.contains('light') ? LIGHT : DARK; x.beginPath();
         for (var bx = 0; bx <= w + 4; bx += 4) { var yy = g.yAt(bx) * 0.7; bx ? x.lineTo(bx, yy) : x.moveTo(bx, yy); }
         for (bx = w + 4; bx >= 0; bx -= 4) x.lineTo(bx, g.yAt(bx) * 0.7 + h * (0.2 + 0.16 * (1 + Math.sin(bx * f3 + 1.3))));
         x.closePath(); x.fill();

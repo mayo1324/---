@@ -203,7 +203,7 @@ section,footer{position:relative;overflow-x:clip}
 .about-tw img{position:absolute;left:50%;top:-6%;height:104%;width:auto;max-width:none;transform:translateX(-50%) rotate(8deg);filter:drop-shadow(0 40px 30px rgba(0,0,0,.5))}
 
 /* ============ gallery (dark): the photos ride a cream wave into the treatments ============ */
-.gallery{height:clamp(600px,48vw,700px);overflow:hidden}
+.gallery{height:clamp(600px,48vw,700px);overflow-x:clip;overflow-y:visible}
 .gallery-head{position:relative;z-index:3;padding-top:clamp(70px,6vw,90px);display:grid;gap:12px}
 .gallery-wave{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .beads{position:absolute;inset:0;z-index:2}
