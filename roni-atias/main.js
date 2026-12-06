@@ -140,10 +140,7 @@
     var ex = g.cx + g.Wl / 2;
     x.bezierCurveTo(ex + W * 0.02, g.base + (H - g.base) * 0.3, ex + W * 0.035, H * 0.94, ex + W * 0.03, H + 2);
     x.closePath(); x.fill();
-    /* a soft light on the lid, and two fine cream lines that follow its curve */
-    var top = lashPoint(0.45, L), lg = x.createRadialGradient(top[0], top[1] + H * 0.12, 0, top[0], top[1] + H * 0.12, W * 0.5);
-    lg.addColorStop(0, 'rgba(239,231,227,.07)'); lg.addColorStop(1, 'rgba(239,231,227,0)');
-    x.save(); x.clip(); x.fillStyle = lg; x.fillRect(0, 0, W, H); x.restore();
+    /* two fine cream lines that follow the lid's curve */
     [[18, 0.26], [32, 0.12]].forEach(function (r) {
       var d = r[0] * (g.mob ? 0.8 : 1), n = Math.round(90 * Math.min(1, hero.p * 1.2));
       x.save(); x.strokeStyle = 'rgba(239,231,227,' + r[1] + ')'; x.lineWidth = 1; x.beginPath();
@@ -152,7 +149,7 @@
     });
     drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: hero.l, progress: Math.min(1, hero.p * 1.15), seed: 5, lid: false, lower: false, tones: MOCHA, len: g.K, weight: 1.15 });
     /* the brow above, hair by hair */
-    drawBrow(x, { x: g.bx, y: g.by, width: g.bw, progress: Math.max(0, Math.min(1, (hero.p - 0.25) / 0.75)), seed: 7, count: Math.round(g.bw * 2.2), underlay: hero.p >= 1 });
+    drawBrow(x, { x: g.bx, y: g.by, width: g.bw, progress: Math.max(0, Math.min(1, (hero.p - 0.25) / 0.75)), seed: 7, count: Math.round(g.bw * 2.2), underlay: false });
     placeTweezers(W, H, g);
   }
   /* the closed tweezers rest on the lid, tip among the lashes */
@@ -535,7 +532,6 @@
     });
     /* the hero sinks softly as you leave it */
     gsap.fromTo('.hero-copy .kick, .hero-copy .h1, .hero-copy .lead, .hero-copy .row', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('#heroShape', { y: 30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     gsap.to(method, {
       p: 1, ease: 'none', onUpdate: drawMethod,
