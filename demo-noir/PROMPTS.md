@@ -50,3 +50,24 @@ low-key editorial photography, single soft warm key light from the left, deep es
 
 **אופציונלי, וידאו של 5 שניות (מתמונה 01):** ב Kling או ב Veo, image to video, עם הפרומפט:
 `the steam rises slowly and gently curls, everything else stays perfectly still, locked camera, no zoom`
+
+---
+
+## רקע לכל האתר (סבב 2)
+
+### B1. רקע מחשב, יחס 16:9
+```
+dark luxury coffee background, deep espresso black base, soft warm golden and copper light glows and gentle haze drifting from the edges, subtle bokeh of warm light particles, a few roasted coffee beans scattered loosely along the left and right edges and bottom corners, some beans sharp and some softly out of focus at different depths, faint fine smoke curling through the light, rich warm color grade in deep chocolate, caramel, burnt gold and copper tones like premium Nespresso packaging, the center of the frame stays dark and calm with empty space for text, cinematic low key lighting, photorealistic, 8k detail, horizontal 16:9. no cup, no text, no logo, no watermark, no people, no hard geometric shapes, no cool or blue tones, no bright white areas, no busy center
+```
+
+### B2. רקע טלפון, יחס 9:16
+אותו פרומפט, רק מחליפים את הסוף ל:
+`... beans scattered loosely along the top and bottom edges and corners, the middle of the frame stays dark and calm with empty space for text, vertical 9:16 ...`
+
+### B3. שכבת פולים לחיתוך (כדי שירחפו מעל התוכן)
+```
+eight to ten roasted coffee beans floating separately in mid air, each bean clearly apart from the others with no overlaps, different angles and rotations, sharp focus on all beans, single soft warm key light from the left, pure flat solid black background, rich warm brown tones with oily highlights, studio product photography, photorealistic, 8k detail, square 1:1. no shadows on the background, no surface, no smoke, no text, no watermark, no blur
+```
+
+### B4. אופציונלי, וידאו של 5 שניות מתמונה B1 (Kling או Veo, image to video)
+`the golden haze and smoke drift very slowly, light particles float gently, beans stay perfectly still, locked camera, no zoom, seamless calm loop`
