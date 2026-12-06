@@ -1,8 +1,15 @@
-/* style: espresso (אספרסו). Copy as is to the top of styles.css. Only --accent may change, within the range in espresso.md */
+/* style: espresso. Three colors only, no gradients anywhere. Copy as is to the top of styles.css; change only --accent, within the range in espresso.md */
 :root{
-  --bg:#120E0B; --surface:#1B1511; --surface-2:#241C16; --line:rgba(239,228,214,.08);
-  --text:#EFE4D6; --text-2:rgba(239,228,214,.64); --text-3:rgba(239,228,214,.42);
-  --accent:#B8875A; --accent-ink:#120E0B;
+--bg:#120E0B; --ink:#EFE4D6; --accent:#B8875A;
+--accent-ink:var(--bg);
+/* derived: only from the three colors above, never a new hue, never a gradient */
+--text:var(--ink);
+--text-2:color-mix(in srgb,var(--ink) 64%,transparent);
+--text-3:color-mix(in srgb,var(--ink) 42%,transparent);
+--line:color-mix(in srgb,var(--ink) 9%,transparent);
+--surface:color-mix(in srgb,var(--ink) 5%,var(--bg));
+--surface-2:color-mix(in srgb,var(--ink) 9%,var(--bg));
+--accent-soft:color-mix(in srgb,var(--accent) 22%,var(--bg));
   --f-display:"Frank Ruhl Libre","Cormorant Garamond",serif; --w-display:300;
   --f-latin:"Cormorant Garamond",serif;
   --f-body:"Assistant",system-ui,sans-serif; --w-body:300;
@@ -11,7 +18,6 @@
   --body:clamp(15px,1.15vw,17px); --body-lh:1.75;
   --kick:12px; --kick-ls:.22em; --kick-w:500;
   --r-card:28px; --r-img:20px; --r-btn:999px; --btn-h:54px; --chip-h:34px;
-  --shadow:none; --product-shadow:drop-shadow(0 30px 40px rgba(0,0,0,.55));
   --wrap:1200px; --gutter:clamp(18px,5vw,80px); --section-y:clamp(96px,12vw,170px);
   --ease:cubic-bezier(.22,.8,.2,1);
   color-scheme:dark;

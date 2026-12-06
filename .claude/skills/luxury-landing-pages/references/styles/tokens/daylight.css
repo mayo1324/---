@@ -1,8 +1,15 @@
-/* style: daylight (אור יום). Only --accent/--accent-ink may change, within the range in daylight.md */
+/* style: daylight. Three colors only, no gradients anywhere. Copy as is to the top of styles.css; change only --accent, within the range in daylight.md */
 :root{
-  --bg:#F6F2EC; --surface:#FFFFFF; --surface-2:#EDE7DF; --line:rgba(30,27,24,.08);
-  --text:#1E1B18; --text-2:rgba(30,27,24,.62); --text-3:rgba(30,27,24,.42);
-  --accent:#2F4A3A; --accent-ink:#F6F2EC;
+--bg:#F6F2EC; --ink:#1E1B18; --accent:#2F4A3A;
+--accent-ink:var(--bg);
+/* derived: only from the three colors above, never a new hue, never a gradient */
+--text:var(--ink);
+--text-2:color-mix(in srgb,var(--ink) 64%,transparent);
+--text-3:color-mix(in srgb,var(--ink) 42%,transparent);
+--line:color-mix(in srgb,var(--ink) 9%,transparent);
+--surface:color-mix(in srgb,var(--ink) 5%,var(--bg));
+--surface-2:color-mix(in srgb,var(--ink) 9%,var(--bg));
+--accent-soft:color-mix(in srgb,var(--accent) 22%,var(--bg));
   --f-display:"Heebo",system-ui,sans-serif; --w-display:500;
   --f-latin:"Fraunces",serif;
   --f-body:"Heebo",system-ui,sans-serif; --w-body:300;
@@ -11,7 +18,6 @@
   --body:clamp(15px,1.15vw,17px); --body-lh:1.7;
   --kick:12.5px; --kick-ls:.14em; --kick-w:500;
   --r-card:24px; --r-img:18px; --r-img-solo:28px; --r-btn:999px; --btn-h:52px; --chip-h:36px;
-  --shadow:0 1px 2px rgba(30,27,24,.04),0 18px 40px -18px rgba(30,27,24,.18);
   --wrap:1240px; --gutter:clamp(18px,5vw,88px); --section-y:clamp(88px,11vw,160px);
   --ease:cubic-bezier(.22,.8,.2,1);
   color-scheme:light;

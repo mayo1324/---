@@ -1,15 +1,21 @@
-/* style: campaign (קמפיין). Light default; dark version in campaign.md. Only --accent/--accent-soft/--accent-ink may change */
+/* style: campaign. Three colors only, no gradients anywhere. Copy as is to the top of styles.css; change only --accent, within the range in campaign.md */
 :root{
-  --bg:#FBF6F3; --surface:#FFFFFF; --surface-2:#F3EAE6; --line:rgba(20,16,18,.1);
-  --text:#141012; --text-2:rgba(20,16,18,.66); --text-3:rgba(20,16,18,.45);
-  --accent:#E2245F; --accent-soft:#F7C9D6; --accent-ink:#FFFFFF; --ink-block:#141012;
+--bg:#FBF6F3; --ink:#141012; --accent:#E2245F;
+--accent-ink:var(--bg);   /* for a light accent such as yellow: var(--ink) */
+/* derived: only from the three colors above, never a new hue, never a gradient */
+--text:var(--ink);
+--text-2:color-mix(in srgb,var(--ink) 64%,transparent);
+--text-3:color-mix(in srgb,var(--ink) 42%,transparent);
+--line:color-mix(in srgb,var(--ink) 9%,transparent);
+--surface:color-mix(in srgb,var(--ink) 5%,var(--bg));
+--surface-2:color-mix(in srgb,var(--ink) 9%,var(--bg));
+--accent-soft:color-mix(in srgb,var(--accent) 22%,var(--bg));
   --f-display:"Karantina",system-ui,sans-serif; --w-display:700;
   --f-body:"Assistant",system-ui,sans-serif; --w-body:400;
   --h1:clamp(64px,10vw,150px); --h1-lh:.88; --h1-ls:-0.01em;
   --h2:clamp(48px,6.5vw,100px); --h2-lh:.92; --h2-ls:0;
   --body:clamp(15px,1.15vw,17px); --body-lh:1.65;
   --r-card:24px; --r-img:18px; --r-frame:40px; --r-btn:999px; --btn-h:54px;
-  --shadow:0 2px 6px rgba(20,16,18,.06),0 14px 30px -14px rgba(20,16,18,.18);
   --wrap:1240px; --gutter:clamp(18px,5vw,80px); --section-y:clamp(80px,10vw,150px);
   --ease:cubic-bezier(.22,.8,.2,1);
   color-scheme:light;

@@ -13,7 +13,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .intro h1{font-weight:500;font-size:clamp(38px,5.4vw,72px);letter-spacing:-.03em;line-height:1}
 .intro p{max-width:640px;margin-top:18px;font-size:clamp(15px,1.3vw,18px);line-height:1.7;color:rgba(28,26,23,.68)}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.toc a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-weight:400;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.toc a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-weight:400;font-size:14px;}
 .toc a i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .style{margin-top:clamp(64px,9vw,120px)}
 .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -22,10 +22,10 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .lead{margin-top:8px;max-width:760px;line-height:1.7;color:rgba(28,26,23,.7)}
 .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
 @media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 300px}}
-.panel{background:#fff;border-radius:20px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.panel{background:#fff;border-radius:20px;padding:20px}
 .panel h3{font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(28,26,23,.5);margin-bottom:12px}
 .panel+.panel{margin-top:14px}
-.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.sw{display:grid;grid-template-columns:1fr;gap:8px}
 .sw div{display:flex;align-items:center;gap:8px;font-size:12px;font-family:ui-monospace,Menlo,monospace;color:rgba(28,26,23,.7)}
 .sw b{width:30px;height:30px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .fit{font-size:14px;line-height:1.7;color:rgba(28,26,23,.75)}
@@ -34,7 +34,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .type b{font-weight:500;color:#1C1A17}
 
 /* ---------- the mock frame (shared) ---------- */
-.mock{position:relative;container-type:inline-size;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--f-body);font-weight:var(--w-body);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.mock{position:relative;container-type:inline-size;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--f-body);font-weight:var(--w-body)}
 .mock *{font-family:inherit}
 .m-nav{position:absolute;inset:0 0 auto 0;height:8cqw;display:flex;align-items:center;justify-content:space-between;padding:0 5cqw;font-size:1.15cqw;z-index:5}
 .m-nav nav{display:flex;gap:2.6cqw;color:var(--text-2)}
@@ -45,7 +45,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .ph span{max-width:80%;border:1px dashed currentColor;border-radius:999px;padding:.5cqw 1.4cqw;opacity:.8}
 
 /* ---------- espresso ---------- */
-.s-espresso .mock{background:radial-gradient(60cqw 46cqw at 26% 56%,rgba(184,135,90,.16),transparent 70%),var(--bg)}
+
 .s-espresso .brand{font-family:var(--f-latin);letter-spacing:.32em;font-size:1.7cqw;line-height:1;text-align:center}
 .s-espresso .brand small{display:block;font-family:var(--f-body);font-size:.7cqw;letter-spacing:.42em;color:var(--text-3);margin-top:.5cqw}
 .s-espresso .txt{position:absolute;right:6cqw;top:19cqw;width:40cqw}
@@ -56,10 +56,10 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .s-espresso .ctas{display:flex;align-items:center;gap:2cqw;margin-top:3cqw}
 .s-espresso .btn{height:4.4cqw;padding:0 3cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:500;font-size:1.25cqw;display:flex;align-items:center}
 .s-espresso .club{display:flex;align-items:center;gap:1.2cqw;font-size:1.1cqw;color:var(--text-2)}
-.s-espresso .club i{width:4.4cqw;height:4.4cqw;border-radius:50%;border:1px solid rgba(239,228,214,.22);display:grid;place-items:center;font-style:normal;color:var(--text)}
-.s-espresso .hero-ph{left:6cqw;top:12cqw;width:38cqw;height:38cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(184,135,90,.22),rgba(184,135,90,.04) 70%,transparent)}
+.s-espresso .club i{width:4.4cqw;height:4.4cqw;border-radius:50%;border:1px solid var(--text-3);display:grid;place-items:center;font-style:normal;color:var(--text)}
+.s-espresso .hero-ph{left:6cqw;top:12cqw;width:38cqw;height:38cqw;border-radius:50%;background:var(--surface)}
 .s-espresso .card{position:absolute;left:44cqw;bottom:4cqw;width:16cqw;height:13cqw;border-radius:2.2cqw;background:var(--surface);border:1px solid var(--line);padding:1.4cqw;display:flex;flex-direction:column;justify-content:flex-end}
-.s-espresso .card .cut{position:absolute;left:3cqw;top:-5cqw;width:10cqw;height:10cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a2b21,#1d1611 70%);box-shadow:0 2.4cqw 3cqw rgba(0,0,0,.55)}
+.s-espresso .card .cut{position:absolute;left:3cqw;top:-5cqw;width:10cqw;height:10cqw;border-radius:50%;background:var(--surface-2);border:1px dashed var(--text-3)}
 .s-espresso .card b{font-family:var(--f-display);font-weight:400;font-size:1.4cqw}
 .s-espresso .card s{text-decoration:none;font-family:var(--f-latin);font-weight:500;color:var(--accent);font-size:1.8cqw;margin-top:.4cqw}
 .s-espresso .chips{position:absolute;right:6cqw;bottom:5cqw;display:flex;gap:.8cqw}
@@ -67,39 +67,31 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .s-espresso .chips span:first-child{background:var(--accent);color:var(--accent-ink)}
 
 /* ---------- cinema ---------- */
-.s-cinema .mock{background:
-  radial-gradient(3cqw 3cqw at 18% 30%,rgba(255,196,120,.55),transparent 70%),
-  radial-gradient(5cqw 5cqw at 30% 22%,rgba(255,180,100,.35),transparent 70%),
-  radial-gradient(2.4cqw 2.4cqw at 70% 18%,rgba(255,206,140,.5),transparent 70%),
-  radial-gradient(6cqw 6cqw at 84% 34%,rgba(255,170,90,.22),transparent 70%),
-  radial-gradient(26cqw 30cqw at 34% 52%,rgba(214,150,80,.38),transparent 70%),
-  linear-gradient(180deg,#2a1c12 0%,#140e0a 70%,#0b0806 100%)}
-.s-cinema .m-nav{background:var(--paper);color:var(--paper-ink);height:5.6cqw}
-.s-cinema .m-nav nav{color:rgba(21,17,14,.6)}
+.s-cinema .mock{background:var(--surface-2)}
+.s-cinema .photo{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-left:12cqw;font-size:1.1cqw;color:var(--text-3)}
+.s-cinema .photo span{border:1px dashed currentColor;border-radius:999px;padding:.6cqw 1.6cqw;max-width:30cqw;text-align:center;line-height:1.5}
+.s-cinema .m-nav{background:var(--ink);color:var(--bg);height:5.6cqw}
+.s-cinema .m-nav nav{color:color-mix(in srgb,var(--bg) 60%,transparent)}
 .s-cinema .wm{font-weight:500;letter-spacing:var(--brand-ls);font-size:1.5cqw}
-.s-cinema .scrim{position:absolute;inset:0;background:var(--scrim)}
-.s-cinema .hero-ph{left:18cqw;top:16cqw;width:30cqw;height:30cqw}
 .s-cinema .txt{position:absolute;right:6cqw;bottom:7cqw;width:46cqw}
 .s-cinema .m-h1{font-size:5.4cqw}
 .s-cinema .m-h1 em{font-family:var(--f-latin);font-style:italic;font-weight:400}
 .s-cinema .m-body{font-size:1.35cqw;margin-top:1.4cqw;max-width:34cqw}
 .s-cinema .ctas{display:flex;gap:1.2cqw;margin-top:2.6cqw}
 .s-cinema .btn{height:4.2cqw;padding:0 2.6cqw;border-radius:var(--r-btn);font-weight:500;letter-spacing:var(--btn-ls);font-size:1.15cqw;display:flex;align-items:center}
-.s-cinema .btn.p{background:var(--paper);color:var(--paper-ink)}
-.s-cinema .btn.s{border:1px solid rgba(245,239,230,.6)}
+.s-cinema .btn.p{background:var(--ink);color:var(--bg)}
+.s-cinema .btn.s{border:1px solid var(--text-2)}
 
 /* ---------- daylight ---------- */
 .s-daylight .wm{font-weight:500;font-size:1.6cqw;letter-spacing:-.02em}
 .s-daylight .wm em{font-family:var(--f-latin);font-style:italic;font-weight:300}
 .s-daylight .navbtn{height:3.2cqw;padding:0 1.8cqw;border-radius:999px;background:var(--surface-2);display:flex;align-items:center;font-size:1.05cqw;font-weight:400}
 .s-daylight .img{position:absolute;left:5cqw;top:11cqw;width:46cqw;height:46cqw;border-radius:2.4cqw;overflow:hidden;
-  background:
-   repeating-linear-gradient(118deg,rgba(120,96,70,0) 0 7cqw,rgba(120,96,70,.12) 7cqw 8.4cqw,rgba(120,96,70,0) 8.4cqw 15cqw),
-   linear-gradient(160deg,#efe4d5 0%,#e2d3bf 60%,#d7c4ab 100%)}
-.s-daylight .img .ph{inset:0;color:rgba(30,27,24,.45)}
-.s-daylight .tag{position:absolute;left:3cqw;top:20cqw;height:3cqw;padding:0 1.4cqw;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:1cqw;font-weight:500;display:flex;align-items:center;z-index:3}
-.s-daylight .mini{position:absolute;left:39cqw;bottom:3.4cqw;width:17cqw;background:var(--surface);border-radius:1.8cqw;box-shadow:var(--shadow);padding:1cqw;z-index:3}
-.s-daylight .mini i{display:block;height:8cqw;border-radius:1.3cqw;background:linear-gradient(150deg,#e9dcc8,#d9c5a8)}
+  background:var(--surface-2)}
+.s-daylight .img .ph{inset:0}
+.s-daylight .tag{position:absolute;left:3cqw;top:20cqw;height:3cqw;padding:0 1.4cqw;border-radius:999px;background:var(--bg);font-size:1cqw;font-weight:500;display:flex;align-items:center;z-index:3}
+.s-daylight .mini{position:absolute;left:39cqw;bottom:3.4cqw;width:17cqw;background:var(--bg);border:1px solid var(--line);border-radius:1.8cqw;padding:1cqw;z-index:3}
+.s-daylight .mini i{display:block;height:8cqw;border-radius:1.3cqw;background:var(--surface-2)}
 .s-daylight .mini b{display:block;font-weight:500;font-size:1.2cqw;margin-top:.9cqw}
 .s-daylight .mini small{font-size:.95cqw;color:var(--text-3)}
 .s-daylight .txt{position:absolute;right:6cqw;top:19cqw;width:34cqw}
@@ -107,18 +99,17 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .s-daylight .m-h1{font-size:5.2cqw;margin-top:1.4cqw}
 .s-daylight .m-body{font-size:1.35cqw;margin-top:1.6cqw}
 .s-daylight .btn{margin-top:2.8cqw;height:4.4cqw;padding:0 .6cqw 0 2.2cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;gap:1.6cqw;font-weight:500;font-size:1.2cqw}
-.s-daylight .btn i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--accent-ink);color:var(--accent);display:grid;place-items:center;font-style:normal}
+.s-daylight .btn i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--bg);color:var(--accent);display:grid;place-items:center;font-style:normal}
 .s-daylight .trust{margin-top:2.4cqw;font-size:1cqw;color:var(--text-3);display:flex;gap:1.6cqw}
 
 /* ---------- graphite ---------- */
-.s-graphite .glow{position:absolute;left:4cqw;top:6cqw;width:52cqw;height:52cqw;background:var(--glow)}
-.s-graphite .beam{position:absolute;left:-10cqw;bottom:-18cqw;width:60cqw;height:40cqw;border-radius:50%;border-top:1.4cqw solid var(--accent);filter:blur(1.2cqw);opacity:.55;transform:rotate(-14deg)}
+.s-graphite .shape{position:absolute;left:10cqw;top:16cqw;width:38cqw;height:38cqw;border-radius:50%;background:var(--accent)}
 .s-graphite .wm{font-weight:600;font-size:1.7cqw;letter-spacing:-.02em}
 .s-graphite .wm b{color:var(--accent);font-weight:600}
-.s-graphite .hero-ph{left:12cqw;top:12cqw;width:34cqw;height:42cqw;border-radius:2cqw;border:1px dashed rgba(242,245,243,.18);align-items:center}
+.s-graphite .hero-ph{left:16cqw;top:10cqw;width:26cqw;height:46cqw;border-radius:13cqw 13cqw 0 0;background:var(--surface);border:1px dashed var(--text-3);align-items:center}
 .s-graphite .txt{position:absolute;right:6cqw;top:16cqw;width:38cqw}
 .s-graphite .chips{display:flex;gap:.8cqw}
-.s-graphite .chips span{height:2.6cqw;padding:0 1.3cqw;border-radius:999px;border:1px solid rgba(155,234,75,.5);color:var(--accent);font-size:.95cqw;display:flex;align-items:center;font-weight:500}
+.s-graphite .chips span{height:2.6cqw;padding:0 1.3cqw;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:.95cqw;display:flex;align-items:center;font-weight:500}
 .s-graphite .m-h1{font-size:6cqw;margin-top:1.8cqw}
 .s-graphite .m-body{font-size:1.3cqw;margin-top:1.6cqw;max-width:30cqw}
 .s-graphite .btn{margin-top:2.6cqw;height:4.4cqw;padding:0 3cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;font-weight:600;font-size:1.2cqw}
@@ -131,17 +122,14 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 .s-graphite .ring small{font-size:.9cqw;color:var(--text-3)}
 
 /* ---------- campaign ---------- */
-.s-campaign .mock{padding:2cqw}
-.s-campaign .frame{position:absolute;inset:2cqw;border-radius:3.2cqw;background:var(--surface);overflow:hidden}
-.s-campaign .m-nav{inset:2cqw 2cqw auto 2cqw}
 .s-campaign .wm{font-family:var(--f-display);font-weight:700;font-size:2.6cqw;color:var(--accent);letter-spacing:.02em}
 .s-campaign .navbtn{height:3.2cqw;padding:0 1.8cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;font-size:1.05cqw;font-weight:600}
 .s-campaign .circle{position:absolute;left:9cqw;top:14cqw;width:34cqw;height:34cqw;border-radius:50%;background:var(--accent-soft)}
-.s-campaign .person{position:absolute;left:16cqw;top:9cqw;width:20cqw;height:52cqw;border-radius:10cqw 10cqw 0 0;background:linear-gradient(180deg,rgba(20,16,18,.05),rgba(20,16,18,.1));border:1px dashed rgba(20,16,18,.25);display:flex;align-items:center;justify-content:center;font-size:1cqw;color:var(--text-3);text-align:center;padding:2cqw}
+.s-campaign .person{position:absolute;left:16cqw;top:9cqw;width:20cqw;height:53.5cqw;border-radius:10cqw 10cqw 0 0;background:var(--surface);border:1px dashed var(--text-3);display:flex;align-items:center;justify-content:center;font-size:1cqw;color:var(--text-3);text-align:center;padding:2cqw}
 .s-campaign .badge{direction:ltr;position:absolute;left:5cqw;top:10cqw;width:42cqw;height:42cqw;animation:spin 18s linear infinite}
 .s-campaign .badge text{font-family:"Assistant";font-weight:600;font-size:3.1px;letter-spacing:1.2px;fill:var(--text)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.s-campaign .stk{position:absolute;height:3cqw;padding:0 1.3cqw;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-size:1cqw;font-weight:600;display:flex;align-items:center;gap:.5cqw;z-index:4}
+.s-campaign .stk{position:absolute;height:3cqw;padding:0 1.3cqw;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:1cqw;font-weight:600;display:flex;align-items:center;gap:.5cqw;z-index:4}
 .s-campaign .stk.a{left:7cqw;top:20cqw;transform:rotate(-5deg)}
 .s-campaign .stk.b{left:34cqw;top:34cqw;transform:rotate(4deg)}
 .s-campaign .stk.c{left:12cqw;top:46cqw;transform:rotate(-3deg)}
@@ -158,7 +146,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 
 /* ---------- arch (reference shots) ---------- */
 .s-arch .shots{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
-.s-arch .shots img{display:block;width:100%;border-radius:18px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.s-arch .shots img{display:block;width:100%;border-radius:18px}
 .s-arch .shots img.ph1{width:min(30vw,210px)}
 
 .note{margin-top:clamp(64px,8vw,110px);background:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);line-height:1.8;font-size:15px;color:rgba(28,26,23,.75)}
@@ -170,7 +158,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
 <main class="page">
   <header class="intro">
     <h1>קטלוג הסגנונות</h1>
-    <p>חמישה סגנונות חדשים שנבנו מהדוגמאות ששלחת, ועוד סגנון הבית המקורי. לכל סגנון יש שם, ומאחוריו הגדרה מדויקת: צבעים, פונטים, צורות, כפתורים, מבנה פתיח ושפת צילום. ההדמיות כאן מראות את הממשק בלבד. המסגרות המקווקוות מסמנות איפה ייכנס הצילום, שהוא החלק הכי חשוב.</p>
+    <p>חמישה סגנונות חדשים שנבנו מהדוגמאות ששלחת, ועוד סגנון הבית המקורי. לכל סגנון יש שם, ומאחוריו הגדרה מדויקת: צבעים, פונטים, צורות, כפתורים, מבנה פתיח ושפת צילום. בכל הסגנונות יש שני חוקים קבועים: שלושה צבעים לכל היותר, ובלי גרדיאנטים בכלל. משטחים שטוחים בלבד, והאור והעומק מגיעים מהצילום. ההדמיות כאן מראות את הממשק בלבד. המסגרות המקווקוות מסמנות איפה ייכנס הצילום, שהוא החלק הכי חשוב.</p>
     <nav class="toc">
       <a href="#espresso"><i style="background:#B8875A"></i>אספרסו</a>
       <a href="#cinema"><i style="background:#C9A27A;box-shadow:inset 0 0 0 3px #0F0C0A"></i>קולנוע</a>
@@ -199,9 +187,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
         <div class="chips"><span>הכל</span><span>אספרסו</span><span>פילטר</span><span>קר</span></div>
       </div>
       <aside>
-        <div class="panel"><h3>צבעים</h3><div class="sw">
-          <div><b style="background:#120E0B"></b>#120E0B</div><div><b style="background:#1B1511"></b>#1B1511</div>
-          <div><b style="background:#EFE4D6"></b>#EFE4D6</div><div><b style="background:#B8875A"></b>#B8875A</div></div></div>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#120E0B"></b>#120E0B · רקע</div><div><b style="background:#EFE4D6"></b>#EFE4D6 · טקסט</div><div><b style="background:#B8875A"></b>#B8875A · הדגשה</div></div></div></div>
         <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Frank Ruhl Libre 300<br><b>לטינית:</b> Cormorant Garamond<br><b>גוף:</b> Assistant 300</p></div>
         <div class="panel"><h3>מתאים ל</h3><p class="fit">בתי קפה, קונדיטוריות, יין, שוקולד, ברברשופ, תכשיטים, נרות ובשמים</p></div>
       </aside>
@@ -214,8 +200,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
     <p class="lead">המסך הראשון הוא פרסומת: צילום או וידאו על כל המסך, עם המוצר והלוגו של הלקוח בתוך הסצנה. ניווט בהיר דק, כותרת פשוטה וכפתורים מלבניים חדים.</p>
     <div class="grid">
       <div class="mock">
-        <div class="ph hero-ph"><span>צילום או וידאו: הנר של הלקוח עם הלוגו, דולק, להבה זזה</span></div>
-        <div class="scrim"></div>
+        <div class="photo"><span>צילום או וידאו על כל המסך: הנר של הלקוח עם הלוגו, דולק. שטח שקט בפינה לטקסט</span></div>
         <div class="m-nav"><span class="wm">LUMEN</span><nav><span>חנות</span><span>קולקציות</span><span>מתנות</span><span>הסיפור</span></nav><nav><span>חיפוש</span><span>סל</span></nav></div>
         <div class="txt">
           <div class="m-h1">ניחוח שממלא<br>את כל הבית</div>
@@ -224,9 +209,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
         </div>
       </div>
       <aside>
-        <div class="panel"><h3>צבעים</h3><div class="sw">
-          <div><b style="background:#0F0C0A"></b>#0F0C0A</div><div><b style="background:#F5EFE6"></b>#F5EFE6</div>
-          <div><b style="background:#C9A27A"></b>מהצילום</div><div><b style="background:linear-gradient(to top,#0F0C0A,transparent)"></b>scrim</div></div></div>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#0F0C0A"></b>#0F0C0A · רקע</div><div><b style="background:#F5EFE6"></b>#F5EFE6 · טקסט</div><div><b style="background:#C9A27A"></b>#C9A27A · הדגשה, מתוך הצילום</div></div></div></div>
         <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות וגוף:</b> Heebo 300<br><b>מילה אלגנטית:</b> Bodoni Moda Italic<br><b>כפתורים:</b> מלבניים, רדיוס 2px</p></div>
         <div class="panel"><h3>מתאים ל</h3><p class="fit">מסעדות, אוכל, אירועים, מלונות וצימרים, נרות וניחוחות, מותגי מוצר</p></div>
       </aside>
@@ -252,9 +235,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
         </div>
       </div>
       <aside>
-        <div class="panel"><h3>צבעים</h3><div class="sw">
-          <div><b style="background:#F6F2EC"></b>#F6F2EC</div><div><b style="background:#FFFFFF"></b>#FFFFFF</div>
-          <div><b style="background:#1E1B18"></b>#1E1B18</div><div><b style="background:#2F4A3A"></b>#2F4A3A</div></div></div>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#F6F2EC"></b>#F6F2EC · רקע</div><div><b style="background:#1E1B18"></b>#1E1B18 · טקסט</div><div><b style="background:#2F4A3A"></b>#2F4A3A · הדגשה</div></div></div></div>
         <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Heebo 500, ריווח צפוף<br><b>מילה לטינית:</b> Fraunces Italic<br><b>גוף:</b> Heebo 300</p></div>
         <div class="panel"><h3>מתאים ל</h3><p class="fit">נדל"ן, עיצוב פנים, פרחים, טיפוח וקוסמטיקה, קליניקות, בריאות</p></div>
       </aside>
@@ -267,10 +248,10 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
     <p class="lead">כהה, חד ואנרגטי. צבע הדגשה חשמלי אחד שמופיע גם כהילה של אור, סאנס עגול ובטוח, נתונים גדולים וצילומים עם אור צד קשה.</p>
     <div class="grid">
       <div class="mock">
-        <div class="glow"></div><div class="beam"></div>
+        <div class="shape"></div>
         <div class="m-nav"><span class="wm">PULSE<b>.</b></span><nav><span>תוכניות</span><span>מאמנים</span><span>תוצאות</span><span>מחירים</span></nav><nav><span>כניסה</span></nav></div>
         <div class="ph hero-ph"><span>צילום: מתאמן באור צד קשה, רקע שחור, אור ירוק</span></div>
-        <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1C201E" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#9BEA4B" stroke-width="4" stroke-linecap="round" stroke-dasharray="80 100" transform="rotate(-90 18 18)"/></svg><div><b>85%</b><small>יעד שבועי</small></div></div>
+        <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--surface-2)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="80 100" transform="rotate(-90 18 18)"/></svg><div><b>85%</b><small>יעד שבועי</small></div></div>
         <div class="txt">
           <div class="chips"><span>כוח</span><span>סיבולת</span><span>ליווי אישי</span></div>
           <div class="m-h1">חזק יותר<br>כל שבוע</div>
@@ -280,9 +261,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
         </div>
       </div>
       <aside>
-        <div class="panel"><h3>צבעים</h3><div class="sw">
-          <div><b style="background:#0B0D0C"></b>#0B0D0C</div><div><b style="background:#141716"></b>#141716</div>
-          <div><b style="background:#F2F5F3"></b>#F2F5F3</div><div><b style="background:#9BEA4B"></b>#9BEA4B</div></div></div>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#0B0D0C"></b>#0B0D0C · רקע</div><div><b style="background:#F2F5F3"></b>#F2F5F3 · טקסט</div><div><b style="background:#9BEA4B"></b>#9BEA4B · הדגשה</div></div></div></div>
         <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Rubik 600<br><b>מספרים:</b> Rubik 500<br><b>גוף:</b> Rubik 400</p></div>
         <div class="panel"><h3>מתאים ל</h3><p class="fit">חדרי כושר, מאמנים, אפליקציות, הייטק, רכב, תוספי תזונה</p></div>
       </aside>
@@ -295,7 +274,6 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
     <p class="lead">נועז ואישי. כותרת צרה וענקית, בעל העסק חתוך על עיגול בצבע המותג, מדבקות מוטות ותג טקסט מסתובב. רק עם צילום אמיתי של בעל העסק.</p>
     <div class="grid">
       <div class="mock">
-        <div class="frame"></div>
         <div class="m-nav"><span class="wm">NOA'S</span><nav><span>שירותים</span><span>עבודות</span><span>אודות</span><span>צור קשר</span></nav><span class="navbtn">לבדיקת תאריך</span></div>
         <div class="circle"></div>
         <svg class="badge" viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#cp">NOA'S SOCIAL • REAL MOMENTS • CONTENT • BRANDS • NOA'S SOCIAL • REAL MOMENTS •</textPath></text></svg>
@@ -309,9 +287,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
         </div>
       </div>
       <aside>
-        <div class="panel"><h3>צבעים</h3><div class="sw">
-          <div><b style="background:#FBF6F3"></b>#FBF6F3</div><div><b style="background:#141012"></b>#141012</div>
-          <div><b style="background:#E2245F"></b>#E2245F</div><div><b style="background:#F7C9D6"></b>#F7C9D6</div></div></div>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#FBF6F3"></b>#FBF6F3 · רקע</div><div><b style="background:#141012"></b>#141012 · טקסט</div><div><b style="background:#E2245F"></b>#E2245F · הדגשה</div></div></div></div>
         <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Karantina 700, צרה וענקית<br><b>גוף ותגיות:</b> Assistant 400 ו 600</p></div>
         <div class="panel"><h3>מתאים ל</h3><p class="fit">מותג אישי, צלמים, ניהול סושיאל, מאפרות, סוכנויות, מרצים</p></div>
       </aside>
@@ -325,7 +301,7 @@ body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;f
     <div class="grid">
       <div class="shots"><img src="img/desktop-01.jpg" alt="האתר של בר במחשב"><img class="ph1" src="img/phone-01.jpg" alt="האתר של בר בטלפון"></div>
       <aside>
-        <div class="panel"><h3>צבעים</h3><div class="sw">
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw">
           <div><b style="background:#F1E8E2"></b>#F1E8E2</div><div><b style="background:#1E1512"></b>#1E1512</div></div></div>
         <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Bellefair<br><b>מספרים:</b> Bodoni Moda Italic<br><b>גוף:</b> IBM Plex Sans Hebrew 300</p></div>
       </aside>
