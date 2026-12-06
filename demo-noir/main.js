@@ -1,12 +1,14 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  const fine = matchMedia('(pointer: fine)').matches;
   const root = document.documentElement;
   const nav = document.getElementById('nav');
   const burger = document.querySelector('.burger');
   const sheet = document.getElementById('sheet');
 
   // mobile menu
+  const onScroll = () => nav.classList.toggle('solid', (scrollY > innerHeight * 1.2) || !sheet.hidden);
   const setSheet = open => {
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
@@ -16,7 +18,6 @@
   burger.addEventListener('click', () => setSheet(burger.getAttribute('aria-expanded') !== 'true'));
   sheet.addEventListener('click', e => { if (e.target.closest('a')) setSheet(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setSheet(false); });
-  const onScroll = () => nav.classList.toggle('solid', (scrollY > innerHeight * 1.2) || !sheet.hidden);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // club form (demo: nothing is sent anywhere)
@@ -28,14 +29,63 @@
       ? 'זה אתר לדוגמה, אז שום דבר לא נשלח. באתר אמיתי, כאן תגיע ההרשמה.' : 'צריך כתובת מייל מלאה.';
   });
 
+  // live opening hours, in Israel time
+  {
+    const HRS = [[420, 1140], [420, 1140], [420, 1140], [420, 1140], [420, 1140], [450, 900], null];
+    const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+    const fmt = m => String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const update = () => {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }));
+      const d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(), t = HRS[d];
+      let open = false, txt = '';
+      if (t && m >= t[0] && m < t[1]) { open = true; txt = `פתוח עכשיו, עד ${fmt(t[1])}`; }
+      else for (let k = 0; k < 8; k++) {
+        const dd = (d + k) % 7, h = HRS[dd];
+        if (!h || (k === 0 && m >= h[0])) continue;
+        txt = `סגור עכשיו, נפתח ${k === 0 ? 'היום' : k === 1 ? 'מחר' : 'ביום ' + DAYS[dd]} ב ${fmt(h[0])}`; break;
+      }
+      document.querySelectorAll('[data-open]').forEach(p => { p.querySelector('span').textContent = txt; p.querySelector('b').classList.toggle('closed', !open); });
+      document.querySelectorAll('.hours [data-days]').forEach(r => r.classList.toggle('today', r.dataset.days.split(',').includes(String(d))));
+    };
+    update(); setInterval(update, 60000);
+  }
+
+  // order tray: the plus on each card adds the item
+  const tray = document.querySelector('.tray'), trayTxt = tray.querySelector('.tray-txt');
+  let order = [];
+  const renderTray = () => {
+    tray.hidden = !order.length;
+    const sum = order.reduce((a, b) => a + b, 0);
+    trayTxt.textContent = `${order.length === 1 ? 'פריט אחד' : order.length + ' פריטים'} · ₪${sum}`;
+  };
+  tray.querySelector('.tray-x').addEventListener('click', () => { order = []; renderTray(); });
+  document.querySelectorAll('.card').forEach(card => {
+    const btn = card.querySelector('.add');
+    btn.addEventListener('click', () => {
+      order.push(+card.dataset.price); renderTray();
+      btn.classList.add('done'); btn.textContent = '✓';
+      setTimeout(() => { btn.classList.remove('done'); btn.textContent = '+'; }, 1100);
+      if (!reduce && hasGsap) fly(card.querySelector('.cut'));
+    });
+  });
+  const fly = img => {
+    const r = img.getBoundingClientRect(), t = tray.getBoundingClientRect();
+    const f = img.cloneNode(); f.className = 'flyer'; f.removeAttribute('loading');
+    Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    document.body.append(f);
+    const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2);
+    gsap.to(f, { x: dx, duration: 0.8, ease: 'power1.inOut' });
+    gsap.to(f, { y: dy, duration: 0.8, ease: 'back.in(1.4)' });
+    gsap.to(f, { scale: 0.12, rotation: 25, duration: 0.8, ease: 'power2.in', onComplete: () => { f.remove(); gsap.fromTo(tray, { scale: 1.12 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1,.5)' }); } });
+  };
+
   // film grain: one noise tile drawn once
-  const grain = document.querySelector('.grain');
   {
     const c = document.createElement('canvas'); c.width = c.height = 180;
     const x = c.getContext('2d'), d = x.createImageData(180, 180);
     for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255 | 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = Math.random() * 26 | 0; }
     x.putImageData(d, 0, 0);
-    grain.style.backgroundImage = `url(${c.toDataURL()})`;
+    document.querySelector('.grain').style.backgroundImage = `url(${c.toDataURL()})`;
   }
 
   if (reduce || !hasGsap) return;
@@ -55,8 +105,14 @@
     }));
   }
 
-  const css = getComputedStyle(root);
-  const BG = css.getPropertyValue('--bg').trim(), INK = css.getPropertyValue('--ink').trim();
+  // golden cursor that grows over anything you can touch
+  if (fine) {
+    const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); document.body.append(c);
+    const qx = gsap.quickTo(c, 'x', { duration: 0.3, ease: 'power3' }), qy = gsap.quickTo(c, 'y', { duration: 0.3, ease: 'power3' });
+    addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); });
+    document.addEventListener('pointerover', e => c.classList.toggle('big', !!e.target.closest('a,button,input,.card')));
+  }
+
   const mobile = () => innerWidth < 861;
   const splitLines = el => {
     el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(l => `<span class="ln"><span>${l.trim()}</span></span>`).join('');
@@ -67,7 +123,7 @@
     return el.querySelectorAll('.w');
   };
 
-  /* ---------- HERO: letters rise, cup frame lands; then scroll opens the frame to full screen ---------- */
+  /* ---------- HERO: a cup breaks out of the photo frame, then the frame opens to full screen ---------- */
   const hero = document.querySelector('.hero');
   const side = hero.querySelector('.hero-side');
   const h1Lines = splitLines(hero.querySelector('.hero-h1'));
@@ -117,9 +173,9 @@
       { x: 0, y: 0, scale: 1, transformOrigin: () => geo().o, ease: 'power2.inOut', duration: 1 }, 0)
     .to('.hero-pop', { opacity: 0, duration: 0.12, ease: 'none' }, 0.62)
     .to('.wordmark span', { x: i => spread[i] * innerWidth, opacity: 0, ease: 'power2.in', duration: 0.75 }, 0)
+    .to('.hero-glow', { opacity: 0, scale: 1.5, duration: 0.55, ease: 'power1.in' }, 0)
     .to('.cue', { opacity: 0, duration: 0.2 }, 0)
     .to('.hero-kick', { opacity: 0, y: -20, duration: 0.3 }, 0.1)
-    .fromTo('.hero-h1', { color: BG }, { color: INK, duration: 0.15, ease: 'none' }, 0.3)
     .to('.hero-veil', { opacity: 1, duration: 0.45, ease: 'none' }, 0.55)
     .to('.hero-h1', { y: () => mobile() ? -(side.offsetHeight + 30) : 0, duration: 0.5, ease: 'power2.inOut' }, 0.55)
     .fromTo(side, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.65)
@@ -136,72 +192,58 @@
     const img = el.querySelector('img');
     gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0% round 20px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', duration: 1.5, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } });
     gsap.fromTo(img, { scale: 1.3 }, { scale: 1, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } });
-    gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  gsap.utils.toArray('[data-float]').forEach(el => {
-    gsap.fromTo(el, { y: 90 }, { y: -90, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
-  });
-
-  // beans drift at their own speed and cross section edges
   gsap.utils.toArray('.bean').forEach(b => {
     const s = parseFloat(b.dataset.speed) || 1;
     gsap.fromTo(b, { y: 140 * s, rotate: -30 * s }, { y: -240 * s, rotate: 40 * s, ease: 'none', scrollTrigger: { trigger: b.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  // story: a giant italic line slides behind the text
-  gsap.fromTo('.ghost-line', { xPercent: 0 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* ---------- STORY: the photo wipes to the next one as each step arrives ---------- */
+  const figs = gsap.utils.toArray('.sm'), steps = gsap.utils.toArray('.step'), count = document.querySelector('.steps-count b');
+  figs.forEach((f, i) => {
+    if (!i) return;
+    const st = { trigger: steps[i], start: 'top 88%', end: 'top 45%', scrub: true };
+    gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: st });
+    gsap.fromTo(f.querySelector('img'), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { ...st } });
+  });
+  steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 62%', end: 'bottom 62%', onToggle: self => {
+    s.classList.toggle('on', self.isActive);
+    if (self.isActive) { count.textContent = '0' + (i + 1); gsap.fromTo(count, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }); }
+  } }));
 
-  // band on the seam moves with the scroll
+  // the band on the seam moves with the scroll
   gsap.fromTo('.band-in', { xPercent: -6 }, { xPercent: -36, ease: 'none', scrollTrigger: { trigger: '.band-wrap', start: 'top bottom', end: 'top top-=60%', scrub: true } });
 
-  /* ---------- MENU: pinned horizontal reel on desktop ---------- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 861px)', () => {
-    const track = document.querySelector('.track');
-    const dist = () => track.scrollWidth - innerWidth;
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.menu', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-    tl.to(track, { x: dist, duration: 1 }, 0)
-      .fromTo('.reel-bar i', { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
-    // panel widths are in vw (intro 44, items 72), so every window is a fixed share of the reel
-    const D = 44 + 72 * 4 - 100;
-    document.querySelectorAll('.item').forEach((p, i) => {
-      const S = 44 + 72 * i, a = Math.max(0, (S - 100) / D), b = Math.min(1, (S - 14) / D), end = Math.min(1, (S + 72) / D);
-      tl.fromTo(p.querySelector('.cut'), { rotate: -18, scale: 0.7, yPercent: 14 }, { rotate: 0, scale: 1, yPercent: 0, duration: b - a, ease: 'power2.out' }, a)
-        .fromTo(p.querySelector('.ghost-word'), { xPercent: -22 }, { xPercent: 22, duration: end - a }, a)
-        .fromTo(p.querySelectorAll('.meta, .price'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: (b - a) * 0.5, ease: 'power2.out' }, a + (b - a) * 0.45);
+  /* ---------- MENU: cards rise in, cups drop into place, everything tilts toward the pointer ---------- */
+  gsap.utils.toArray('.card').forEach((card, i) => {
+    const inn = card.querySelector('.card-in'), cut = card.querySelector('.cut'), glow = card.querySelector('.glow');
+    const st = { trigger: card, start: 'top 92%' };
+    gsap.from(inn, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', delay: (i % 2) * 0.12, scrollTrigger: st });
+    gsap.from(cut, { yPercent: -40, rotation: i % 2 ? 16 : -16, scale: 0.6, opacity: 0, duration: 1.4, ease: 'back.out(1.5)', delay: 0.25 + (i % 2) * 0.12, scrollTrigger: { ...st } });
+    gsap.from(glow, { scale: 0.3, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.35 + (i % 2) * 0.12, scrollTrigger: { ...st } });
+    if (!fine) {
+      ScrollTrigger.create({ trigger: card, start: 'top 60%', end: 'bottom 40%', toggleClass: 'lit' });
+      return;
+    }
+    const q = (el, p) => gsap.quickTo(el, p, { duration: 0.6, ease: 'power3' });
+    const rx = q(inn, 'rotationX'), ry = q(inn, 'rotationY'), cx = q(cut, 'x'), cy = q(cut, 'y'), gx = q(glow, 'x'), gy = q(glow, 'y');
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      rx(-py * 12); ry(px * 14); cx(px * 22); cy(py * 14 - 10); gx(px * 50); gy(py * 50);
     });
-  });
-  mm.add('(max-width: 860px)', () => {
-    document.querySelectorAll('.item').forEach(p => {
-      gsap.fromTo(p.querySelector('.cut'), { rotate: -14, scale: 0.75 }, { rotate: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 95%', end: 'center 55%', scrub: 1 } });
-      gsap.fromTo(p.querySelector('.ghost-word'), { xPercent: -15 }, { xPercent: 15, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
+    card.addEventListener('pointerleave', () => { rx(0); ry(0); cx(0); cy(0); gx(0); gy(0); });
   });
 
-  /* ---------- MOMENT: photo drifts, the quote fills word by word ---------- */
+  /* ---------- MOMENT ---------- */
   gsap.fromTo('.moment-media img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.moment', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo(splitWords(document.querySelector('.quote p')), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.quote', start: 'top 85%', end: 'bottom 55%', scrub: true } });
 
-  // gallery columns at different speeds
-  gsap.fromTo('.gal-col.a', { y: 60 }, { y: -60, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.fromTo('.gal-col.b', { y: 180 }, { y: -180, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
-
-  // club video opens from a pill into its frame
+  // club video opens from a pill, its glow breathes in
   gsap.fromTo('.club-vid', { clipPath: 'inset(10% 14% 10% 14% round 400px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '.club', start: 'top 85%', end: 'center 60%', scrub: 1 } });
+  gsap.from('.vid-wrap .glow', { scale: 0.4, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.club', start: 'top 85%', end: 'center 60%', scrub: 1 } });
 
   // footer wordmark rises out of the page
   gsap.from('.foot-mark span', { yPercent: 70, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-
-  /* ---------- THE PAGE COLOR: dark and cream trade places as sections arrive ---------- */
-  const setTheme = t => gsap.to(root, { '--page': t === 'cream' ? INK : BG, '--fg': t === 'cream' ? BG : INK, duration: 0.9, ease: 'power2.out', overwrite: true });
-  // the opening starts on cream (the dark photo frame reads against it) and turns dark as the frame fills the screen
-  gsap.set(root, { '--page': INK, '--fg': BG });
-  ScrollTrigger.create({ trigger: hero, start: () => 'top top-=' + innerHeight * 1.5 * 0.3, onEnter: () => setTheme('dark'), onLeaveBack: () => setTheme('cream') });
-  const themed = [...document.querySelectorAll('[data-theme]')];
-  themed.forEach((s, i) => {
-    if (!i) return;
-    ScrollTrigger.create({ trigger: s, start: 'top 45%', onEnter: () => setTheme(s.dataset.theme), onLeaveBack: () => setTheme(themed[i - 1].dataset.theme) });
-  });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
