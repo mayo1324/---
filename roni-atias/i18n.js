@@ -1,6 +1,8 @@
 /* Hebrew is the page's own language. English swaps every visible string, label and the page title. */
 window.BAR_EN = {
   text: {
+    'גבות וריסים יחד': 'Brows and lashes together',
+    'תיאום בוואטסאפ': 'Booking on WhatsApp',
     'רוני אטיאס': 'Roni Atias',
     'שערה': 'Hair',
     'אחרי שערה.': 'by hair.',

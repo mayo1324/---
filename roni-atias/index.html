@@ -98,7 +98,7 @@
   <div class="wrap">
     <div class="hero-copy">
       <p class="kick" data-hero>רוני אטיאס <i class="kd"></i> <span class="ltr">HOUSE OF BEAUTY</span></p>
-      <h1 class="h1" id="heroTitle" data-hero><span>שערה</span> <span>אחרי שערה.</span></h1>
+      <h1 class="h1" id="heroTitle" data-hero><span>המבט שלך,</span> <span>רק מדויק יותר.</span></h1>
       <p class="lead" data-hero>עיצוב גבות, מיקרובליידינג והרמת ריסים. כל טיפול נעשה ביד, לפי הפנים שלך.</p>
       <div class="row" data-hero>
         <a class="btn btn-dark" data-wa href="https://wa.me/972547357656" target="_blank" rel="noopener">לקביעת תור</a>
@@ -132,6 +132,7 @@
 
 <!-- ============ TREATMENTS (dark) ============ -->
 <section class="treat cream" id="treatments" aria-labelledby="treatTitle">
+  <canvas class="seam band" data-seam="8,l" aria-hidden="true"></canvas>
   <svg class="pattern" aria-hidden="true" style="color:#2A1B1E"><rect width="100%" height="100%" fill="url(#kp)"/></svg>
   <div class="wrap treat-grid">
     <div class="treat-head">
@@ -190,20 +191,24 @@
   </div>
 </section>
 
-<!-- ============ ABOUT (dark): the line on her studio wall ============ -->
+<!-- ============ ABOUT (light): who she is, and what is different with her ============ -->
 <section class="about cream" id="about" aria-labelledby="aboutTitle">
   <canvas class="seam" data-seam="21,l" aria-hidden="true"></canvas>
   <div class="ghost" aria-hidden="true">רוני</div>
   <div class="wrap about-grid">
     <div class="about-copy">
       <p class="kick" data-reveal>על רוני</p>
-      <figure class="sign" data-reveal>
-        <i class="sc" aria-hidden="true"></i><i class="sc" aria-hidden="true"></i><i class="sc" aria-hidden="true"></i><i class="sc" aria-hidden="true"></i>
-        <blockquote><h2 class="quote" id="aboutTitle"><span>טיפוח עצמי</span> <span>הוא לא מותרות,</span> <span>אלא צורך.</span></h2></blockquote>
-        <figcaption>כתוב על הקיר בסטודיו של רוני</figcaption>
-      </figure>
+      <h2 class="h2" id="aboutTitle" data-reveal>מאחורי כל גבה<br>יש יד אחת.</h2>
       <p class="lead" data-reveal>רוני אטיאס מעצבת גבות ומתמחה באיפור קבוע. כל טיפול, מההתחלה ועד הסוף, בידיים שלה.</p>
-      <ul class="tokens" data-reveal><li>מיפוי לפי הפנים</li><li>טבעי, לא מצויר</li><li>ביד אחת</li></ul>
+    </div>
+    <div class="table" data-reveal role="table" aria-label="השוואה בין רוני לעיצוב רגיל">
+      <span class="hl" id="hl" aria-hidden="true"></span>
+      <div class="trow" role="row"><span role="columnheader"><span class="sr">מה מקבלים</span></span><span class="th bar" role="columnheader">אצל רוני</span><span class="th" role="columnheader">עיצוב רגיל</span></div>
+      <div class="trow" role="row"><span role="cell">מיפוי לפי הפנים</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">גבות וריסים יחד</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">טבעי, לא מצויר</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">ביד אחת</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
+      <div class="trow" role="row"><span role="cell">תיאום בוואטסאפ</span><span class="d1" role="cell" aria-label="כן"></span><span class="d0" role="cell" aria-label="לא"></span></div>
     </div>
     <div class="about-tw" aria-hidden="true">
       <div class="frame"></div>

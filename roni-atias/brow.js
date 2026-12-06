@@ -2,7 +2,6 @@
    drawBrow(ctx, {x, y, width, progress, seed, flip, comb}) draws the brow with its head at the right.
    Returns the screen point where the brush is at `progress` (for placing the wand). */
 (function (g) {
-  var FILTER_OK = (function () { try { var c = document.createElement('canvas').getContext('2d'); c.filter = 'blur(2px)'; return c.filter === 'blur(2px)'; } catch (e) { return false; } })();
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 1e6) / 1e6; }; }
   var CP = [[1.0, 0.0], [0.82, -0.06], [0.6, -0.105], [0.4, -0.128], [0.22, -0.098], [0.08, -0.03], [-0.02, 0.03]];
   function cr(p0, p1, p2, p3, t) {
@@ -54,14 +53,18 @@
     var list = hairs(o.seed || 7, o.count || Math.round(W * 2.1));
     function P(px, py) { return [X + (px - 0.5) * W * flip, Y + py * W]; }
     // soft pigment underlay
-    if (o.underlay !== false && prog > 0 && FILTER_OK) {
+    if (o.underlay !== false && prog > 0) {
+      /* soft pigment underlay: a shadow cast from a shape drawn far off canvas, so it blurs the same in every browser */
       ctx.save();
-      ctx.filter = 'blur(' + Math.max(2, W * 0.008) + 'px)';
-      ctx.fillStyle = (o.under || 'rgba(52,34,26,') + ((o.under ? 0.22 : 0.1) * Math.min(1, prog * 1.4)) + ')';
+      var m = ctx.getTransform ? ctx.getTransform() : { a: 1 }, OFF = 20000;
+      ctx.shadowColor = (o.under || 'rgba(52,34,26,') + ((o.under ? 0.22 : 0.1) * Math.min(1, prog * 1.4)) + ')';
+      ctx.shadowBlur = Math.max(3, W * 0.012) * m.a;
+      ctx.shadowOffsetX = OFF * m.a;
+      ctx.fillStyle = '#000';
       ctx.beginPath();
       var n = 60, k, f, h, q;
-      for (k = 0; k <= n; k++) { f = frame(k / n * prog); h = thick(k / n * prog) * 0.42; q = P(f.c[0] + f.nx * h, f.c[1] + f.ny * h); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
-      for (k = n; k >= 0; k--) { f = frame(k / n * prog); h = thick(k / n * prog) * 0.42; q = P(f.c[0] - f.nx * h, f.c[1] - f.ny * h); ctx.lineTo(q[0], q[1]); }
+      for (k = 0; k <= n; k++) { f = frame(k / n * prog); h = thick(k / n * prog) * 0.42; q = P(f.c[0] + f.nx * h, f.c[1] + f.ny * h); q[0] -= OFF; k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+      for (k = n; k >= 0; k--) { f = frame(k / n * prog); h = thick(k / n * prog) * 0.42; q = P(f.c[0] - f.nx * h, f.c[1] - f.ny * h); q[0] -= OFF; ctx.lineTo(q[0], q[1]); }
       ctx.closePath(); ctx.fill();
       ctx.restore();
     }

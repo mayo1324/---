@@ -45,10 +45,12 @@
     x.stroke(); x.restore();
   }
   function gloss(x, o) {
+    /* a soft shine along the brow, cast as a shadow from far off canvas so it blurs in every browser */
+    var m = x.getTransform ? x.getTransform() : { a: 1 }, OFF = 20000;
     x.save(); x.globalCompositeOperation = 'screen';
-    if ('filter' in x) x.filter = 'blur(' + Math.max(3, o.width * 0.035) + 'px)';
-    x.strokeStyle = 'rgba(255,250,246,.6)'; x.lineWidth = Math.max(4, o.width * 0.035); x.lineCap = 'round'; x.beginPath();
-    for (var i = 8; i <= 40; i++) { var p = browPoint(i / 60, o); x.lineTo(p[0], p[1] - o.width * 0.045); }
+    x.shadowColor = 'rgba(255,250,246,.6)'; x.shadowBlur = Math.max(4, o.width * 0.05) * m.a; x.shadowOffsetX = OFF * m.a;
+    x.strokeStyle = '#000'; x.lineWidth = Math.max(4, o.width * 0.035); x.lineCap = 'round'; x.beginPath();
+    for (var i = 8; i <= 40; i++) { var p = browPoint(i / 60, o); x.lineTo(p[0] - OFF, p[1] - o.width * 0.045); }
     x.stroke(); x.restore();
   }
   /* an eye study: brow above, lifted lashes below */
@@ -119,7 +121,7 @@
   }
 
   /* hero: a dark eyelid rises from the cream page, lashes on its crest and a brow above it */
-  var hero = { p: reduce || !hasGsap ? 1 : 0 };
+  var hero = { p: reduce || !hasGsap ? 1 : 0, l: reduce || !hasGsap ? 1 : 0 };
   function heroGeom(W, H) {
     var mob = W < 600;
     var Wl = mob ? W * 1.55 : W * 0.95, cx = mob ? W * 0.5 : W * 0.46, base = mob ? H * 0.72 : H * 0.75;
@@ -138,7 +140,17 @@
     var ex = g.cx + g.Wl / 2;
     x.bezierCurveTo(ex + W * 0.02, g.base + (H - g.base) * 0.3, ex + W * 0.035, H * 0.94, ex + W * 0.03, H + 2);
     x.closePath(); x.fill();
-    drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: 1, progress: Math.min(1, hero.p * 1.15), seed: 5, lid: false, lower: false, tones: MOCHA, len: g.K, weight: 1.15 });
+    /* a soft light on the lid, and two fine cream lines that follow its curve */
+    var top = lashPoint(0.45, L), lg = x.createRadialGradient(top[0], top[1] + H * 0.12, 0, top[0], top[1] + H * 0.12, W * 0.5);
+    lg.addColorStop(0, 'rgba(239,231,227,.07)'); lg.addColorStop(1, 'rgba(239,231,227,0)');
+    x.save(); x.clip(); x.fillStyle = lg; x.fillRect(0, 0, W, H); x.restore();
+    [[18, 0.26], [32, 0.12]].forEach(function (r) {
+      var d = r[0] * (g.mob ? 0.8 : 1), n = Math.round(90 * Math.min(1, hero.p * 1.2));
+      x.save(); x.strokeStyle = 'rgba(239,231,227,' + r[1] + ')'; x.lineWidth = 1; x.beginPath();
+      for (var k = 0; k <= n; k++) { var q = lashPoint(0.04 + 0.92 * k / 90, L); k ? x.lineTo(q[0], q[1] + d) : x.moveTo(q[0], q[1] + d); }
+      x.stroke(); x.restore();
+    });
+    drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: hero.l, progress: Math.min(1, hero.p * 1.15), seed: 5, lid: false, lower: false, tones: MOCHA, len: g.K, weight: 1.15 });
     /* the brow above, hair by hair */
     drawBrow(x, { x: g.bx, y: g.by, width: g.bw, progress: Math.max(0, Math.min(1, (hero.p - 0.25) / 0.75)), seed: 7, count: Math.round(g.bw * 2.2), underlay: hero.p >= 1 });
     placeTweezers(W, H, g);
@@ -174,6 +186,14 @@
   function drawSeams() {
     $$('canvas.seam').forEach(function (cv) {
       var c = fit(cv), x = c.x, w = c.w, h = c.h, g = seamGeom(cv, w, h);
+      if (cv.classList.contains('band')) { /* a dark wave ribbon, thick and thin, laid over the cream */
+        var f3 = Math.PI * 2 * 1.6 / w;
+        x.fillStyle = DARK; x.beginPath();
+        for (var bx = 0; bx <= w + 4; bx += 4) { var yy = g.yAt(bx) * 0.7; bx ? x.lineTo(bx, yy) : x.moveTo(bx, yy); }
+        for (bx = w + 4; bx >= 0; bx -= 4) x.lineTo(bx, g.yAt(bx) * 0.7 + h * (0.2 + 0.16 * (1 + Math.sin(bx * f3 + 1.3))));
+        x.closePath(); x.fill();
+        return;
+      }
       x.fillStyle = cv.parentElement.classList.contains('dark') ? DARK : LIGHT;
       x.beginPath(); x.moveTo(0, h + 1);
       for (var xx = 0; xx <= w + 4; xx += 4) x.lineTo(xx, g.yAt(xx));
@@ -280,7 +300,17 @@
       method.cache = off; method.key = key;
     }
     var lp = Math.max(0, Math.min(1, (method.p - 0.15) / 0.5));
-    if (lp > 0) { x.save(); x.globalAlpha = lp; mapLines(x, o, 'rgba(239,231,227,.3)', LIGHT); x.restore(); }
+    if (lp > 0) {
+      x.save(); x.globalAlpha = lp; mapLines(x, o, 'rgba(239,231,227,.3)', LIGHT);
+      if (c.w < 500) { /* on a phone the notes sit below, so the brow carries their numbers */
+        x.fillStyle = 'rgba(239,231,227,.85)'; x.font = 'italic 400 17px Cormorant, Georgia, serif'; x.textAlign = 'center';
+        [['01', 0], ['02', 3], ['03', 1], ['04', 2]].forEach(function (n) {
+          var bp = browPoint(METHOD_T[n[1]], o), dy = n[1] === 3 ? w * 0.13 : -w * 0.09;
+          x.fillText(n[0], bp[0], bp[1] + dy);
+        });
+      }
+      x.restore();
+    }
     if (method.p > 0) {
       if (method.p >= 1) x.drawImage(method.cache, 0, 0, c.w, c.h);
       else {
@@ -320,7 +350,14 @@
     svg.innerHTML = out;
   }
 
-  function drawAll() { drawArt(); drawHero(); drawBook(); drawMethod(); drawStep(); drawSeams(); buildThread(); }
+  /* the soft column highlight sits behind Roni's column */
+  function placeHl() {
+    var hl = $('#hl'), th = $('.table .th.bar'), tb = $('.table');
+    if (!hl || !th) return;
+    var a = th.getBoundingClientRect(), b = tb.getBoundingClientRect();
+    hl.style.left = (a.left - b.left) + 'px'; hl.style.width = a.width + 'px';
+  }
+  function drawAll() { drawArt(); drawHero(); drawBook(); drawMethod(); drawStep(); drawSeams(); placeHl(); buildThread(); }
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
@@ -529,6 +566,9 @@
       onUpdate: function (self) { setStep(1 + Math.min(2, Math.floor(self.progress * 3))); }
     });
 
+    /* the table: every tick lands, one after another */
+    if ($('.table')) gsap.from('.trow .d1', { scale: 0, duration: 0.7, ease: 'back.out(2.4)', stagger: 0.12, scrollTrigger: { trigger: '.table', start: 'top 85%', once: true } });
+
     /* the thread follows the reader down the page */
     gsap.ticker.add(function () { renderThread(false); });
     ScrollTrigger.addEventListener('refresh', buildThread);
@@ -554,7 +594,10 @@
       .to('#heroShape', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0)
       .to('#heroTw, #heroGlint', { opacity: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0.15)
       .to('.hero .chip', { opacity: 1, scale: 1, y: 0, duration: 1, ease: 'back.out(1.8)', stagger: 0.12 }, 0.6)
-      .to(hero, { p: 1, duration: 2, ease: 'power2.inOut', onUpdate: drawHero }, 0.35);
+      .to(hero, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: drawHero }, 0.35)
+      /* then the lash lift happens in front of you, and the tweezers follow it up */
+      .to(hero, { l: 1, duration: 1.7, ease: 'power3.inOut', onUpdate: drawHero }, 1.55)
+      .fromTo('#heroTw, #heroGlint', { rotation: -9 }, { rotation: 0, duration: 1.7, ease: 'power3.inOut' }, 1.55);
   }
   function heroPrep() {
     if (!hasGsap || reduce) return;
