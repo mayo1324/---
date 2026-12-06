@@ -147,45 +147,18 @@
     return el.querySelectorAll('.w');
   };
 
-  /* ---------- HERO: a still composition. The cup, cut from the same photo, breaks out of a small frame over the wordmark ---------- */
+  /* ---------- HERO: the cup alone, floating over the wordmark ---------- */
   const hero = document.querySelector('.hero');
-  const media = hero.querySelector('.hero-media');
   const h1Lines = splitLines(hero.querySelector('.hero-h1'));
-  // where the cup sits in the cover fitted photo, and how to shrink it into the frame
-  const IW = 1122, IH = 1402, CUP = [0.255, 0.475, 0.883, 0.835];
-  const geo = () => {
-    const W = innerWidth, H = media.offsetHeight, k = Math.max(W / IW, H / IH), dw = IW * k, dh = IH * k;
-    const ox = (W - dw) * 0.5, oy = (H - dh) * 0.62;
-    const x0 = ox + CUP[0] * dw, y0 = oy + CUP[1] * dh, x1 = ox + CUP[2] * dw, y1 = oy + CUP[3] * dh;
-    const cw = x1 - x0, ch = y1 - y0, ccx = (x0 + x1) / 2, ccy = (y0 + y1) / 2, mob = W < 861;
-    const T = mob ? W * 0.74 : Math.min(W * 0.3, H * 0.42 * cw / ch), s = T / cw, th = ch * s;
-    const tx = W / 2, ty = H * (mob ? 0.5 : 0.53);
-    const fw = T * (mob ? 0.86 : 0.96), top = ty - th * 0.1, bottom = Math.min(H * 0.92, ty + th / 2 + H * (mob ? 0.12 : 0.26));
-    return { box: [ox, oy, dw, dh], o: `${ccx - ox}px ${ccy - oy}px`, x: tx - ccx, y: ty - ccy, s,
-      ins: [top / H, (W - tx - fw / 2) / W, (H - bottom) / H, (tx - fw / 2) / W].map(v => v.toFixed(4) * 100), r: mob ? 18 : 22 };
-  };
-  const layers = hero.querySelectorAll('.hero-media img, .hero-pop img');
-  // both layers get the full cover size in pixels (not object-fit), so the photo still exists around the shrunken cup
-  const place = () => {
-    const g = geo(), [l, t, w, h] = g.box;
-    layers.forEach(im => Object.assign(im.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' }));
-    gsap.set(layers, { x: g.x, y: g.y, scale: g.s, transformOrigin: g.o });
-    media.style.clipPath = `inset(${g.ins.map(n => n.toFixed(2) + '%').join(' ')} round ${g.r}px)`;
-  };
-  place();
-  ScrollTrigger.addEventListener('refresh', place);
-
   gsap.timeline({ delay: 0.15 })
     .from('.wordmark span', { yPercent: 105, duration: 1.7, ease: 'expo.out', stagger: 0.08 })
     .from('.hero-glow', { scale: 0.4, opacity: 0, duration: 2, ease: 'expo.out' }, 0.1)
-    .from('.hero-media', { y: 140, opacity: 0, duration: 1.7, ease: 'expo.out' }, 0.2)
-    .from('.hero-pop', { y: 260, opacity: 0, duration: 2, ease: 'expo.out' }, 0.45)
+    .from('.hero-cup', { y: 200, opacity: 0, duration: 2, ease: 'expo.out' }, 0.3)
     .from(h1Lines, { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.1 }, 0.55)
     .from('.hero-kick, .hero-side', { opacity: 0, y: 18, duration: 1.2, ease: 'power3.out', stagger: 0.1 }, 0.85);
-
-  // on scroll the whole composition just drifts away gently (frame and cup together, so they never separate)
+  // on scroll the cup rises a little faster than the page, the wordmark sinks and fades
   gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
-    .to('.hero-media, .hero-pop', { yPercent: -7, ease: 'none' }, 0)
+    .to('.hero-cup', { yPercent: -18, ease: 'none' }, 0)
     .to('.wordmark .m', { yPercent: 22, opacity: 0.25, ease: 'none' }, 0)
     .to('.hero-glow', { opacity: 0.35, ease: 'none' }, 0);
 
@@ -256,6 +229,55 @@
 
   // footer wordmark rises out of the page
   gsap.from('.foot-mark span', { yPercent: 70, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  /* ---------- FLOW between sections ---------- */
+  // each section drifts up and dims as the next one arrives, so the page reads as one stream, not slides
+  gsap.utils.toArray('.menu > .wrap, .moment-grid, .club-grid').forEach(el => {
+    gsap.to(el, { y: -70, opacity: 0.3, ease: 'none', scrollTrigger: { trigger: el, start: 'bottom 55%', end: 'bottom 5%', scrub: true } });
+  });
+
+  // the steam thread: starts at the cup and weaves side to side down the whole page, drawn up to the reading line
+  {
+    const main = document.getElementById('main'), svg = main.querySelector('.thread');
+    const bg = svg.querySelector('.thread-bg'), line = svg.querySelector('.thread-line');
+    const dot = svg.querySelector('.thread-dot'), halo = svg.querySelector('.thread-halo');
+    let L = 0, cur = 0;
+    const build = () => {
+      const W = main.offsetWidth, H = main.offsetHeight, top = main.getBoundingClientRect().top + scrollY;
+      svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const y = el => el.getBoundingClientRect().top + scrollY - top;
+      const cup = document.querySelector('.hero-cup');
+      const m = W < 861 ? 0.05 : 0.07;
+      const pts = [[W / 2, cup.offsetTop + cup.offsetHeight * 0.6]];
+      const stops = ['.hero-side', '.steps-head', '.steps-list .step:nth-child(2)', '.steps-list .step:nth-child(4)', '.menu-head', '.cards', '.moment', '.club', '.visit'];
+      stops.forEach((sel, i) => { const el = document.querySelector(sel); if (el) pts.push([W * (i % 2 ? 1 - m : m), y(el) + el.offsetHeight * 0.5]); });
+      pts.push([W / 2, H - 2]);
+      // smooth curve through the points (Catmull Rom to cubic Bezier)
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+      }
+      bg.setAttribute('d', d); line.setAttribute('d', d);
+      L = line.getTotalLength(); line.style.strokeDasharray = L;
+    };
+    // find the length on the path whose point sits at the reading line (60% down the screen)
+    const target = () => {
+      const top = main.getBoundingClientRect().top, want = innerHeight * 0.6 - top;
+      let lo = 0, hi = L;
+      for (let k = 0; k < 22; k++) { const mid = (lo + hi) / 2; (line.getPointAtLength(mid).y < want ? lo = mid : hi = mid); }
+      return lo;
+    };
+    gsap.ticker.add(() => {
+      if (!L) return;
+      cur += (target() - cur) * 0.12;
+      line.style.strokeDashoffset = L - cur;
+      const p = line.getPointAtLength(cur);
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); halo.setAttribute('cx', p.x); halo.setAttribute('cy', p.y);
+    });
+    ScrollTrigger.addEventListener('refresh', build);
+    build();
+  }
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

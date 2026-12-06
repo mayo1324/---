@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOIR · בית קלייה ובית קפה</title>
 <meta name="description" content="NOIR, בית קלייה קטן ובית קפה בתל אביב. פולים שנקלים כל בוקר ונטחנים רק כשמזמינים.">
-<link rel="preload" as="image" href="img/01.webp">
-<link rel="preload" as="image" href="img/01-cup.webp">
+<link rel="preload" as="image" href="img/cup-hero.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
@@ -32,12 +31,15 @@
 </div>
 
 <main id="main">
+  <svg class="thread" aria-hidden="true"><path class="thread-bg"/><path class="thread-line"/><circle class="thread-dot" r="4"/><circle class="thread-halo" r="14"/></svg>
   <!-- HERO: the cup frame opens to full screen while the wordmark splits apart -->
   <section class="hero" id="top">
     <div class="hero-glow" aria-hidden="true"><i class="rays"></i></div>
     <div class="wordmark" aria-hidden="true"><div class="m"><span>N</span><span>O</span><span>I</span><span>R</span></div></div>
-    <figure class="hero-media"><img src="img/01.webp" alt="ספל קפה שחור מעלה אדים על שולחן עץ כהה" fetchpriority="high" decoding="async"><div class="hero-veil"></div></figure>
-    <div class="hero-pop" aria-hidden="true"><img src="img/01-cup.webp" alt="" decoding="async"></div>
+    <div class="hero-cup"><img src="img/cup-hero.webp" alt="ספל קרמיקה שחור עם קפה, אדים עולים ממנו" fetchpriority="high" decoding="async"></div>
+    <img class="bean" src="img/bean2.webp" alt="" style="--t:58%;--s:24%;--w:clamp(44px,5vw,80px)" data-speed="-.9">
+    <img class="bean" src="img/bean7.webp" alt="" style="--t:30%;--e:22%;--w:clamp(34px,3.6vw,58px)" data-speed=".8">
+    <img class="bean far" src="img/bean8.webp" alt="" style="--t:72%;--e:30%;--w:clamp(28px,2.6vw,42px)" data-speed=".5">
     <p class="kick hero-kick">בית קלייה ובית קפה · נווה צדק</p>
     <h1 class="hero-h1">כל ספל,<br>רגע של <em>שקט</em></h1>
     <div class="hero-side">
@@ -45,8 +47,7 @@
       <div class="ctas"><a class="btn" href="#menu">לתפריט</a><a class="btn ghost" href="#club">הצטרפות למועדון</a></div>
       <p class="open" data-open><b></b><span>פתוח היום עד 19:00</span></p>
     </div>
-    <p class="cue" aria-hidden="true"><span>גללו</span><i></i></p>
-  </section>
+      </section>
 
   <!-- STORY: from bean to cup. The photo stays put and changes as each step scrolls by -->
   <section class="steps" id="story">
@@ -161,7 +162,7 @@
   <!-- VISIT -->
   <section class="visit" id="visit">
     <img class="bean far" src="img/bean3.webp" alt="" style="--b:12%;--s:42%;--w:clamp(34px,3vw,48px)" data-speed="0.5">
-    <img class="bean" src="img/bean4.webp" alt="" style="--t:-40px;--e:4%;--w:clamp(44px,4.5vw,70px)" data-speed="1.6">
+    <img class="bean" src="img/bean4.webp" alt="" style="--t:-40px;--s:44%;--w:clamp(44px,4.5vw,70px)" data-speed=".7">
     <div class="wrap visit-grid">
       <div class="visit-txt">
         <p class="kick" data-in>ביקור</p>

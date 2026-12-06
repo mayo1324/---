@@ -73,14 +73,12 @@ em{font-style:normal;color:var(--accent)}
 .wordmark{position:absolute;inset:0 0 auto;height:var(--stage);z-index:1;display:flex;align-items:center;justify-content:center;direction:ltr;pointer-events:none}
 .wordmark .m{display:flex;clip-path:inset(0 -100vw);font-family:var(--f-latin);font-weight:300;font-size:min(34vw,66vh);line-height:.8;padding-top:.06em;letter-spacing:-.01em;color:var(--fg)}
 .wordmark span{display:inline-block}
-.hero-media{position:absolute;inset:0 0 auto;height:var(--stage);z-index:2;margin:0;overflow:hidden}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.hero-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 46%,transparent)}
-/* the cup cut out of the same photo, laid exactly over it and NOT clipped: it breaks out of the frame */
-.hero-pop{position:absolute;inset:0 0 auto;height:var(--stage);z-index:3;pointer-events:none;display:none}
-.hero-pop img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.js .hero-pop{display:block}
-.js .hero-media img,.js .hero-pop img{position:absolute;max-width:none;object-fit:fill}
+/* the cup alone, cut out with its steam, floating over the wordmark */
+.hero-cup{--cw:min(30vw,40vh);position:absolute;z-index:3;width:var(--cw);left:calc(50% - var(--cw) / 2);top:calc(var(--stage) * .5 - var(--cw) * .98);pointer-events:none}
+.hero-cup img{width:100%;height:auto;animation:bob 6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(8px) rotate(1deg)}}
+.hero .bean{z-index:4}
+.hero .bean.far{z-index:0}
 .hero-kick{position:absolute;z-index:4;top:clamp(96px,14vh,130px);inset-inline-start:var(--gutter);color:var(--fg-2)}
 .hero-h1{position:absolute;z-index:4;bottom:clamp(36px,8vh,84px);inset-inline-start:var(--gutter);font-family:var(--f-display);font-weight:var(--w-display);font-size:var(--h1);line-height:var(--h1-lh);letter-spacing:var(--h1-ls)}
 .hero-side{position:absolute;z-index:4;bottom:clamp(36px,8vh,84px);inset-inline-end:var(--gutter);width:min(400px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
@@ -93,7 +91,6 @@ em{font-style:normal;color:var(--accent)}
 .cue i{display:block;width:1px;height:46px;background:currentColor;transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* JS start state: small framed cup in the middle of a giant wordmark */
-.js .hero-veil{display:none}
 
 /* floating beans, they cross section edges */
 .bean.far{z-index:-1;opacity:.5}
@@ -110,7 +107,7 @@ em{font-style:normal;color:var(--accent)}
 .glow::before,.hero-glow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 72%,transparent),color-mix(in srgb,var(--accent) 30%,transparent) 50%,transparent 100%)}
 .rays{position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--accent) 46%,transparent) 0deg 2.4deg,transparent 2.4deg 12deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 96%);mask:radial-gradient(closest-side,#000 18%,transparent 96%);animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-glow{z-index:0;--g:min(86vmin,820px);left:calc(50% - var(--g) / 2);top:calc(var(--stage) * .53 - var(--g) / 2);width:var(--g);height:var(--g)}
+.hero-glow{z-index:0;--g:min(86vmin,820px);left:calc(50% - var(--g) / 2);top:calc(var(--stage) * .5 - var(--g) / 2);width:var(--g);height:var(--g)}
 .vid-wrap .glow{inset:-16% -22%}
 
 /* STORY: steps with a sticky photo that changes */
@@ -213,7 +210,7 @@ em{font-style:normal;color:var(--accent)}
 .hours{margin:10px 0 34px;border-top:1px solid var(--rule)}
 .hours div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .hours dt{color:var(--fg-2)}
-.visit-pic{aspect-ratio:4/5}
+.visit-pic{aspect-ratio:4/5;position:relative;z-index:1}
 
 /* FOOTER: the wordmark comes back, huge */
 .foot{padding-top:clamp(40px,6vw,90px);overflow:hidden}
@@ -236,6 +233,7 @@ html:not(.js) .band{position:relative;inset:auto;transform:none}
   .brand{grid-column:2}
   .burger{display:flex}
   .wordmark .m{font-size:40vw}
+  .hero-cup{--cw:56vw}
   .js .hero{--stage:72svh;height:auto;padding:calc(var(--stage) - 10px) var(--gutter) 44px;display:flex;flex-direction:column;gap:24px}
   .js .hero-h1,.js .hero-side{position:relative;inset:auto;width:auto}
   .hero-side{inset-inline:var(--gutter);max-width:none}
@@ -255,6 +253,16 @@ html:not(.js) .band{position:relative;inset:auto;transform:none}
   .foot-in{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){
-  .grain,.cue i,.rays,.bg-img{animation:none}
+  .grain,.rays,.bg-img,.hero-cup img{animation:none}
 }
 main,.foot{overflow-x:clip}
+
+/* the steam thread: one golden line drawn down the whole page as you scroll, tying the sections together */
+main{position:relative}
+.thread{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;overflow:visible}
+.thread path{fill:none;stroke-linecap:round}
+.thread-bg{stroke:color-mix(in srgb,var(--accent) 12%,transparent);stroke-width:1}
+.thread-line{stroke:color-mix(in srgb,var(--accent) 70%,transparent);stroke-width:1.6}
+.thread-dot{fill:var(--accent)}
+.thread-halo{fill:color-mix(in srgb,var(--accent) 22%,transparent)}
+html:not(.js) .thread{display:none}
