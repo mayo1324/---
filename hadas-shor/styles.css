@@ -518,3 +518,5 @@ body{background:transparent}
   .hero{-webkit-mask:linear-gradient(#000 68%,transparent 100%);mask:linear-gradient(#000 68%,transparent 100%)}
   .hero .scene,.hero .her img{-webkit-mask:none;mask:none}
 }
+/* ticker: a soft petal pink, quieter than the rest of the pinks */
+.ticker{background:#F3D2DA;color:#8A5A6C;box-shadow:0 8px 24px rgba(203,139,144,.18)}
