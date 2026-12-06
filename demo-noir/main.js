@@ -147,63 +147,47 @@
     return el.querySelectorAll('.w');
   };
 
-  /* ---------- HERO: a cup breaks out of the photo frame, then the frame opens to full screen ---------- */
+  /* ---------- HERO: a still composition. The cup, cut from the same photo, breaks out of a small frame over the wordmark ---------- */
   const hero = document.querySelector('.hero');
-  const side = hero.querySelector('.hero-side');
+  const media = hero.querySelector('.hero-media');
   const h1Lines = splitLines(hero.querySelector('.hero-h1'));
-  // geometry: where the cup sits in the cover-fitted photo, and how to shrink it into the frame
+  // where the cup sits in the cover fitted photo, and how to shrink it into the frame
   const IW = 1122, IH = 1402, CUP = [0.255, 0.475, 0.883, 0.835];
-  let G = null;
-  ScrollTrigger.addEventListener('refreshInit', () => { G = null; });
   const geo = () => {
-    if (G) return G;
-    const W = innerWidth, H = innerHeight, k = Math.max(W / IW, H / IH), dw = IW * k, dh = IH * k;
+    const W = innerWidth, H = media.offsetHeight, k = Math.max(W / IW, H / IH), dw = IW * k, dh = IH * k;
     const ox = (W - dw) * 0.5, oy = (H - dh) * 0.62;
     const x0 = ox + CUP[0] * dw, y0 = oy + CUP[1] * dh, x1 = ox + CUP[2] * dw, y1 = oy + CUP[3] * dh;
     const cw = x1 - x0, ch = y1 - y0, ccx = (x0 + x1) / 2, ccy = (y0 + y1) / 2, mob = W < 861;
     const T = mob ? W * 0.74 : Math.min(W * 0.3, H * 0.42 * cw / ch), s = T / cw, th = ch * s;
     const tx = W / 2, ty = H * (mob ? 0.5 : 0.53);
     const fw = T * (mob ? 0.86 : 0.96), top = ty - th * 0.1, bottom = Math.min(H * 0.92, ty + th / 2 + H * (mob ? 0.12 : 0.26));
-    G = { box: [ox, oy, dw, dh], o: `${ccx - ox}px ${ccy - oy}px`, x: tx - ccx, y: ty - ccy, s,
-      ins: [top / H, (W - tx - fw / 2) / W, (H - bottom) / H, (tx - fw / 2) / W].map(v => v * 100), r: mob ? 18 : 22 };
-    return G;
+    return { box: [ox, oy, dw, dh], o: `${ccx - ox}px ${ccy - oy}px`, x: tx - ccx, y: ty - ccy, s,
+      ins: [top / H, (W - tx - fw / 2) / W, (H - bottom) / H, (tx - fw / 2) / W].map(v => v.toFixed(4) * 100), r: mob ? 18 : 22 };
   };
-  const layers = '.hero-media img, .hero-pop img';
+  const layers = hero.querySelectorAll('.hero-media img, .hero-pop img');
+  // both layers get the full cover size in pixels (not object-fit), so the photo still exists around the shrunken cup
+  const place = () => {
+    const g = geo(), [l, t, w, h] = g.box;
+    layers.forEach(im => Object.assign(im.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' }));
+    gsap.set(layers, { x: g.x, y: g.y, scale: g.s, transformOrigin: g.o });
+    media.style.clipPath = `inset(${g.ins.map(n => n.toFixed(2) + '%').join(' ')} round ${g.r}px)`;
+  };
+  place();
+  ScrollTrigger.addEventListener('refresh', place);
 
   gsap.timeline({ delay: 0.15 })
     .from('.wordmark span', { yPercent: 105, duration: 1.7, ease: 'expo.out', stagger: 0.08 })
+    .from('.hero-glow', { scale: 0.4, opacity: 0, duration: 2, ease: 'expo.out' }, 0.1)
     .from('.hero-media', { y: 140, opacity: 0, duration: 1.7, ease: 'expo.out' }, 0.2)
     .from('.hero-pop', { y: 260, opacity: 0, duration: 2, ease: 'expo.out' }, 0.45)
     .from(h1Lines, { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.1 }, 0.55)
-    .from('.hero-kick, .cue', { opacity: 0, y: 14, duration: 1.1, ease: 'power3.out' }, 0.9);
+    .from('.hero-kick, .hero-side', { opacity: 0, y: 18, duration: 1.2, ease: 'power3.out', stagger: 0.1 }, 0.85);
 
-  // the frame is drawn by hand: GSAP mangles multi value clip-path strings
-  const media = document.querySelector('.hero-media'), frame = { p: 0 };
-  const drawFrame = () => {
-    const g = geo(), q = 1 - frame.p, v = g.ins.map(n => (n * q).toFixed(3) + '%').join(' ');
-    media.style.clipPath = `inset(${v} round ${(g.r * q).toFixed(2)}px)`;
-  };
-  // both layers get the full cover size (not object-fit), so the photo still exists below the screen edge once it shrinks
-  const sizeLayers = () => {
-    const [l, t, w, h] = geo().box;
-    document.querySelectorAll(layers).forEach(im => Object.assign(im.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px' }));
-  };
-  sizeLayers(); drawFrame();
-  ScrollTrigger.addEventListener('refresh', () => { sizeLayers(); drawFrame(); });
-  const spread = [-0.62, -0.34, 0.34, 0.62];
-  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=150%', pin: true, scrub: 1, invalidateOnRefresh: true } })
-    .fromTo(frame, { p: 0 }, { p: 1, ease: 'power2.inOut', duration: 1, onUpdate: drawFrame }, 0)
-    .fromTo(layers, { x: () => geo().x, y: () => geo().y, scale: () => geo().s, transformOrigin: () => geo().o },
-      { x: 0, y: 0, scale: 1, transformOrigin: () => geo().o, ease: 'power2.inOut', duration: 1 }, 0)
-    .to('.hero-pop', { opacity: 0, duration: 0.12, ease: 'none' }, 0.62)
-    .to('.wordmark span', { x: i => spread[i] * innerWidth, opacity: 0, ease: 'power2.in', duration: 0.75 }, 0)
-    .to('.hero-glow', { opacity: 0, scale: 1.5, duration: 0.55, ease: 'power1.in' }, 0)
-    .to('.cue', { opacity: 0, duration: 0.2 }, 0)
-    .to('.hero-kick', { opacity: 0, y: -20, duration: 0.3 }, 0.1)
-    .to('.hero-veil', { opacity: 1, duration: 0.45, ease: 'none' }, 0.55)
-    .to('.hero-h1', { y: () => mobile() ? -(side.offsetHeight + 30) : 0, duration: 0.5, ease: 'power2.inOut' }, 0.55)
-    .fromTo(side, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.65)
-    .to({}, { duration: 0.2 });
+  // on scroll the whole composition just drifts away gently (frame and cup together, so they never separate)
+  gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.hero-media, .hero-pop', { yPercent: -7, ease: 'none' }, 0)
+    .to('.wordmark .m', { yPercent: 22, opacity: 0.25, ease: 'none' }, 0)
+    .to('.hero-glow', { opacity: 0.35, ease: 'none' }, 0);
 
   /* ---------- shared reveals ---------- */
   gsap.utils.toArray('[data-lines]').forEach(el => {
@@ -259,15 +243,15 @@
   });
 
   /* ---------- MOMENT ---------- */
-  // the smoke video opens from a pill on desktop, the glow behind it breathes in
+  // the smoke video rises in on desktop, the glow behind it breathes in
   gsap.matchMedia().add('(min-width: 861px)', () => {
-    gsap.fromTo('.mv', { clipPath: 'inset(8% 12% 8% 12% round 400px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '.moment', start: 'top 85%', end: 'center 55%', scrub: 1 } });
+    gsap.from('.mv', { y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.moment', start: 'top 75%' } });
     gsap.from('.moment-vid .glow', { scale: 0.4, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.moment', start: 'top 85%', end: 'center 55%', scrub: 1 } });
   });
   gsap.fromTo(splitWords(document.querySelector('.quote p')), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.quote', start: 'top 85%', end: 'bottom 55%', scrub: true } });
 
-  // club video opens from a pill, its glow breathes in
-  gsap.fromTo('.club-vid', { clipPath: 'inset(10% 14% 10% 14% round 400px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '.club', start: 'top 85%', end: 'center 60%', scrub: 1 } });
+  // club video rises in, its glow breathes in
+  gsap.from('.club-vid', { y: 80, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.club', start: 'top 75%' } });
   gsap.from('.vid-wrap .glow', { scale: 0.4, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.club', start: 'top 85%', end: 'center 60%', scrub: 1 } });
 
   // footer wordmark rises out of the page

@@ -69,15 +69,15 @@ em{font-style:normal;color:var(--accent)}
 .sheet[hidden]{display:none}
 
 /* HERO. Without JS this is the final state: full photo, veil, text on top */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--ink)}
-.wordmark{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;direction:ltr;pointer-events:none}
+.hero{--stage:100vh;--stage:100svh;position:relative;height:var(--stage);min-height:560px;overflow:hidden;color:var(--ink)}
+.wordmark{position:absolute;inset:0 0 auto;height:var(--stage);z-index:1;display:flex;align-items:center;justify-content:center;direction:ltr;pointer-events:none}
 .wordmark .m{display:flex;clip-path:inset(0 -100vw);font-family:var(--f-latin);font-weight:300;font-size:min(34vw,66vh);line-height:.8;padding-top:.06em;letter-spacing:-.01em;color:var(--fg)}
 .wordmark span{display:inline-block}
-.hero-media{position:absolute;inset:0;z-index:2;margin:0;overflow:hidden}
+.hero-media{position:absolute;inset:0 0 auto;height:var(--stage);z-index:2;margin:0;overflow:hidden}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 46%,transparent)}
 /* the cup cut out of the same photo, laid exactly over it and NOT clipped: it breaks out of the frame */
-.hero-pop{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
+.hero-pop{position:absolute;inset:0 0 auto;height:var(--stage);z-index:3;pointer-events:none;display:none}
 .hero-pop img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .js .hero-pop{display:block}
 .js .hero-media img,.js .hero-pop img{position:absolute;max-width:none;object-fit:fill}
@@ -93,9 +93,7 @@ em{font-style:normal;color:var(--accent)}
 .cue i{display:block;width:1px;height:46px;background:currentColor;transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* JS start state: small framed cup in the middle of a giant wordmark */
-.js .hero-veil{opacity:0}
-.js .hero-side{opacity:0;visibility:hidden}
-.js .cue{display:flex}
+.js .hero-veil{display:none}
 
 /* floating beans, they cross section edges */
 .bean.far{z-index:-1;opacity:.5}
@@ -112,7 +110,7 @@ em{font-style:normal;color:var(--accent)}
 .glow::before,.hero-glow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 72%,transparent),color-mix(in srgb,var(--accent) 30%,transparent) 50%,transparent 100%)}
 .rays{position:absolute;inset:-12%;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--accent) 46%,transparent) 0deg 2.4deg,transparent 2.4deg 12deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 96%);mask:radial-gradient(closest-side,#000 18%,transparent 96%);animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-glow{z-index:0;--g:min(86vmin,820px);left:calc(50% - var(--g) / 2);top:calc(53% - var(--g) / 2);width:var(--g);height:var(--g)}
+.hero-glow{z-index:0;--g:min(86vmin,820px);left:calc(50% - var(--g) / 2);top:calc(var(--stage) * .53 - var(--g) / 2);width:var(--g);height:var(--g)}
 .vid-wrap .glow{inset:-16% -22%}
 
 /* STORY: steps with a sticky photo that changes */
@@ -174,7 +172,7 @@ em{font-style:normal;color:var(--accent)}
   .step{min-height:64vh;padding-top:24px}
   .menu-head{flex-direction:column;align-items:flex-start;gap:0}
   .visit .bean,.bean.dsk{display:none}
-  .hero-glow{--g:120vw;top:calc(50% - var(--g) / 2)}
+  .hero-glow{--g:120vw;top:calc(var(--stage) * .5 - var(--g) / 2)}
 }
 @media (max-width:600px){
   .cards{gap:76px 12px}
@@ -238,6 +236,8 @@ html:not(.js) .band{position:relative;inset:auto;transform:none}
   .brand{grid-column:2}
   .burger{display:flex}
   .wordmark .m{font-size:40vw}
+  .js .hero{--stage:72svh;height:auto;padding:calc(var(--stage) - 10px) var(--gutter) 44px;display:flex;flex-direction:column;gap:24px}
+  .js .hero-h1,.js .hero-side{position:relative;inset:auto;width:auto}
   .hero-side{inset-inline:var(--gutter);max-width:none}
   .cue{display:none!important}
   html:not(.js) .hero{display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding:0 var(--gutter) 40px}
