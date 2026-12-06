@@ -88,6 +88,30 @@
     document.querySelector('.grain').style.backgroundImage = `url(${c.toDataURL()})`;
   }
 
+  // golden dust drifting up through the background
+  {
+    const cv = document.querySelector('.dust'), ctx = cv.getContext('2d');
+    const gold = getComputedStyle(root).getPropertyValue('--accent').trim() || '#B8875A';
+    let W, H, dpr, P = [];
+    const make = () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < 0.15 ? 2 + Math.random() * 3 : 0.5 + Math.random() * 1.4,
+      v: 0.15 + Math.random() * 0.45, s: Math.random() * 6.28, a: 0.15 + Math.random() * 0.55 });
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      P = Array.from({ length: W < 700 ? 34 : 70 }, make);
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = gold;
+      for (const p of P) {
+        if (!reduce) { p.y -= p.v; p.s += 0.01; p.x += Math.sin(p.s) * 0.25; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } }
+        ctx.globalAlpha = p.a * (p.r > 2 ? 0.35 : 1) * (0.7 + 0.3 * Math.sin(p.s * 3));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    size(); addEventListener('resize', size); draw();
+  }
+
   if (reduce || !hasGsap) return;
 
   root.classList.add('js');

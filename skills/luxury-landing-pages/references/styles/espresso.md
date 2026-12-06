@@ -105,6 +105,8 @@ no text, no watermark, no extra logos, no bright background, no cool or blue ton
 4. 4 צילומי אווירה: ידיים בפעולה, חומר גלם (פולים, קקאו, ענבים), המקום, פרט קרוב.
 5. טקסטורה אחת: אבן או עץ כהה, לשימוש ברקע עדין.
 6. וידאו 5 שניות (מתמונה 1): רק האדים עולים, המצלמה כמעט קפואה.
+7. **רקע לכל האתר:** אחד ב 16:9 ואחד ב 9:16, כהה ושקט במרכז, זוהר זהוב ונחושת, אדים, אבק וחומר הגלם (פולים, עלים) רק בקצוות. נכנס כשכבה קבועה מאחורי כל הסקשנים.
+8. **חומר גלם לחיתוך:** 8 עד 10 פריטים בודדים (פולים) מרחפים בנפרד על שחור מלא, בלי חפיפות, כדי לחתוך כל אחד לבד ולפזר בשני עומקים.
 
 **דוגמה לפרומפט מלא (בית קפה):**
 `[STYLE BLOCK], SUBJECT: a matte black ceramic cup of black coffee with the brand logo debossed, on a dark walnut table, roasted coffee beans scattered around, a thin column of steam rising, COMPOSITION: 16:9, cup in the left third, generous empty dark space on the right for text, slightly elevated 20 degree angle, [AVOID]`
