@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOIR · בית קלייה ובית קפה</title>
 <meta name="description" content="NOIR, בית קלייה קטן ובית קפה בתל אביב. פולים שנקלים כל בוקר ונטחנים רק כשמזמינים.">
+<link rel="preload" as="image" href="img/01.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">דלגו לתוכן</a>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <nav class="nav-side" aria-label="ניווט ראשי">
@@ -28,128 +30,151 @@
 </div>
 
 <main id="main">
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-txt">
-        <p class="kick" data-in>בית קלייה · נווה צדק</p>
-        <h1 class="h1" data-in>כל ספל,<br>רגע של <em>שקט</em></h1>
-        <p class="lead" data-in>פולים שנקלים כל בוקר בכמויות קטנות, ונטחנים רק ברגע שאתם מזמינים.</p>
-        <div class="ctas" data-in>
-          <a class="btn" href="#menu">לתפריט</a>
-          <a class="round" href="#club"><i aria-hidden="true">←</i><span>הצטרפות למועדון</span></a>
-        </div>
-        <p class="open" data-in><b></b>פתוח היום עד 19:00</p>
-      </div>
-      <div class="hero-art">
-        <figure class="ph hero-ph" data-n="1" data-label="כוס קרמיקה שחורה, אדים, אור צד חם"><img src="img/01.webp" alt="ספל קפה שחור מעלה אדים על שולחן עץ כהה" fetchpriority="high" decoding="async"></figure>
-      </div>
+  <!-- HERO: the cup frame opens to full screen while the wordmark splits apart -->
+  <section class="hero" id="top" data-theme="dark">
+    <div class="wordmark" aria-hidden="true"><div class="m"><span>N</span><span>O</span><span>I</span><span>R</span></div></div>
+    <figure class="hero-media"><img src="img/01.webp" alt="ספל קפה שחור מעלה אדים על שולחן עץ כהה" fetchpriority="high" decoding="async"><div class="hero-veil"></div></figure>
+    <p class="kick hero-kick">בית קלייה ובית קפה · נווה צדק</p>
+    <h1 class="hero-h1">כל ספל,<br>רגע של <em>שקט</em></h1>
+    <div class="hero-side">
+      <p class="lead">פולים שנקלים כל בוקר בכמויות קטנות, ונטחנים רק ברגע שאתם מזמינים.</p>
+      <div class="ctas"><a class="btn" href="#menu">לתפריט</a><a class="btn ghost" href="#club">הצטרפות למועדון</a></div>
+      <p class="open"><b></b>פתוח היום עד 19:00</p>
     </div>
+    <p class="cue" aria-hidden="true"><span>גללו</span><i></i></p>
   </section>
 
   <!-- STORY -->
-  <section class="story" id="story">
+  <section class="story" id="story" data-theme="dark">
+    <img class="bean" src="img/bean1.webp" alt="" style="--t:-70px;--s:7%;--w:clamp(70px,9vw,140px)" data-speed="1.4">
+    <img class="bean" src="img/bean3.webp" alt="" style="--t:46%;--e:2%;--w:clamp(44px,4.5vw,70px)" data-speed="-.8">
+    <p class="ghost-line" aria-hidden="true">roasted at dawn · roasted at dawn ·</p>
     <div class="wrap story-grid">
-      <figure class="ph story-ph" data-n="7" data-label="ידיים של בריסטה מוזגות, אור צד" data-zoom><img src="img/07.webp" alt="בריסטה מוזג מים לפילטר" loading="lazy" decoding="async"></figure>
       <div class="story-txt">
         <p class="kick" data-in>הקלייה</p>
-        <h2 class="h2" data-in>קולים מעט,<br>אבל כל בוקר</h2>
+        <h2 class="h2" data-lines>קולים מעט,<br>אבל כל בוקר</h2>
         <p class="body" data-in>הקולה הקטנה שלנו עומדת באמצע החנות. כל שקית שיוצאת מכאן נקלתה השבוע, וכל ספל שאתם שותים נקלה אתמול או שלשום.</p>
         <p class="body" data-in>אנחנו עובדים עם ארבע חוות בלבד, וקונים מהן ישירות. ככה אנחנו יודעים בדיוק מאיפה כל פול הגיע.</p>
         <p class="sign" data-in>יואב ונועה, בעלי המקום</p>
       </div>
+      <div class="story-art">
+        <figure class="pic big" data-reveal><img src="img/07.webp" alt="בריסטה מוזג מים לפילטר" loading="lazy" decoding="async"></figure>
+        <figure class="pic small" data-reveal data-float><img src="img/09.webp" alt="פולי קפה קלויים מקרוב" loading="lazy" decoding="async"></figure>
+      </div>
     </div>
   </section>
 
-  <!-- MENU -->
-  <section class="menu" id="menu">
-    <div class="wrap">
-      <div class="menu-head">
-        <div>
+  <div class="band-wrap" aria-hidden="true">
+    <div class="band"><div class="band-in">
+      <span>קלוי הבוקר</span><b>✦</b><span>NOIR</span><b>✦</b><span>נטחן כשמזמינים</span><b>✦</b><span>קלוי הבוקר</span><b>✦</b><span>NOIR</span><b>✦</b><span>נטחן כשמזמינים</span><b>✦</b><span>קלוי הבוקר</span><b>✦</b><span>NOIR</span><b>✦</b><span>נטחן כשמזמינים</span><b>✦</b>
+    </div></div>
+  </div>
+
+  <!-- MENU: pinned horizontal reel on cream -->
+  <section class="menu" id="menu" data-theme="cream">
+    <div class="reel">
+      <div class="track">
+        <div class="panel intro">
           <p class="kick" data-in>התפריט</p>
-          <h2 class="h2" data-in>מה שותים היום</h2>
+          <h2 class="h2" data-lines>מה שותים<br>היום</h2>
+          <p class="body" data-in>ארבעה דברים שאנחנו עושים כל יום. בלי סירופים ובלי קיצורי דרך.</p>
+          <p class="hint" data-in aria-hidden="true">ממשיכים לגלול <i>←</i></p>
         </div>
-        <div class="chips" role="tablist" aria-label="סינון התפריט" data-in>
-          <button role="tab" aria-selected="true" data-f="all">הכל</button>
-          <button role="tab" aria-selected="false" data-f="hot">חם</button>
-          <button role="tab" aria-selected="false" data-f="cold">קר</button>
-          <button role="tab" aria-selected="false" data-f="bag">שקיות</button>
-        </div>
+        <article class="panel item">
+          <div class="ghost-wrap" aria-hidden="true"><span class="ghost-word">Espresso</span></div>
+          <img class="cut" src="img/03.webp" alt="אספרסו כפול בספל שחור" loading="lazy" decoding="async">
+          <div class="meta"><span class="no">01</span><h3>אספרסו כפול</h3><p>חוות סנטה מוניקה, ברזיל</p></div>
+          <span class="price">₪14</span>
+        </article>
+        <article class="panel item">
+          <div class="ghost-wrap" aria-hidden="true"><span class="ghost-word">Flat White</span></div>
+          <img class="cut" src="img/04.webp" alt="פלאט וייט עם ציור בחלב" loading="lazy" decoding="async">
+          <div class="meta"><span class="no">02</span><h3>פלאט וייט</h3><p>חלב מלא או שיבולת שועל</p></div>
+          <span class="price">₪17</span>
+        </article>
+        <article class="panel item">
+          <div class="ghost-wrap" aria-hidden="true"><span class="ghost-word">Cold Brew</span></div>
+          <img class="cut" src="img/05.webp" alt="קולד ברו בכוס זכוכית עם קרח" loading="lazy" decoding="async">
+          <div class="meta"><span class="no">03</span><h3>קולד ברו</h3><p>שורה 18 שעות, אתיופיה</p></div>
+          <span class="price">₪18</span>
+        </article>
+        <article class="panel item">
+          <div class="ghost-wrap" aria-hidden="true"><span class="ghost-word">House Roast</span></div>
+          <img class="cut" src="img/06.webp" alt="שקית קפה שחורה של NOIR" loading="lazy" decoding="async">
+          <div class="meta"><span class="no">04</span><h3>קלייה בינונית</h3><p>שוקולד מריר, אגוזים, 250 גרם</p></div>
+          <span class="price">₪65</span>
+        </article>
       </div>
-      <div class="cards">
-        <article class="card" data-c="hot"><figure class="ph cut" data-n="3" data-label="אספרסו חתוך"><img src="img/03.webp" alt="אספרסו כפול בספל שחור" loading="lazy" decoding="async"></figure><h3>אספרסו כפול</h3><p>חוות סנטה מוניקה, ברזיל</p><span class="price">₪14</span></article>
-        <article class="card" data-c="hot"><figure class="ph cut" data-n="4" data-label="לאטה חתוך"><img src="img/04.webp" alt="פלאט וייט עם ציור בחלב" loading="lazy" decoding="async"></figure><h3>פלאט וייט</h3><p>חלב מלא או שיבולת שועל</p><span class="price">₪17</span></article>
-        <article class="card" data-c="cold"><figure class="ph cut" data-n="5" data-label="קולד ברו בכוס זכוכית"><img src="img/05.webp" alt="קולד ברו בכוס זכוכית עם קרח" loading="lazy" decoding="async"></figure><h3>קולד ברו</h3><p>שורה 18 שעות, אתיופיה</p><span class="price">₪18</span></article>
-        <article class="card" data-c="bag"><figure class="ph cut" data-n="6" data-label="שקית קפה שחורה עם הלוגו"><img src="img/06.webp" alt="שקית קפה שחורה של NOIR" loading="lazy" decoding="async"></figure><h3>קלייה בינונית</h3><p>שוקולד מריר, אגוזים, 250 גרם</p><span class="price">₪65</span></article>
-      </div>
+      <div class="reel-bar" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
   <!-- MOMENT -->
-  <section class="moment" aria-label="רגע">
-    <figure class="ph moment-ph" data-n="8" data-label="הקולה בפעולה, פולים חמים נשפכים, אור צד" data-zoom><img src="img/08.webp" alt="פולים חמים נשפכים מהקולה" loading="lazy" decoding="async"></figure>
-    <div class="wrap">
-      <blockquote class="quote" data-in>
-        <p>״קפה טוב לא צריך הסבר. הוא צריך רק לשבת רגע ולשתות אותו לאט.״</p>
-      </blockquote>
-    </div>
+  <section class="moment" aria-label="רגע" data-theme="dark">
+    <div class="moment-media"><img src="img/08.webp" alt="פולים חמים נשפכים מהקולה" loading="lazy" decoding="async"></div>
+    <div class="moment-veil"></div>
+    <blockquote class="quote wrap"><p>״קפה טוב לא צריך הסבר. הוא צריך רק לשבת רגע ולשתות אותו לאט.״</p></blockquote>
   </section>
 
   <!-- GALLERY -->
-  <section class="gallery" aria-label="גלריה">
-    <div class="wrap">
-      <p class="kick" data-in>מהחנות</p>
-      <h2 class="h2" data-in>בוקר רגיל אצלנו</h2>
-      <div class="collage">
-        <figure class="ph g1" data-n="10" data-label="פינת ישיבה, אור בוקר דרך החלון" data-zoom><img src="img/10.webp" alt="שולחן ליד החלון, לאטה ואור בוקר" loading="lazy" decoding="async"></figure>
-        <figure class="ph g2" data-n="12" data-label="לאטה ארט מלמעלה" data-zoom><img src="img/12.webp" alt="לאטה מלמעלה עם ציור טוליפ" loading="lazy" decoding="async"></figure>
-        <figure class="ph g3" data-n="9" data-label="פולים קלויים מקרוב" data-zoom><img src="img/09.webp" alt="פולי קפה קלויים מקרוב" loading="lazy" decoding="async"></figure>
-        <figure class="ph g4" data-n="11" data-label="קרואסון ואספרסו על שיש כהה" data-zoom><img src="img/11.webp" alt="קרואסון ואספרסו על שיש כהה" loading="lazy" decoding="async"></figure>
+  <section class="gallery" aria-label="גלריה" data-theme="dark">
+    <div class="wrap gal-grid">
+      <div class="gal-head">
+        <p class="kick" data-in>מהחנות</p>
+        <h2 class="h2" data-lines>בוקר רגיל<br>אצלנו</h2>
+        <p class="body" data-in>האור נכנס מהחלון, הקולה כבר חמה, והספל הראשון יוצא בשבע.</p>
       </div>
+      <div class="gal-col a">
+        <figure class="pic" data-reveal><img src="img/11.webp" alt="קרואסון ואספרסו על שיש כהה" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="gal-col b">
+        <figure class="pic" data-reveal><img src="img/12.webp" alt="לאטה מלמעלה עם ציור טוליפ" loading="lazy" decoding="async"></figure>
+      </div>
+      <figure class="pic wide" data-reveal><img src="img/10.webp" alt="שולחן ליד החלון, לאטה ואור בוקר" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
   <!-- CLUB -->
-  <section class="club" id="club">
-    <div class="wrap club-box">
-      <figure class="ph club-vid" data-zoom><video src="img/steam.mp4" poster="img/steam.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video></figure>
+  <section class="club" id="club" data-theme="cream">
+    <img class="bean" src="img/bean2.webp" alt="" style="--t:-60px;--e:9%;--w:clamp(64px,8vw,120px)" data-speed="1.1">
+    <img class="bean" src="img/bean5.webp" alt="" style="--b:-70px;--s:10%;--w:clamp(80px,10vw,160px)" data-speed="-1.2">
+    <div class="wrap club-grid">
+      <figure class="club-vid"><video src="img/steam.mp4" poster="img/steam.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video></figure>
       <div class="club-txt">
         <p class="kick" data-in>המועדון</p>
-        <h2 class="h2" data-in>שקית טרייה,<br>כל שבועיים</h2>
+        <h2 class="h2" data-lines>שקית טרייה,<br>כל שבועיים</h2>
         <p class="body" data-in>בוחרים קלייה, ואנחנו שולחים אותה עד הבית ביום שהיא יוצאת מהקולה. אפשר לעצור או להחליף מתי שרוצים.</p>
-      <form class="join" data-in novalidate>
-        <label for="em">כתובת מייל</label>
-        <div class="row"><input id="em" type="email" placeholder="name@mail.com" dir="ltr" autocomplete="email" required><button class="btn" type="submit">הצטרפות</button></div>
-        <p class="msg" role="status" aria-live="polite"></p>
-      </form>
+        <form class="join" data-in novalidate>
+          <label for="em">כתובת מייל</label>
+          <div class="row"><input id="em" type="email" placeholder="name@mail.com" dir="ltr" autocomplete="email" required><button class="btn" type="submit">הצטרפות</button></div>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- VISIT -->
-  <section class="visit" id="visit">
+  <section class="visit" id="visit" data-theme="dark">
+    <img class="bean" src="img/bean4.webp" alt="" style="--t:-40px;--e:30%;--w:clamp(44px,4.5vw,70px)" data-speed="1.6">
     <div class="wrap visit-grid">
-      <div>
+      <div class="visit-txt">
         <p class="kick" data-in>ביקור</p>
-        <h2 class="h2" data-in>שבזי 41,<br>נווה צדק</h2>
+        <h2 class="h2 big" data-lines>שבזי 41,<br>נווה צדק</h2>
         <dl class="hours" data-in>
           <div><dt>ראשון עד חמישי</dt><dd>07:00 עד 19:00</dd></div>
           <div><dt>שישי</dt><dd>07:30 עד 15:00</dd></div>
           <div><dt>שבת</dt><dd>סגור</dd></div>
         </dl>
-        <div class="ctas" data-in>
-          <a class="btn" href="#visit">ניווט בוויז</a>
-          <a class="line" href="#visit">וואטסאפ</a>
-        </div>
+        <div class="ctas" data-in><a class="btn" href="#visit">ניווט בוויז</a><a class="btn ghost" href="#visit">וואטסאפ</a></div>
       </div>
-      <figure class="ph visit-ph" data-n="2" data-label="חזית החנות בערב, אור חם מבפנים" data-zoom><img src="img/02.webp" alt="חזית בית הקלייה בערב, הקולה נראית דרך החלון" loading="lazy" decoding="async"></figure>
+      <figure class="pic visit-pic" data-reveal><img src="img/02.webp" alt="חזית בית הקלייה בערב, הקולה נראית דרך החלון" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" data-theme="dark">
+  <div class="foot-mark" aria-hidden="true"><span>NOIR</span></div>
   <div class="wrap foot-in">
-    <a class="brand" href="#top">NOIR<small>COFFEE ROASTERS</small></a>
     <p>אתר לדוגמה. העסק, הכתובת והמחירים בדיוניים.</p>
     <nav aria-label="קישורים"><a href="#visit">נגישות</a><a href="#visit">פרטיות</a><a href="#visit">אינסטגרם</a></nav>
   </div>
