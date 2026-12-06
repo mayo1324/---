@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Assistant",sans-serif;background:#FFFFFF;padding:28px;width:1440px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{border-radius:26px;overflow:hidden;border:1px solid #0001;background:var(--bg);position:relative;height:430px;color:var(--ink)}
+.card .num{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 22px "Assistant"}
+.card .name{position:absolute;top:22px;right:80px;font-weight:700;font-size:22px}
+.card .why{position:absolute;top:54px;right:80px;font-size:14px;opacity:.7;max-width:360px;line-height:1.45}
+.card h2{position:absolute;right:30px;top:118px;font-family:"Karantina";font-weight:700;font-size:96px;line-height:.85}
+.card h2 em{font-style:normal;color:var(--in)}
+.card .her{position:absolute;left:10px;bottom:0;height:330px}
+.card .eb{position:absolute;right:30px;top:100px;font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--in)}
+.btns{position:absolute;right:30px;top:262px;display:flex;gap:12px}
+.b{height:48px;padding:0 24px;border-radius:99px;display:inline-flex;align-items:center;font-weight:700;font-size:15px}
+.b.in{background:var(--in);color:var(--inText)}
+.b.ex{background:var(--ex);color:#fff;border:1.5px solid var(--exEdge);box-shadow:0 0 18px var(--exGlow),0 10px 24px var(--exGlow)}
+.tick{position:absolute;left:-20px;right:-20px;bottom:34px;transform:rotate(-2deg);background:var(--tk);color:var(--tkText);font-family:"Karantina";font-size:30px;padding:8px 0;white-space:nowrap;text-align:center;z-index:2}
+.sw{position:absolute;right:30px;top:330px;display:flex;gap:6px;z-index:3}
+.sw i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px #0002}
+.dark .why{opacity:.75}
+</style>
+</head>
+<body>
+<div class="grid">
+
+<div class="card" style="--bg:#ECE8F4;--ink:#1D1530;--in:#5B2C8C;--inText:#FFFFFF;--ex:#9C1F4A;--exEdge:#D46A8E;--exGlow:rgba(156,31,74,.38);--tk:#EADFC4;--tkText:#7A5A1E">
+  <span class="num">1</span><div class="name">ערפל לילך וזהב גביעים</div><div class="why">רקע לילך אפרפר מהגוון הסגול בשיער שלה, סגול שזיף לכפתורים פנימיים, דובדבן עמוק לוואטסאפ, ופס רץ בזהב של הגביעים.</div>
+  <div class="eb">שופטת בינלאומית</div><h2>נטשה <em>טמיר</em></h2>
+  <div class="btns"><span class="b in">לפרטים על הקורסים</span><span class="b ex">וואטסאפ</span></div>
+  <div class="sw"><i style="background:#ECE8F4"></i><i style="background:#5B2C8C"></i><i style="background:#9C1F4A"></i><i style="background:#EADFC4"></i></div>
+  <img class="her" src="../img/natasha-hero.webp" alt=""><div class="tick">שופטת בינלאומית ✦ אקסטרים ופנטזיה ✦ ראשון לציון</div>
+</div>
+
+<div class="card" style="--bg:#E6EFEC;--ink:#12241F;--in:#0E6A5B;--inText:#FFFFFF;--ex:#3A1F9E;--exEdge:#8A78E0;--exGlow:rgba(58,31,158,.38);--tk:#D3E7E1;--tkText:#0E5A4D">
+  <span class="num">2</span><div class="name">אקווריום</div><div class="why">רקע מנטה פנינה קר, ירוק אמרלד מהאקווריום הירוק שלה לכפתורים פנימיים, אינדיגו מהשיער לוואטסאפ. רענן ושונה לגמרי מהדס.</div>
+  <div class="eb">שופטת בינלאומית</div><h2>נטשה <em>טמיר</em></h2>
+  <div class="btns"><span class="b in">לפרטים על הקורסים</span><span class="b ex">וואטסאפ</span></div>
+  <div class="sw"><i style="background:#E6EFEC"></i><i style="background:#0E6A5B"></i><i style="background:#3A1F9E"></i><i style="background:#D3E7E1"></i></div>
+  <img class="her" src="../img/natasha-hero.webp" alt=""><div class="tick">שופטת בינלאומית ✦ אקסטרים ופנטזיה ✦ ראשון לציון</div>
+</div>
+
+<div class="card" style="--bg:#E8ECF7;--ink:#141A33;--in:#2335A6;--inText:#FFFFFF;--ex:#B01F78;--exEdge:#E57AB8;--exGlow:rgba(176,31,120,.36);--tk:#DCE2F5;--tkText:#2335A6">
+  <span class="num">3</span><div class="name">פנטזיה בכחול</div><div class="why">רקע פורצלן כחלחל כמו המסכה הכחולה שלה, כחול קובלט לכפתורים פנימיים, פוקסיה מהפסים הוורודים בשיער לוואטסאפ.</div>
+  <div class="eb">שופטת בינלאומית</div><h2>נטשה <em>טמיר</em></h2>
+  <div class="btns"><span class="b in">לפרטים על הקורסים</span><span class="b ex">וואטסאפ</span></div>
+  <div class="sw"><i style="background:#E8ECF7"></i><i style="background:#2335A6"></i><i style="background:#B01F78"></i><i style="background:#DCE2F5"></i></div>
+  <img class="her" src="../img/natasha-hero.webp" alt=""><div class="tick">שופטת בינלאומית ✦ אקסטרים ופנטזיה ✦ ראשון לציון</div>
+</div>
+
+<div class="card" style="--bg:#F2EDE2;--ink:#1A1512;--in:#94671E;--inText:#FFFFFF;--ex:#1F1A2E;--exEdge:#C9A45A;--exGlow:rgba(201,164,90,.45);--tk:#E7DCC3;--tkText:#6E4D16">
+  <span class="num">4</span><div class="name">מדליית זהב</div><div class="why">רקע שמפניה, זהב עתיק מהגביעים לכפתורים פנימיים, ושחור לילה עם זוהר זהב לוואטסאפ. הכי יוקרתי ושקט, מתאים לשופטת.</div>
+  <div class="eb">שופטת בינלאומית</div><h2>נטשה <em>טמיר</em></h2>
+  <div class="btns"><span class="b in">לפרטים על הקורסים</span><span class="b ex">וואטסאפ</span></div>
+  <div class="sw"><i style="background:#F2EDE2"></i><i style="background:#94671E"></i><i style="background:#1F1A2E"></i><i style="background:#E7DCC3"></i></div>
+  <img class="her" src="../img/natasha-hero.webp" alt=""><div class="tick">שופטת בינלאומית ✦ אקסטרים ופנטזיה ✦ ראשון לציון</div>
+</div>
+
+<div class="card dark" style="--bg:#1A1426;--ink:#F3EEF8;--in:#D9A94E;--inText:#1A1426;--ex:#6A3FD6;--exEdge:#A98BFF;--exGlow:rgba(106,63,214,.55);--tk:#2A2140;--tkText:#D9A94E">
+  <span class="num">5</span><div class="name">במה בלילה (כהה)</div><div class="why">רקע שזיף לילי כהה, זהב לכפתורים פנימיים, סגול חשמלי זוהר לוואטסאפ. כמו אור במה בתחרות.</div>
+  <div class="eb">שופטת בינלאומית</div><h2>נטשה <em>טמיר</em></h2>
+  <div class="btns"><span class="b in">לפרטים על הקורסים</span><span class="b ex">וואטסאפ</span></div>
+  <div class="sw"><i style="background:#1A1426"></i><i style="background:#D9A94E"></i><i style="background:#6A3FD6"></i><i style="background:#2A2140"></i></div>
+  <img class="her" src="../img/natasha-hero.webp" alt=""><div class="tick">שופטת בינלאומית ✦ אקסטרים ופנטזיה ✦ ראשון לציון</div>
+</div>
+
+<div class="card" style="--bg:#F5E9E4;--ink:#1E1416;--in:#A83A32;--inText:#FFFFFF;--ex:#3A1F9E;--exEdge:#8A78E0;--exGlow:rgba(58,31,158,.38);--tk:#F1D9D5;--tkText:#8F2C26">
+  <span class="num">0</span><div class="name">הנוכחית, להשוואה</div><div class="why">קרם ורדרד, אדום לבנים ואינדיגו. קרובה מדי לאתר של הדס.</div>
+  <div class="eb">שופטת בינלאומית</div><h2>נטשה <em>טמיר</em></h2>
+  <div class="btns"><span class="b in">לפרטים על הקורסים</span><span class="b ex">וואטסאפ</span></div>
+  <div class="sw"><i style="background:#F5E9E4"></i><i style="background:#A83A32"></i><i style="background:#3A1F9E"></i><i style="background:#F1D9D5"></i></div>
+  <img class="her" src="../img/natasha-hero.webp" alt=""><div class="tick">שופטת בינלאומית ✦ אקסטרים ופנטזיה ✦ ראשון לציון</div>
+</div>
+
+</div>
+</body>
+</html>
