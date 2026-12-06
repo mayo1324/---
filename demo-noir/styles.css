@@ -68,22 +68,27 @@ em{font-style:normal;color:var(--accent)}
 .hero-media{position:absolute;inset:0;z-index:2;margin:0;overflow:hidden}
 .hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 46%,transparent)}
-.hero-kick{position:absolute;z-index:3;top:clamp(96px,14vh,130px);inset-inline-start:var(--gutter);color:color-mix(in srgb,var(--ink) 70%,transparent)}
-.hero-h1{position:absolute;z-index:3;bottom:clamp(36px,8vh,84px);inset-inline-start:var(--gutter);font-family:var(--f-display);font-weight:var(--w-display);font-size:var(--h1);line-height:var(--h1-lh);letter-spacing:var(--h1-ls)}
-.hero-side{position:absolute;z-index:3;bottom:clamp(36px,8vh,84px);inset-inline-end:var(--gutter);width:min(400px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+/* the cup cut out of the same photo, laid exactly over it and NOT clipped: it breaks out of the frame */
+.hero-pop{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
+.hero-pop img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.js .hero-pop{display:block}
+.js .hero-media img,.js .hero-pop img{position:absolute;max-width:none;object-fit:fill}
+.hero-kick{position:absolute;z-index:4;top:clamp(96px,14vh,130px);inset-inline-start:var(--gutter);color:var(--fg-2)}
+.hero-h1{position:absolute;z-index:4;bottom:clamp(36px,8vh,84px);inset-inline-start:var(--gutter);font-family:var(--f-display);font-weight:var(--w-display);font-size:var(--h1);line-height:var(--h1-lh);letter-spacing:var(--h1-ls)}
+.hero-side{position:absolute;z-index:4;bottom:clamp(36px,8vh,84px);inset-inline-end:var(--gutter);width:min(400px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .hero-side .lead{color:color-mix(in srgb,var(--ink) 82%,transparent);font-size:clamp(16px,1.25vw,18px)}
 .hero .btn{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .hero .btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
 .open{display:flex;align-items:center;gap:10px;font-size:13px;color:color-mix(in srgb,var(--ink) 70%,transparent)}
 .open b{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.cue{position:absolute;z-index:3;bottom:clamp(36px,8vh,84px);inset-inline-end:var(--gutter);display:none;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.cue{position:absolute;z-index:4;bottom:clamp(36px,8vh,84px);inset-inline-end:var(--gutter);display:none;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;color:var(--fg-2)}
 .cue i{display:block;width:1px;height:46px;background:currentColor;transform-origin:top;animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* JS start state: small framed cup in the middle of a giant wordmark */
-.js .hero-media{clip-path:inset(16% 37% 14% 37% round 22px)}
 .js .hero-veil{opacity:0}
 .js .hero-side{opacity:0;visibility:hidden}
 .js .cue{display:flex}
+.js .hero-h1{color:var(--fg)}
 
 /* STORY */
 .story{position:relative;padding-block:var(--section-y)}
@@ -203,7 +208,6 @@ html:not(.js) .band{position:relative;inset:auto;transform:none}
   .nav-side{display:none}
   .brand{grid-column:2}
   .burger{display:flex}
-  .js .hero-media{clip-path:inset(22% 18% 30% 18% round 18px)}
   .wordmark .m{font-size:40vw}
   .hero-side{inset-inline:var(--gutter);max-width:none}
   .cue{display:none!important}
