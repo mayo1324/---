@@ -163,8 +163,7 @@
       gsap.fromTo(h, { rotate: -90 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: h, start: 'top 95%', end: 'top 55%', scrub: 1 } });
     });
 
-    /* gallery reel slides sideways with the scroll, the ticker runs the other way */
-    gsap.fromTo('#reel', { x: function () { return isMob() ? -160 : -260; } }, { x: function () { return isMob() ? 200 : 300; }, ease: 'none', scrollTrigger: { trigger: '#work', start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
+    /* the gallery strip loops by itself in CSS; the ticker runs with the scroll */
     gsap.fromTo('.ticker .tk', { xPercent: 0 }, { xPercent: -18, ease: 'none', scrollTrigger: { trigger: '.ticker', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
 
     /* final: the avatar settles */
