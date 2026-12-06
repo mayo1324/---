@@ -259,7 +259,11 @@
   });
 
   /* ---------- MOMENT ---------- */
-  gsap.fromTo('.moment-media img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.moment', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // the smoke video opens from a pill on desktop, the glow behind it breathes in
+  gsap.matchMedia().add('(min-width: 861px)', () => {
+    gsap.fromTo('.mv', { clipPath: 'inset(8% 12% 8% 12% round 400px)' }, { clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '.moment', start: 'top 85%', end: 'center 55%', scrub: 1 } });
+    gsap.from('.moment-vid .glow', { scale: 0.4, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.moment', start: 'top 85%', end: 'center 55%', scrub: 1 } });
+  });
   gsap.fromTo(splitWords(document.querySelector('.quote p')), { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.quote', start: 'top 85%', end: 'bottom 55%', scrub: true } });
 
   // club video opens from a pill, its glow breathes in
