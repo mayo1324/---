@@ -492,3 +492,29 @@ footer .soc svg{width:20px;height:20px;fill:url(#gIcon);stroke:none}
   .hero{border-radius:0}
   .hero .hscrim{background:linear-gradient(transparent,#F8F3F2)}
 }
+
+/* ===== silk background: one fixed layer behind the whole page ===== */
+html{background:#F8F3F2}
+body{background:transparent}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;height:100lvh}
+.bgfx .bg-img{position:absolute;left:0;right:0;top:-2%;height:110%;background:url(img/bg-wide.webp) center/cover no-repeat;animation:silk 26s ease-in-out infinite alternate;transform-origin:50% 40%}
+.bgfx .bg-img::after{content:"";position:absolute;inset:0;background:rgba(248,243,242,.28)}
+@keyframes silk{from{scale:1}to{scale:1.05}}
+/* a soft band of light that passes slowly across the silk */
+.bgfx .bg-glint{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.32) 50%,transparent 60%);animation:glint 14s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes glint{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
+/* the hero lets the silk through behind her */
+.hero{background:transparent}
+.hero .scene>rect:first-of-type{fill:transparent}
+.hero .scene{opacity:.55}
+.hero .hscrim{display:none}
+.hero .her img{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+@media (max-width:760px){
+  .bgfx .bg-img{background-image:url(img/bg-tall.webp)}
+}
+.hero .scene{-webkit-mask:linear-gradient(#000 55%,transparent 92%);mask:linear-gradient(#000 55%,transparent 92%)}
+.hero .her img{-webkit-mask:linear-gradient(#000 74%,transparent 99%);mask:linear-gradient(#000 74%,transparent 99%)}
+@media (min-width:761px){
+  .hero{-webkit-mask:linear-gradient(#000 68%,transparent 100%);mask:linear-gradient(#000 68%,transparent 100%)}
+  .hero .scene,.hero .her img{-webkit-mask:none;mask:none}
+}

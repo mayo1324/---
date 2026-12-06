@@ -134,6 +134,8 @@
       gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
     });
 
+    /* the silk background drifts a touch slower than the page */
+    gsap.fromTo('.bgfx .bg-img', { yPercent: 0 }, { yPercent: -6, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1.5 } });
     /* hero: the name sinks, she stays, the spheres drift away */
     var hs = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('.hero .ttl', { yPercent: 30, opacity: 0.25, ease: 'none', scrollTrigger: hs });

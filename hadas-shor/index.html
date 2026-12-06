@@ -19,12 +19,15 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hadas-hero.webp" as="image">
+<link rel="preload" href="img/bg-wide.webp" as="image" media="(min-width:761px)">
+<link rel="preload" href="img/bg-tall.webp" as="image" media="(max-width:760px)">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('booted')},3500)</script>
 </head>
 <body>
 <a class="skip" href="#main">דלגי לתוכן</a>
+<div class="bgfx" aria-hidden="true"><i class="bg-img"></i><i class="bg-glint"></i></div>
 
 <header class="nav" id="nav">
   <a href="#top" class="logo" data-scroll aria-label="הדס שור, חזרה למעלה">Hadas Shor</a>
