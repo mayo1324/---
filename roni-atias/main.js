@@ -59,28 +59,63 @@
     drawLashes(x, { x: W * 0.5 + lw * 0.04, y: H * (opt.ly || 0.7), width: lw, lift: 1, seed: opt.lseed || 5, tones: opt.tones });
   }
 
-  /* static art: treatment cards */
-  function drawArt() {
-    $$('canvas[data-art]').forEach(function (cv) {
-      var c = fit(cv), x = c.x, W = c.w, H = c.h, k = cv.dataset.art;
-      var o = { x: W * 0.5, y: H * 0.56, width: W * 0.78, progress: 1, seed: 11 };
-      if (k === 'nat') drawBrow(x, o);
-      if (k === 'micro') { outline(x, o, 'rgba(42,27,30,.38)'); o.count = Math.round(W * 1.15); o.underlay = false; o.seed = 5; drawBrow(x, o); }
-      if (k === 'lash') drawLashes(x, { x: W * 0.5, y: H * 0.66, width: W * 0.66, lift: 1, seed: 5 });
-      if (k === 'lift') { drawBrow(x, o); gloss(x, o); }
+  /* treatment cards: each drawing plays its own treatment as the card scrolls in */
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function eio(v) { return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; }
+  /* mapping lines that start spread apart and close in on the brow */
+  function mapClose(x, o, s) {
+    var pts = [0.02, 0.5, 0.985].map(function (t) { return browPoint(t, o); });
+    var mid = o.x;
+    x.save(); x.strokeStyle = 'rgba(42,27,30,' + (0.18 + 0.3 * s) + ')'; x.lineWidth = 1; x.setLineDash([4, 5]);
+    pts.forEach(function (p, i) {
+      var dx = i === 1 ? 0 : (p[0] > mid ? 1 : -1) * o.width * 0.2 * (1 - s), lift = i === 1 ? -o.width * 0.12 * (1 - s) : 0;
+      x.beginPath(); x.moveTo(p[0] + dx, p[1] - o.width * 0.3 + lift); x.lineTo(p[0] + dx, p[1] + o.width * 0.3 + lift); x.stroke();
     });
+    x.setLineDash([]);
+    if (s > 0.92) { x.globalAlpha = (s - 0.92) / 0.08; x.fillStyle = DARK; pts.forEach(function (p) { diamond(x, p[0], p[1] - o.width * 0.02, Math.min(5, Math.max(3.2, o.width * 0.016))); }); }
+    x.restore();
   }
+  var artP = {};
+  function drawCard(cv) {
+    var c = fit(cv), x = c.x, W = c.w, H = c.h, k = cv.dataset.art, p = artP[k] == null ? (reduce || !hasGsap ? 1 : 0) : artP[k];
+    var o = { x: W * 0.5, y: H * 0.56, width: W * 0.78, progress: 1, seed: 11 };
+    if (k === 'nat') {
+      var close = eio(clamp01(p / 0.6)), grow = clamp01((p - 0.3) / 0.7);
+      outline(x, o, 'rgba(42,27,30,' + (0.34 * (1 - grow)) + ')');
+      if (grow > 0) { o.progress = grow; drawBrow(x, o); }
+      mapClose(x, o, close);
+    }
+    if (k === 'micro') {
+      outline(x, o, 'rgba(42,27,30,.34)');
+      var mp = clamp01((p - 0.06) / 0.86);
+      o.count = Math.round(W * 1.15); o.underlay = false; o.seed = 5; o.progress = mp;
+      var tip = mp > 0 ? drawBrow(x, o) : browPoint(0, o).reduce(function (a, v, i) { a[i ? 'y' : 'x'] = v; return a; }, {});
+      if (mp < 1) { /* the blade, drawing stroke after stroke */
+        var a = Math.max(0, 1 - mp * 0.2), len = Math.min(46, W * 0.17);
+        x.save(); x.globalAlpha = mp >= 0.98 ? (1 - mp) / 0.02 : 1; x.strokeStyle = DARK; x.lineWidth = 1.6; x.lineCap = 'round';
+        x.beginPath(); x.moveTo(tip.x, tip.y - 4); x.lineTo(tip.x + len * 0.42, tip.y - 4 - len); x.stroke();
+        x.fillStyle = DARK; diamond(x, tip.x, tip.y - 4, 3.2 * a + 1); x.restore();
+      }
+    }
+    if (k === 'lash') drawLashes(x, { x: W * 0.5, y: H * 0.66, width: W * 0.66, lift: eio(clamp01((p - 0.08) / 0.8)), seed: 5 });
+    if (k === 'lift') {
+      var cb = eio(clamp01((p - 0.08) / 0.78));
+      o.comb = cb; drawBrow(x, o);
+      if (cb > 0.85) { x.save(); x.globalAlpha = (cb - 0.85) / 0.15; gloss(x, o); x.restore(); }
+    }
+  }
+  function drawArt() { $$('canvas[data-art]').forEach(drawCard); }
 
-  /* steps: one big panel whose drawing changes from step to step */
-  var stepNow = 2;
+  /* booking card: one panel whose drawing follows the visit, step by step */
+  var stepNow = 1;
   function drawStep() {
     var cv = $('#stepArt'); if (!cv) return;
     var c = fit(cv), x = c.x, W = c.w, H = c.h, k = stepNow;
-    var o = { x: W * 0.5, y: H * 0.42, width: W * 0.62, progress: 1, seed: 11 };
-    if (k === 1) { outline(x, o, 'rgba(42,27,30,.35)'); drawLashes(x, { x: W * 0.52, y: H * 0.74, width: W * 0.5, lift: 0, seed: 5, lower: false }); }
-    if (k === 2) { outline(x, o, 'rgba(42,27,30,.4)'); mapLines(x, o, 'rgba(42,27,30,.4)', DARK); drawLashes(x, { x: W * 0.52, y: H * 0.74, width: W * 0.5, lift: 0.35, seed: 5, lower: false }); }
-    if (k === 3) { drawBrow(x, o); drawLashes(x, { x: W * 0.52, y: H * 0.74, width: W * 0.5, lift: 1, seed: 5, lower: false }); }
-    if (k === 4) { drawBrow(x, o); gloss(x, o); drawLashes(x, { x: W * 0.52, y: H * 0.74, width: W * 0.5, lift: 1, seed: 5, lower: false }); }
+    var o = { x: W * 0.5, y: H * 0.4, width: W * 0.6, progress: 1, seed: 11 };
+    var L = { x: W * 0.52, y: H * 0.76, width: W * 0.48, seed: 5, lower: false };
+    if (k === 1) { outline(x, o, 'rgba(42,27,30,.35)'); L.lift = 0; drawLashes(x, L); }
+    if (k === 2) { outline(x, o, 'rgba(42,27,30,.4)'); mapLines(x, o, 'rgba(42,27,30,.4)', DARK); L.lift = 0.35; drawLashes(x, L); }
+    if (k === 3) { drawBrow(x, o); gloss(x, o); L.lift = 1; drawLashes(x, L); }
   }
 
   /* hero panel: a brow and a lifted lash line, drawn in */
@@ -107,37 +142,121 @@
     });
   }
 
-  /* booking: cream lashes on mocha */
+  /* booking: lifted lashes over the title */
   function drawBook() {
     var cv = $('#bookLash'); if (!cv) return;
     var c = fit(cv);
-    drawLashes(c.x, { x: c.w * 0.5, y: c.h * 0.78, width: c.w * 0.88, lift: 1, seed: 9, tones: CREAM });
+    drawLashes(c.x, { x: c.w * 0.5, y: c.h * 0.78, width: c.w * 0.88, lift: 1, seed: 9 });
   }
 
   /* seams: each section rises into the one above as a wave of its own colour, with a lash line on its crest */
+  function seamGeom(cv, w, h) {
+    var a = (cv.dataset.seam || '3,r').split(','), seed = +a[0], flip = a[1] === 'l';
+    var mob = w < 820, vz = 0.86 + (seed * 37 % 15) / 100, Wl = (mob ? Math.min(w * 0.64, h * 2.05) : Math.min(w * 0.3, h * 2.0)) * vz;
+    var sh = ((seed * 53) % 11 - 5) / 100, cx = flip ? w * ((mob ? 0.34 : 0.26) + sh) : w * ((mob ? 0.66 : 0.74) + sh), base = h * 0.84;
+    var A = h * (mob ? 0.05 : 0.07), f = (mob ? 2.2 : 3.2) * Math.PI / w, ph = seed * 0.9;
+    function lidY(xx) {
+      var u = flip ? 0.5 + (xx - cx) / Wl : 0.5 - (xx - cx) / Wl;
+      if (u < 0 || u > 1) return 0;
+      return lashPoint(u, { x: 0, y: 0, width: Wl, flip: flip })[1];
+    }
+    function calm(xx) { var d = Math.abs(xx - cx) / (Wl * 0.5); return d < 1 ? 0 : Math.min(1, (d - 1) / 0.6); }
+    return { seed: seed, flip: flip, cx: cx, Wl: Wl, base: base, yAt: function (xx) { return base + A * Math.sin(xx * f + ph) * calm(xx) + lidY(xx); } };
+  }
   function drawSeams() {
     $$('canvas.seam').forEach(function (cv) {
-      var c = fit(cv), x = c.x, w = c.w, h = c.h;
-      var a = (cv.dataset.seam || '3,r').split(','), seed = +a[0], flip = a[1] === 'l';
-      var sec = cv.parentElement, dark = sec.classList.contains('dark');
-      var mob = w < 820, vz = 0.86 + (seed * 37 % 15) / 100, Wl = (mob ? Math.min(w * 0.64, h * 2.05) : Math.min(w * 0.3, h * 2.0)) * vz;
-      var sh = ((seed * 53) % 11 - 5) / 100, cx = flip ? w * ((mob ? 0.34 : 0.26) + sh) : w * ((mob ? 0.66 : 0.74) + sh), base = h * 0.84;
-      var A = h * (mob ? 0.05 : 0.07), f = (mob ? 2.2 : 3.2) * Math.PI / w, ph = seed * 0.9;
-      function lidY(xx) {
-        var u = flip ? 0.5 + (xx - cx) / Wl : 0.5 - (xx - cx) / Wl;
-        if (u < 0 || u > 1) return 0;
-        return lashPoint(u, { x: 0, y: 0, width: Wl, flip: flip })[1];
-      }
-      function calm(xx) { var d = Math.abs(xx - cx) / (Wl * 0.5); return d < 1 ? 0 : Math.min(1, (d - 1) / 0.6); }
+      var c = fit(cv), x = c.x, w = c.w, h = c.h, g = seamGeom(cv, w, h);
+      var dark = cv.parentElement.classList.contains('dark');
       x.fillStyle = dark ? DARK : LIGHT;
       x.beginPath(); x.moveTo(0, h + 1);
-      for (var xx = 0; xx <= w + 4; xx += 4) {
-        var y = base + A * Math.sin(xx * f + ph) * calm(xx) + lidY(xx);
-        x.lineTo(xx, y);
-      }
+      for (var xx = 0; xx <= w + 4; xx += 4) x.lineTo(xx, g.yAt(xx));
       x.lineTo(w + 4, h + 1); x.closePath(); x.fill();
-      drawLashes(x, { x: cx, y: base, width: Wl, lift: 1, seed: seed, flip: flip, lid: false, lower: false, tones: dark ? MOCHA : CREAM, weight: 1.25 });
+      drawLashes(x, { x: g.cx, y: g.base, width: g.Wl, lift: 1, seed: g.seed, flip: g.flip, lid: false, lower: false, tones: dark ? MOCHA : CREAM, weight: 1.25 });
     });
+  }
+
+  /* ---------- the thread: one fine hair that runs from wave to wave through the whole page ---------- */
+  var thread = { pts: [], head: -1, target: 0, drawn: null };
+  function bez(out, p0, p1, p2, p3, step) {
+    var len = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]) + 1, n = Math.max(6, Math.ceil(len / (step || 5)));
+    for (var i = out.length ? 1 : 0; i <= n; i++) {
+      var t = i / n, u = 1 - t;
+      out.push([u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]]);
+    }
+  }
+  function buildThread() {
+    var cv = $('#thread'); if (!cv) return;
+    var sy = window.scrollY || window.pageYOffset || 0, vw = document.documentElement.clientWidth;
+    var wrap = $('#about .wrap') || $('main .wrap'), wl = wrap.getBoundingClientRect().left;
+    var side = Math.round(Math.max(9, Math.min(70, wl * 0.42)));
+    var nodes = $$('canvas.seam').map(function (sc) {
+      var r = sc.getBoundingClientRect(), g = seamGeom(sc, r.width, r.height), top = r.top + sy;
+      var cy = top + g.base + g.yAt(g.cx) - g.base - g.Wl * 0.07;
+      return { g: g, top: top, h: r.height, cx: g.cx, cy: cy, xs: g.flip ? side : vw - side, dark: sc.parentElement.classList.contains('dark'), y: function (xx) { return top + g.yAt(xx); } };
+    });
+    if (!nodes.length) return;
+    var pts = [], i, n, nx;
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i]; nx = nodes[i + 1];
+      var secTop = n.top + n.h, dir = n.xs > n.cx ? 1 : -1;
+      /* out of the lashes and down to this section's margin */
+      bez(pts, [n.cx, n.cy], [n.cx + dir * n.g.Wl * 0.18, n.cy + n.h * 0.25], [n.xs, secTop - n.h * 0.2], [n.xs, secTop + 70]);
+      var end;
+      if (nx) end = nx.top + nx.h * 0.3 - 30;
+      else { var wm = $('.wordmark'); end = wm ? wm.getBoundingClientRect().top + sy - 20 : secTop + 300; }
+      /* along the margin, with a soft sway */
+      var y0 = secTop + 70, run = Math.max(0, end - y0), steps = Math.ceil(run / 6);
+      for (var k = 1; k <= steps; k++) { var yy = y0 + run * k / steps; pts.push([n.xs + Math.sin((yy - y0) / 260) * 5 * Math.min(1, (yy - y0) / 120, (end - yy) / 120), yy]); }
+      if (nx) { /* across, into the next wave's lashes */
+        var d2 = nx.cx > n.xs ? 1 : -1;
+        bez(pts, [n.xs, end], [n.xs, end + nx.h * 0.25], [nx.cx - d2 * nx.g.Wl * 0.5, nx.cy + nx.h * 0.08], [nx.cx, nx.cy]);
+      } else {
+        /* the last stretch underlines the name in the footer */
+        var t = $('.wordmark'), rr = null;
+        if (t && t.firstChild) { var rg = document.createRange(); rg.selectNodeContents(t); rr = rg.getBoundingClientRect(); }
+        if (rr) {
+          var by = rr.bottom + sy - rr.height * 0.12, l = rr.left - 6, rt = rr.right + 10, d3 = n.xs < vw / 2 ? 1 : -1;
+          var a0 = d3 > 0 ? l : rt, a1 = d3 > 0 ? rt : l;
+          bez(pts, [n.xs, end], [n.xs, by], [a0 - d3 * 20, by + 10], [a0 + d3 * (rr.width * 0.12), by + 6]);
+          bez(pts, [a0 + d3 * (rr.width * 0.12), by + 6], [a0 + d3 * rr.width * 0.5, by + 2], [a1 - d3 * rr.width * 0.2, by + 4], [a1, by - rr.height * 0.18]);
+        }
+      }
+    }
+    /* colour: opposite to the ground under each point; gaps where the gallery strip passes */
+    var hides = $$('.strip-wrap').map(function (el) { var r = el.getBoundingClientRect(); return [r.top + sy + 6, r.bottom + sy - 4]; });
+    var mx = -1e9;
+    thread.pts = pts.map(function (p) {
+      var j = -1; for (var q = 0; q < nodes.length; q++) if (p[1] >= nodes[q].y(p[0])) j = q;
+      var dark = j < 0 ? true : nodes[j].dark, hid = hides.some(function (h) { return p[1] > h[0] && p[1] < h[1]; });
+      mx = Math.max(mx, p[1]);
+      return { x: p[0], y: p[1], m: mx, c: dark ? 1 : 0, h: hid };
+    });
+    thread.drawn = null; renderThread(true);
+  }
+  function renderThread(force) {
+    var cv = $('#thread'); if (!cv || !thread.pts.length) return;
+    var sy = window.scrollY || window.pageYOffset || 0, vh = window.innerHeight;
+    var docH = document.documentElement.scrollHeight, near = Math.max(0, Math.min(1, 1 - (docH - sy - vh) / (vh * 0.6)));
+    thread.target = reduce ? 1e9 : sy + vh * (0.8 + 0.5 * near);
+    if (thread.head < 0 || reduce) thread.head = thread.target; else thread.head += (thread.target - thread.head) * 0.14;
+    var key = Math.round(sy) + ':' + Math.round(thread.head);
+    if (!force && key === thread.drawn) return;
+    thread.drawn = key;
+    var c = fit(cv), x = c.x, P = thread.pts, last = null;
+    x.lineCap = 'round'; x.lineJoin = 'round';
+    var cur = -1, i;
+    for (i = 0; i < P.length; i++) {
+      var p = P[i]; if (p.m > thread.head) break;
+      var y = p.y - sy, onScreen = y > -40 && y < vh + 40;
+      var prev = P[i - 1];
+      if (prev && onScreen && !p.h && !prev.h) {
+        if (cur !== p.c) { if (cur >= 0) x.stroke(); cur = p.c; x.beginPath(); x.strokeStyle = p.c ? 'rgba(239,231,227,.62)' : 'rgba(42,27,30,.5)'; x.lineWidth = 1.25; x.moveTo(prev.x, prev.y - sy); }
+        x.lineTo(p.x, y);
+      }
+      last = p;
+    }
+    if (cur >= 0) x.stroke();
+    if (last && i < P.length && !last.h) { x.fillStyle = last.c ? LIGHT : DARK; diamond(x, last.x, last.y - sy, 3.6); }
   }
 
   /* method: dark brow drawn by scroll, mapping lines and connectors to the callouts */
@@ -195,15 +314,7 @@
     svg.innerHTML = out;
   }
 
-  /* compare: the soft column highlight sits behind Roni's column */
-  function placeHl() {
-    var hl = $('#hl'), th = $('.table .th.bar'), tb = $('.table');
-    if (!hl || !th) return;
-    var a = th.getBoundingClientRect(), b = tb.getBoundingClientRect();
-    hl.style.left = (a.left - b.left) + 'px'; hl.style.width = a.width + 'px';
-  }
-
-  function drawAll() { drawArt(); drawHero(); drawBook(); drawMethod(); drawStep(); drawSeams(); placeHl(); }
+  function drawAll() { drawArt(); drawHero(); drawBook(); drawMethod(); drawStep(); drawSeams(); buildThread(); }
 
   /* ---------- smooth scroll ---------- */
   var lenis = null;
@@ -329,10 +440,6 @@
       if (!inner.length) return;
       gsap.fromTo(inner, { y: 90 }, { y: 0, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 25%', scrub: 1.2 } });
     });
-    /* seams rise a touch as they arrive, so every colour change feels like a tide */
-    $$('canvas.seam').forEach(function (cv) {
-      gsap.fromTo(cv, { yPercent: 18 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: cv.parentElement, start: 'top bottom', end: 'top 55%', scrub: 1 } });
-    });
     /* the hero sinks softly as you leave it */
     gsap.fromTo('.hero-a, .hero-b .lead, .hero-b .row', { y: 0 }, { y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('#heroPanel', { scale: 1.04, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -347,31 +454,28 @@
     $$('.ghost').forEach(function (g) {
       gsap.fromTo(g, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: g.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
-    gsap.fromTo('#cmpTw', { y: 60, rotate: 14 }, { y: -60, rotate: 4, ease: 'none', scrollTrigger: { trigger: '.compare', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('#cmpTw', { y: 60, rotate: 14 }, { y: -60, rotate: 4, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
 
     /* treatment cards rise in a little wave */
     if (window.innerWidth > 820) gsap.utils.toArray('.card').forEach(function (c, i) {
       gsap.fromTo(c, { yPercent: 0 }, { yPercent: i % 2 ? -5 : 5, ease: 'none', scrollTrigger: { trigger: '.cards', start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
-    /* steps: the panel stays, the drawing and the active step change with the scroll */
-    var list = $$('.step');
-    if (list.length) {
-      var desk = window.innerWidth > 820;
-      if (desk) ScrollTrigger.create({ trigger: '.steps-grid', start: 'top 110px', end: 'bottom bottom', pin: '.steps-stick', pinSpacing: false });
-      list.forEach(function (st, i) {
-        ScrollTrigger.create({
-          trigger: st, start: desk ? 'top 62%' : 'top 75%', end: 'bottom 62%',
-          onToggle: function (self) { if (self.isActive) setStep(i + 1); }
-        });
-      });
-      setStep(1);
-    }
-
-    /* compare rows tick in */
-    gsap.utils.toArray('.trow .d1').forEach(function (d) {
-      gsap.from(d, { scale: 0, duration: 0.8, ease: 'back.out(2.4)', scrollTrigger: { trigger: d, start: 'top 90%', once: true } });
+    /* each treatment card plays its drawing as it comes up */
+    $$('canvas[data-art]').forEach(function (cv) {
+      var k = cv.dataset.art; artP[k] = 0;
+      ScrollTrigger.create({ trigger: cv, start: 'top 94%', end: 'top 38%', scrub: 0.7, onUpdate: function (self) { artP[k] = self.progress; drawCard(cv); } });
     });
+
+    /* booking: the three steps follow the scroll through the card */
+    if ($('.book-card')) ScrollTrigger.create({
+      trigger: '.book-card', start: 'top 75%', end: 'bottom 45%',
+      onUpdate: function (self) { setStep(1 + Math.min(2, Math.floor(self.progress * 3))); }
+    });
+
+    /* the thread follows the reader down the page */
+    gsap.ticker.add(function () { renderThread(false); });
+    ScrollTrigger.addEventListener('refresh', buildThread);
 
     /* gallery strip slides sideways with the scroll */
     var strip = $('#strip');
@@ -385,7 +489,7 @@
   function setStep(k) {
     if (k === stepNow && setStep.done) return;
     setStep.done = true; stepNow = k;
-    $$('.step').forEach(function (s, i) { s.classList.toggle('on', i + 1 === k); });
+    $$('.stps .step').forEach(function (s, i) { s.classList.toggle('on', i + 1 === k); });
     $$('.stage-bar i').forEach(function (b, i) { b.classList.toggle('on', i + 1 === k); });
     var n = $('#stageNum'); if (n) n.textContent = '0' + k;
     var cv = $('#stepArt');
@@ -568,6 +672,7 @@
     drawAll();
     scrollMotion();
     intro(heroIn);
+    if (reduce) window.addEventListener('scroll', function () { renderThread(true); }, { passive: true });
     var rt, lastW = window.innerWidth;
     if (hasGsap) ScrollTrigger.config({ ignoreMobileResize: true });
     window.addEventListener('resize', function () {

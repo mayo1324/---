@@ -1,5 +1,5 @@
 /* Procedural laminated brow: thousands of tapered hairs combed into a neat shape.
-   drawBrow(ctx, {x, y, width, progress, seed, flip}) draws the brow with its head at the right.
+   drawBrow(ctx, {x, y, width, progress, seed, flip, comb}) draws the brow with its head at the right.
    Returns the screen point where the brush is at `progress` (for placing the wand). */
 (function (g) {
   var FILTER_OK = (function () { try { var c = document.createElement('canvas').getContext('2d'); c.filter = 'blur(2px)'; return c.filter === 'blur(2px)'; } catch (e) { return false; } })();
@@ -74,7 +74,13 @@
       var rx = fr.c[0] + fr.nx * hr.v * th, ry = fr.c[1] + fr.ny * hr.v * th;
       var ca = Math.cos(hr.ang), sa = Math.sin(hr.ang);
       var dx = ca * fr.tx + sa * fr.nx, dy = ca * fr.ty + sa * fr.ny;
-      var L = hr.len, ex = rx + dx * L, ey = ry + dy * L;
+      var L = hr.len;
+      if (o.comb) { /* lamination: every hair brushed up and slightly back toward the tail */
+        var cb = o.comb * 0.72, ux = -0.32, uy = -0.95;
+        dx = dx * (1 - cb) + ux * cb; dy = dy * (1 - cb) + uy * cb;
+        var dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl; L *= 1 + 0.22 * o.comb;
+      }
+      var ex = rx + dx * L, ey = ry + dy * L;
       var mx = rx + dx * L * 0.5 + fr.tx * L * hr.bend, my = ry + dy * L * 0.5 + fr.ty * L * hr.bend;
       // tapered hair: thin root, fullest near a quarter of its length, fine tip
       var wpx = hr.w * W, S = 6, left = [], right = [];
