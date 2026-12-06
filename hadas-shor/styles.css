@@ -435,3 +435,32 @@ body::before{opacity:.035}
   .rtrack{animation-duration:42s}
   .rtrack figure{margin-inline-start:10px;border-radius:14px}
 }
+
+/* ===== buttons: glowing purple glass for anything that leaves the site, rose pink for the rest ===== */
+:root{--rose:#E89AAE;--rose-hi:#F4BFCD;--rose-lo:#D6849A}
+.btn,.hero .go{background:linear-gradient(180deg,var(--rose-hi) 0%,var(--rose) 55%,var(--rose-lo) 100%);color:#1C1B1E;
+  box-shadow:0 10px 26px color-mix(in srgb,var(--rose) 40%,transparent),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(150,50,80,.18)}
+.btn .ic{background:#1C1B1E}.btn .ic svg{fill:var(--rose)}
+/* external: WhatsApp and Instagram */
+.btn[data-wa],.btn[data-ext],.fab,.nav .pill.acc,.sheet .btn[data-wa]{
+  color:#FFFFFF;border:1.6px solid transparent;
+  background:linear-gradient(180deg,#2E1C52 0%,#1A0F33 60%,#140A28 100%) padding-box,
+             linear-gradient(115deg,#FFFFFF 0%,#F7B8DA 28%,#A487FF 58%,#7DB4FF 82%,#FFFFFF 100%) border-box;
+  box-shadow:0 0 22px rgba(150,110,255,.45),0 12px 30px rgba(70,40,150,.35),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -12px 24px rgba(130,90,255,.22);
+  transition:box-shadow .4s,transform .35s}
+.btn[data-wa]:hover,.btn[data-ext]:hover,.fab:hover,.nav .pill.acc:hover{
+  box-shadow:0 0 34px rgba(170,130,255,.7),0 14px 34px rgba(70,40,150,.4),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -12px 24px rgba(150,110,255,.3)}
+.btn[data-wa],.btn[data-ext]{padding:0 26px 0 32px;gap:16px}
+.btn[data-wa] .ic,.btn[data-ext] .ic{background:none;width:26px;height:26px}
+.btn[data-wa] .ic svg,.btn[data-ext] .ic svg,.fab svg,.nav .pill.acc svg{width:24px;height:24px;fill:url(#gIcon);filter:drop-shadow(0 0 6px rgba(244,154,200,.45))}
+.nav .pill.acc{gap:8px;padding:0 16px 0 18px}.nav .pill.acc svg{width:18px;height:18px}
+.fab svg{width:22px;height:22px}
+.ig-link{height:50px;margin-top:18px;font-size:15px}
+.ig-link .ic svg{width:22px!important;height:22px!important}
+/* small round versions: track links and footer icons */
+.track .more i,footer .soc a{border:1.4px solid transparent;
+  background:linear-gradient(180deg,#2E1C52,#140A28) padding-box,linear-gradient(115deg,#FFFFFF,#F7B8DA 30%,#A487FF 62%,#7DB4FF) border-box!important;
+  box-shadow:0 0 14px rgba(150,110,255,.4),inset 0 -6px 12px rgba(130,90,255,.25)}
+.track .more i svg{width:16px;height:16px;fill:url(#gIcon)}
+footer .soc svg{width:20px;height:20px;fill:url(#gIcon);stroke:none}
+.track .more:hover i,footer .soc a:hover{box-shadow:0 0 22px rgba(170,130,255,.65),inset 0 -6px 12px rgba(150,110,255,.3)}
