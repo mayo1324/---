@@ -112,6 +112,9 @@ h2 em{font-style:normal;color:var(--accent)}
 .rot text{font:600 12.5px var(--body);letter-spacing:.18em;fill:var(--ink)}
 .rot .core{fill:var(--accent)}
 
+.mentor{margin:30px 0 6px;padding:22px 24px;border-radius:18px;background:var(--accent-soft);position:relative}
+.mentor blockquote{font-family:var(--display);font-size:clamp(28px,2.6vw,38px);line-height:1;color:var(--ink)}
+.mentor figcaption{margin-top:10px;font-size:13.5px;color:var(--text-2)}
 /* tracks: compact, editorial */
 .tracks .head{text-align:center;margin-bottom:48px}
 .tracks .head .lead{margin:16px auto 0}
@@ -167,8 +170,9 @@ h2 em{font-style:normal;color:var(--accent)}
 .learn .head{text-align:center;margin-bottom:60px}
 .zig{position:relative;max-width:900px;margin:0 auto;display:grid;gap:34px}
 .zcard{position:relative;width:min(560px,100%);display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:center;padding:24px 26px;border-radius:22px;background:var(--surface);border:1px solid var(--line);z-index:2}
-.zcard:nth-child(2){justify-self:end}
-.zcard:nth-child(3){justify-self:center}
+.zcard{min-height:124px}
+.zcard:nth-of-type(odd){justify-self:left}
+.zcard:nth-of-type(even){justify-self:right}
 .zcard .ico{width:76px;height:76px;border-radius:20px;background:var(--accent-soft);display:grid;place-items:center}
 .zcard .ico svg{width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .zcard h3{font-family:var(--body);font-weight:700;font-size:19px;margin-bottom:4px}
@@ -237,7 +241,7 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
   .q:nth-child(2){margin-inline-start:0}
   .zcard{grid-template-columns:58px 1fr;gap:16px;padding:20px}
   .zcard .ico{width:58px;height:58px;border-radius:16px}.zcard .ico svg{width:30px;height:30px}
-  .zcard,.zcard:nth-child(2),.zcard:nth-child(3){justify-self:stretch;width:100%;margin:0}
+  .zcard,.zcard:nth-of-type(odd),.zcard:nth-of-type(even){justify-self:stretch;width:100%;margin:0;min-height:0}
   .zig svg.lines{display:none}
   .who-grid{grid-template-columns:1fr;gap:46px}
   .gallery .head{display:block}
@@ -357,6 +361,10 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
         <p>אני הדס, מדריכת ציפורניים מירושלים. <b>גם לי לקח זמן עד שהבנתי</b> מה באמת עושה עבודה מקצועית: לא עוד עיצוב, אלא בסיס נקי ומדויק.</p>
         <p>היום אני מלמדת את מה שהייתי רוצה שילמדו אותי בהתחלה, <em>אחת על אחת</em>, ומלווה כל תלמידה לאורך כל הדרך.</p>
       </div>
+      <figure class="mentor pending"><span class="pending-tag">לאשר עם הדס ועם המדריכה</span>
+        <blockquote>״המניקור הממכר והאחיזה הזאת עם הזרת, כאילו היא במקצוע שנים!״</blockquote>
+        <figcaption>המדריכה שלי, על העבודה שלי בתור תלמידה · 2021</figcaption>
+      </figure>
       <div class="three">
         <div><span class="n">01</span><p>תסתכלי על העבודות שלי מקרוב: קו נקי ליד העור, שכבה דקה ואחידה, וצורה שיוצאת זהה בכל עשר הציפורניים. זה הבסיס שאני מלמדת, עוד לפני כל עיצוב.</p></div>
         <div><span class="n">02</span><p>הלימוד הוא אחת על אחת, אז את עובדת בקצב שלך ועל הידיים שלך, ומקבלת תיקון בזמן אמת ולא בסוף השיעור.</p></div>
@@ -381,26 +389,26 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
       <h2 style="margin-top:14px">איזה מסלול <em>מתאים לך</em></h2>
       <p class="lead">כל המסלולים אחת על אחת. בהודעה קצרה בוואטסאפ נבין יחד מאיפה את מתחילה.</p>
     </div>
-    <div class="tgrid pending"><span class="pending-tag">ממתין לתמונת הקורסים: שמות, משך ומחיר</span>
+    <div class="tgrid pending"><span class="pending-tag">מסלולים 02 ו 03: לאשר מול הדס</span>
       <article class="track feat">
         <div class="top"><img class="th" src="../img/works/milky.webp" alt=""><span class="num">מסלול<b>01</b></span><span class="lv">מאפס</span></div>
-        <h3>קורס לק ג׳ל למתחילות</h3>
-        <p>מההחזקה הראשונה של המכחול ועד ציפורן נקייה ומבריקה.</p>
-        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>משך</dt><dd>יעודכן</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
+        <h3>קורס בוטיק אישי למתחילות</h3>
+        <p>כל מה שצריך כדי להתחיל לעבוד, מהשיעור הראשון ועד הלקוחה הראשונה.</p>
+        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>כולל</dt><dd>ערכה מלאה וחוברת</dd></div><div><dt>ליווי</dt><dd>צמוד בוואטסאפ</dd></div></dl>
         <a class="more">לפרטים בוואטסאפ <i>←</i></a>
       </article>
       <article class="track">
         <div class="top"><img class="th" src="../img/works/taupe.webp" alt=""><span class="num">מסלול<b>02</b></span><span class="lv">למקצועיות</span></div>
-        <h3>השתלמות מקצועית</h3>
+        <h3>השתלמויות למקצועיות</h3>
         <p>למי שכבר עובדת ורוצה לדייק מבנה, עמידות ועבודת קווים.</p>
-        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>משך</dt><dd>יעודכן</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
+        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
         <a class="more">לפרטים בוואטסאפ <i>←</i></a>
       </article>
       <article class="track">
         <div class="top"><img class="th" src="../img/works/redfrench.webp" alt=""><span class="num">מסלול<b>03</b></span><span class="lv">להדרכה</span></div>
         <h3>הכשרת מדריכות</h3>
         <p>למקצועיות שרוצות להתחיל ללמד ולבנות קורס משלהן.</p>
-        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>משך</dt><dd>יעודכן</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
+        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
         <a class="more">לפרטים בוואטסאפ <i>←</i></a>
       </article>
     </div>
@@ -441,16 +449,18 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
 <section class="learn" id="s5">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">מה תקבלי בקורס</div>
-      <h2 style="margin-top:14px">מה <em>תלמדי</em></h2>
+      <div class="eyebrow">קורס בוטיק אישי למתחילות</div>
+      <h2 style="margin-top:14px">מה <em>מקבלים</em> בקורס</h2>
     </div>
     <div class="zig">
-      <svg class="lines" viewBox="0 0 900 443" preserveAspectRatio="none"><path d="M560 62 H640 V152 m-7 -9 l7 9 7 -9"/><path d="M730 221 H800 V311 m-7 -9 l7 9 7 -9"/></svg>
-      <div class="zcard"><span class="k">01</span><div class="ico"><svg><use href="#i-hand"/></svg></div><div><h3>הכנה נקייה של הציפורן</h3><p>קוטיקולה, ניקוי והכנה נכונה, כדי שהלק יחזיק שבועות ולא ימים.</p></div></div>
-      <div class="zcard"><span class="k">02</span><div class="ico"><svg><use href="#i-shape"/></svg></div><div><h3>מבנה ושכבה אחידה</h3><p>צורה שיוצאת זהה בכל הציפורניים, שכבה דקה ואפקס במקום הנכון.</p></div></div>
-      <div class="zcard"><span class="k">03</span><div class="ico"><svg><use href="#i-palette"/></svg></div><div><h3>עיצובים ועבודת קווים</h3><p>פרנץ׳, קווים עדינים ועיצובים שאפשר להראות באינסטגרם בגאווה.</p></div></div>
+      <svg class="lines" viewBox="0 0 900 602" preserveAspectRatio="none"><path d="M560 62 H620 V151 m-7 -9 l7 9 7 -9"/><path d="M340 221 H280 V310 m-7 -9 l7 9 7 -9"/><path d="M560 380 H620 V469 m-7 -9 l7 9 7 -9"/></svg>
+      <div class="zcard"><span class="k">01</span><div class="ico"><svg viewBox="0 0 48 48"><path d="M24 5l6 9 11 2-8 8 2 11-11-5-11 5 2-11-8-8 11-2z"/></svg></div><div><h3>ידע וטכניקות מתקדמות</h3><p>כל הסודות והדיוקים שצברתי לאורך השנים.</p></div></div>
+      <div class="zcard"><span class="k">02</span><div class="ico"><svg viewBox="0 0 48 48"><path d="M6 10c6-2 12-2 18 2v28c-6-4-12-4-18-2zM42 10c-6-2-12-2-18 2v28c6-4 12-4 18-2z"/></svg></div><div><h3>חוברת הדרכה מקצועית</h3><p>חוברת הדרכה מפורטת שתלווה אותך צעד אחר צעד.</p></div></div>
+      <div class="zcard"><span class="k">03</span><div class="ico"><svg viewBox="0 0 48 48"><path d="M6 20h36v20c0 2-2 4-4 4H10c-2 0-4-2-4-4z"/><path d="M14 20V8h6v12M24 20V5h6v15M34 20v-9h5v9"/></svg></div><div><h3>ערכת מוצרים מלאה</h3><p>ערכת עבודה עשירה ומקצועית, עם כל הציוד והחומרים.</p></div></div>
+      <div class="zcard"><span class="k">04</span><div class="ico"><svg viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/></svg></div><div><h3>ליווי אישי</h3><p>ליווי צמוד שלי בוואטסאפ ותמיכה אמיתית לאורך כל הדרך.</p></div></div>
     </div>
-    <div class="center-cta"><a class="btn">אני רוצה להתחיל <span class="ic"><svg><use href="#wa"/></svg></span></a></div>
+    <p class="tnote" style="margin-top:44px">מספר המקומות מוגבל. הקורסים במבנה אחת על אחת, כדי לשמור על חוויית לימוד אישית וליווי צמוד לכל תלמידה.</p>
+    <div class="center-cta" style="margin-top:26px"><a class="btn">כתבי לי ״קורס מתחילות״ <span class="ic"><svg><use href="#wa"/></svg></span></a></div>
   </div>
 </section>
 
@@ -493,12 +503,12 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
       <div class="mini"><img src="../img/hadas-avatar.webp" alt=""></div>
       <div>
         <div class="eyebrow">החלום שלך מתחיל כאן</div>
-        <h2 style="margin-top:14px">צעד אחד<br><em>לשינוי</em></h2>
-        <p class="lead" style="margin-top:18px">שלחי לי הודעה בוואטסאפ, נדבר על איפה את היום ומה מתאים לך. בלי התחייבות.</p>
+        <h2 style="margin-top:14px">הגיע הזמן<br>להשקיע <em>בעצמך</em></h2>
+        <p class="lead" style="margin-top:18px">ולבנות את העתיד שלך. אני כאן כדי ללוות אותך בדרך. כתבי לי ״קורס מתחילות״ ואשלח לך את כל הפרטים.</p>
       </div>
       <div class="side">
-        <a class="btn" style="height:66px;font-size:19px">שלחי לי הודעה בוואטסאפ <span class="ic"><svg><use href="#wa"/></svg></span></a>
-        <div class="btn-note"><span>אחת על אחת</span><span>ירושלים</span></div>
+        <a class="btn" style="height:66px;font-size:19px">כתבי לי ״קורס מתחילות״ <span class="ic"><svg><use href="#wa"/></svg></span></a>
+        <div class="btn-note"><span>אחת על אחת</span><span>מספר מקומות מוגבל</span></div>
       </div>
     </div>
   </div>
