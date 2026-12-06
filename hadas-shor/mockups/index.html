@@ -112,28 +112,31 @@ h2 em{font-style:normal;color:var(--accent)}
 .rot text{font:600 12.5px var(--body);letter-spacing:.18em;fill:var(--ink)}
 .rot .core{fill:var(--accent)}
 
-/* tracks */
-.tracks .head{text-align:center;margin-bottom:56px}
-.tracks .head .lead{margin:18px auto 0}
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.track{position:relative;border-radius:28px;background:var(--surface);border:1px solid var(--line);padding:16px 16px 28px;display:flex;flex-direction:column}
-.track .ph{height:210px;border-radius:20px;overflow:hidden;position:relative}
-.track .ph img{width:100%;height:100%;object-fit:cover}
-.track .tag{position:absolute;top:14px;right:14px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px}
-.track .lvl{font-family:var(--display);font-size:96px;line-height:.7;color:var(--accent);position:absolute;left:24px;top:182px;z-index:2;text-shadow:0 6px 18px rgba(0,0,0,.5)}
-.track h3{font-family:var(--display);font-weight:700;font-size:44px;line-height:.95;margin:26px 10px 10px}
-.track p{color:var(--text-2);margin:0 10px 18px;font-size:15.5px}
-.track ul{list-style:none;margin:0 10px 24px;display:grid;gap:10px;font-size:15px}
-.track li{display:flex;gap:10px;align-items:center}
-.track li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E3A3A0' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
-.track .price{margin:auto 10px 0;display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
-.track .price b{font-family:var(--display);font-size:38px;font-weight:700;line-height:1}
-.track .price a{height:46px;padding:0 20px;border-radius:99px;background:var(--surface-2);color:var(--ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
-.track.hot{background:var(--ink);color:var(--bg);transform:translateY(-18px)}
-.track.hot p,.track.hot li{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.track.hot .price{border-color:color-mix(in srgb,var(--bg) 14%,transparent)}
-.track.hot .price a{background:var(--accent);color:var(--accent-ink)}
-.track.hot .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;padding:6px 16px;border-radius:99px;white-space:nowrap}
+/* tracks: compact, editorial */
+.tracks .head{text-align:center;margin-bottom:48px}
+.tracks .head .lead{margin:16px auto 0}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto}
+.track{position:relative;border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:22px 22px 18px;display:flex;flex-direction:column;gap:0}
+.track.feat{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.track .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.track .th{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line)}
+.track .num{font-size:11.5px;font-weight:600;letter-spacing:.2em;color:var(--text-3);line-height:1.3}
+.track .num b{display:block;color:var(--accent);letter-spacing:.06em;font-size:13px}
+.track .lv{margin-inline-start:auto;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--text-2)}
+.track h3{font-family:var(--display);font-weight:700;font-size:34px;line-height:.95;margin-bottom:8px}
+.track p{color:var(--text-2);font-size:14.5px;line-height:1.55;margin-bottom:16px;min-height:45px}
+.track dl{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13.5px}
+.track dl div{display:flex;justify-content:space-between;gap:10px}
+.track dt{color:var(--text-3)} .track dd{color:var(--ink);font-weight:600}
+.track .more{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:none}
+.track .more i{width:34px;height:34px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-style:normal;color:var(--accent);font-size:16px}
+.track.feat .more i{background:var(--accent);color:var(--accent-ink)}
+.tnote{text-align:center;color:var(--text-3);font-size:13px;margin-top:22px}
+@media (max-width:760px){
+  .tgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gutter)*-1);padding:6px var(--gutter) 10px;scrollbar-width:none}
+  .track{flex:0 0 80%;scroll-snap-align:center}
+  .track h3{font-size:30px}
+}
 
 /* reviews */
 .reviews .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
@@ -228,9 +231,6 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
   .portrait .rot{width:100px;height:100px;right:-4px;bottom:40px}
   .three div{grid-template-columns:34px 1fr;padding:16px}
   .three .n{font-size:34px}
-  .tgrid{grid-template-columns:1fr;gap:26px}
-  .track.hot{transform:none;order:-1}
-  .track .ph{height:180px}.track .lvl{top:150px}
   .phone{width:250px;height:500px;border-radius:40px;border-width:7px}
   .phone-glow{width:440px;height:440px}
   .float-b{width:210px;padding:10px 12px}
@@ -382,29 +382,29 @@ footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:
       <p class="lead">כל המסלולים אחת על אחת. בהודעה קצרה בוואטסאפ נבין יחד מאיפה את מתחילה.</p>
     </div>
     <div class="tgrid pending"><span class="pending-tag">ממתין לתמונת הקורסים: שמות, משך ומחיר</span>
-      <div class="track">
-        <div class="ph"><img src="../img/works/taupe.webp" alt=""><span class="tag">למקצועיות</span></div><span class="lvl">02</span>
+      <article class="track feat">
+        <div class="top"><img class="th" src="../img/works/milky.webp" alt=""><span class="num">מסלול<b>01</b></span><span class="lv">מאפס</span></div>
+        <h3>קורס לק ג׳ל למתחילות</h3>
+        <p>מההחזקה הראשונה של המכחול ועד ציפורן נקייה ומבריקה.</p>
+        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>משך</dt><dd>יעודכן</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
+        <a class="more">לפרטים בוואטסאפ <i>←</i></a>
+      </article>
+      <article class="track">
+        <div class="top"><img class="th" src="../img/works/taupe.webp" alt=""><span class="num">מסלול<b>02</b></span><span class="lv">למקצועיות</span></div>
         <h3>השתלמות מקצועית</h3>
         <p>למי שכבר עובדת ורוצה לדייק מבנה, עמידות ועבודת קווים.</p>
-        <ul><li>אבחון אישי של העבודה שלך</li><li>מבנה ואפקס שמחזיקים</li><li>עיצובים וקווים עדינים</li></ul>
-        <div class="price"><b>פרטים בהודעה</b><a>לפרטים</a></div>
-      </div>
-      <div class="track hot">
-        <div class="ph"><img src="../img/works/milky.webp" alt=""><span class="tag">מאפס</span></div><span class="lvl">01</span>
-        <h3>קורס לק ג׳ל למתחילות</h3>
-        <p>מההחזקה הראשונה של המכחול ועד ציפורן נקייה ומבריקה שאת גאה בה.</p>
-        <ul><li>הכנת ציפורן וקוטיקולה נקייה</li><li>שכבה דקה ואחידה</li><li>עבודה על לקוחה אמיתית</li></ul>
-        <div class="price"><b>פרטים בהודעה</b><a>לפרטים</a></div>
-      </div>
-      <div class="track">
-        <div class="ph"><img src="../img/works/redfrench.webp" alt=""><span class="tag">להדרכה</span></div><span class="lvl">03</span>
+        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>משך</dt><dd>יעודכן</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
+        <a class="more">לפרטים בוואטסאפ <i>←</i></a>
+      </article>
+      <article class="track">
+        <div class="top"><img class="th" src="../img/works/redfrench.webp" alt=""><span class="num">מסלול<b>03</b></span><span class="lv">להדרכה</span></div>
         <h3>הכשרת מדריכות</h3>
         <p>למקצועיות שרוצות להתחיל ללמד ולבנות קורס משלהן.</p>
-        <ul><li>איך בונים שיעור</li><li>איך מתקנים תלמידה</li><li>ליווי בצעדים הראשונים</li></ul>
-        <div class="price"><b>פרטים בהודעה</b><a>לפרטים</a></div>
-      </div>
+        <dl><div><dt>פורמט</dt><dd>אחת על אחת</dd></div><div><dt>משך</dt><dd>יעודכן</dd></div><div><dt>מחיר</dt><dd>בהודעה</dd></div></dl>
+        <a class="more">לפרטים בוואטסאפ <i>←</i></a>
+      </article>
     </div>
-    <div class="center-cta"><a class="btn">לבדוק תאריכים פנויים <span class="ic"><svg><use href="#wa"/></svg></span></a></div>
+    <div class="center-cta" style="margin-top:44px"><a class="btn">לבדוק תאריכים פנויים <span class="ic"><svg><use href="#wa"/></svg></span></a></div>
   </div>
 </section>
 
