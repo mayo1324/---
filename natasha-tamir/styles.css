@@ -543,3 +543,16 @@ body{background:transparent}
 /* English: "Natasha Tamir" is much wider than the Hebrew, so the lettering steps down */
 @media (min-width:761px){html[lang="en"] .hero .ttl{font-size:clamp(86px,8.6vw,130px);gap:clamp(300px,28vw,410px);top:17%}}
 @media (max-width:760px){html[lang="en"] .hero .ttl{font-size:15.5vw;gap:3vw}}
+/* phone: a lighter portrait block in "my journey", so the text starts right under it */
+@media (max-width:760px){
+  .story{padding-top:56px}
+  .story .grid{gap:14px}
+  .portrait{height:330px}
+  .portrait .arch{inset:22px 6px 0 84px}
+  .portrait .me{left:64px}
+  .portrait .stack{top:34px;gap:8px}
+  .portrait .stack img{width:76px;height:76px;border-radius:12px;border-width:2px}
+  .portrait .stack img:nth-child(2){transform:translateX(10px) rotate(3deg)}
+  .portrait .rot{width:82px;height:82px;right:-2px;bottom:26px}
+  .story .txt .script{font-size:38px;margin:6px 0 10px}
+}
