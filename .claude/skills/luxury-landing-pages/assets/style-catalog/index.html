@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קטלוג הסגנונות</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECE9E4;color:#1C1A17;font-family:"Heebo",system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+.page{max-width:1240px;margin:0 auto;padding:clamp(28px,6vw,90px) clamp(16px,4vw,48px) 120px}
+.intro h1{font-weight:500;font-size:clamp(38px,5.4vw,72px);letter-spacing:-.03em;line-height:1}
+.intro p{max-width:640px;margin-top:18px;font-size:clamp(15px,1.3vw,18px);line-height:1.7;color:rgba(28,26,23,.68)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:inherit;text-decoration:none;font-weight:400;font-size:14px;}
+.toc a i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.style{margin-top:clamp(64px,9vw,120px)}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.head h2{font-weight:500;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.025em}
+.head code{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:rgba(28,26,23,.5)}
+.lead{margin-top:8px;max-width:760px;line-height:1.7;color:rgba(28,26,23,.7)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 300px}}
+.panel{background:#fff;border-radius:20px;padding:20px}
+.panel h3{font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(28,26,23,.5);margin-bottom:12px}
+.panel+.panel{margin-top:14px}
+.sw{display:grid;grid-template-columns:1fr;gap:8px}
+.sw div{display:flex;align-items:center;gap:8px;font-size:12px;font-family:ui-monospace,Menlo,monospace;color:rgba(28,26,23,.7)}
+.sw b{width:30px;height:30px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.fit{font-size:14px;line-height:1.7;color:rgba(28,26,23,.75)}
+.prompt{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;color:rgba(28,26,23,.65);direction:ltr;text-align:left}
+.type{font-size:13px;line-height:1.9;color:rgba(28,26,23,.75)}
+.type b{font-weight:500;color:#1C1A17}
+
+/* ---------- the mock frame (shared) ---------- */
+.mock{position:relative;container-type:inline-size;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--f-body);font-weight:var(--w-body)}
+.mock *{font-family:inherit}
+.m-nav{position:absolute;inset:0 0 auto 0;height:8cqw;display:flex;align-items:center;justify-content:space-between;padding:0 5cqw;font-size:1.15cqw;z-index:5}
+.m-nav nav{display:flex;gap:2.6cqw;color:var(--text-2)}
+.m-h1{font-family:var(--f-display);font-weight:var(--w-display);letter-spacing:var(--h1-ls);line-height:var(--h1-lh)}
+.m-body{color:var(--text-2);line-height:1.7}
+.m-kick{font-weight:500;letter-spacing:.2em;color:var(--text-3)}
+.ph{position:absolute;display:flex;align-items:center;justify-content:center;padding:1.4cqw;font-size:1cqw;line-height:1.5;text-align:center;color:var(--text-3)}
+.ph span{max-width:80%;border:1px dashed currentColor;border-radius:999px;padding:.5cqw 1.4cqw;opacity:.8}
+
+/* ---------- espresso ---------- */
+
+.s-espresso .brand{font-family:var(--f-latin);letter-spacing:.32em;font-size:1.7cqw;line-height:1;text-align:center}
+.s-espresso .brand small{display:block;font-family:var(--f-body);font-size:.7cqw;letter-spacing:.42em;color:var(--text-3);margin-top:.5cqw}
+.s-espresso .txt{position:absolute;right:6cqw;top:19cqw;width:40cqw}
+.s-espresso .m-kick{font-size:1cqw}
+.s-espresso .m-h1{font-size:5.6cqw;margin-top:1.6cqw}
+.s-espresso .m-h1 em{font-family:var(--f-latin);font-style:italic;font-weight:400;color:var(--accent)}
+.s-espresso .m-body{font-size:1.35cqw;margin-top:1.8cqw;max-width:30cqw}
+.s-espresso .ctas{display:flex;align-items:center;gap:2cqw;margin-top:3cqw}
+.s-espresso .btn{height:4.4cqw;padding:0 3cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:500;font-size:1.25cqw;display:flex;align-items:center}
+.s-espresso .club{display:flex;align-items:center;gap:1.2cqw;font-size:1.1cqw;color:var(--text-2)}
+.s-espresso .club i{width:4.4cqw;height:4.4cqw;border-radius:50%;border:1px solid var(--text-3);display:grid;place-items:center;font-style:normal;color:var(--text)}
+.s-espresso .hero-ph{left:6cqw;top:12cqw;width:38cqw;height:38cqw;border-radius:50%;background:var(--surface)}
+.s-espresso .card{position:absolute;left:44cqw;bottom:4cqw;width:16cqw;height:13cqw;border-radius:2.2cqw;background:var(--surface);border:1px solid var(--line);padding:1.4cqw;display:flex;flex-direction:column;justify-content:flex-end}
+.s-espresso .card .cut{position:absolute;left:3cqw;top:-5cqw;width:10cqw;height:10cqw;border-radius:50%;background:var(--surface-2);border:1px dashed var(--text-3)}
+.s-espresso .card b{font-family:var(--f-display);font-weight:400;font-size:1.4cqw}
+.s-espresso .card s{text-decoration:none;font-family:var(--f-latin);font-weight:500;color:var(--accent);font-size:1.8cqw;margin-top:.4cqw}
+.s-espresso .chips{position:absolute;right:6cqw;bottom:5cqw;display:flex;gap:.8cqw}
+.s-espresso .chips span{height:2.8cqw;padding:0 1.6cqw;border-radius:999px;background:var(--surface-2);font-size:1cqw;display:flex;align-items:center;color:var(--text-2)}
+.s-espresso .chips span:first-child{background:var(--accent);color:var(--accent-ink)}
+
+/* ---------- cinema ---------- */
+.s-cinema .mock{background:var(--surface-2)}
+.s-cinema .photo{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding-left:12cqw;font-size:1.1cqw;color:var(--text-3)}
+.s-cinema .photo span{border:1px dashed currentColor;border-radius:999px;padding:.6cqw 1.6cqw;max-width:30cqw;text-align:center;line-height:1.5}
+.s-cinema .m-nav{background:var(--ink);color:var(--bg);height:5.6cqw}
+.s-cinema .m-nav nav{color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.s-cinema .wm{font-weight:500;letter-spacing:var(--brand-ls);font-size:1.5cqw}
+.s-cinema .txt{position:absolute;right:6cqw;bottom:7cqw;width:46cqw}
+.s-cinema .m-h1{font-size:5.4cqw}
+.s-cinema .m-h1 em{font-family:var(--f-latin);font-style:italic;font-weight:400}
+.s-cinema .m-body{font-size:1.35cqw;margin-top:1.4cqw;max-width:34cqw}
+.s-cinema .ctas{display:flex;gap:1.2cqw;margin-top:2.6cqw}
+.s-cinema .btn{height:4.2cqw;padding:0 2.6cqw;border-radius:var(--r-btn);font-weight:500;letter-spacing:var(--btn-ls);font-size:1.15cqw;display:flex;align-items:center}
+.s-cinema .btn.p{background:var(--ink);color:var(--bg)}
+.s-cinema .btn.s{border:1px solid var(--text-2)}
+
+/* ---------- daylight ---------- */
+.s-daylight .wm{font-weight:500;font-size:1.6cqw;letter-spacing:-.02em}
+.s-daylight .wm em{font-family:var(--f-latin);font-style:italic;font-weight:300}
+.s-daylight .navbtn{height:3.2cqw;padding:0 1.8cqw;border-radius:999px;background:var(--surface-2);display:flex;align-items:center;font-size:1.05cqw;font-weight:400}
+.s-daylight .img{position:absolute;left:5cqw;top:11cqw;width:46cqw;height:46cqw;border-radius:2.4cqw;overflow:hidden;
+  background:var(--surface-2)}
+.s-daylight .img .ph{inset:0}
+.s-daylight .tag{position:absolute;left:3cqw;top:20cqw;height:3cqw;padding:0 1.4cqw;border-radius:999px;background:var(--bg);font-size:1cqw;font-weight:500;display:flex;align-items:center;z-index:3}
+.s-daylight .mini{position:absolute;left:39cqw;bottom:3.4cqw;width:17cqw;background:var(--bg);border:1px solid var(--line);border-radius:1.8cqw;padding:1cqw;z-index:3}
+.s-daylight .mini i{display:block;height:8cqw;border-radius:1.3cqw;background:var(--surface-2)}
+.s-daylight .mini b{display:block;font-weight:500;font-size:1.2cqw;margin-top:.9cqw}
+.s-daylight .mini small{font-size:.95cqw;color:var(--text-3)}
+.s-daylight .txt{position:absolute;right:6cqw;top:19cqw;width:34cqw}
+.s-daylight .m-kick{font-size:1cqw;letter-spacing:var(--kick-ls)}
+.s-daylight .m-h1{font-size:5.2cqw;margin-top:1.4cqw}
+.s-daylight .m-body{font-size:1.35cqw;margin-top:1.6cqw}
+.s-daylight .btn{margin-top:2.8cqw;height:4.4cqw;padding:0 .6cqw 0 2.2cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;gap:1.6cqw;font-weight:500;font-size:1.2cqw}
+.s-daylight .btn i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:var(--bg);color:var(--accent);display:grid;place-items:center;font-style:normal}
+.s-daylight .trust{margin-top:2.4cqw;font-size:1cqw;color:var(--text-3);display:flex;gap:1.6cqw}
+
+/* ---------- graphite ---------- */
+.s-graphite .shape{position:absolute;left:10cqw;top:16cqw;width:38cqw;height:38cqw;border-radius:50%;background:var(--accent)}
+.s-graphite .wm{font-weight:600;font-size:1.7cqw;letter-spacing:-.02em}
+.s-graphite .wm b{color:var(--accent);font-weight:600}
+.s-graphite .hero-ph{left:16cqw;top:10cqw;width:26cqw;height:46cqw;border-radius:13cqw 13cqw 0 0;background:var(--surface);border:1px dashed var(--text-3);align-items:center}
+.s-graphite .txt{position:absolute;right:6cqw;top:16cqw;width:38cqw}
+.s-graphite .chips{display:flex;gap:.8cqw}
+.s-graphite .chips span{height:2.6cqw;padding:0 1.3cqw;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:.95cqw;display:flex;align-items:center;font-weight:500}
+.s-graphite .m-h1{font-size:6cqw;margin-top:1.8cqw}
+.s-graphite .m-body{font-size:1.3cqw;margin-top:1.6cqw;max-width:30cqw}
+.s-graphite .btn{margin-top:2.6cqw;height:4.4cqw;padding:0 3cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;font-weight:600;font-size:1.2cqw}
+.s-graphite .stats{display:flex;gap:3.4cqw;margin-top:3.4cqw}
+.s-graphite .stats b{display:block;font-weight:500;font-size:3.4cqw;letter-spacing:-.03em;line-height:1}
+.s-graphite .stats small{font-size:1cqw;color:var(--text-3)}
+.s-graphite .ring{position:absolute;left:38cqw;bottom:6cqw;width:15cqw;background:var(--surface);border:1px solid var(--line);border-radius:1.8cqw;padding:1.3cqw;display:flex;align-items:center;gap:1.2cqw;z-index:3}
+.s-graphite .ring svg{width:5.4cqw;height:5.4cqw;flex:none}
+.s-graphite .ring b{font-weight:500;font-size:1.8cqw;display:block;line-height:1}
+.s-graphite .ring small{font-size:.9cqw;color:var(--text-3)}
+
+/* ---------- campaign ---------- */
+.s-campaign .wm{font-family:var(--f-display);font-weight:700;font-size:2.6cqw;color:var(--accent);letter-spacing:.02em}
+.s-campaign .navbtn{height:3.2cqw;padding:0 1.8cqw;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;font-size:1.05cqw;font-weight:600}
+.s-campaign .circle{position:absolute;left:9cqw;top:14cqw;width:34cqw;height:34cqw;border-radius:50%;background:var(--accent-soft)}
+.s-campaign .person{position:absolute;left:16cqw;top:9cqw;width:20cqw;height:53.5cqw;border-radius:10cqw 10cqw 0 0;background:var(--surface);border:1px dashed var(--text-3);display:flex;align-items:center;justify-content:center;font-size:1cqw;color:var(--text-3);text-align:center;padding:2cqw}
+.s-campaign .badge{direction:ltr;position:absolute;left:5cqw;top:10cqw;width:42cqw;height:42cqw;animation:spin 18s linear infinite}
+.s-campaign .badge text{font-family:"Assistant";font-weight:600;font-size:3.1px;letter-spacing:1.2px;fill:var(--text)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-campaign .stk{position:absolute;height:3cqw;padding:0 1.3cqw;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:1cqw;font-weight:600;display:flex;align-items:center;gap:.5cqw;z-index:4}
+.s-campaign .stk.a{left:7cqw;top:20cqw;transform:rotate(-5deg)}
+.s-campaign .stk.b{left:34cqw;top:34cqw;transform:rotate(4deg)}
+.s-campaign .stk.c{left:12cqw;top:46cqw;transform:rotate(-3deg)}
+.s-campaign .stk i{width:.9cqw;height:.9cqw;border-radius:50%;background:var(--accent)}
+.s-campaign .star{position:absolute;left:44cqw;top:13cqw;width:3.4cqw;height:3.4cqw;background:var(--accent);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.s-campaign .txt{position:absolute;right:6cqw;top:14cqw;width:42cqw}
+.s-campaign .m-h1{font-size:9cqw}
+.s-campaign .m-h1 em{font-style:normal;color:var(--accent)}
+.s-campaign .m-body{font-size:1.35cqw;margin-top:1.8cqw;max-width:32cqw}
+.s-campaign .ctas{display:flex;gap:1.2cqw;margin-top:2.6cqw}
+.s-campaign .btn{height:4.4cqw;padding:0 2.4cqw;border-radius:999px;font-weight:600;font-size:1.2cqw;display:flex;align-items:center}
+.s-campaign .btn.p{background:var(--accent);color:var(--accent-ink)}
+.s-campaign .btn.s{border:1.5px solid var(--text)}
+
+/* ---------- arch (reference shots) ---------- */
+.s-arch .shots{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.s-arch .shots img{display:block;width:100%;border-radius:18px}
+.s-arch .shots img.ph1{width:min(30vw,210px)}
+
+.note{margin-top:clamp(64px,8vw,110px);background:#fff;border-radius:24px;padding:clamp(22px,3vw,36px);line-height:1.8;font-size:15px;color:rgba(28,26,23,.75)}
+.note h2{font-weight:500;font-size:24px;letter-spacing:-.02em;color:#1C1A17;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){.s-campaign .badge{animation:none}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="intro">
+    <h1>קטלוג הסגנונות</h1>
+    <p>חמישה סגנונות חדשים שנבנו מהדוגמאות ששלחת, ועוד סגנון הבית המקורי. לכל סגנון יש שם, ומאחוריו הגדרה מדויקת: צבעים, פונטים, צורות, כפתורים, מבנה פתיח ושפת צילום. בכל הסגנונות יש שני חוקים קבועים: שלושה צבעים לכל היותר, ובלי גרדיאנטים בכלל. משטחים שטוחים בלבד, והאור והעומק מגיעים מהצילום. ההדמיות כאן מראות את הממשק בלבד. המסגרות המקווקוות מסמנות איפה ייכנס הצילום, שהוא החלק הכי חשוב.</p>
+    <nav class="toc">
+      <a href="#espresso"><i style="background:#B8875A"></i>אספרסו</a>
+      <a href="#cinema"><i style="background:#C9A27A;box-shadow:inset 0 0 0 3px #0F0C0A"></i>קולנוע</a>
+      <a href="#daylight"><i style="background:#2F4A3A"></i>אור יום</a>
+      <a href="#graphite"><i style="background:#9BEA4B;box-shadow:inset 0 0 0 3px #0B0D0C"></i>גרפיט</a>
+      <a href="#campaign"><i style="background:#E2245F"></i>קמפיין</a>
+      <a href="#arch"><i style="background:#1E1512"></i>קשת</a>
+    </nav>
+  </header>
+
+  <!-- ESPRESSO -->
+  <section class="style s-espresso" id="espresso">
+    <div class="head"><h2>אספרסו</h2><code>espresso</code></div>
+    <p class="lead">כהה, חם ושקט. הממשק בגוונים של הצילום, צבע הדגשה מתכתי אחד, סריף דק, ומוצרים חתוכים שיוצאים מגבולות הכרטיסים.</p>
+    <div class="grid">
+      <div class="mock">
+        <div class="m-nav"><nav><span>תפריט</span><span>קפה</span><span>הסיפור</span></nav><div class="brand">NOIR<small>COFFEE</small></div><nav><span>מועדון</span><span>סל</span></nav></div>
+        <div class="ph hero-ph"><span>צילום: כוס קרמיקה שחורה, אדים, אור צד חם</span></div>
+        <div class="txt">
+          <div class="m-kick">קלייה ביתית · תל אביב</div>
+          <div class="m-h1">כל ספל,<br>רגע של <em>שקט</em></div>
+          <p class="m-body">פולים שנקלים כל בוקר בכמויות קטנות, ונטחנים רק כשאתם מזמינים.</p>
+          <div class="ctas"><span class="btn">להזמנה</span><span class="club"><i>←</i>הצטרפות למועדון</span></div>
+        </div>
+        <div class="card"><div class="cut"></div><b>קלייה בינונית</b><s>₪65</s></div>
+        <div class="chips"><span>הכל</span><span>אספרסו</span><span>פילטר</span><span>קר</span></div>
+      </div>
+      <aside>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#120E0B"></b>#120E0B · רקע</div><div><b style="background:#EFE4D6"></b>#EFE4D6 · טקסט</div><div><b style="background:#B8875A"></b>#B8875A · הדגשה</div></div></div></div>
+        <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Frank Ruhl Libre 300<br><b>לטינית:</b> Cormorant Garamond<br><b>גוף:</b> Assistant 300</p></div>
+        <div class="panel"><h3>מתאים ל</h3><p class="fit">בתי קפה, קונדיטוריות, יין, שוקולד, ברברשופ, תכשיטים, נרות ובשמים</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CINEMA -->
+  <section class="style s-cinema" id="cinema">
+    <div class="head"><h2>קולנוע</h2><code>cinema</code></div>
+    <p class="lead">המסך הראשון הוא פרסומת: צילום או וידאו על כל המסך, עם המוצר והלוגו של הלקוח בתוך הסצנה. ניווט בהיר דק, כותרת פשוטה וכפתורים מלבניים חדים.</p>
+    <div class="grid">
+      <div class="mock">
+        <div class="photo"><span>צילום או וידאו על כל המסך: הנר של הלקוח עם הלוגו, דולק. שטח שקט בפינה לטקסט</span></div>
+        <div class="m-nav"><span class="wm">LUMEN</span><nav><span>חנות</span><span>קולקציות</span><span>מתנות</span><span>הסיפור</span></nav><nav><span>חיפוש</span><span>סל</span></nav></div>
+        <div class="txt">
+          <div class="m-h1">ניחוח שממלא<br>את כל הבית</div>
+          <p class="m-body">נרות ופריטים לבית שנוצקים ביד, בכמויות קטנות, בשעווה טבעית.</p>
+          <div class="ctas"><span class="btn p">לקנייה עכשיו</span><span class="btn s">לגלות את הקולקציה</span></div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#0F0C0A"></b>#0F0C0A · רקע</div><div><b style="background:#F5EFE6"></b>#F5EFE6 · טקסט</div><div><b style="background:#C9A27A"></b>#C9A27A · הדגשה, מתוך הצילום</div></div></div></div>
+        <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות וגוף:</b> Heebo 300<br><b>מילה אלגנטית:</b> Bodoni Moda Italic<br><b>כפתורים:</b> מלבניים, רדיוס 2px</p></div>
+        <div class="panel"><h3>מתאים ל</h3><p class="fit">מסעדות, אוכל, אירועים, מלונות וצימרים, נרות וניחוחות, מותגי מוצר</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DAYLIGHT -->
+  <section class="style s-daylight" id="daylight">
+    <div class="head"><h2>אור יום</h2><code>daylight</code></div>
+    <p class="lead">בהיר ואוורירי. רקע שמנת, צילומים באור חלון עם צללים ארוכים, כותרות סאנס חדות, כרטיסים לבנים, וצבע מותג כהה אחד לכפתורים.</p>
+    <div class="grid">
+      <div class="mock">
+        <div class="m-nav"><span class="wm">Atelier <em>Fleur</em></span><nav><span>זרים</span><span>אירועים</span><span>לעסקים</span><span>הסטודיו</span></nav><span class="navbtn">להזמנת זר</span></div>
+        <div class="img"><div class="ph"><span>צילום: זר סתווי באגרטל קרמיקה, אור חלון וצללים אלכסוניים</span></div></div>
+        <span class="tag">קולקציית סתיו</span>
+        <div class="mini"><i></i><b>זר העונה</b><small>משלוח היום עד 17:00</small></div>
+        <div class="txt">
+          <div class="m-kick">בוטיק פרחים · גבעתיים</div>
+          <div class="m-h1">פרחים שנקטפו<br>הבוקר</div>
+          <p class="m-body">זרים שנשזרים ביד כל בוקר, בצבעים של העונה ובמה שהשוק הביא היום.</p>
+          <span class="btn">להזמנת זר<i>←</i></span>
+          <div class="trust"><span>א׳ עד ו׳</span><span>משלוחים בגוש דן</span></div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#F6F2EC"></b>#F6F2EC · רקע</div><div><b style="background:#1E1B18"></b>#1E1B18 · טקסט</div><div><b style="background:#2F4A3A"></b>#2F4A3A · הדגשה</div></div></div></div>
+        <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Heebo 500, ריווח צפוף<br><b>מילה לטינית:</b> Fraunces Italic<br><b>גוף:</b> Heebo 300</p></div>
+        <div class="panel"><h3>מתאים ל</h3><p class="fit">נדל"ן, עיצוב פנים, פרחים, טיפוח וקוסמטיקה, קליניקות, בריאות</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- GRAPHITE -->
+  <section class="style s-graphite" id="graphite">
+    <div class="head"><h2>גרפיט</h2><code>graphite</code></div>
+    <p class="lead">כהה, חד ואנרגטי. צבע הדגשה חשמלי אחד שמופיע גם כהילה של אור, סאנס עגול ובטוח, נתונים גדולים וצילומים עם אור צד קשה.</p>
+    <div class="grid">
+      <div class="mock">
+        <div class="shape"></div>
+        <div class="m-nav"><span class="wm">PULSE<b>.</b></span><nav><span>תוכניות</span><span>מאמנים</span><span>תוצאות</span><span>מחירים</span></nav><nav><span>כניסה</span></nav></div>
+        <div class="ph hero-ph"><span>צילום: מתאמן באור צד קשה, רקע שחור, אור ירוק</span></div>
+        <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--surface-2)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="80 100" transform="rotate(-90 18 18)"/></svg><div><b>85%</b><small>יעד שבועי</small></div></div>
+        <div class="txt">
+          <div class="chips"><span>כוח</span><span>סיבולת</span><span>ליווי אישי</span></div>
+          <div class="m-h1">חזק יותר<br>כל שבוע</div>
+          <p class="m-body">תוכנית אימון אישית, מעקב התקדמות ומאמן שזמין לך כל יום.</p>
+          <span class="btn">לאימון ניסיון</span>
+          <div class="stats"><div><b>12</b><small>שבועות</small></div><div><b>3</b><small>אימונים בשבוע</small></div><div><b>1:1</b><small>ליווי</small></div></div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#0B0D0C"></b>#0B0D0C · רקע</div><div><b style="background:#F2F5F3"></b>#F2F5F3 · טקסט</div><div><b style="background:#9BEA4B"></b>#9BEA4B · הדגשה</div></div></div></div>
+        <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Rubik 600<br><b>מספרים:</b> Rubik 500<br><b>גוף:</b> Rubik 400</p></div>
+        <div class="panel"><h3>מתאים ל</h3><p class="fit">חדרי כושר, מאמנים, אפליקציות, הייטק, רכב, תוספי תזונה</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CAMPAIGN -->
+  <section class="style s-campaign" id="campaign">
+    <div class="head"><h2>קמפיין</h2><code>campaign</code></div>
+    <p class="lead">נועז ואישי. כותרת צרה וענקית, בעל העסק חתוך על עיגול בצבע המותג, מדבקות מוטות ותג טקסט מסתובב. רק עם צילום אמיתי של בעל העסק.</p>
+    <div class="grid">
+      <div class="mock">
+        <div class="m-nav"><span class="wm">NOA'S</span><nav><span>שירותים</span><span>עבודות</span><span>אודות</span><span>צור קשר</span></nav><span class="navbtn">לבדיקת תאריך</span></div>
+        <div class="circle"></div>
+        <svg class="badge" viewBox="0 0 100 100"><defs><path id="cp" d="M50,50 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#cp">NOA'S SOCIAL • REAL MOMENTS • CONTENT • BRANDS • NOA'S SOCIAL • REAL MOMENTS •</textPath></text></svg>
+        <div class="person">צילום אמיתי של בעלת העסק, חתוך, עם מצלמה ביד</div>
+        <span class="stk a"><i></i>רגעים אמיתיים</span><span class="stk b">♥ חתונות</span><span class="stk c">★ 4K</span>
+        <div class="star"></div>
+        <div class="txt">
+          <div class="m-h1">הסיפור שלך,<br><em>מצולם נכון</em></div>
+          <p class="m-body">תוכן לרשתות, חתונות ואירועים. מגיעה, מצלמת, ומחזירה סרטונים מוכנים תוך 24 שעות.</p>
+          <div class="ctas"><span class="btn p">לבדיקת תאריך ←</span><span class="btn s">וואטסאפ</span></div>
+        </div>
+      </div>
+      <aside>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw"><div><b style="background:#FBF6F3"></b>#FBF6F3 · רקע</div><div><b style="background:#141012"></b>#141012 · טקסט</div><div><b style="background:#E2245F"></b>#E2245F · הדגשה</div></div></div></div>
+        <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Karantina 700, צרה וענקית<br><b>גוף ותגיות:</b> Assistant 400 ו 600</p></div>
+        <div class="panel"><h3>מתאים ל</h3><p class="fit">מותג אישי, צלמים, ניהול סושיאל, מאפרות, סוכנויות, מרצים</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ARCH -->
+  <section class="style s-arch" id="arch">
+    <div class="head"><h2>קשת</h2><code>arch</code></div>
+    <p class="lead">סגנון הבית המקורי מהאתר של בר: שני צבעים, זכוכית, קשת, מוצר בתלת ממד ואיורים. נשאר בקטלוג לתחומים כמו גבות וציפורניים, ולמקרים שאין צילומים טובים.</p>
+    <div class="grid">
+      <div class="shots"><img src="img/desktop-01.jpg" alt="האתר של בר במחשב"><img class="ph1" src="img/phone-01.jpg" alt="האתר של בר בטלפון"></div>
+      <aside>
+        <div class="panel"><h3>שלושה צבעים</h3><div class="sw">
+          <div><b style="background:#F1E8E2"></b>#F1E8E2</div><div><b style="background:#1E1512"></b>#1E1512</div></div></div>
+        <div class="panel"><h3>פונטים</h3><p class="type"><b>כותרות:</b> Bellefair<br><b>מספרים:</b> Bodoni Moda Italic<br><b>גוף:</b> IBM Plex Sans Hebrew 300</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>מה עוד יש מאחורי כל סגנון</h2>
+    <p>לכל סגנון יש קובץ הגדרה מלא בסקיל: גדלים וריווחים מדויקים לכל כותרת, כפתורים, כרטיסים, אילו פריסות פתיח מותרות, מבנה דף מומלץ, תנועה, מה אסור, ובדיקה עצמית. ובעיקר: <strong>בלוק סגנון לצילום</strong>, פסקה קבועה באנגלית שנכנסת לכל פרומפט של יצירת תמונה, כדי שכל התמונות באתר ייראו כאילו צולמו באותו יום, ורשימת הצילומים המדויקת שהאתר צריך.</p>
+  </section>
+</main>
+</body>
+</html>

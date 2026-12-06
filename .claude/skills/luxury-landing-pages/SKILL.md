@@ -1,6 +1,6 @@
 ---
 name: luxury-landing-pages
-description: Builds luxury, Apple style, Hebrew RTL landing pages for small businesses (beauty studios, salons, clinics, coaches, boutiques, cafes and similar), in the house style first built for the "Bar Eyebrows" brow studio. Two color palette, liquid glass UI, buttery smooth scroll with GSAP and Lenis, a cinematic 3D product intro, soft UI sounds, a full English toggle, accessibility and privacy pages, and a variation system so each new site is a sibling of the template, not a copy. Includes the full template source and scripts that generate fonts, 3D product renders, icons, share images and gallery crops. Use this skill whenever the user wants a website, landing page, דף נחיתה, אתר לעסק, אתר ללקוח, or "another site in our style" for a business, or mentions building a site for a new client, even if they do not name the template, the style or this skill.
+description: Builds luxury, Apple style, Hebrew RTL landing pages for small businesses (beauty studios, salons, clinics, coaches, boutiques, cafes and similar), from a catalog of named, exactly defined styles (espresso, cinema, daylight, graphite, campaign, and the original "arch" house style first built for the "Bar Eyebrows" brow studio), each with its own palette, fonts, components, hero layouts and a photography style block for generating a consistent image set. The arch style has a two color palette, liquid glass UI, buttery smooth scroll with GSAP and Lenis, a cinematic 3D product intro, soft UI sounds, a full English toggle, accessibility and privacy pages, and a variation system so each new site is a sibling of the template, not a copy. Includes the full template source and scripts that generate fonts, 3D product renders, icons, share images and gallery crops. Use this skill whenever the user wants a website, landing page, דף נחיתה, אתר לעסק, אתר ללקוח, or "another site in our style" for a business, or mentions building a site for a new client, even if they do not name the template, the style or this skill.
 ---
 
 # דפי נחיתה יוקרתיים לעסקים קטנים
@@ -8,6 +8,8 @@ description: Builds luxury, Apple style, Hebrew RTL landing pages for small busi
 הסקיל הזה בונה דפי נחיתה בסגנון הבית של הסטודיו: האתר הראשון היה של **Bar Eyebrows**, סטודיו לגבות, והקוד שלו הוא התבנית. כל אתר חדש צריך להרגיש שיצא מאותו סטודיו (אותה רמה, אותה גלילה, אותה תחושה של מוצר של אפל), אבל להיות שונה באמת: צבעים, פונטים, צורות, פריסות ורגע פתיחה משלו.
 
 ## מה יש בסקיל
+
+* `references/styles/`: **קטלוג הסגנונות.** `README.md` מסביר איך בוחרים סגנון, מה מותר לשנות בתוכו, ואיך מכינים תסריט צילום. לכל סגנון יש `<id>.md` (ההגדרה המלאה) ו `tokens/<id>.css` (המשתנים המדויקים). דף התצוגה של כל הסגנונות: `assets/style-catalog/index.html` (נבנה מחדש עם `python3 scripts/build-catalog.py`).
 
 * `assets/reference/`: **צילומי מסך של האתר של בר** בטלפון, במחשב ובפתיחה. זה רף האיכות. פתח אותם ותסתכל עליהם לפני שאתה מתחיל, ושוב לפני כל שליחה למשתמש.
 * `references/guide.md`: **המדריך המלא.** קרא אותו כולו לפני שאתה מתחיל. הוא כולל את כללי הברזל, מערכת הווריאציות (סעיף 2.5), השאלות למשתמש, מערכת העיצוב עם כל המספרים, מבנה הסקשנים, האנגלית, הנכסים, הביצועים, הבדיקות וההעלאה לאוויר.
@@ -17,8 +19,10 @@ description: Builds luxury, Apple style, Hebrew RTL landing pages for small busi
 ## תהליך העבודה
 
 1. **קרא את `references/guide.md`** מההתחלה ועד הסוף, **הסתכל על כל התמונות ב `assets/reference/`**, ועיין בקבצי התבנית. הרמה של התוצאה תלויה בזה שאתה רואה ומבין את הפרטים הקטנים, לא רק את המבנה. סעיף 2.4 (מה הופך את האתר ליוקרתי) הוא החשוב ביותר במדריך.
+1.5. **בחר סגנון מהקטלוג.** קרא את `references/styles/README.md` ואת קובץ הסגנון. אם המשתמש נקב בשם סגנון, הוא מחייב. אחרת הצע שניים לפי התחום והצילומים והמלץ על אחד. **הסגנון גובר על המדריך** בכל מה שהוא מגדיר (צבעים, פונטים, צורות, פתיח, צילום). בסגנון `arch` עובדים לפי המדריך והתבנית כמו קודם. בכל סגנון אחר, הבדיקה העצמית היא מול הרפרנס והבדיקה שבקובץ הסגנון, לא מול בר.
 2. **שאל את המשתמש בצ׳אט** את השאלות מסעיף 3 במדריך, בהודעה אחת קצרה וממוספרת. שאל רק על מה שהוא עוד לא סיפר. המשתמש לא רוצה למלא טפסים או מסמכים: הוא עונה בצ׳אט, ואם אין לו תשובה לשאלה שאינה קריטית, אתה מציע והוא מאשר.
 3. **הצע כרטיס כיוון** (סעיף 2.5): מה נבחר בכל אחד מ 10 החוגים, ובשורה אחת במה זה שונה מבר. לפחות 5 חוגים משתנים, ותמיד הפלטה, הפונטים והרגע המיוחד. וריאציה מחליפה רכיב עשיר ברכיב עשיר, ואף פעם לא מורידה רכיב. חכה לאישור.
+3.5. **בסגנונות המבוססים על צילום: תסריט צילום.** כתוב את רשימת הצילומים של הסגנון, וכל פרומפט כ STYLE BLOCK ועוד SUBJECT, COMPOSITION ו AVOID (לפי `references/styles/README.md`). שלח למשתמש, קבל את התמונות, בדוק עקביות, חתוך רקעים למוצרים, וקח את `--accent` מתוך הצילומים. בלי צילומים ברמה הזאת לא ממשיכים להדמיות.
 4. **ייצר נכסים**: `bash scripts/fonts.sh <site> <font ids>`, מלא `assets.config.json`, הרץ `node scripts/make-assets.js <config>`. אם המוצר של הלקוח הוא לא בקבוקון, שנה את הגיאומטריה ב `render.html` ושמור על התאורה, החומרים והמצלמה.
 5. **ייצר הדמיות (תמונות) של כל האתר מתוך עותק של `assets/template/`, עבור על הבדיקה העצמית מול הרף (סעיף 2.7), ושלח אותן, לפני שבונים** (סעיף 2.6 במדריך): כל סקשן בטלפון ובמחשב, לוח פריימים של הפתיחה, המוצר בתלת ממד, אייקון ותמונת שיתוף. כל הדמיה היא דף HTML סטטי עם הנכסים והטקסטים האמיתיים, מצולם עם Playwright. מספר כל תמונה, כדי שהמשתמש יוכל להפנות אליה.
 6. **סבבי תיקונים על ההדמיות.** תקן את מה שהמשתמש ביקש, ושלח שוב רק את מה שהשתנה, עם רשימה קצרה של התיקונים. המשך עד שהמשתמש מאשר במפורש את הכל. אם לא ברור אם זה אישור סופי, שאל.
@@ -27,6 +31,11 @@ description: Builds luxury, Apple style, Hebrew RTL landing pages for small busi
 9. **הצג** למשתמש קישור, תקן הערות אחרונות, ובסוף העלה לאוויר לפי סעיף 10.
 
 ## הכי חשוב לזכור
+
+* **שלושה צבעים לכל היותר ובלי גרדיאנטים, בכל אתר.** לא ברקעים, כפתורים, טקסט או מעל תמונות, ובלי הילות וטשטושים. משטחים שטוחים בלבד, וכל גוון נוסף נגזר מהשלושה. המשתמש רואה בגרדיאנטים סימן מובהק לאתר גנרי של AI.
+* **סגנון אחד מהקטלוג לכל אתר, בלי ערבוב.** בתוך סגנון משנים רק תוכן, צילומים וצבע הדגשה בטווח המותר. הכללים למטה על זכוכית, גלים, איורים ושני צבעים שייכים לסגנון `arch`. בסגנונות האחרים העוגן החזותי הוא הצילום.
+* **היוקרה מגיעה מהצילום.** סט עקבי שנראה כאילו צולם באותו יום, עם המוצר או הלוגו של הלקוח בתוך הסצנה, שווה יותר מכל אפקט.
+* **אחרי כל אתר**, שורה ב `references/styles/lessons.md`. תיקון שחוזר פעמיים נכנס לקובץ הסגנון עצמו.
 
 * **מתחילים מהקוד של התבנית ומשנים אותו, לא כותבים מחדש.** אתר קודם שנכתב מאפס יצא גנרי: הסקשנים נחתכו בקווים ישרים, שלושה סקשנים היו "כותרת ורשימה עם קווים", האיורים נראו כמו קליפ ארט, והגלריה הייתה קיר של אליפסות זהות. העושר של בר נמצא בקוד שלו: גלים, סרט, שכבות, זכוכית, מדליונים, חרוזים על גל, והגבה שמצוירת שערה אחרי שערה.
 * **זרימה, עוגן חזותי בכל סקשן, שכבות, ואף שני סקשנים באותו מבנה** (סעיף 2.4). אלה לא וריאציות, אלה חובה.

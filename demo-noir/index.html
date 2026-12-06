@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIR · בית קלייה ובית קפה</title>
+<meta name="description" content="NOIR, בית קלייה קטן ובית קפה בתל אביב. פולים שנקלים כל בוקר ונטחנים רק כשמזמינים.">
+<link rel="preload" as="image" href="img/cup-hero.webp">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<div class="site-bg" aria-hidden="true"><div class="bg-img"></div><canvas class="dust"></canvas></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <nav class="nav-side" aria-label="ניווט ראשי">
+    <a href="#menu">התפריט</a><a href="#story">הקלייה</a><a href="#visit">ביקור</a>
+  </nav>
+  <a class="brand" href="#top" aria-label="NOIR, חזרה למעלה">NOIR<small>COFFEE ROASTERS</small></a>
+  <div class="nav-side end">
+    <a href="#club">המועדון</a>
+    <a class="nav-cta" href="#visit">להזמנה</a>
+  </div>
+  <button class="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#menu">התפריט</a><a href="#story">הקלייה</a><a href="#club">המועדון</a><a href="#visit">ביקור</a>
+</div>
+
+<main id="main">
+  <svg class="thread" aria-hidden="true"><path class="thread-bg"/><path class="thread-line"/><circle class="thread-dot" r="4"/><circle class="thread-halo" r="14"/></svg>
+  <!-- HERO: the cup frame opens to full screen while the wordmark splits apart -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"><i class="rays"></i></div>
+    <div class="wordmark" aria-hidden="true"><div class="m"><span>N</span><span>O</span><span>I</span><span>R</span></div></div>
+    <div class="hero-cup"><img src="img/cup-hero.webp" alt="ספל קרמיקה שחור עם קפה, אדים עולים ממנו" fetchpriority="high" decoding="async"></div>
+    <img class="bean" src="img/bean2.webp" alt="" style="--t:58%;--s:24%;--w:clamp(44px,5vw,80px)" data-speed="-.9">
+    <img class="bean" src="img/bean7.webp" alt="" style="--t:30%;--e:22%;--w:clamp(34px,3.6vw,58px)" data-speed=".8">
+    <img class="bean far" src="img/bean8.webp" alt="" style="--t:72%;--e:30%;--w:clamp(28px,2.6vw,42px)" data-speed=".5">
+    <p class="kick hero-kick">בית קלייה ובית קפה · נווה צדק</p>
+    <h1 class="hero-h1">כל ספל,<br>רגע של <em>שקט</em></h1>
+    <div class="hero-side">
+      <p class="lead">פולים שנקלים כל בוקר בכמויות קטנות, ונטחנים רק ברגע שאתם מזמינים.</p>
+      <div class="ctas"><a class="btn" href="#menu">לתפריט</a><a class="btn ghost" href="#club">הצטרפות למועדון</a></div>
+      <p class="open" data-open><b></b><span>פתוח היום עד 19:00</span></p>
+    </div>
+      </section>
+
+  <!-- STORY: from bean to cup. The photo stays put and changes as each step scrolls by -->
+  <section class="steps" id="story">
+    <img class="bean far" src="img/bean6.webp" alt="" style="--t:28%;--e:3%;--w:clamp(40px,4vw,64px)" data-speed="0.5">
+    <img class="bean" src="img/bean7.webp" alt="" style="--t:68%;--s:2%;--w:clamp(60px,6.5vw,100px)" data-speed="-1.4">
+    <img class="bean" src="img/bean1.webp" alt="" style="--t:-60px;--s:8%;--w:clamp(64px,8vw,130px)" data-speed="1.3">
+    <div class="wrap steps-head">
+      <p class="kick" data-in>הקלייה</p>
+      <h2 class="h2" data-lines>מהפול<br>ועד הספל</h2>
+    </div>
+    <div class="wrap steps-grid">
+      <div class="steps-media">
+        <figure class="sm"><img src="img/09.webp" alt="פולי קפה קלויים מקרוב" loading="lazy" decoding="async"></figure>
+        <figure class="sm"><img src="img/08.webp" alt="פולים חמים נשפכים מהקולה" loading="lazy" decoding="async"></figure>
+        <figure class="sm"><img src="img/07.webp" alt="בריסטה מוזג מים לפילטר" loading="lazy" decoding="async"></figure>
+        <figure class="sm"><img src="img/12.webp" alt="לאטה מלמעלה עם ציור טוליפ" loading="lazy" decoding="async"></figure>
+        <p class="steps-count" aria-hidden="true"><b>01</b><span>/04</span></p>
+      </div>
+      <ol class="steps-list">
+        <li class="step"><span class="no">01</span><h3>בוחרים</h3><p>ארבע חוות בלבד, שאנחנו קונים מהן ישירות. ככה אנחנו יודעים בדיוק מאיפה כל פול הגיע ומי גידל אותו.</p></li>
+        <li class="step"><span class="no">02</span><h3>קולים</h3><p>הקולה הקטנה עומדת באמצע החנות ועובדת כל בוקר, בכמויות קטנות. כל שקית שיוצאת מכאן נקלתה השבוע.</p></li>
+        <li class="step"><span class="no">03</span><h3>טוחנים ומוזגים</h3><p>טוחנים רק ברגע שאתם מזמינים, ומוזגים לאט. בפילטר, באספרסו, או בקולד ברו ששורה 18 שעות.</p></li>
+        <li class="step"><span class="no">04</span><h3>מגישים</h3><p>בספל קרמיקה שחור, ליד החלון. יואב ונועה, בעלי המקום, כמעט תמיד מאחורי הבר.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="band-wrap" aria-hidden="true">
+    <div class="band"><div class="band-in">
+      <span>קלוי הבוקר</span><b>✦</b><span>NOIR</span><b>✦</b><span>נטחן כשמזמינים</span><b>✦</b><span>קלוי הבוקר</span><b>✦</b><span>NOIR</span><b>✦</b><span>נטחן כשמזמינים</span><b>✦</b><span>קלוי הבוקר</span><b>✦</b><span>NOIR</span><b>✦</b><span>נטחן כשמזמינים</span><b>✦</b>
+    </div></div>
+  </div>
+
+  <!-- MENU: four small black cards, golden glow behind each, the cup pops out of the top -->
+  <section class="menu" id="menu">
+    <img class="bean" src="img/bean3.webp" alt="" style="--t:6%;--e:4%;--w:clamp(70px,7.5vw,120px)" data-speed="1.2">
+    <img class="bean far" src="img/bean8.webp" alt="" style="--t:46%;--s:3%;--w:clamp(36px,3.6vw,56px)" data-speed="0.6">
+    <img class="bean dsk" src="img/bean9.webp" alt="" style="--b:-90px;--e:12%;--w:clamp(90px,9vw,150px)" data-speed="1.6">
+    <div class="wrap">
+      <div class="menu-head">
+        <div><p class="kick" data-in>התפריט</p><h2 class="h2" data-lines>מה שותים<br>היום</h2></div>
+        <p class="body" data-in>ארבעה דברים שאנחנו עושים כל יום, בלי סירופים ובלי קיצורי דרך. לוחצים על הפלוס ומרכיבים הזמנה לאיסוף.</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-name="אספרסו כפול" data-price="14">
+          <div class="glow" aria-hidden="true"><i class="rays"></i></div>
+          <div class="card-in">
+            <div class="cut-wrap"><img class="cut" src="img/03.webp" alt="אספרסו כפול בספל שחור" loading="lazy" decoding="async"></div>
+            <h3>אספרסו כפול</h3><p>חוות סנטה מוניקה, ברזיל</p>
+            <div class="card-foot"><span class="price">₪14</span><button class="add" type="button" aria-label="הוספת אספרסו כפול להזמנה">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-name="פלאט וייט" data-price="17">
+          <div class="glow" aria-hidden="true"><i class="rays"></i></div>
+          <div class="card-in">
+            <div class="cut-wrap"><img class="cut" src="img/04.webp" alt="פלאט וייט עם ציור בחלב" loading="lazy" decoding="async"></div>
+            <h3>פלאט וייט</h3><p>חלב מלא או שיבולת שועל</p>
+            <div class="card-foot"><span class="price">₪17</span><button class="add" type="button" aria-label="הוספת פלאט וייט להזמנה">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-name="קולד ברו" data-price="18">
+          <div class="glow" aria-hidden="true"><i class="rays"></i></div>
+          <div class="card-in">
+            <div class="cut-wrap"><img class="cut" src="img/05.webp" alt="קולד ברו בכוס זכוכית עם קרח" loading="lazy" decoding="async"></div>
+            <h3>קולד ברו</h3><p>שורה 18 שעות, אתיופיה</p>
+            <div class="card-foot"><span class="price">₪18</span><button class="add" type="button" aria-label="הוספת קולד ברו להזמנה">+</button></div>
+          </div>
+        </article>
+        <article class="card" data-name="קלייה בינונית" data-price="65">
+          <div class="glow" aria-hidden="true"><i class="rays"></i></div>
+          <div class="card-in">
+            <div class="cut-wrap"><img class="cut" src="img/06.webp" alt="שקית קפה שחורה של NOIR" loading="lazy" decoding="async"></div>
+            <h3>קלייה בינונית</h3><p>שוקולד מריר, אגוזים, 250 גרם</p>
+            <div class="card-foot"><span class="price">₪65</span><button class="add" type="button" aria-label="הוספת קלייה בינונית להזמנה">+</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENT -->
+  <section class="moment" aria-label="רגע">
+    <div class="wrap moment-grid">
+      <div class="moment-vid">
+        <div class="glow" aria-hidden="true"><i class="rays"></i></div>
+        <figure class="mv"><video src="img/smoke.mp4" poster="img/smoke.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video></figure>
+      </div>
+      <blockquote class="quote"><p>״קפה טוב לא צריך הסבר. הוא צריך רק לשבת רגע ולשתות אותו לאט.״</p></blockquote>
+    </div>
+  </section>
+
+  <!-- CLUB -->
+  <section class="club" id="club">
+    <img class="bean far" src="img/bean10.webp" alt="" style="--t:42%;--s:46%;--w:clamp(34px,3.2vw,50px)" data-speed="0.4">
+    <img class="bean" src="img/bean2.webp" alt="" style="--t:-60px;--e:9%;--w:clamp(64px,8vw,120px)" data-speed="1.1">
+    <img class="bean dsk" src="img/bean5.webp" alt="" style="--b:-70px;--s:10%;--w:clamp(80px,10vw,160px)" data-speed="-1.2">
+    <div class="wrap club-grid">
+      <div class="vid-wrap"><div class="glow" aria-hidden="true"><i class="rays"></i></div><figure class="club-vid"><video src="img/steam.mp4" poster="img/steam.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video></figure></div>
+      <div class="club-txt">
+        <p class="kick" data-in>המועדון</p>
+        <h2 class="h2" data-lines>שקית טרייה,<br>כל שבועיים</h2>
+        <p class="body" data-in>בוחרים קלייה, ואנחנו שולחים אותה עד הבית ביום שהיא יוצאת מהקולה. אפשר לעצור או להחליף מתי שרוצים.</p>
+        <form class="join" data-in novalidate>
+          <label for="em">כתובת מייל</label>
+          <div class="row"><input id="em" type="email" placeholder="name@mail.com" dir="ltr" autocomplete="email" required><button class="btn" type="submit">הצטרפות</button></div>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <img class="bean far" src="img/bean3.webp" alt="" style="--b:12%;--s:42%;--w:clamp(34px,3vw,48px)" data-speed="0.5">
+    <img class="bean" src="img/bean4.webp" alt="" style="--t:-40px;--s:44%;--w:clamp(44px,4.5vw,70px)" data-speed=".7">
+    <div class="wrap visit-grid">
+      <div class="visit-txt">
+        <p class="kick" data-in>ביקור</p>
+        <h2 class="h2 big" data-lines>שבזי 41,<br>נווה צדק</h2>
+        <p class="open" data-open data-in><b></b><span></span></p>
+        <dl class="hours" data-in>
+          <div data-days="0,1,2,3,4"><dt>ראשון עד חמישי</dt><dd>07:00 עד 19:00</dd></div>
+          <div data-days="5"><dt>שישי</dt><dd>07:30 עד 15:00</dd></div>
+          <div data-days="6"><dt>שבת</dt><dd>סגור</dd></div>
+        </dl>
+        <div class="ctas" data-in><a class="btn" href="#visit">ניווט בוויז</a><a class="btn ghost" href="#visit">וואטסאפ</a></div>
+      </div>
+      <figure class="pic visit-pic" data-reveal><img src="img/02.webp" alt="חזית בית הקלייה בערב, הקולה נראית דרך החלון" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+</main>
+
+<div class="tray" hidden><span class="tray-txt" role="status" aria-live="polite"></span><button class="tray-x" type="button" aria-label="ניקוי ההזמנה">×</button><a href="#visit">איסוף מהחנות</a></div>
+
+<footer class="foot">
+  <div class="foot-mark" aria-hidden="true"><span>NOIR</span></div>
+  <div class="wrap foot-in">
+    <p>אתר לדוגמה. העסק, הכתובת והמחירים בדיוניים.</p>
+    <nav aria-label="קישורים"><a href="#visit">נגישות</a><a href="#visit">פרטיות</a><a href="#visit">אינסטגרם</a></nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
