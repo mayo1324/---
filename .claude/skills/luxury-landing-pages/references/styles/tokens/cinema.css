@@ -1,0 +1,19 @@
+/* style: cinema (קולנוע). Dark default; for the light version see cinema.md. Colors are tuned to the hero photo */
+:root{
+  --bg:#0F0C0A; --surface:#191512; --line:rgba(245,239,230,.12);
+  --text:#F5EFE6; --text-2:rgba(245,239,230,.72); --text-3:rgba(245,239,230,.5);
+  --paper:#F5EFE6; --paper-ink:#15110E; --accent:#C9A27A;
+  --scrim:linear-gradient(to top,rgba(15,12,10,.88) 0%,rgba(15,12,10,.35) 45%,rgba(15,12,10,0) 70%);
+  --f-display:"Heebo",system-ui,sans-serif; --w-display:300;
+  --f-latin:"Bodoni Moda",serif;
+  --f-body:"Heebo",system-ui,sans-serif; --w-body:300;
+  --h1:clamp(40px,5.6vw,84px); --h1-lh:1.06; --h1-ls:-0.015em;
+  --h2:clamp(32px,4vw,58px); --h2-lh:1.1; --h2-ls:-0.01em;
+  --body:clamp(15px,1.15vw,17px); --body-lh:1.7;
+  --brand-ls:.34em; --btn-ls:.06em;
+  --r-card:4px; --r-img:4px; --r-btn:2px; --btn-h:50px;
+  --shadow:none; --nav-h:64px;
+  --wrap:1280px; --gutter:clamp(20px,5vw,96px); --section-y:clamp(100px,13vw,190px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+  color-scheme:dark;
+}

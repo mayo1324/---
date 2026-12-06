@@ -1,0 +1,18 @@
+/* style: daylight (אור יום). Only --accent/--accent-ink may change, within the range in daylight.md */
+:root{
+  --bg:#F6F2EC; --surface:#FFFFFF; --surface-2:#EDE7DF; --line:rgba(30,27,24,.08);
+  --text:#1E1B18; --text-2:rgba(30,27,24,.62); --text-3:rgba(30,27,24,.42);
+  --accent:#2F4A3A; --accent-ink:#F6F2EC;
+  --f-display:"Heebo",system-ui,sans-serif; --w-display:500;
+  --f-latin:"Fraunces",serif;
+  --f-body:"Heebo",system-ui,sans-serif; --w-body:300;
+  --h1:clamp(40px,5.4vw,80px); --h1-lh:1.02; --h1-ls:-0.025em;
+  --h2:clamp(30px,3.8vw,54px); --h2-lh:1.08; --h2-ls:-0.02em;
+  --body:clamp(15px,1.15vw,17px); --body-lh:1.7;
+  --kick:12.5px; --kick-ls:.14em; --kick-w:500;
+  --r-card:24px; --r-img:18px; --r-img-solo:28px; --r-btn:999px; --btn-h:52px; --chip-h:36px;
+  --shadow:0 1px 2px rgba(30,27,24,.04),0 18px 40px -18px rgba(30,27,24,.18);
+  --wrap:1240px; --gutter:clamp(18px,5vw,88px); --section-y:clamp(88px,11vw,160px);
+  --ease:cubic-bezier(.22,.8,.2,1);
+  color-scheme:light;
+}
