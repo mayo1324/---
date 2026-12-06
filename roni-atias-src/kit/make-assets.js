@@ -81,25 +81,32 @@ const save = (file, dataUrl) => fs.writeFileSync(file, Buffer.from(dataUrl.split
     }
   }
 
-  /* 3. product renders */
+  /* 3. product renders: the tweezers turning slowly in the air, then opening and closing once.
+        every frame shares one crop, so they line up exactly; tip and joint come back as fractions of the frame */
   const ar = {};
   if (cfg.product) {
-    const pr = cfg.product;
-    const q = (m) => new URLSearchParams({ mode: m, brand: pr.label || cfg.brand, sub: pr.sub || '', tag: pr.tag || '', body: hex(pr.body), cap: hex(pr.cap), label: hex(pr.labelColor || cfg.light), italic: fontUrl(cfg.fonts.italic), sans: fontUrl(cfg.fonts.sans500 || cfg.fonts.sans) }).toString();
-    for (const [m, name] of [['closed', 'tweezers-closed'], ['open', 'tweezers-open']]) {
-      const p = await page({ width: 1400, height: 1800 });
-      await p.goto('http://assets.local/kit/render.html?' + q(m));
-      await p.waitForFunction(() => document.title === 'done', null, { timeout: 180000 });
-      const out = await p.evaluate(() => window.OUT);
-      save(path.join(A, name + '.webp'), out.webp); ar[name] = out.w + ' / ' + out.h + '  tip ' + out.tip.map(v=>v.toFixed(4)).join(','); await p.close();
-      console.log(name + '.webp', out.w + 'x' + out.h, 'tip', out.tip);
-    }
+    const pr = cfg.product, N = +(process.env.SPIN || 16), R0 = -0.62;
+    const poses = [];
+    for (let i = 0; i < N; i++) poses.push({ ry: R0 - 2.2 * (1 - i / (N - 1)), open: 0, h: 1600, name: 'tw-spin-' + String(i).padStart(2, '0') });
+    [0.35, 0.7, 1].forEach((o, i) => poses.push({ ry: R0, open: o, h: 1600, name: 'tw-open-' + (i + 1) }));
+    poses.push({ ry: R0, open: 0, h: 2400, name: 'tw-closed' });
+    if (process.env.VIEWS) poses.length = 0, JSON.parse(process.env.VIEWS).forEach((v) => poses.push(v));
+    const q = new URLSearchParams({ poses: JSON.stringify(poses), brand: pr.label || cfg.brand, sub: pr.sub || '', body: hex(pr.body), metal: hex(pr.metal || 'D9C4A8'), italic: fontUrl(cfg.fonts.italic), sans: fontUrl(cfg.fonts.sans500 || cfg.fonts.sans) }).toString();
+    const p = await page({ width: 1400, height: 1800 });
+    await p.goto('http://assets.local/kit/render.html?' + q);
+    await p.waitForFunction(() => document.title === 'done', null, { timeout: 600000 });
+    const out = await p.evaluate(() => window.OUT);
+    out.frames.forEach((f, i) => { save(path.join(A, poses[i].name + '.webp'), f.webp); ar[poses[i].name] = { w: f.w, h: f.h, tip: f.tip.map((v) => +v.toFixed(4)), joint: f.joint.map((v) => +v.toFixed(4)) }; });
+    await p.close();
+    fs.writeFileSync(path.join(A, 'tw-frames.json'), JSON.stringify(ar));
+    console.log(poses.length + ' tweezers frames, ' + out.frames[0].w + 'x' + out.frames[0].h);
   }
+  if (process.env.ONLY === 'product') { await b.close(); return; }
 
   /* 4. share image 1200x630 */
   {
     const p = await page({ width: 1200, height: 630 });
-    const prod = fs.existsSync(path.join(A, 'tweezers-closed.webp')) ? 'http://assets.local/site/assets/tweezers-closed.webp' : '';
+    const prod = fs.existsSync(path.join(A, 'tw-closed.webp')) ? 'http://assets.local/site/assets/tw-closed.webp' : '';
     await p.setContent(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 @font-face{font-family:Ital;font-style:italic;src:url(${fontUrl(cfg.fonts.italic)})}
 @font-face{font-family:Disp;src:url(${fontUrl(cfg.fonts.display)})}
@@ -145,5 +152,4 @@ html,body{margin:0}
   }
 
   await b.close();
-  if (Object.keys(ar).length) console.log(ar);
 })();

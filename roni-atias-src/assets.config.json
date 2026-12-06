@@ -15,10 +15,9 @@
     "sans500": "fonts/assistant-latin-500-normal.woff2"
   },
   "product": {
-    "label": "R",
+    "label": "Roni Atias",
     "sub": "HOUSE OF BEAUTY",
-    "tag": "",
     "body": "#2A1B1E",
-    "cap": "#D6A48C"
+    "metal": "#D2B48F"
   }
 }

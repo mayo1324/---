@@ -1,0 +1,87 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><link rel="stylesheet" href="../roni-atias/styles.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:var(--cream)}
+#st{position:fixed;inset:0;background:var(--cream);overflow:hidden}
+#st::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 22vmax rgba(42,27,30,.08);pointer-events:none;z-index:8}
+.lt{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 45%,rgba(255,255,255,0));pointer-events:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.tw{position:absolute;left:0;top:0;max-width:none;z-index:4;pointer-events:none}
+.gl{position:absolute;left:0;top:0;z-index:5;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 60%) no-repeat;background-size:320% 100%;mix-blend-mode:screen;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none}
+.sh{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(42,27,30,.42),rgba(42,27,30,0));filter:blur(6px);z-index:1;pointer-events:none}
+.hl{position:absolute;z-index:6;font:300 var(--fs)/1.05 var(--serif);color:var(--cacao);letter-spacing:-.01em;text-align:var(--al)}
+.hl span{display:inline-block;white-space:pre}
+.hl .ln{display:block}
+.hl .it{font-style:italic;font-family:var(--bodoni),var(--serif)}
+.cta{position:absolute;z-index:6;display:flex;gap:12px}
+.cnt{position:absolute;top:26px;left:30px;font:italic 400 20px var(--bodoni);color:var(--ink-soft);direction:ltr;z-index:9}
+.ibskip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);height:44px;padding:0 24px;border-radius:999px;font:400 14px var(--sans);color:var(--cacao);z-index:9;display:flex;align-items:center}
+.nv{position:absolute;z-index:9;top:16px;left:var(--gutter);right:var(--gutter);height:60px;display:flex;align-items:center;justify-content:space-between}
+.grain{position:absolute;inset:0;z-index:7;opacity:.03;pointer-events:none;background-size:180px 180px}
+</style></head><body>
+<div id="st">
+  <div class="lt" id="lt"></div>
+  <div class="sh" id="sh"></div>
+  <canvas id="cv"></canvas>
+  <img class="tw" id="tw" alt="">
+  <div class="gl" id="gl"></div>
+  <div class="hl" id="hl"><span class="ln"><span>המבט</span> <span>שלך,</span></span><span class="ln"><span>רק</span> <span>מדויק</span> <span>יותר.</span></span></div>
+  <div class="cta" id="cta"><a class="btn btn-dark">לקביעת תור</a><a class="btn glass">לעבודות</a></div>
+  <div class="grain" id="grain"></div>
+  <span class="cnt" id="cnt">000</span>
+  <span class="ibskip glass" id="skip">דלגי</span>
+</div>
+<script src="../roni-atias/brow.js"></script>
+<script>
+/* one frame of the opening, from a state. the same layout functions go into main.js */
+var FR=null;
+function fit(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;var x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return {x:x,w:r.width,h:r.height};}
+function geo(W,H,fin){
+  var mob=W<820, g={mob:mob};
+  if(mob){
+    g.brow={x:W*.5,y:H*(fin?.24:.26),width:Math.min(W*.9,H*.46),seed:7};
+    g.th=Math.min(H*.42,W*.95); g.th0=Math.min(H*.56,W*1.25); g.rot=150; g.bt=.62;
+    g.hl={top:H*(fin?.64:.66),left:0,right:0,fs:Math.min(W*.115,52),al:'center'};
+    g.cta={top:H*(fin?.805:.82),cx:W/2};
+  } else if(fin){
+    g.brow={x:W*.3,y:H*.4,width:Math.min(W*.38,H*.74),seed:7};
+    g.th=H*.5; g.th0=H*.66; g.rot=148; g.bt=.62;
+    g.hl={top:H*.36,right:W*.08,width:W*.44,fs:Math.min(W*.06,92),al:'right'};
+    g.cta={top:H*.36+Math.min(W*.06,92)*2.5,right:W*.08};
+  } else {
+    g.brow={x:W*.5,y:H*.3,width:Math.min(W*.42,H*.8),seed:7};
+    g.th=H*.48; g.th0=H*.66; g.rot=148; g.bt=.62;
+    g.hl={top:H*.6,left:W*.48,right:W*.1,fs:Math.min(W*.05,76),al:'right'};
+    g.cta={top:H*.6+Math.min(W*.05,76)*2.45,right:W*.1};
+  }
+  return g;
+}
+function render(s){
+  var W=innerWidth,H=innerHeight,g=geo(W,H,s.fin);
+  var c=fit(document.getElementById('cv'));
+  if(s.brow>0) drawBrow(c.x,Object.assign({},g.brow,{progress:s.brow,underlay:s.brow>=1}));
+  /* tweezers: either floating in the middle, or resting with the tip on the brow */
+  var f=FR[s.frame], h=s.h||(s.rest?g.th:g.th0), w=h*f.w/f.h, tx, ty, rot;
+  if(s.rest){ var p=browPoint(s.restAt==null?Math.max(.02,s.brow):s.restAt,g.brow); tx=p[0]; ty=p[1]-g.brow.width*.012; rot=g.rot; }
+  else { tx=W/2+(s.dx||0); ty=H*.5+h*.5+(s.dy||0); rot=s.rot||0; }
+  var tw=document.getElementById('tw'); tw.src='../roni-atias/assets/'+s.frame+'.webp';
+  var css='height:'+h+'px;width:'+w+'px;transform-origin:'+(f.tip[0]*100)+'% '+(f.tip[1]*100)+'%;transform:translate('+(tx-f.tip[0]*w)+'px,'+(ty-f.tip[1]*h)+'px) rotate('+rot+'deg);opacity:'+(s.op==null?1:s.op);
+  tw.style.cssText=css;
+  var gl=document.getElementById('gl'); gl.style.cssText=css+';-webkit-mask-image:url(../roni-atias/assets/'+s.frame+'.webp);mask-image:url(../roni-atias/assets/'+s.frame+'.webp);background-position:'+(130-170*(s.g||0))+'% 0;opacity:'+((s.g>0&&s.g<1)?1:0);
+  /* the centre of the tweezers, for the light and the shadow */
+  var r=rot*Math.PI/180, cx=tx+Math.sin(r)*h*.5, cy=ty-Math.cos(r)*h*.5;
+  var lt=document.getElementById('lt'), L=h*1.25; lt.style.cssText='width:'+L+'px;height:'+L+'px;transform:translate('+(cx-L/2)+'px,'+(cy-L/2)+'px)';
+  var sh=document.getElementById('sh'), lift=s.lift==null?1:s.lift, SW=h*.86;
+  sh.style.cssText='width:'+SW+'px;height:'+(h*.06)+'px;opacity:'+(0.5-0.18*lift)+';transform:translate('+(cx-SW/2+h*.04*lift)+'px,'+(cy+h*(.08+.1*lift)*Math.cos(r)+h*.04)+'px) rotate('+(rot-90)+'deg) scale('+(1+.2*lift)+')';
+  if(s.rest) sh.style.transform='translate('+(cx-SW/2+14)+'px,'+(cy+h*.07)+'px) rotate('+(rot-90)+'deg)';
+  /* headline, word by word */
+  var hl=document.getElementById('hl'); hl.style.setProperty('--fs',g.hl.fs+'px'); hl.style.setProperty('--al',g.hl.al);
+  hl.style.top=g.hl.top+'px'; hl.style.left=g.hl.left!=null?g.hl.left+'px':'auto'; hl.style.right=g.hl.right!=null?g.hl.right+'px':'auto'; if(g.hl.width) hl.style.width=g.hl.width+'px';
+  [].forEach.call(hl.querySelectorAll('.ln>span'),function(sp,i){var k=Math.max(0,Math.min(1,(s.words||0)-i)); sp.style.opacity=k; sp.style.transform='translateY('+((1-k)*0.5)+'em)';});
+  var cta=document.getElementById('cta'); cta.style.top=g.cta.top+'px'; cta.style.opacity=s.cta||0;
+  if(g.cta.cx!=null){cta.style.left='0';cta.style.right='0';cta.style.justifyContent='center';} else {cta.style.right=g.cta.right+'px';cta.style.left='auto';}
+  document.getElementById('cnt').textContent=String(s.n||0).padStart(3,'0');
+  document.getElementById('cnt').style.opacity=s.fin?0:1; document.getElementById('skip').style.opacity=s.fin?0:1;
+  if(s.nav&&!document.querySelector('.nv')){var nv=document.createElement('div');nv.className='nv';nv.innerHTML='<a class="btn btn-dark" style="height:46px;padding:0 20px">קביעת תור</a><span class="glass" style="height:46px;border-radius:14px;padding:0 18px;display:flex;align-items:center;font:500 14px var(--sans);color:var(--cacao)">'+(g.mob?'תפריט':'עבודות&nbsp;&nbsp;&nbsp;טיפולים&nbsp;&nbsp;&nbsp;השיטה&nbsp;&nbsp;&nbsp;על רוני&nbsp;&nbsp;&nbsp;EN')+'</span>';document.getElementById('st').appendChild(nv);}
+}
+(function(){var gc=document.createElement('canvas');gc.width=gc.height=180;var gx=gc.getContext('2d'),id=gx.createImageData(180,180);for(var q=0;q<id.data.length;q+=4){var v=Math.random()*255;id.data[q]=id.data[q+1]=id.data[q+2]=v;id.data[q+3]=255;}gx.putImageData(id,0,0);document.getElementById('grain').style.backgroundImage='url('+gc.toDataURL()+')';})();
+</script></body></html>
