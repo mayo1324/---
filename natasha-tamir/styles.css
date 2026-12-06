@@ -3,7 +3,7 @@
   --bg:#F2EDE2; --ink:#1A1512; --accent:#94671E; --accent-ink:#1A1512; --accent-deep:#6E4D16; --cream-2:#E8DFCC; --black:#1A1512;
   --text:var(--ink);
   --text-2:color-mix(in srgb,var(--ink) 68%,transparent);
-  --text-3:color-mix(in srgb,var(--ink) 44%,transparent);
+  --text-3:color-mix(in srgb,var(--ink) 62%,transparent);
   --line:color-mix(in srgb,var(--accent) 34%,transparent);
   --surface:#FCFAF5;
   --surface-2:var(--cream-2);
@@ -556,3 +556,7 @@ body{background:transparent}
   .portrait .rot{width:82px;height:82px;right:-2px;bottom:26px}
   .story .txt .script{font-size:38px;margin:6px 0 10px}
 }
+
+/* contrast: small gold text and the skip link */
+.hero .txt em{color:#835A18}
+.skip{background:var(--accent-deep);color:#FFFFFF}

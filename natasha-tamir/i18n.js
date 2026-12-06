@@ -10,6 +10,7 @@ window.HS_EN = {
     'צלילי ממשק': 'Interface sounds',
     'וואטסאפ': 'WhatsApp',
     'לפרטים בוואטסאפ': 'Details on WhatsApp',
+    'נטשה טמיר, קורסים והשתלמויות בציפורניים בראשון לציון': 'Natasha Tamir, nail courses and training in Rishon LeZion',
     'נטשה': 'Natasha',
     'טמיר': 'Tamir',
     'שופטת בינלאומית': 'INTERNATIONAL JUDGE',
