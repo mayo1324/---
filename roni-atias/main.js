@@ -183,6 +183,14 @@
   function drawSeams() {
     $$('canvas.seam').forEach(function (cv) {
       var c = fit(cv), x = c.x, w = c.w, h = c.h, g = seamGeom(cv, w, h);
+      if (cv.classList.contains('cwave')) { /* one bold cream wave between the hero and the work */
+        var f4 = Math.PI * 2 * 0.9 / w, f5 = Math.PI * 2 * 1.7 / w;
+        x.fillStyle = LIGHT; x.beginPath();
+        for (var cx2 = 0; cx2 <= w + 4; cx2 += 4) { var ty = h * (0.2 + 0.14 * Math.sin(cx2 * f4 + 0.6)); cx2 ? x.lineTo(cx2, ty) : x.moveTo(cx2, ty); }
+        for (cx2 = w + 4; cx2 >= 0; cx2 -= 4) x.lineTo(cx2, h * (0.66 + 0.16 * (0.65 * Math.sin(cx2 * f4 + 2.4) + 0.35 * Math.sin(cx2 * f5 + 1.1))));
+        x.closePath(); x.fill();
+        return;
+      }
       if (cv.classList.contains('band')) { /* a dark wave ribbon, thick and thin, laid over the cream */
         var f3 = Math.PI * 2 * 1.6 / w;
         x.fillStyle = cv.classList.contains('light') ? LIGHT : DARK; x.beginPath();
@@ -212,7 +220,7 @@
     var sy = window.scrollY || window.pageYOffset || 0, vw = document.documentElement.clientWidth;
     var wrap = $('#about .wrap') || $('main .wrap'), wl = wrap.getBoundingClientRect().left;
     var side = Math.round(Math.max(9, Math.min(70, wl * 0.42)));
-    var nodes = $$('canvas.seam').map(function (sc) {
+    var nodes = $$('canvas.seam:not(.cwave)').map(function (sc) {
       var r = sc.getBoundingClientRect(), g = seamGeom(sc, r.width, r.height), top = r.top + sy;
       var cy = top + g.yAt(g.cx);
       return { g: g, top: top, h: r.height, cx: g.cx, cy: cy, xs: g.flip ? side : vw - side, dark: sc.parentElement.classList.contains('dark'), y: function (xx) { return top + g.yAt(xx); } };
