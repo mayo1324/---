@@ -378,7 +378,7 @@ html[lang="en"] .story .txt .script{text-align:right}
 html[lang="en"] .hero .ttl{direction:ltr;font-size:clamp(120px,14vw,210px);gap:clamp(260px,27vw,400px)}
 @media (max-width:760px){html[lang="en"] .hero .ttl{font-size:23vw;gap:3vw}}
 
-/* ===== palette from Hadas's own post: cream leads, dusty pink supports, black accents ===== */
+/* ===== base palette layer ===== */
 body::before{opacity:.035}
 .eyebrow{color:var(--accent-deep)}
 .btn .ic{background:var(--black)}
@@ -540,3 +540,6 @@ body{background:transparent}
 /* the 7 on the floating card reads better in the body face */
 .hero .chip b{font-family:var(--body);font-weight:700;font-size:64px;margin-top:8px}
 @media (max-width:760px){.hero .chip b{font-size:34px}}
+/* English: "Natasha Tamir" is much wider than the Hebrew, so the lettering steps down */
+@media (min-width:761px){html[lang="en"] .hero .ttl{font-size:clamp(86px,8.6vw,130px);gap:clamp(300px,28vw,410px);top:17%}}
+@media (max-width:760px){html[lang="en"] .hero .ttl{font-size:15.5vw;gap:3vw}}
