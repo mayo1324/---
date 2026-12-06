@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדס שור | קורסים לק ג׳ל אחת על אחת בירושלים</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{
+  --bg:#170F12; --ink:#F6ECE7; --accent:#E3A3A0; --accent-ink:#170F12;
+  --text:var(--ink);
+  --text-2:color-mix(in srgb,var(--ink) 68%,transparent);
+  --text-3:color-mix(in srgb,var(--ink) 44%,transparent);
+  --line:color-mix(in srgb,var(--ink) 12%,transparent);
+  --surface:color-mix(in srgb,var(--ink) 5%,var(--bg));
+  --surface-2:color-mix(in srgb,var(--ink) 9%,var(--bg));
+  --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--bg));
+  --display:"Karantina",sans-serif; --body:"Assistant",sans-serif; --script:"Great Vibes",cursive;
+  --gutter:clamp(18px,5vw,80px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--body);color:var(--text);background:var(--bg);font-size:clamp(15px,1.15vw,17px);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);position:relative}
+section{position:relative;padding:clamp(80px,10vw,150px) 0;overflow-x:clip}
+html,body{overflow-x:clip}
+.eyebrow{font-weight:600;font-size:13px;letter-spacing:.22em;color:var(--accent)}
+h1,h2,.disp{font-family:var(--display);font-weight:700;line-height:.9;letter-spacing:-.005em}
+h2{font-size:clamp(52px,6.6vw,104px)}
+h2 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--text-2);max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:14px;height:58px;padding:0 10px 0 30px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.btn .ic{width:40px;height:40px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.btn .ic svg{width:20px;height:20px;fill:var(--accent)}
+.btn-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn-note{font-size:13px;color:var(--text-3);display:flex;gap:16px}
+.btn-note span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-inline-end:8px;vertical-align:middle}
+.pending{outline:1.5px dashed color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:6px;border-radius:14px;position:relative}
+.pending-tag{position:absolute;top:-12px;inset-inline-start:14px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;z-index:3;letter-spacing:.02em}
+
+/* nav */
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;padding:22px var(--gutter);display:flex;align-items:center;justify-content:space-between;max-width:1400px;margin:0 auto}
+.logo{font-family:var(--script);font-size:34px;color:var(--ink);line-height:1;direction:ltr}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:15px;color:var(--text-2)}
+.nav .end{display:flex;gap:12px;align-items:center}
+.pill{height:42px;padding:0 20px;border-radius:99px;border:1px solid var(--line);display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface)}
+.pill.acc{background:var(--accent);color:var(--accent-ink);border:0}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--surface-2);place-items:center}
+.burger i{display:block;width:18px;height:1.6px;background:var(--ink);box-shadow:0 6px 0 var(--ink)}
+
+/* hero : one to one with the reference (mirrored for RTL) */
+.hero{position:relative;height:clamp(760px,62vw,900px);overflow:hidden;background:#0E080B}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .scrim{position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(transparent,var(--bg));z-index:4}
+.hero .ttl{position:absolute;left:0;right:0;top:12%;display:flex;justify-content:center;gap:clamp(200px,21.5vw,320px);z-index:2;
+  font-family:var(--display);font-weight:700;font-size:clamp(150px,19.5vw,290px);line-height:.8;letter-spacing:.005em;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F3E9E6 45%,#B9A9AA 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+.hero .her{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;z-index:3}
+.hero .her img{height:100%;width:auto;max-width:none}
+.hero .tag{position:absolute;top:calc(12% + clamp(126px,16.4vw,244px));z-index:5;font-size:clamp(13px,1.05vw,16px);font-weight:600;letter-spacing:.42em;color:#EFE3DF}
+.hero .tag.r{right:calc(50% + 200px)} .hero .tag.l{left:calc(50% + 190px)}
+.hero .txt{position:absolute;z-index:5;top:calc(12% + clamp(170px,19.5vw,300px));right:calc(50% + 200px);width:310px;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:#E9DCD8}
+.hero .txt b{color:#fff;font-weight:700}
+.hero .go{position:absolute;z-index:5;top:calc(12% + clamp(166px,18.8vw,290px));left:calc(50% + 190px);height:clamp(62px,5vw,74px);padding:0 clamp(34px,3.4vw,54px);border-radius:99px;
+  display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:clamp(15px,1.2vw,18px);letter-spacing:.12em;color:#3A1E22;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(180deg,#FBE1DB 0%,#EDAEA7 55%,#D98E88 100%);
+  box-shadow:0 14px 40px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 10px rgba(120,40,50,.25)}
+.hero .go svg{width:20px;height:20px;fill:#3A1E22}
+.ball{position:absolute;z-index:6;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#5A4A4F 0%,#2A2024 38%,#140D10 72%);
+  box-shadow:0 22px 40px rgba(0,0,0,.6),inset 0 -6px 14px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.18)}
+.ball::after{content:"";position:absolute;top:9%;left:20%;width:38%;height:22%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.35),transparent 70%)}
+.ball svg{width:46%;height:46%}
+.ball .ln{stroke:#F6ECE7;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ball .fl{fill:var(--accent)}
+.ball.blur{filter:blur(1.2px);opacity:.9}
+.hero .chip{position:absolute;z-index:6;top:15%;right:-34px;width:250px;height:190px;border-radius:26px;transform:rotate(-10deg);
+  background:linear-gradient(160deg,#FFFFFF,#F1E2DE);box-shadow:0 30px 60px rgba(0,0,0,.55);padding:26px 30px 0 60px;display:flex;flex-direction:column;align-items:flex-end}
+.hero .chip .ck{width:74px;height:74px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:inset 0 -4px 10px rgba(120,40,50,.25)}
+.hero .chip .ck svg{width:36px;height:36px;stroke:#fff;stroke-width:3;fill:none}
+.hero .chip b{font-family:var(--display);font-size:72px;line-height:1;color:#2A1A1E;margin-top:12px;direction:ltr}
+.hero .chip small{font-weight:700;color:#6B4A4F;font-size:14px;margin-top:-4px}
+.hero .fg{position:absolute;z-index:7;left:-40px;bottom:-30px;width:clamp(170px,15vw,230px);filter:blur(7px);opacity:.95;transform:rotate(14deg)}
+@media (max-width:760px){
+}
+
+/* story */
+.story .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.story .txt .script{font-family:var(--script);font-size:46px;color:var(--accent);line-height:1;direction:ltr;text-align:right;display:block;margin:10px 0 18px}
+.story .txt p{color:var(--text-2);margin-bottom:16px;max-width:48ch}
+.story .txt p b{color:var(--ink);font-weight:600}
+.story .txt p em{font-style:normal;color:var(--accent)}
+.three{margin:28px 0 34px;display:grid;gap:14px}
+.three div{display:grid;grid-template-columns:42px 1fr;gap:16px;align-items:start;padding:18px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.three .n{font-family:var(--display);font-size:42px;line-height:.8;color:var(--accent)}
+.three p{margin:0!important;color:var(--text)!important;font-size:16px}
+.portrait{position:relative;height:640px}
+.portrait .arch{position:absolute;inset:40px 0 0 120px;z-index:1;border-radius:300px 300px 28px 28px;background:var(--accent-soft);overflow:hidden}
+.portrait .arch::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%)}
+.portrait .me{position:absolute;bottom:0;left:120px;right:0;height:100%;z-index:2;display:flex;justify-content:center;overflow:hidden;border-radius:0 0 28px 28px}
+.portrait .me img{height:100%;width:auto;max-width:none;object-fit:contain;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+.portrait .stack{position:absolute;left:0;top:90px;display:grid;gap:14px;z-index:3}
+.portrait .stack img{width:150px;height:150px;object-fit:cover;border-radius:18px;border:3px solid var(--bg);box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.portrait .stack img:nth-child(2){transform:translateX(26px) rotate(3deg)}
+.portrait .stack img:nth-child(1){transform:rotate(-3deg)}
+.portrait .rot{position:absolute;right:-10px;bottom:70px;z-index:4;width:130px;height:130px}
+.rot svg{width:100%;height:100%}
+.rot text{font:600 12.5px var(--body);letter-spacing:.18em;fill:var(--ink)}
+.rot .core{fill:var(--accent)}
+
+/* tracks */
+.tracks .head{text-align:center;margin-bottom:56px}
+.tracks .head .lead{margin:18px auto 0}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.track{position:relative;border-radius:28px;background:var(--surface);border:1px solid var(--line);padding:16px 16px 28px;display:flex;flex-direction:column}
+.track .ph{height:210px;border-radius:20px;overflow:hidden;position:relative}
+.track .ph img{width:100%;height:100%;object-fit:cover}
+.track .tag{position:absolute;top:14px;right:14px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px}
+.track .lvl{font-family:var(--display);font-size:96px;line-height:.7;color:var(--accent);position:absolute;left:24px;top:182px;z-index:2;text-shadow:0 6px 18px rgba(0,0,0,.5)}
+.track h3{font-family:var(--display);font-weight:700;font-size:44px;line-height:.95;margin:26px 10px 10px}
+.track p{color:var(--text-2);margin:0 10px 18px;font-size:15.5px}
+.track ul{list-style:none;margin:0 10px 24px;display:grid;gap:10px;font-size:15px}
+.track li{display:flex;gap:10px;align-items:center}
+.track li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E3A3A0' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.track .price{margin:auto 10px 0;display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.track .price b{font-family:var(--display);font-size:38px;font-weight:700;line-height:1}
+.track .price a{height:46px;padding:0 20px;border-radius:99px;background:var(--surface-2);color:var(--ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+.track.hot{background:var(--ink);color:var(--bg);transform:translateY(-18px)}
+.track.hot p,.track.hot li{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.track.hot .price{border-color:color-mix(in srgb,var(--bg) 14%,transparent)}
+.track.hot .price a{background:var(--accent);color:var(--accent-ink)}
+.track.hot .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;padding:6px 16px;border-radius:99px;white-space:nowrap}
+
+/* reviews */
+.reviews .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.phone{position:relative;width:320px;height:640px;margin:0 auto;border-radius:48px;background:#0b0809;border:9px solid #2a2125;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(-7deg);z-index:2;overflow:hidden}
+.phone-glow{position:absolute;left:50%;top:50%;width:620px;height:620px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 64%)}
+.phone .bar{height:74px;background:#1d1619;display:flex;align-items:flex-end;gap:10px;padding:0 16px 12px}
+.phone .bar .av{width:34px;height:34px;border-radius:50%;overflow:hidden}
+.phone .bar .av img{width:100%;height:100%;object-fit:cover}
+.phone .bar b{font-size:14px;display:block;line-height:1.2}.phone .bar small{font-size:11px;color:var(--text-3)}
+.phone .chat{padding:16px 12px;display:grid;gap:10px}
+.bub{max-width:84%;padding:10px 14px 8px;border-radius:16px 16px 4px 16px;background:#2a2024;font-size:13.5px;line-height:1.45}
+.bub.me{justify-self:end;background:color-mix(in srgb,var(--accent) 30%,#2a2024);border-radius:16px 16px 16px 4px}
+.sk{display:block;height:9px;border-radius:6px;background:color-mix(in srgb,var(--ink) 18%,transparent);margin:6px 0}
+.bub img{border-radius:10px;margin-bottom:6px;width:180px;height:120px;object-fit:cover}
+.bub time{display:block;text-align:left;font-size:10px;color:var(--text-3);margin-top:2px}
+.float-b{position:absolute;z-index:4;background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:12px 16px;width:250px;box-shadow:0 20px 40px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center}
+.float-b .wa{width:36px;height:36px;border-radius:50%;background:var(--accent);flex:none;display:grid;place-items:center}
+.float-b .wa svg{width:18px;height:18px;fill:var(--accent-ink)}
+.float-b div{flex:1}
+.quotes{display:grid;gap:16px;margin-top:34px}
+.q{padding:24px 26px;border-radius:22px;background:var(--surface);border:1px solid var(--line);position:relative}
+.q::before{content:"”";position:absolute;top:-6px;left:22px;font-family:var(--display);font-size:90px;color:var(--accent);line-height:1}
+.q .who{display:flex;gap:12px;align-items:center;margin-top:12px}
+.q .who i{width:38px;height:38px;border-radius:50%;background:var(--accent-soft)}
+.q:nth-child(2){margin-inline-start:48px}
+
+/* learn: zigzag */
+.learn .head{text-align:center;margin-bottom:60px}
+.zig{position:relative;max-width:900px;margin:0 auto;display:grid;gap:34px}
+.zcard{position:relative;width:min(560px,100%);display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:center;padding:24px 26px;border-radius:22px;background:var(--surface);border:1px solid var(--line);z-index:2}
+.zcard:nth-child(2){justify-self:end}
+.zcard:nth-child(3){justify-self:center}
+.zcard .ico{width:76px;height:76px;border-radius:20px;background:var(--accent-soft);display:grid;place-items:center}
+.zcard .ico svg{width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.zcard h3{font-family:var(--body);font-weight:700;font-size:19px;margin-bottom:4px}
+.zcard p{color:var(--text-2);font-size:15px;line-height:1.55}
+.zcard .k{position:absolute;top:-14px;left:22px;font-family:var(--display);font-size:30px;color:var(--accent);background:var(--bg);padding:0 8px;line-height:1}
+.zig svg.lines{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.zig svg.lines path{fill:none;stroke:var(--accent);stroke-width:1.5}
+.center-cta{text-align:center;margin-top:60px}
+
+/* who */
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,60px);margin-top:70px}
+.who-item{text-align:center}
+.medal{position:relative;width:210px;height:210px;margin:0 auto 26px}
+.medal .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--line)}
+.medal .half{position:absolute;inset:10px;border-radius:50%;background:var(--accent);clip-path:inset(52% 0 0 0)}
+.medal img{position:absolute;inset:22px;width:calc(100% - 44px);height:calc(100% - 44px);border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
+.medal .dot{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:var(--display);font-size:24px;display:grid;place-items:center;line-height:1;padding-top:3px}
+.who-item h3{font-family:var(--display);font-size:46px;line-height:.9;margin-bottom:10px}
+.who-item p{color:var(--text-2);font-size:15.5px;max-width:30ch;margin:0 auto}
+.who-item p b{color:var(--ink);font-weight:600}
+
+/* gallery */
+.gallery{overflow:hidden}
+.gallery .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.reel{display:flex;gap:18px;align-items:center;width:max-content;transform:translateX(18%)}
+.reel figure{border-radius:24px;overflow:hidden;flex:none;position:relative}
+.reel figure img{width:100%;height:100%;object-fit:cover}
+.reel .s{width:220px;height:280px}.reel .m{width:280px;height:360px}.reel .l{width:340px;height:440px}
+.reel figcaption{position:absolute;bottom:12px;right:12px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px}
+.ticker{margin-top:70px;background:var(--accent);color:var(--accent-ink);transform:rotate(-2deg);padding:14px 0;white-space:nowrap;font-family:var(--display);font-size:40px;line-height:1;overflow:hidden}
+.ticker span{margin:0 26px}
+
+/* final */
+.final{padding-bottom:0}
+.final .box{position:relative;border-radius:36px;background:var(--surface);border:1px solid var(--line);padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;overflow:visible}
+.final h2{font-size:clamp(60px,7.6vw,120px)}
+.final .side{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.final .mini{position:absolute;left:-30px;top:-70px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid var(--bg);background:var(--accent-soft)}
+.final .mini img{width:100%;height:100%;object-fit:cover}
+footer{padding:90px 0 40px;margin-top:100px;border-top:1px solid var(--line)}
+footer .row{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer .links{display:flex;gap:24px;color:var(--text-3);font-size:14px}
+footer .soc{display:flex;gap:12px}
+footer .soc span{width:46px;height:46px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}
+footer .soc svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.fab{display:none}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  .nav ul,.nav .end .pill{display:none}
+  .burger{display:grid}
+  .logo{font-size:30px}
+  .story .grid,.reviews .grid,.final .box{grid-template-columns:1fr}
+  .portrait{height:470px;order:-1}
+  .portrait .arch{inset:30px 0 0 70px}
+  .portrait .me{left:70px}
+  .portrait .stack{top:60px;gap:10px}
+  .portrait .stack img{width:96px;height:96px;border-radius:14px}
+  .portrait .stack img:nth-child(2){transform:translateX(14px) rotate(3deg)}
+  .portrait .rot{width:100px;height:100px;right:-4px;bottom:40px}
+  .three div{grid-template-columns:34px 1fr;padding:16px}
+  .three .n{font-size:34px}
+  .tgrid{grid-template-columns:1fr;gap:26px}
+  .track.hot{transform:none;order:-1}
+  .track .ph{height:180px}.track .lvl{top:150px}
+  .phone{width:250px;height:500px;border-radius:40px;border-width:7px}
+  .phone-glow{width:440px;height:440px}
+  .float-b{width:210px;padding:10px 12px}
+  .q:nth-child(2){margin-inline-start:0}
+  .zcard{grid-template-columns:58px 1fr;gap:16px;padding:20px}
+  .zcard .ico{width:58px;height:58px;border-radius:16px}.zcard .ico svg{width:30px;height:30px}
+  .zcard,.zcard:nth-child(2),.zcard:nth-child(3){justify-self:stretch;width:100%;margin:0}
+  .zig svg.lines{display:none}
+  .who-grid{grid-template-columns:1fr;gap:46px}
+  .gallery .head{display:block}
+  .reel .s{width:150px;height:190px}.reel .m{width:190px;height:250px}.reel .l{width:230px;height:300px}
+  .reel{transform:translateX(30%)}
+  .ticker{font-size:30px}
+  .final .mini{width:96px;height:96px;left:16px;top:-48px}
+  .final .box{padding-top:70px}
+  .fab{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:40;height:58px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;align-items:center;justify-content:center;gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+  .fab svg{width:20px;height:20px;fill:var(--accent-ink)}
+}
+@media (max-width:760px){
+  .hero{height:auto;padding:84px 0 34px}
+  .hero .ttl{position:relative;top:auto;gap:3vw;font-size:30vw}
+  .hero .her{position:relative;left:auto;transform:none;height:auto;width:112%;margin:-4vw 0 0 -6%}
+  .hero .her img{width:100%;height:auto}
+  .hero .scrim{height:46%;bottom:0}
+  .hero .tags{position:relative;z-index:5;display:flex;justify-content:space-between;padding:0 var(--gutter);margin-top:-40px}
+  .hero .tag{position:relative;top:auto;left:auto!important;right:auto!important;font-size:11px;letter-spacing:.24em}
+  .hero .txt{position:relative;top:auto;right:auto;width:auto;text-align:center;padding:0 var(--gutter);margin-top:12px;font-size:16px}
+  .hero .go{position:relative;top:auto;left:auto;margin:18px auto 0;display:flex;width:max-content;height:58px;font-size:15px}
+  .hero .chip{width:138px;height:108px;padding:12px 14px 0 30px;border-radius:18px;top:262px;right:-20px}
+  .hero .chip .ck{width:38px;height:38px}.hero .chip .ck svg{width:18px;height:18px}
+  .hero .chip b{font-size:38px;margin-top:4px}.hero .chip small{font-size:10px}
+  .hero .fg{width:96px;left:-40px;bottom:auto;top:380px}
+  .b1{width:60px!important;height:60px!important;top:330px!important;left:12px!important}
+  .b2{width:38px!important;height:38px!important;top:250px!important;left:8%!important}
+  .b3{display:none!important}
+  .b4{width:64px!important;height:64px!important;top:440px!important;left:auto!important;right:14px!important}
+  .b5{display:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 48 48"><path d="M20 4h8v9h-8z"/><path d="M18 13h12v5H18z"/><path d="M14 22c0-2.2 1.8-4 4-4h12c2.2 0 4 1.8 4 4v18c0 2.2-1.8 4-4 4H18c-2.2 0-4-1.8-4-4z"/><path d="M18 30h12"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 48 48"><path d="M6 36c0-11 8-20 18-20s18 9 18 20"/><path d="M4 36h40v6H4z"/><path d="M16 26h16"/><path d="M24 6v5M12 10l3 4M36 10l-3 4"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 48 48"><path d="M30 6l12 12-16 16-12-12z"/><path d="M14 22l-4 4c-3 3-3 8 0 11s8 3 11 0l4-4"/><path d="M8 40l-3 4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 48 48"><path d="M33 5l10 10L15 43 5 33z"/><path d="M14 24l10 10M20 18l10 10M26 12l10 10"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 48 48"><path d="M16 26V10a3 3 0 0 1 6 0v12"/><path d="M22 20v-14a3 3 0 0 1 6 0v14"/><path d="M28 20V9a3 3 0 0 1 6 0v15"/><path d="M34 22v-6a3 3 0 0 1 6 0v12c0 9-6 16-15 16-6 0-9-3-12-8l-5-9a3 3 0 0 1 5-3l3 4"/><path d="M19 6.5h0M25 3h0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/></symbol>
+  <symbol id="i-shape" viewBox="0 0 48 48"><path d="M24 4c7 0 10 9 10 20s-3 20-10 20-10-9-10-20S17 4 24 4z"/><path d="M19 12c2-2 4-3 5-3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 48 48"><path d="M24 5a19 19 0 1 0 0 38c3 0 4-2 4-4 0-3-3-4-3-7 0-2 2-4 5-4h5c4 0 8-3 8-8C43 12 34 5 24 5z"/><circle cx="14" cy="22" r="2.5"/><circle cx="20" cy="13" r="2.5"/><circle cx="30" cy="13" r="2.5"/></symbol>
+  <symbol id="i-cert" viewBox="0 0 48 48"><path d="M6 8h36v24H6z"/><path d="M12 16h16M12 22h10"/><circle cx="34" cy="30" r="6"/><path d="M30 35l-2 9 6-3 6 3-2-9"/></symbol>
+</svg>
+
+<!-- 1 HERO -->
+<header class="hero" id="s1">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="bloom"><feGaussianBlur stdDeviation="14"/></filter>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0F13"/><stop offset="1" stop-color="#0C0709"/></linearGradient>
+      <radialGradient id="pool" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#E3A3A0" stop-opacity=".22"/><stop offset="1" stop-color="#E3A3A0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="shelfLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B9B4" stop-opacity=".55"/><stop offset="1" stop-color="#F4B9B4" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#wall)"/>
+    <!-- ceiling LED bar -->
+    <rect x="0" y="86" width="1440" height="5" fill="#F7C3BE"/><rect x="0" y="80" width="1440" height="18" fill="#F7C3BE" opacity=".5" filter="url(#bloom)"/>
+    <rect x="0" y="91" width="1440" height="120" fill="url(#shelfLight)" opacity=".5"/>
+    <!-- left shelves, out of focus -->
+    <g filter="url(#soft)" opacity=".85">
+      <rect x="-20" y="250" width="380" height="10" fill="#3A262C"/><rect x="-20" y="260" width="380" height="60" fill="url(#shelfLight)" opacity=".6"/>
+      <rect x="20" y="170" width="26" height="80" fill="#2A1C21"/><rect x="50" y="185" width="20" height="65" fill="#3B2329"/><rect x="74" y="160" width="30" height="90" fill="#25181C"/><rect x="190" y="190" width="70" height="60" rx="8" fill="#3A242A"/><rect x="280" y="175" width="22" height="75" fill="#2C1D22"/>
+      <rect x="-20" y="420" width="380" height="10" fill="#3A262C"/><rect x="-20" y="430" width="380" height="60" fill="url(#shelfLight)" opacity=".6"/>
+      <rect x="30" y="350" width="60" height="70" rx="6" fill="#2D1D22"/><rect x="120" y="335" width="24" height="85" fill="#3B242A"/><rect x="148" y="345" width="24" height="75" fill="#281A1F"/><circle cx="260" cy="392" r="28" fill="#30202A"/>
+    </g>
+    <!-- right shelves -->
+    <g opacity=".95">
+      <rect x="1060" y="300" width="400" height="9" fill="#3E2930"/><rect x="1060" y="309" width="400" height="70" fill="url(#shelfLight)" opacity=".55"/>
+      <rect x="1090" y="215" width="22" height="85" fill="#2B1C21"/><rect x="1114" y="230" width="18" height="70" fill="#3A242A"/><rect x="1134" y="205" width="26" height="95" fill="#21161A"/><rect x="1162" y="225" width="20" height="75" fill="#33232A"/>
+      <rect x="1250" y="245" width="80" height="55" rx="6" fill="#2E1E24"/><rect x="1350" y="220" width="24" height="80" fill="#2A1A20"/><rect x="1376" y="232" width="24" height="68" fill="#3A252B"/>
+      <rect x="1060" y="470" width="400" height="9" fill="#3E2930"/><rect x="1060" y="479" width="400" height="70" fill="url(#shelfLight)" opacity=".55"/>
+      <rect x="1100" y="400" width="54" height="70" rx="8" fill="#2E1E24"/><rect x="1190" y="385" width="22" height="85" fill="#3A242A"/><rect x="1214" y="395" width="22" height="75" fill="#261A1E"/><rect x="1300" y="405" width="90" height="65" rx="10" fill="#2D1C22"/>
+    </g>
+    <!-- desk with lamp -->
+    <rect x="0" y="600" width="1440" height="300" fill="#0B0608"/><rect x="0" y="598" width="1440" height="4" fill="#5A3A42"/>
+    <g transform="translate(150 470)"><path d="M0 130 L40 40" stroke="#3A2A2F" stroke-width="6"/><path d="M10 40 L80 10 L95 50 L25 70Z" fill="#2E2026"/><ellipse cx="60" cy="62" rx="40" ry="10" fill="#F7C3BE" opacity=".7" filter="url(#soft)"/><ellipse cx="60" cy="128" rx="110" ry="14" fill="#F7C3BE" opacity=".25" filter="url(#bloom)"/></g>
+    <rect width="1440" height="900" fill="url(#pool)"/>
+  </svg>
+
+  <nav class="nav">
+    <div class="logo">Hadas Shor</div>
+    <ul><li>הסיפור שלי</li><li>המסלולים</li><li>תלמידות</li><li>מה תלמדי</li><li>עבודות</li></ul>
+    <div class="end"><span class="pill">EN</span><span class="burger"><i></i></span></div>
+  </nav>
+
+  <div class="ttl"><span>הדס</span><span>שור</span></div>
+  <div class="her"><img src="../img/hadas-hero.webp" alt="הדס שור, מדריכת ציפורניים"></div>
+  <div class="scrim"></div>
+
+  <div class="tags"><span class="tag r">קורסים אחת על אחת</span><span class="tag l">מדריכת ציפורניים</span></div>
+  <p class="txt">למדי לק ג׳ל <b>אחת על אחת</b>, בקצב שלך, ועבדי <b>נקי ומדויק</b> כבר מהשיעור הראשון.</p>
+  <a class="go">לפרטים על הקורסים</a>
+
+  <div class="chip"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><b>1:1</b><small>לימוד אחת על אחת</small></div>
+
+  <span class="ball b1" style="width:96px;height:96px;top:190px;left:110px"><svg viewBox="0 0 48 48"><path class="fl" d="M14 22c0-2.2 1.8-4 4-4h12c2.2 0 4 1.8 4 4v18c0 2.2-1.8 4-4 4H18c-2.2 0-4-1.8-4-4z"/><path class="ln" d="M20 4h8v9h-8zM18 13h12v5H18z"/></svg></span>
+  <span class="ball b2 blur" style="width:54px;height:54px;top:62px;left:440px"><svg viewBox="0 0 48 48"><path class="ln" d="M30 6l12 12-16 16-12-12zM14 22l-4 4c-3 3-3 8 0 11s8 3 11 0l4-4"/></svg></span>
+  <span class="ball b3" style="width:58px;height:58px;top:56px;right:470px"><svg viewBox="0 0 48 48"><path class="ln" d="M33 5l10 10L15 43 5 33zM14 24l10 10M20 18l10 10"/></svg></span>
+  <span class="ball b4" style="width:126px;height:126px;top:600px;left:390px"><svg viewBox="0 0 48 48"><path class="fl" d="M6 36c0-11 8-20 18-20s18 9 18 20z"/><path class="ln" d="M4 36h40v6H4zM24 6v5M12 10l3 4M36 10l-3 4"/></svg></span>
+  <span class="ball b5" style="width:100px;height:100px;top:610px;right:300px"><svg viewBox="0 0 48 48"><path class="fl" d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/></svg></span>
+
+  <svg class="fg" viewBox="0 0 120 200" aria-hidden="true"><rect x="44" y="0" width="32" height="56" rx="6" fill="#2A1A1F"/><rect x="36" y="50" width="48" height="20" rx="4" fill="#3A242A"/><rect x="10" y="66" width="100" height="130" rx="22" fill="#E3A3A0"/><rect x="22" y="80" width="18" height="96" rx="9" fill="#FBE1DB" opacity=".7"/></svg>
+</header>
+
+<!-- 2 STORY -->
+<section class="story" id="s2">
+  <div class="wrap grid">
+    <div class="txt">
+      <div class="eyebrow">נעים להכיר</div>
+      <span class="script">Hadas Shor</span>
+      <h2>הסיפור <em>שלי</em></h2>
+      <div class="pending" style="margin-top:26px;padding:4px 0">
+        <span class="pending-tag">טיוטה, ממתין לסיפור מהדס</span>
+        <p>אני הדס, מדריכת ציפורניים מירושלים. <b>גם לי לקח זמן עד שהבנתי</b> מה באמת עושה עבודה מקצועית: לא עוד עיצוב, אלא בסיס נקי ומדויק.</p>
+        <p>היום אני מלמדת את מה שהייתי רוצה שילמדו אותי בהתחלה, <em>אחת על אחת</em>, ומלווה כל תלמידה לאורך כל הדרך.</p>
+      </div>
+      <div class="three">
+        <div><span class="n">01</span><p>תסתכלי על העבודות שלי מקרוב: קו נקי ליד העור, שכבה דקה ואחידה, וצורה שיוצאת זהה בכל עשר הציפורניים. זה הבסיס שאני מלמדת, עוד לפני כל עיצוב.</p></div>
+        <div><span class="n">02</span><p>הלימוד הוא אחת על אחת, אז את עובדת בקצב שלך ועל הידיים שלך, ומקבלת תיקון בזמן אמת ולא בסוף השיעור.</p></div>
+        <div><span class="n">03</span><p>גם אחרי שהקורס נגמר אני כאן לשאלות ולהתלבטויות של ההתחלה, עד שאת עומדת על הרגליים.</p></div>
+      </div>
+      <a class="btn">אני רוצה לשמוע עוד <span class="ic"><svg><use href="#wa"/></svg></span></a>
+    </div>
+    <div class="portrait">
+      <div class="arch"></div>
+      <div class="me"><img src="../img/hadas-hero.webp" alt=""></div>
+      <div class="stack"><img src="../img/works/leaves.webp" alt=""><img src="../img/works/swirl.webp" alt=""><img src="../img/works/glitterfrench.webp" alt=""></div>
+      <div class="rot"><svg viewBox="0 0 130 130" direction="ltr"><defs><path id="c" d="M65 65m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><circle cx="65" cy="65" r="64" fill="#170F12" stroke="rgba(246,236,231,.14)"/><text><textPath href="#c">הדס שור · מדריכת ציפורניים · </textPath></text><circle class="core" cx="65" cy="65" r="20"/><path d="M58 65l5 5 9-10" stroke="#170F12" stroke-width="2.4" fill="none"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 TRACKS -->
+<section class="tracks" id="s3">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">המסלולים</div>
+      <h2 style="margin-top:14px">איזה מסלול <em>מתאים לך</em></h2>
+      <p class="lead">כל המסלולים אחת על אחת. בהודעה קצרה בוואטסאפ נבין יחד מאיפה את מתחילה.</p>
+    </div>
+    <div class="tgrid pending"><span class="pending-tag">ממתין לתמונת הקורסים: שמות, משך ומחיר</span>
+      <div class="track">
+        <div class="ph"><img src="../img/works/taupe.webp" alt=""><span class="tag">למקצועיות</span></div><span class="lvl">02</span>
+        <h3>השתלמות מקצועית</h3>
+        <p>למי שכבר עובדת ורוצה לדייק מבנה, עמידות ועבודת קווים.</p>
+        <ul><li>אבחון אישי של העבודה שלך</li><li>מבנה ואפקס שמחזיקים</li><li>עיצובים וקווים עדינים</li></ul>
+        <div class="price"><b>פרטים בהודעה</b><a>לפרטים</a></div>
+      </div>
+      <div class="track hot">
+        <div class="ph"><img src="../img/works/milky.webp" alt=""><span class="tag">מאפס</span></div><span class="lvl">01</span>
+        <h3>קורס לק ג׳ל למתחילות</h3>
+        <p>מההחזקה הראשונה של המכחול ועד ציפורן נקייה ומבריקה שאת גאה בה.</p>
+        <ul><li>הכנת ציפורן וקוטיקולה נקייה</li><li>שכבה דקה ואחידה</li><li>עבודה על לקוחה אמיתית</li></ul>
+        <div class="price"><b>פרטים בהודעה</b><a>לפרטים</a></div>
+      </div>
+      <div class="track">
+        <div class="ph"><img src="../img/works/redfrench.webp" alt=""><span class="tag">להדרכה</span></div><span class="lvl">03</span>
+        <h3>הכשרת מדריכות</h3>
+        <p>למקצועיות שרוצות להתחיל ללמד ולבנות קורס משלהן.</p>
+        <ul><li>איך בונים שיעור</li><li>איך מתקנים תלמידה</li><li>ליווי בצעדים הראשונים</li></ul>
+        <div class="price"><b>פרטים בהודעה</b><a>לפרטים</a></div>
+      </div>
+    </div>
+    <div class="center-cta"><a class="btn">לבדוק תאריכים פנויים <span class="ic"><svg><use href="#wa"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- 4 REVIEWS -->
+<section class="reviews" id="s4">
+  <div class="wrap grid">
+    <div style="position:relative;height:720px;display:grid;place-items:center" class="phone-col">
+      <div class="phone-glow"></div>
+      <div class="phone">
+        <div class="bar"><div class="av"><img src="../img/hadas-avatar.webp" alt=""></div><div><b>הדס שור</b><small>מקוון</small></div></div>
+        <div class="chat">
+          <div class="bub me"><img src="../img/works/pink.webp" alt=""><span class="sk" style="width:130px"></span><time>20:14</time></div>
+          <div class="bub"><span class="sk" style="width:150px"></span><span class="sk" style="width:110px"></span><time>20:16</time></div>
+          <div class="bub me"><span class="sk" style="width:170px"></span><span class="sk" style="width:120px"></span><span class="sk" style="width:80px"></span><time>20:17</time></div>
+          <div class="bub"><span class="sk" style="width:90px"></span><time>20:18</time></div>
+        </div>
+      </div>
+      <div class="float-b" style="top:70px;left:0"><span class="wa"><svg><use href="#wa"/></svg></span><div><span class="sk" style="width:120px"></span><span class="sk" style="width:80px"></span></div></div>
+      <div class="float-b" style="bottom:90px;right:0"><span class="wa"><svg><use href="#wa"/></svg></span><div><span class="sk" style="width:130px"></span><span class="sk" style="width:70px"></span></div></div>
+    </div>
+    <div>
+      <div class="eyebrow">תלמידות ממליצות</div>
+      <h2 style="margin-top:14px">ההודעות <em>שהכי שמחתי</em> לקבל</h2>
+      <p class="lead" style="margin-top:16px">הודעות אמיתיות מתלמידות, כמו שהגיעו אליי לוואטסאפ.</p>
+      <div class="quotes pending"><span class="pending-tag">ממתין לצילומי מסך מההיילייט "תלמידות"</span>
+        <div class="q"><span class="sk" style="width:92%"></span><span class="sk" style="width:78%"></span><span class="sk" style="width:54%"></span><div class="who"><i></i><b>שם התלמידה</b></div></div>
+        <div class="q"><span class="sk" style="width:88%"></span><span class="sk" style="width:64%"></span><div class="who"><i></i><b>שם התלמידה</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 LEARN -->
+<section class="learn" id="s5">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">מה תקבלי בקורס</div>
+      <h2 style="margin-top:14px">מה <em>תלמדי</em></h2>
+    </div>
+    <div class="zig">
+      <svg class="lines" viewBox="0 0 900 443" preserveAspectRatio="none"><path d="M560 62 H640 V152 m-7 -9 l7 9 7 -9"/><path d="M730 221 H800 V311 m-7 -9 l7 9 7 -9"/></svg>
+      <div class="zcard"><span class="k">01</span><div class="ico"><svg><use href="#i-hand"/></svg></div><div><h3>הכנה נקייה של הציפורן</h3><p>קוטיקולה, ניקוי והכנה נכונה, כדי שהלק יחזיק שבועות ולא ימים.</p></div></div>
+      <div class="zcard"><span class="k">02</span><div class="ico"><svg><use href="#i-shape"/></svg></div><div><h3>מבנה ושכבה אחידה</h3><p>צורה שיוצאת זהה בכל הציפורניים, שכבה דקה ואפקס במקום הנכון.</p></div></div>
+      <div class="zcard"><span class="k">03</span><div class="ico"><svg><use href="#i-palette"/></svg></div><div><h3>עיצובים ועבודת קווים</h3><p>פרנץ׳, קווים עדינים ועיצובים שאפשר להראות באינסטגרם בגאווה.</p></div></div>
+    </div>
+    <div class="center-cta"><a class="btn">אני רוצה להתחיל <span class="ic"><svg><use href="#wa"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- 6 WHO -->
+<section class="whofor" id="s6">
+  <div class="wrap" style="text-align:center">
+    <div class="eyebrow">למי זה מתאים</div>
+    <h2 style="margin-top:14px">הקורס <em>בשבילך</em> אם את</h2>
+    <div class="who-grid">
+      <div class="who-item"><div class="medal"><span class="ring"></span><span class="half"></span><img src="../img/works/baby.webp" alt=""><span class="dot">1</span></div><h3>מתחילה מאפס</h3><p>אף פעם לא החזקת מכחול, ורוצה ללמוד נכון <b>מההתחלה</b>, בלי הרגלים רעים.</p></div>
+      <div class="who-item"><div class="medal"><span class="ring"></span><span class="half"></span><img src="../img/works/daisy.webp" alt=""><span class="dot">2</span></div><h3>כבר עובדת</h3><p>יש לך לקוחות, ואת רוצה <b>עבודה נקייה ועמידה יותר</b> ולהעלות מחיר בביטחון.</p></div>
+      <div class="who-item"><div class="medal"><span class="ring"></span><span class="half"></span><img src="../img/works/lilac.webp" alt=""><span class="dot">3</span></div><h3>רוצה ללמד</h3><p>את מקצועית ורוצה <b>להעביר את זה הלאה</b>, עם שיטה מסודרת וליווי.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 GALLERY -->
+<section class="gallery" id="s7">
+  <div class="wrap head">
+    <div><div class="eyebrow">מהשולחן שלי</div><h2 style="margin-top:14px">העבודות <em>שלי</em></h2></div>
+    <p class="lead">ככה נראית ציפורן אחרי שלומדים נכון. כל התמונות מהעבודות של הדס.</p>
+  </div>
+  <div class="reel">
+    <figure class="m"><img src="../img/works/leaves.webp" alt=""><figcaption>עלים בקו דק</figcaption></figure>
+    <figure class="l"><img src="../img/works/milky.webp" alt=""><figcaption>חלבי נקי</figcaption></figure>
+    <figure class="s"><img src="../img/works/sage.webp" alt=""><figcaption>מאט מרווה</figcaption></figure>
+    <figure class="m"><img src="../img/works/swirl.webp" alt=""><figcaption>גלים צבעוניים</figcaption></figure>
+    <figure class="l"><img src="../img/works/glitterfrench.webp" alt=""><figcaption>פרנץ׳ נוצץ</figcaption></figure>
+    <figure class="s"><img src="../img/works/orange.webp" alt=""><figcaption>כתום מבריק</figcaption></figure>
+    <figure class="m"><img src="../img/works/knit.webp" alt=""><figcaption>סריג</figcaption></figure>
+    <figure class="l"><img src="../img/works/redfrench.webp" alt=""><figcaption>פרנץ׳ גלי</figcaption></figure>
+  </div>
+  <div class="ticker"><span>אחת על אחת</span>✦<span>למתחילות ולמקצועיות</span>✦<span>ירושלים</span>✦<span>ליווי לאורך כל הדרך</span>✦<span>אחת על אחת</span>✦<span>למתחילות ולמקצועיות</span>✦<span>ירושלים</span></div>
+</section>
+
+<!-- 8 FINAL -->
+<section class="final" id="s8">
+  <div class="wrap">
+    <div class="box">
+      <div class="mini"><img src="../img/hadas-avatar.webp" alt=""></div>
+      <div>
+        <div class="eyebrow">החלום שלך מתחיל כאן</div>
+        <h2 style="margin-top:14px">צעד אחד<br><em>לשינוי</em></h2>
+        <p class="lead" style="margin-top:18px">שלחי לי הודעה בוואטסאפ, נדבר על איפה את היום ומה מתאים לך. בלי התחייבות.</p>
+      </div>
+      <div class="side">
+        <a class="btn" style="height:66px;font-size:19px">שלחי לי הודעה בוואטסאפ <span class="ic"><svg><use href="#wa"/></svg></span></a>
+        <div class="btn-note"><span>אחת על אחת</span><span>ירושלים</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap row">
+      <div class="logo">Hadas Shor</div>
+      <div class="links"><span>הצהרת נגישות</span><span>מדיניות פרטיות</span><span>053.963.5632</span></div>
+      <div class="soc"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></span><span><svg viewBox="0 0 24 24" style="fill:var(--ink);stroke:none"><use href="#wa"/></svg></span></div>
+    </div>
+  </footer>
+</section>
+<a class="fab">לפרטים בוואטסאפ <svg><use href="#wa"/></svg></a>
+</body>
+</html>
