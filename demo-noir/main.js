@@ -56,7 +56,7 @@
 
     // hero enters once
     gsap.to('.hero [data-in]', { opacity: 1, y: 0, duration: 1.3, ease: 'expo.out', stagger: 0.09, delay: 0.15 });
-    gsap.fromTo('.hero-ph', { scale: 1.06, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.8, ease: 'expo.out' });
+    gsap.fromTo('.hero-ph img', { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.8, ease: 'expo.out' });
 
     // everything else rises with the scroll
     gsap.utils.toArray('[data-in]').filter(el => !el.closest('.hero')).forEach(el => {
@@ -65,7 +65,8 @@
 
     // photos settle from a slight zoom
     gsap.utils.toArray('[data-zoom]').forEach(el => {
-      gsap.fromTo(el, { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: 1.2 } });
+      const m = el.querySelector('img,video'); if (!m) return;
+      gsap.fromTo(m, { scale: 1.1 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: 1.2 } });
     });
 
     // cut-out products rise and straighten
