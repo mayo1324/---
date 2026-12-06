@@ -464,3 +464,12 @@ body::before{opacity:.035}
 .track .more i svg{width:16px;height:16px;fill:url(#gIcon)}
 footer .soc svg{width:20px;height:20px;fill:url(#gIcon);stroke:none}
 .track .more:hover i,footer .soc a:hover{box-shadow:0 0 22px rgba(170,130,255,.65),inset 0 -6px 12px rgba(150,110,255,.3)}
+/* external buttons, final: one solid plum that sits between the dusty pink and the black, no gradients */
+:root{--plum:#7E4D75;--plum-edge:#B98AAE;--plum-glow:rgba(126,77,117,.42);--plum-icon:#F6E4EC}
+.btn[data-wa],.btn[data-ext],.fab,.nav .pill.acc,.sheet .btn[data-wa],.track .more i,footer .soc a{
+  background:var(--plum)!important;border:1.5px solid var(--plum-edge);color:#FFFFFF;
+  box-shadow:0 0 18px var(--plum-glow),0 10px 24px rgba(126,77,117,.22),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn[data-wa]:hover,.btn[data-ext]:hover,.fab:hover,.nav .pill.acc:hover,.track .more:hover i,footer .soc a:hover{
+  box-shadow:0 0 28px rgba(126,77,117,.6),0 12px 28px rgba(126,77,117,.28),inset 0 1px 0 rgba(255,255,255,.28)}
+.btn[data-wa] .ic svg,.btn[data-ext] .ic svg,.fab svg,.nav .pill.acc svg,.track .more i svg,footer .soc svg{fill:var(--plum-icon)!important;color:var(--plum-icon);filter:none}
+.btn[data-ext] .ic svg,footer .soc a[href*="instagram"] svg{fill:none!important}
