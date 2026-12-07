@@ -255,6 +255,14 @@
     $('.qprev').addEventListener('click', function () { qgo(qcur() - 1); });
   }
 
+
+  /* ---------- phone: the floating booking button waits until the hero scrolls away ---------- */
+  var heroEl = $('#top');
+  if (heroEl) {
+    var pastHero = function () { document.documentElement.classList.toggle('past-hero', window.scrollY > heroEl.offsetHeight * 0.45); };
+    window.addEventListener('scroll', pastHero, { passive: true }); pastHero();
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var saved = 'he'; try { saved = localStorage.getItem('hs-lang') || 'he'; } catch (e) {}

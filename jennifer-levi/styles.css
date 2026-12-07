@@ -818,3 +818,11 @@ html[lang="en"] .qc{direction:ltr}
   .hero .bok{opacity:0!important;animation:none}
 }
 @media (max-width:760px){.hero .her img{filter:drop-shadow(0 0 18px rgba(255,226,214,.55))}}
+@media (max-width:760px){.hero .her{width:min(138%,calc((100svh - 330px) * 1.22));margin-top:-2vw;margin-bottom:-64px}.hero .chip{top:42%}.hero .txt{margin-top:10px}.hero .go{margin-top:16px}}
+@media (max-width:760px){
+  .hero{padding-bottom:44px}
+  .hero::after{bottom:18px}
+  .fab{transition:opacity .45s ease,transform .45s ease,visibility .45s}
+  html:not(.past-hero) .fab{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(24px)}
+}
+@media (max-width:760px){.hero .b4{bottom:52px!important}}
