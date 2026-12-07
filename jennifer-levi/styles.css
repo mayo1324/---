@@ -826,3 +826,4 @@ html[lang="en"] .qc{direction:ltr}
   html:not(.past-hero) .fab{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(24px)}
 }
 @media (max-width:760px){.hero .b4{bottom:52px!important}}
+@media (max-width:760px){.hero .her{position:relative;left:-6.5%}}
