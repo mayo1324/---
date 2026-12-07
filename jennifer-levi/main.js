@@ -221,6 +221,15 @@
     } else setLang(next);
   });
 
+  /* ---------- treatments slider: swipe, or the arrows on a computer ---------- */
+  var ts = $('#tscroll');
+  if (ts) {
+    var step = function () { var c = $('.tcard', ts); return c ? c.getBoundingClientRect().width + 14 : 280; };
+    /* right to left: the next card sits to the left */
+    $('.tnext').addEventListener('click', function () { ts.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    $('.tprev').addEventListener('click', function () { ts.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var saved = 'he'; try { saved = localStorage.getItem('hs-lang') || 'he'; } catch (e) {}
