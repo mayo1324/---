@@ -753,3 +753,20 @@ html[lang="en"] .fstep{direction:ltr}
 html[lang="en"] .qc{direction:ltr}
 .reviews .grid>*{min-width:0}
 .qwrap,.qtrack{max-width:100%}
+
+/* ===== Mobile hero: full first screen, bigger and bolder ===== */
+@media (max-width:760px){
+  .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:92px 0 118px}
+  .hero .ttl{font-size:35vw;line-height:.84;letter-spacing:-.01em}
+  .hero .her{width:min(122%,calc((100svh - 360px) * 1.08));max-width:none;margin:-5vw 0 -46px;align-self:center;transform:none!important;flex:0 0 auto}
+  .hero .tags{margin-top:auto!important}
+  .hero .txt{font-size:17.5px;line-height:1.6;margin-top:16px}
+  .hero .go{height:56px;padding:0 38px;font-size:16px;margin-top:22px}
+  .hero .chip{top:40%;right:-6px;width:150px;height:118px}
+  .hero .chip b{font-size:40px}
+  .hero .b4{top:auto!important;bottom:128px!important}
+  .hero::after{content:"";position:absolute;left:50%;bottom:92px;width:1px;height:22px;background:#A9675F;opacity:.55;transform:translateX(-50%);animation:hcue 2.2s ease-in-out infinite}
+  @keyframes hcue{0%,100%{transform:translateX(-50%) scaleY(.4);transform-origin:top;opacity:.2}50%{transform:translateX(-50%) scaleY(1);opacity:.7}}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.hero::after{animation:none}}
+@media (max-width:760px){html[lang="en"] .hero .ttl{font-size:21vw}}
