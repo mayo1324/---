@@ -805,3 +805,16 @@ html[lang="en"] .qc{direction:ltr}
 .hero .spk{filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px rgba(255,186,166,1))}
 @media (max-width:760px){.hero .halo{top:34%;width:190vw}.hero .bok{width:calc(var(--z) * .6);height:calc(var(--z) * .6)}}
 @media (prefers-reduced-motion:reduce){.hero .bok{animation:none;opacity:.6}}
+/* phone: keep the silk waves visible, glow only around her */
+@media (max-width:760px){
+  .hero .halo{width:118vw;top:36%;background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(255,236,228,.6) 24%,rgba(248,196,182,.28) 44%,rgba(240,180,166,0) 64%)}
+  .hero .ray{opacity:.35;animation:none}
+  .hero .hscrim{background:linear-gradient(rgba(251,241,238,0),rgba(251,241,238,.55))}
+}
+@media (max-width:760px){
+  .hero .scene{filter:none}
+  .hero .ray{display:none}
+  .hero .halo{width:92vw;top:34%;background:radial-gradient(circle,rgba(255,255,255,.75) 0%,rgba(255,236,228,.45) 28%,rgba(248,196,182,0) 62%)}
+  .hero .bok{opacity:0!important;animation:none}
+}
+@media (max-width:760px){.hero .her img{filter:drop-shadow(0 0 18px rgba(255,226,214,.55))}}
