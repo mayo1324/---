@@ -654,3 +654,21 @@ footer .soc a[data-wa] svg{fill:#F3E2D9!important}
   .tcard h3{font-size:27px}
   .tnav button{display:none}
 }
+
+/* outside buttons (WhatsApp, Instagram, Waze, booking): deep espresso, a thin rose gold edge, a rose gold icon and a soft warm glow */
+:root{--ext:#231C1A;--ext-edge:#C9A08F;--ext-icon:#D9B3A2;--ext-glow:rgba(201,160,143,.42)}
+.btn[data-wa],.btn[data-ext],.fab,.nav .pill.acc,.sheet .btn[data-wa],footer .soc a,.tcard .more i{
+  background:var(--ext)!important;border:1.5px solid var(--ext-edge)!important;color:#FFFFFF;
+  box-shadow:0 0 26px var(--ext-glow),0 10px 22px rgba(35,28,26,.16)!important}
+.btn[data-wa]:hover,.btn[data-ext]:hover,.fab:hover,.nav .pill.acc:hover,footer .soc a:hover,.tcard .more:hover i{
+  box-shadow:0 0 36px rgba(201,160,143,.62),0 12px 26px rgba(35,28,26,.2)!important}
+.btn[data-wa],.btn[data-ext]{padding:0 30px 0 26px;gap:14px;font-weight:700}
+.btn[data-wa] .ic,.btn[data-ext] .ic{background:none!important;width:28px;height:28px}
+.btn[data-wa] .ic svg,.fab svg,.nav .pill.acc svg,footer .soc a[data-wa] svg{fill:var(--ext-icon)!important;filter:none}
+.btn[data-wa] .ic svg{width:27px;height:27px}
+.btn[data-ext] .ic svg,footer .soc a:not([data-wa]) svg,.tcard .more i svg{fill:none!important;color:var(--ext-icon)!important;width:25px;height:25px}
+.tcard .more i svg{width:17px;height:17px}
+.fab{border-width:1.5px}
+:root{--ext-edge:#D2A994;--ext-glow:rgba(210,169,148,.5)}
+.btn[data-wa],.btn[data-ext],.fab,.nav .pill.acc,.sheet .btn[data-wa],footer .soc a,.tcard .more i{border-width:2px!important}
+.btn[data-wa],.btn[data-ext],.final .side .btn,.vbtns .btn,.sheet .btn{justify-content:center!important}
