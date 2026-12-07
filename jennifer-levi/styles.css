@@ -827,3 +827,13 @@ html[lang="en"] .qc{direction:ltr}
 }
 @media (max-width:760px){.hero .b4{bottom:52px!important}}
 @media (max-width:760px){.hero .her{position:relative;left:-6.5%}}
+@media (min-width:761px){
+  .hero .her{height:calc(100% - 92px + 16%);bottom:-16%}
+  .hero .ttl{gap:clamp(440px,42vw,640px)}
+  .hero .tag.r,.hero .txt{right:calc(50% + clamp(290px,27vw,400px))}
+  .hero .tag.l,.hero .go{left:calc(50% + clamp(220px,21vw,320px))}
+  .hero .b3{right:60px!important}
+  .hero .b2{left:calc(50% - 330px)!important}
+}
+@media (min-width:761px){.hero .tag.r,.hero .txt{right:calc(50% + clamp(270px,24.5vw,400px))}}
+@media (min-width:761px) and (max-height:820px){.hero .b1{top:auto!important;bottom:30%!important;left:36px!important}}
