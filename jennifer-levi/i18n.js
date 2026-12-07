@@ -1,6 +1,11 @@
 /* Hebrew is the page's own language. English swaps every visible string, label and the page title. */
 window.HS_EN = {
  "text": {
+  "הודעה מלקוחה": "A CLIENT'S MESSAGE",
+  "שלב 01": "STEP 01",
+  "שלב 02": "STEP 02",
+  "שלב 03": "STEP 03",
+  "שלב 04": "STEP 04",
   "דלגי לתוכן": "Skip to content",
   "הכירי": "About",
   "טיפולים": "Treatments",
@@ -148,6 +153,8 @@ window.HS_EN = {
   "© 2026 ג׳ניפר לוי. כל הזכויות שמורות.": "© 2026 Jennifer Levi. All rights reserved."
  },
  "attr": {
+  "ההודעה הקודמת": "Previous message",
+  "ההודעה הבאה": "Next message",
   "ג׳ניפר לוי, חזרה למעלה": "Jennifer Levi, back to top",
   "ניווט ראשי": "Main navigation",
   "תפריט": "Menu",

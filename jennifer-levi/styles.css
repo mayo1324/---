@@ -707,3 +707,49 @@ html[lang="en"] .hero .chip b{direction:ltr}
   html[lang="en"] .hero .chip b{font-size:54px}
 }
 html[lang="en"] .hero .chip small{white-space:nowrap}
+
+/* ===== Steps: editorial timeline ===== */
+.flow{list-style:none;margin:56px auto 0;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative;counter-reset:none}
+.flow::before{content:"";position:absolute;top:118px;right:12%;left:12%;height:1px;background:rgba(140,102,93,.4)}
+.fstep{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.fn{font-family:'Karantina',sans-serif;font-weight:700;font-size:112px;line-height:.8;color:transparent;-webkit-text-stroke:1.2px rgba(169,103,95,.55);letter-spacing:.02em;height:90px}
+.fdot{position:relative;z-index:1;width:58px;height:58px;margin-top:6px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);box-shadow:0 0 0 6px rgba(245,239,234,.55),0 10px 26px rgba(120,70,60,.14)}
+.fdot svg{width:24px;height:24px;fill:none;stroke:#A9675F;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fbody{margin-top:22px;max-width:230px}
+.fk{display:block;font-size:12px;letter-spacing:.28em;color:#A9675F;font-weight:600}
+.fstep h3{font-family:'Karantina',sans-serif;font-weight:700;font-size:40px;line-height:1;margin:8px 0 10px;color:var(--ink)}
+.fstep p{margin:0;font-size:15.5px;line-height:1.65;color:rgba(31,26,25,.72)}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr;gap:0;margin-top:40px;max-width:420px}
+  .flow::before{top:30px;bottom:60px;right:28px;left:auto;width:1px;height:auto;background:rgba(140,102,93,.4)}
+  .fstep{display:grid;grid-template-columns:58px 1fr;column-gap:20px;text-align:right;align-items:start;padding:0 0 38px}
+  .fdot{grid-column:1;grid-row:1;margin:0}
+  .fbody{grid-column:2;grid-row:1;margin:4px 0 0;max-width:none}
+  .fn{position:absolute;left:0;top:-14px;font-size:96px;height:auto;-webkit-text-stroke:1px rgba(169,103,95,.38);pointer-events:none}
+  .fstep h3{font-size:36px}
+  .fstep p{max-width:250px}
+}
+html[lang="en"] .fstep{direction:ltr}
+@media (max-width:760px){html[lang="en"] .fstep{text-align:left} html[lang="en"] .flow::before{right:auto;left:28px} html[lang="en"] .fn{left:auto;right:0}}
+
+/* ===== Reviews: glass message carousel ===== */
+.qwrap{margin-top:34px;position:relative}
+.qtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.qtrack::-webkit-scrollbar{display:none}
+.qc{flex:0 0 86%;scroll-snap-align:center;margin:0;position:relative;padding:38px 32px 24px;border-radius:30px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 50px rgba(120,70,60,.12);display:flex;flex-direction:column;min-height:280px}
+.qm{font-family:'Great Vibes',cursive;font-size:110px;line-height:.5;height:44px;color:#C4968A;display:block}
+.qc blockquote{margin:16px 0 0;font-size:21px;line-height:1.6;font-weight:400;color:var(--ink);flex:1}
+.qc figcaption{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:12.5px;letter-spacing:.22em;color:#8C665D;font-weight:600}
+.qline{width:28px;height:1px;background:#C4968A}
+.qn{margin-inline-start:auto;letter-spacing:.12em;color:rgba(140,102,93,.7);font-weight:400;direction:ltr}
+.qnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.qnav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(169,103,95,.35);background:rgba(255,255,255,.6);display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .3s}
+.qnav button:hover{background:#fff;transform:scale(1.06)}
+.qnav svg{width:18px;height:18px;fill:none;stroke:#A9675F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qdots{display:flex;gap:8px}
+.qdots i{width:7px;height:7px;border-radius:7px;background:rgba(169,103,95,.28);transition:width .35s,background .35s}
+.qdots i.on{width:26px;background:#A9675F}
+@media (min-width:761px){.qc{flex-basis:78%}}
+html[lang="en"] .qc{direction:ltr}
+.reviews .grid>*{min-width:0}
+.qwrap,.qtrack{max-width:100%}

@@ -230,6 +230,31 @@
     $('.tprev').addEventListener('click', function () { ts.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
   }
 
+
+  /* ---------- client messages: snap carousel with dots ---------- */
+  var qt = $('#qtrack');
+  if (qt) {
+    var qcards = [].slice.call(qt.querySelectorAll('.qc'));
+    var qdots = [].slice.call(document.querySelectorAll('.qdots i'));
+    var qgo = function (i) {
+      i = Math.max(0, Math.min(qcards.length - 1, i));
+      var c = qcards[i];
+      qt.scrollTo({ left: c.offsetLeft - (qt.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    var qcur = function () {
+      var mid = qt.getBoundingClientRect().left + qt.clientWidth / 2, best = 0, bd = 1e9;
+      qcards.forEach(function (c, i) { var r = c.getBoundingClientRect(); var d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      return best;
+    };
+    var qraf = 0;
+    qt.addEventListener('scroll', function () {
+      cancelAnimationFrame(qraf);
+      qraf = requestAnimationFrame(function () { var k = qcur(); qdots.forEach(function (d, i) { d.classList.toggle('on', i === k); }); });
+    }, { passive: true });
+    $('.qnext').addEventListener('click', function () { qgo(qcur() + 1); });
+    $('.qprev').addEventListener('click', function () { qgo(qcur() - 1); });
+  }
+
   /* ---------- boot ---------- */
   function boot() {
     var saved = 'he'; try { saved = localStorage.getItem('hs-lang') || 'he'; } catch (e) {}
