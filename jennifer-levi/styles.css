@@ -672,3 +672,26 @@ footer .soc a[data-wa] svg{fill:#F3E2D9!important}
 :root{--ext-edge:#D2A994;--ext-glow:rgba(210,169,148,.5)}
 .btn[data-wa],.btn[data-ext],.fab,.nav .pill.acc,.sheet .btn[data-wa],footer .soc a,.tcard .more i{border-width:2px!important}
 .btn[data-wa],.btn[data-ext],.final .side .btn,.vbtns .btn,.sheet .btn{justify-content:center!important}
+
+/* outside buttons: a deep dusty rose instead of black; every button shorter */
+:root{--ext:#A9675F;--ext-edge:#E6BEAE;--ext-icon:#FCEAE2;--ext-glow:rgba(201,130,118,.45)}
+.btn[data-wa],.btn[data-ext],.fab,.nav .pill.acc,.sheet .btn[data-wa],footer .soc a,.tcard .more i{
+  box-shadow:0 0 22px var(--ext-glow),0 8px 18px rgba(120,60,55,.16)!important}
+.btn[data-wa]:hover,.btn[data-ext]:hover,.fab:hover,.nav .pill.acc:hover,footer .soc a:hover,.tcard .more:hover i{
+  box-shadow:0 0 32px rgba(201,130,118,.62),0 10px 22px rgba(120,60,55,.2)!important}
+.btn{height:50px;font-size:15.5px;gap:10px}
+.btn[data-wa],.btn[data-ext]{padding:0 22px 0 20px;gap:10px}
+.btn[data-wa] .ic svg{width:22px;height:22px}
+.btn[data-ext] .ic svg{width:21px;height:21px}
+.btn[data-wa] .ic,.btn[data-ext] .ic{width:22px;height:22px}
+.hero .go{height:54px;padding:0 30px;font-size:15px;letter-spacing:.08em}
+.final .side{align-items:flex-start}
+.final .side .btn,.vbtns .btn{width:auto}
+.vbtns{display:flex;flex-wrap:wrap;gap:10px}
+.sheet .btn{align-self:flex-start}
+@media (max-width:760px){
+  .fab{left:50%;right:auto;transform:translateX(-50%);width:max-content;height:50px;padding:0 24px;font-size:15px;bottom:16px}
+  .final .side{align-items:center}
+  .menu .btn-row{flex-direction:row;flex-wrap:wrap}
+  .hero .go{height:50px}
+}
