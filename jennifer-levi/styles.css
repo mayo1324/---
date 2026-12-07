@@ -695,3 +695,15 @@ footer .soc a[data-wa] svg{fill:#F3E2D9!important}
   .menu .btn-row{flex-direction:row;flex-wrap:wrap}
   .hero .go{height:50px}
 }
+/* English: the longer name gets a little more room */
+@media (min-width:761px){html[lang="en"] .hero .ttl{font-size:clamp(110px,11.4vw,166px);gap:clamp(380px,36vw,520px)}}
+@media (max-width:760px){html[lang="en"] .hero .ttl{font-size:19vw;gap:3vw}}
+html[lang="en"] .tcard,html[lang="en"] .vcard,html[lang="en"] .q{direction:ltr}
+html[lang="en"] .hero .chip b{direction:ltr}
+/* English hero: keep balls off the wider Latin name, shorter chip line */
+@media (min-width:761px){
+  html[lang="en"] .hero .b1{top:420px!important;left:70px!important}
+  html[lang="en"] .hero .b2{top:300px!important;left:520px!important}
+  html[lang="en"] .hero .chip b{font-size:54px}
+}
+html[lang="en"] .hero .chip small{white-space:nowrap}
