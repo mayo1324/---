@@ -837,3 +837,22 @@ html[lang="en"] .qc{direction:ltr}
   .hero .b1{left:calc(50% - 560px)!important}
 }
 @media (min-width:761px) and (max-height:820px){.hero .b1{top:auto!important;bottom:30%!important}}
+
+/* ===== real details: training photo with her own words, instagram count ===== */
+.tquote{display:grid;grid-template-columns:220px minmax(0,1fr);gap:34px;align-items:center;max-width:760px;margin:56px auto 0;text-align:right}
+.tphoto{margin:0;padding:10px 10px 34px;background:#fff;border-radius:6px;box-shadow:0 18px 40px rgba(120,70,60,.16);transform:rotate(-3deg)}
+.tphoto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.tquote blockquote{margin:0;position:relative}
+.tqm{font-family:'Great Vibes',cursive;font-size:96px;line-height:.4;height:36px;display:block;color:#C4968A}
+.tquote p{margin:14px 0 0;font-size:20px;line-height:1.65;color:var(--ink)}
+.tquote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.18em;color:#8C665D;font-weight:600}
+.igcount{margin:12px 0 18px;font-size:15px;color:#8C665D;letter-spacing:.04em}
+.igcount b{font-family:'Karantina',sans-serif;font-size:34px;color:var(--ink);margin-inline-end:6px;vertical-align:-3px}
+@media (max-width:760px){
+  .tquote{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;margin-top:44px}
+  .tphoto{width:200px}
+  .tquote p{font-size:18px}
+}
+html[lang="en"] .tquote{direction:ltr;text-align:left}
+@media (max-width:760px){html[lang="en"] .tquote{text-align:center}}
+.tcard .more{margin-top:auto}

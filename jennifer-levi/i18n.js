@@ -1,6 +1,12 @@
 /* Hebrew is the page's own language. English swaps every visible string, label and the page title. */
 window.HS_EN = {
  "text": {
+  "עפולה הירוקה": "Green Afula",
+  "מדריכת ציפורניים": "Nail instructor",
+  "עוקבים באינסטגרם": "followers on Instagram",
+  "היום אני עושה עוד צעד בדרך להגשמת החלום שלי. מזכירה לעצמי ליהנות מהרגע, להאמין בעצמי ולזכור כמה רחוק הגעתי כדי להיות כאן היום.": "Today I'm taking another step toward my dream. I remind myself to enjoy the moment, believe in myself, and remember how far I've come to be here today.",
+  "ג׳ניפר, אחרי השתלמות שהעבירה כמדריכה": "Jennifer, after a training session she taught",
+  ", בהתאמה אישית.": ", tailored to you.",
   "הודעה מלקוחה": "A CLIENT'S MESSAGE",
   "שלב 01": "STEP 01",
   "שלב 02": "STEP 02",
@@ -47,7 +53,7 @@ window.HS_EN = {
   "מה": "What",
   "תרצי": "would you like",
   "היום": "today",
-  "המחירים ומשכי הזמן הם להתרשמות. בהודעה קצרה נבין יחד מה הכי מתאים לציפורן שלך.": "Prices and times are a guide. One short message and we will find what suits your nails best.",
+  "כל טיפול מותאם אישית לציפורן שלך. בהודעה קצרה נבין יחד מה הכי מתאים לך.": "Every treatment is tailored to your nails. One short message and we will find what suits you best.",
   "טיפול": "TREATMENT",
   "בנייה": "Build",
   "בנייה בג׳ל במבנה אנטומי": "Anatomical gel build",
@@ -153,6 +159,7 @@ window.HS_EN = {
   "© 2026 ג׳ניפר לוי. כל הזכויות שמורות.": "© 2026 Jennifer Levi. All rights reserved."
  },
  "attr": {
+  "ג׳ניפר עם משתלמת ותעודת ההשתלמות": "Jennifer with a trainee and her training certificate",
   "ההודעה הקודמת": "Previous message",
   "ההודעה הבאה": "Next message",
   "ג׳ניפר לוי, חזרה למעלה": "Jennifer Levi, back to top",
