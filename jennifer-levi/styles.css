@@ -829,7 +829,8 @@ html[lang="en"] .qc{direction:ltr}
 @media (max-width:760px){.hero .her{position:relative;left:-6.5%}}
 /* desktop: original figure size, words and copy held close to her */
 @media (min-width:761px){
-  html[lang="he"] .hero .ttl span:last-child{position:relative;left:96px}
+  html[lang="he"] .hero .ttl span:last-child{position:relative;left:clamp(150px,13.4vw,200px)}
+  html[lang="he"] .hero .b2{left:calc(50% - 600px)!important;top:300px!important}
   .hero .tag.r,.hero .txt{right:calc(50% + clamp(170px,15.4vw,250px));width:300px}
   .hero .tag.r{white-space:nowrap}
   .hero .tag.l,.hero .go{left:calc(50% + clamp(170px,15.6vw,230px))}
