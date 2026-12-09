@@ -242,7 +242,7 @@
 
   /* ---------- language ---------- */
   var EN = window.HS_EN || { text: {}, attr: {} }, lang = 'he';
-  var WA_HE = 'https://wa.me/972502257666?text=' + encodeURIComponent('היי ליראז, אשמח לתאם תור');
+  var WA_HE = 'https://wa.me/972502257666?text=' + encodeURIComponent('היי לירז, אשמח לתאם תור');
   var WA_EN = 'https://wa.me/972502257666?text=' + encodeURIComponent('Hi Liraz, I would like to book an appointment');
   function setLang(l, quiet) {
     lang = l;
