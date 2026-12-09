@@ -707,3 +707,22 @@ html[lang="en"] .hint span{transform:scaleX(-1)}
   .stamp{font-size:26px}
   .burst i{font-size:24px}
 }
+/* perf: the light band is a narrow GPU layer without blending; the silk sits on its own layer */
+.bgfx .bg-img{will-change:transform;backface-visibility:hidden}
+.bgfx .bg-img::after{display:none}
+.bgfx{background:#F3EEE9}
+.bgfx .bg-img{opacity:.78}
+.bgfx .bg-glint{inset:auto;top:-10%;bottom:-10%;left:0;width:22vw;mix-blend-mode:normal;will-change:transform;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:glint2 14s ease-in-out infinite;transform:translate3d(-30vw,0,0) skewX(-14deg)}
+@keyframes glint2{0%{transform:translate3d(-30vw,0,0) skewX(-14deg)}55%,100%{transform:translate3d(130vw,0,0) skewX(-14deg)}}
+/* the pinned stage always fits the screen: short laptops and phones held sideways */
+.stage{min-height:min(560px,calc(100svh - 24px))}
+@media (max-width:760px){.stage{min-height:min(560px,calc(100svh - 24px))}}
+@media (max-height:620px){
+  .stage{height:calc(100svh - 24px);padding-top:12px;padding-bottom:12px}
+  .shead{display:none}
+  .glow{font-size:clamp(30px,4vw,48px);margin-top:10px}
+  .bub{font-size:17px;padding:12px 18px 22px}
+  .react{font-size:22px;padding:6px 12px;margin-bottom:8px}
+  .mcount{margin-bottom:0}
+}

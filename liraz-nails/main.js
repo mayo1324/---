@@ -19,8 +19,10 @@
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
+  var navLock = 0;
   function scrollToEl(el) {
     if (!el) return;
+    navLock = Date.now() + 1800;
     var off = el.id === 'top' ? 0 : -60;
     if (lenis) lenis.scrollTo(el, { offset: off, duration: 1.5, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
@@ -53,7 +55,7 @@
   function onScroll(y, force) {
     var down = y > lastY + 2, up = y < lastY - 2;
     nav.classList.toggle('solid', y > 40 || sheet.classList.contains('open'));
-    if (y < 200 || up) nav.classList.remove('away');
+    if (y < 200 || up || Date.now() < navLock) nav.classList.remove('away');
     else if (down && !sheet.classList.contains('open')) nav.classList.add('away');
     if (!force) lastY = y;
   }
@@ -209,7 +211,7 @@
         .to(bars[i], { scaleX: 1, duration: 3.6, ease: 'none' }, t);
       hearts.forEach(function (h, k) {
         var a = (-150 + k * 22) * Math.PI / 180, r = 70 + (k % 3) * 26;
-        tl.fromTo(h, { opacity: 1, x: 0, y: 0, scale: 0.4 }, { opacity: 0, x: Math.cos(a) * r, y: Math.sin(a) * r, scale: 1.3, duration: 1, ease: 'power2.out' }, t + 2.15);
+        tl.fromTo(h, { opacity: 1, x: 0, y: 0, scale: 0.4 }, { opacity: 0, x: Math.cos(a) * r, y: Math.sin(a) * r, scale: 1.3, duration: 1, ease: 'power2.out', immediateRender: false }, t + 2.15);
       });
       if (i < N - 1) tl.to(m, { opacity: 0, y: -100, scale: 0.94, filter: 'blur(6px)', duration: 0.8, ease: 'power2.in' }, t + 3.3);
     });
