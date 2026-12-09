@@ -733,3 +733,9 @@ html[lang="en"] .hint span{transform:scaleX(-1)}
   .hero .hwa{position:relative;top:auto;left:auto;display:flex;width:min(calc(100% - 2*var(--gutter)),360px);margin:12px auto 0;height:60px;font-size:16px}
   .hero .go{width:min(calc(100% - 2*var(--gutter)),360px);justify-content:center}
 }
+/* desktop: both name words hug the portrait at the same distance, whatever their length */
+@media (min-width:761px){
+  .hero .ttl{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch;gap:clamp(290px,25vw,440px)}
+  .hero .ttl span:first-child{justify-self:end}
+  .hero .ttl span:last-child{justify-self:start}
+}
