@@ -92,7 +92,7 @@
     if (!hasGsap || reduce) return;
     gsap.set('.hero .ttl span', { opacity: 0, yPercent: 30 });
     gsap.set('.hero .her img', { opacity: 0, y: 70, scale: 1.04, transformOrigin: '50% 100%' });
-    gsap.set('.hero .tag, .hero .txt, .hero .go', { opacity: 0, y: 26 });
+    gsap.set('.hero .tag, .hero .txt, .hero .go, .hero .hwa', { opacity: 0, y: 26 });
     gsap.set('.hero .chip', { opacity: 0, scale: 0.8, y: 20 });
     gsap.set('.hero .ball', { opacity: 0, scale: 0.5 });
     gsap.set('.hero .fg', { opacity: 0, x: -40 });
@@ -103,7 +103,7 @@
     var tl = gsap.timeline({ delay: 0.1 });
     tl.to('.hero .ttl span', { opacity: 1, yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: 0.12 }, 0)
       .to('.hero .her img', { opacity: 1, y: 0, scale: 1, duration: 1.7, ease: 'expo.out' }, 0.15)
-      .to('.hero .tag, .hero .txt, .hero .go', { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.55)
+      .to('.hero .tag, .hero .txt, .hero .go, .hero .hwa', { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08 }, 0.55)
       .to('.hero .chip', { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'back.out(1.7)' }, 0.75)
       .to('.hero .ball', { opacity: function (i, el) { return el.classList.contains('blur') ? 0.9 : 1; }, scale: 1, duration: 1, ease: 'back.out(1.8)', stagger: 0.07 }, 0.7)
       .to('.hero .fg', { opacity: 0.95, x: 0, duration: 1.4, ease: 'expo.out' }, 0.6)

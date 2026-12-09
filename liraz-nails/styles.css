@@ -275,7 +275,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:focus-visible,.pill:focus-visible,.go:focus-visible{border-radius:99px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 html.js:not(.booted) .hero .ttl span,html.js:not(.booted) .hero .her img,html.js:not(.booted) .hero .tag,html.js:not(.booted) .hero .txt,
-html.js:not(.booted) .hero .go,html.js:not(.booted) .hero .chip,html.js:not(.booted) .hero .ball,html.js:not(.booted) .hero .fg{opacity:0}
+html.js:not(.booted) .hero .go,html.js:not(.booted) .hero .hwa,html.js:not(.booted) .hero .chip,html.js:not(.booted) .hero .ball,html.js:not(.booted) .hero .fg{opacity:0}
 
 /* fixed nav */
 .nav{position:fixed;max-width:none;z-index:60;padding:18px var(--gutter);transition:transform .55s cubic-bezier(.2,.8,.2,1),background-color .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent}
@@ -725,4 +725,11 @@ html[lang="en"] .hint span{transform:scaleX(-1)}
   .bub{font-size:17px;padding:12px 18px 22px}
   .react{font-size:22px;padding:6px 12px;margin-bottom:8px}
   .mcount{margin-bottom:0}
+}
+
+/* hero WhatsApp button: the long booking pill under "my treatments" */
+.hero .hwa{position:absolute;z-index:5;left:calc(50% + 255px);top:calc(13% + clamp(146px,15.2vw,244px) + clamp(84px,6.6vw,96px));justify-content:space-between;gap:18px}
+@media (max-width:760px){
+  .hero .hwa{position:relative;top:auto;left:auto;display:flex;width:min(calc(100% - 2*var(--gutter)),360px);margin:12px auto 0;height:60px;font-size:16px}
+  .hero .go{width:min(calc(100% - 2*var(--gutter)),360px);justify-content:center}
 }
