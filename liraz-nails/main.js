@@ -144,14 +144,30 @@
     gsap.to('.hero .chip', { yPercent: -60, ease: 'none', scrollTrigger: hs });
     gsap.to('.hero .fg', { yPercent: -50, ease: 'none', scrollTrigger: hs });
 
-    /* vision portrait: photos fan out as it passes */
-    gsap.fromTo('.portrait .stack img', { y: 40 }, { y: -30, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: '.portrait', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.portrait .rot svg', { rotate: 0 }, { rotate: 200, ease: 'none', scrollTrigger: { trigger: '.portrait', start: 'top bottom', end: 'bottom top', scrub: true } });
+    /* story: the nails rise one after another, the shine slides, the chapters fill in */
+    gsap.fromTo('.fingers .nail', { y: 160, opacity: 0 }, { y: 0, opacity: 1, ease: 'power2.out', stagger: 0.18, scrollTrigger: { trigger: '.fingers', start: 'top 92%', end: 'top 35%', scrub: 1 } });
+    gsap.fromTo('.fingers .gloss', { xPercent: -120 }, { xPercent: 260, ease: 'none', scrollTrigger: { trigger: '.fingers', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.fingers .sig', { xPercent: -40 }, { xPercent: -60, ease: 'none', scrollTrigger: { trigger: '.fingers', start: 'top bottom', end: 'bottom top', scrub: true } });
+    var chap = $('.chap');
+    if (chap) {
+      var line = document.createElement('span'); line.className = 'line'; line.setAttribute('aria-hidden', 'true'); chap.appendChild(line);
+      gsap.to(line, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: chap, start: 'top 75%', end: 'bottom 55%', scrub: 0.8 } });
+      $$('.chap li').forEach(function (li) {
+        gsap.fromTo($('.fill', li), { backgroundPosition: '0% 0' }, { backgroundPosition: '100% 0', ease: 'none', scrollTrigger: { trigger: li, start: 'top 82%', end: 'bottom 50%', scrub: 0.6 } });
+        gsap.fromTo($('.dot', li), { scale: 0.4 }, { scale: 1, backgroundColor: '#6E6053', ease: 'back.out(2)', scrollTrigger: { trigger: li, start: 'top 78%', end: 'top 62%', scrub: 0.6 } });
+        gsap.fromTo($('.ct', li), { opacity: 0, x: 30 }, { opacity: 1, x: 0, ease: 'power2.out', scrollTrigger: { trigger: li, start: 'top 92%', end: 'top 70%', scrub: 0.8 } });
+      });
+    }
+    $$('.words .w').forEach(function (w) {
+      ScrollTrigger.create({ trigger: w, start: 'top 72%', end: 'bottom top', toggleClass: 'on' });
+      gsap.fromTo($('b', w), { yPercent: 40 }, { yPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top 60%', scrub: 1 } });
+    });
 
-    /* reviews: the phone straightens a little, the bubbles float */
-    gsap.fromTo('.phone', { rotate: -12, y: 40 }, { rotate: -5, y: -20, ease: 'none', scrollTrigger: { trigger: '.reviews', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.fb1', { y: 50 }, { y: -40, ease: 'none', scrollTrigger: { trigger: '.reviews', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.fb2', { y: -20 }, { y: 50, ease: 'none', scrollTrigger: { trigger: '.reviews', start: 'top bottom', end: 'bottom top', scrub: true } });
+    /* treatments: the cards drift in from the side */
+    gsap.fromTo('.rail .card', { x: -80, opacity: 0 }, { x: 0, opacity: 1, ease: 'power2.out', stagger: 0.08, scrollTrigger: { trigger: '.rail', start: 'top 95%', end: 'top 60%', scrub: 1 } });
+
+    /* messages: the stage pins, each message arrives, the reaction bar opens, a heart lands and bursts */
+    msgStage();
 
     /* learn: the arrows draw themselves */
     $$('.zig svg.lines path').forEach(function (p, i) {
@@ -171,6 +187,56 @@
     /* final: the avatar settles */
     gsap.fromTo('.final .mini', { scale: 0.6, rotate: -14 }, { scale: 1, rotate: 0, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.final .box', start: 'top 95%', end: 'top 60%', scrub: 1 } });
   }
+
+  /* ---------- messages stage ---------- */
+  function msgStage() {
+    var sec = $('.msgs'); if (!sec) return;
+    var msgs = $$('.msg', sec), bars = $$('.sbars b', sec), count = $('.mcount b', sec), N = msgs.length;
+    sec.classList.add('live');
+    var tl = gsap.timeline({ scrollTrigger: { trigger: '.stage', start: 'center center', end: '+=' + (N * 90) + '%', pin: true, scrub: 0.7,
+      onUpdate: function (s) { if (count) count.textContent = Math.min(N, Math.floor(s.progress * N * 0.999) + 1); } } });
+    msgs.forEach(function (m, i) {
+      var t = i * 4, react = $('.react', m), hit = $('.hit', m), stamp = $('.stamp', m), hearts = $$('.burst i', m);
+      gsap.set(m, { opacity: 0, y: 90, scale: 0.92 });
+      gsap.set(react, { opacity: 0, scale: 0.3, y: 16 });
+      gsap.set(stamp, { scale: 0 });
+      tl.to(m, { opacity: 1, y: 0, scale: 1, duration: 1, ease: 'power3.out' }, t)
+        .to(react, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: 'back.out(2.2)' }, t + 0.8)
+        .to(hit, { scale: 1.7, '--ring': 1, duration: 0.3, ease: 'power2.out' }, t + 1.5)
+        .to(hit, { scale: 1, duration: 0.3 }, t + 1.85)
+        .to(react, { opacity: 0, scale: 0.7, y: 14, duration: 0.4 }, t + 2.05)
+        .to(stamp, { scale: 1, duration: 0.45, ease: 'back.out(3.5)' }, t + 2.1)
+        .to(bars[i], { scaleX: 1, duration: 3.6, ease: 'none' }, t);
+      hearts.forEach(function (h, k) {
+        var a = (-150 + k * 22) * Math.PI / 180, r = 70 + (k % 3) * 26;
+        tl.fromTo(h, { opacity: 1, x: 0, y: 0, scale: 0.4 }, { opacity: 0, x: Math.cos(a) * r, y: Math.sin(a) * r, scale: 1.3, duration: 1, ease: 'power2.out' }, t + 2.15);
+      });
+      if (i < N - 1) tl.to(m, { opacity: 0, y: -100, scale: 0.94, filter: 'blur(6px)', duration: 0.8, ease: 'power2.in' }, t + 3.3);
+    });
+  }
+
+  /* ---------- treatments rail arrows ---------- */
+  var rail = $('#rail');
+  if (rail) {
+    var arrs = $$('.arr');
+    var step = function () { var c = $('.card', rail); return c ? c.getBoundingClientRect().width + 16 : 300; };
+    arrs.forEach(function (b) { b.addEventListener('click', function () { rail.scrollBy({ left: +b.dataset.dir * step(), behavior: reduce ? 'auto' : 'smooth' }); }); });
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); rail.scrollBy({ left: (e.key === 'ArrowLeft' ? -1 : 1) * step(), behavior: reduce ? 'auto' : 'smooth' }); }
+    });
+    var syncArr = function () {
+      var max = rail.scrollWidth - rail.clientWidth, x = Math.abs(rail.scrollLeft);
+      if (arrs[0]) arrs[0].disabled = x < 4;
+      if (arrs[1]) arrs[1].disabled = x > max - 4;
+    };
+    rail.addEventListener('scroll', syncArr, { passive: true }); window.addEventListener('resize', syncArr); syncArr();
+  }
+
+  /* ---------- floating WhatsApp appears after the opening ---------- */
+  var fab = $('.fab'), heroEl = $('.hero');
+  function syncFab(y) { if (fab && heroEl) fab.classList.toggle('show', y > heroEl.offsetHeight * 0.75); }
+  if (lenis) lenis.on('scroll', function (l) { syncFab(l.scroll); });
+  else window.addEventListener('scroll', function () { syncFab(window.scrollY); }, { passive: true });
 
   /* ---------- language ---------- */
   var EN = window.HS_EN || { text: {}, attr: {} }, lang = 'he';

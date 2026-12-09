@@ -1,6 +1,21 @@
 /* Hebrew is the page's own language. English swaps every visible string, label and the page title. */
 window.HS_EN = {
   text: {
+    'הילדה עם הפנדה': 'The girl with the crayons',
+    'מגיל קטן הייתי מציירת עם פנדה ודפי מדפסת. אהבתי לדמיין, ליצור, ולא לצאת מהקווים.': 'Since I was little I drew with crayons on printer paper. I loved to imagine, to create, and to stay inside the lines.',
+    'עיצוב פנים': 'Interior design',
+    'למדתי עיצוב פנים וסיימתי בהצלחה, אבל זה לא היה זה.': 'I studied interior design and graduated with success, but it was not quite it.',
+    'הציפורניים': 'Nails',
+    'לאט לאט משהו משך אותי לעולם הציפורניים, שבדור שלנו כבר נחשב לאומנות ועיצוב. ההתחלה לא הייתה פשוטה, אבל אין דבר העומד בפני הרצון. לא ויתרתי.': 'Slowly, something drew me into the world of nails, which in our generation is already art and design. The beginning was not easy, but nothing stands in the way of will. I did not give up.',
+    'היום אני רואה בעבודה שלי הרבה מעבר ללק ג׳ל. זו פריקה של המיוחדות שלי:': 'Today I see far more than gel polish in my work. It is where everything special about me comes out:',
+    'העיניים': 'The eyes',
+    'שרואות דברים שאחרים לא רואים: קו נקי ליד העור, שכבה דקה וצורה זהה בכל עשר הציפורניים.': 'that see what others miss: a clean line by the skin, a thin layer, and the same shape on all ten nails.',
+    'הדמיון': 'The imagination',
+    'שכבר מפנטז על התוצאה הסופית ומתאים את המבנה לכף היד ולסגנון שלך.': 'already picturing the final result and fitting the structure to your hand and your style.',
+    'הדיוק': 'The precision',
+    'והפרפקציוניזם, שמתבטאים בפרטים הקטנים ושואפים לשלמות.': 'and perfectionism, which show in the small details and always aim for perfect.',
+    'גללי לעוד טיפולים': 'Scroll for more treatments',
+    'הודעות שכיף לקבל': 'Messages I love getting',
     'דלגי לתוכן': 'Skip to content',
     'הסיפור שלי': 'My story',
     'הטיפולים': 'Treatments',
@@ -115,6 +130,10 @@ window.HS_EN = {
     '© 2026 ליראז בן עמי. כל הזכויות שמורות.': '© 2026 Liraz Benami. All rights reserved.'
   },
   attr: {
+    'הטיפול הקודם': 'Previous treatment',
+    'הטיפול הבא': 'Next treatment',
+    'רשימת הטיפולים': 'Treatments list',
+    'הודעות שלכן': 'Your messages',
     'ליראז בן עמי, חזרה למעלה': 'Liraz Benami, back to top',
     'ניווט ראשי': 'Main navigation',
     'תפריט': 'Menu',
