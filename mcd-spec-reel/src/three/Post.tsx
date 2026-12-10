@@ -23,7 +23,7 @@ export const Post: React.FC<{t: number; frame: number; look: [number, number, nu
   useEffect(() => { invalidate(); }, [frame, invalidate]);
   const v = vals ?? valuesAt(t);
   return (
-    <EffectComposer frameBufferType={THREE.HalfFloatType} multisampling={0}>
+    <EffectComposer frameBufferType={THREE.HalfFloatType} multisampling={0} stencilBuffer>
       <DepthOfField target={look} focusRange={v.range} bokehScale={v.bokeh} />
       <Bloom mipmapBlur luminanceThreshold={bloomThreshold} luminanceSmoothing={0.2} intensity={v.bloom} radius={0.78} />
       <primitive object={grade} dispose={null} />

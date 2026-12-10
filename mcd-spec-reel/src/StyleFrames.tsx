@@ -11,11 +11,11 @@ import {EASE, lerp, prog} from './three/ease';
 import {Arches, ARCH, ARCH_MAT, C, insideArches} from './props/Food';
 
 // ---------- shared helpers ----------
-const cam = (pos: number[], look: number[], fov: number, pos2?: number[], look2?: number[]): CamCfg =>
+export const cam = (pos: number[], look: number[], fov: number, pos2?: number[], look2?: number[]): CamCfg =>
   ({fps: 30, frames: 60, keys: [{f: 0, pos, look, fov}, {f: 60, pos: pos2 ?? pos, look: look2 ?? look, fov}]});
 
 const texCache: Record<string, THREE.Texture> = {};
-const useTex = (file: string) => {
+export const useTex = (file: string) => {
   const [tex] = useState(() => {
     if (texCache[file]) return texCache[file];
     const h = delayRender('tex ' + file);
@@ -24,7 +24,7 @@ const useTex = (file: string) => {
   });
   return tex;
 };
-const Glow: React.FC<{file?: string; pos: [number, number, number]; size: [number, number]; opacity?: number}> = ({file = 'tex/glow-red.png', pos, size, opacity = 1}) => {
+export const Glow: React.FC<{file?: string; pos: [number, number, number]; size: [number, number]; opacity?: number}> = ({file = 'tex/glow-red.png', pos, size, opacity = 1}) => {
   const map = useTex(file);
   return (
     <mesh position={pos} renderOrder={-1}>
@@ -42,7 +42,7 @@ const Lights: React.FC = () => (
 );
 
 let fontReady: Promise<void> | null = null;
-const useHeebo = () => {
+export const useHeebo = () => {
   useState(() => {
     const h = delayRender('font');
     fontReady ??= new FontFace('Heebo', `url(${staticFile('fonts/Heebo-VariableFont_wght.ttf')})`, {weight: '100 900'}).load().then((f) => { (document.fonts as unknown as {add: (x: FontFace) => void}).add(f); });
@@ -110,7 +110,7 @@ export const SF1: React.FC = () => {
 const IMGS = ['01.jpg', '02.png', '03.png', '04.png', '05.jpg', '06.jpg', '07.jpg', '08.jpg', '10.jpg', '12.jpg'];
 const ASPECT: Record<string, number> = {'01.jpg': 0.8, '02.png': 0.8, '03.png': 0.8, '04.png': 0.8, '05.jpg': 0.8, '06.jpg': 0.8, '07.jpg': 0.8, '08.jpg': 0.8, '09.jpg': 0.5625, '10.jpg': 1, '11.jpg': 0.5625, '12.jpg': 0.5625};
 const geoCache: Record<string, THREE.BufferGeometry> = {};
-const cardGeo = (w: number, h: number) => {
+export const cardGeo = (w: number, h: number) => {
   const key = `${w.toFixed(3)}x${h.toFixed(3)}`; if (geoCache[key]) return geoCache[key];
   const r = Math.min(w, h) * 0.06, s = new THREE.Shape(), x = -w / 2, y = -h / 2;
   s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
@@ -122,7 +122,7 @@ const cardGeo = (w: number, h: number) => {
 };
 const SIDE = new THREE.MeshStandardMaterial({color: '#2a0d08', roughness: 0.5});
 const matCache: Record<string, THREE.Material[]> = {};
-const Card: React.FC<{img: string; h?: number; dim?: number} & Omit<React.ComponentProps<'group'>, 'ref'>> = ({img, h = 1, dim = 1, ...rest}) => {
+export const Card: React.FC<{img: string; h?: number; dim?: number} & Omit<React.ComponentProps<'group'>, 'ref'>> = ({img, h = 1, dim = 1, ...rest}) => {
   const map = useTex('img/' + img);
   map.anisotropy = 16;
   const mats = useMemo(() => matCache[img + dim] ??= [new THREE.MeshBasicMaterial({map, toneMapped: false, color: new THREE.Color(dim, dim, dim)}), SIDE], [img, map, dim]);
@@ -130,7 +130,7 @@ const Card: React.FC<{img: string; h?: number; dim?: number} & Omit<React.Compon
 };
 
 // ---------- 2. endless wall of food photos + CRAVINGS ----------
-const WALL = (() => {
+export const WALL = (() => {
   const w: {a: number; y: number; img: string; r: number}[] = [];
   for (let c = 0; c < 15; c++) for (let r = 0; r < 9; r++) {
     const i = w.length; w.push({a: (c - 7) * 0.235, y: (r - 4) * 1.3 + (c % 2) * 0.65, img: IMGS[Math.floor(hash01(i, 41) * IMGS.length)], r: 4.2 + hash01(i, 42) * 0.25});

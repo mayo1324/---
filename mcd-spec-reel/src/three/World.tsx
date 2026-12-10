@@ -9,8 +9,8 @@ import {Post} from './Post';
 
 // One persistent canvas + one persistent perspective camera for the whole film. Never remount per scene (a fresh canvas draws dark for ~3 frames).
 // sub = sub-frame offset (motion-blur passes). post = optional replacement for the default DOF + bloom + grade chain.
-export const World: React.FC<{cam: CamCfg; sub?: number; bg?: string; post?: (i: {t: number; frame: number; look: [number, number, number]}) => ReactNode; children: React.ReactNode}> =
-  ({cam, sub = 0, bg = '#0b0b10', post, children}) => {
+export const World: React.FC<{cam: CamCfg; sub?: number; bg?: string; near?: number; post?: (i: {t: number; frame: number; look: [number, number, number]}) => ReactNode; children: React.ReactNode}> =
+  ({cam, sub = 0, bg = '#0b0b10', near = 0.05, post, children}) => {
     const {width, height} = useVideoConfig();
     const at = useMemo(() => makeCamera(cam), [cam]);
     const p0 = at(0);
@@ -24,7 +24,7 @@ export const World: React.FC<{cam: CamCfg; sub?: number; bg?: string; post?: (i:
       requestAnimationFrame(tick);
     };
     return (
-      <ThreeCanvas width={width} height={height} dpr={1} camera={{fov: p0.fov, position: p0.pos, near: 0.05, far: 200}} gl={{antialias: true}} onCreated={onCreated as never}>
+      <ThreeCanvas width={width} height={height} dpr={1} camera={{fov: p0.fov, position: p0.pos, near, far: 200}} gl={{antialias: true, stencil: true}} onCreated={onCreated as never}>
         <color attach="background" args={[bg]} />
         <ambientLight intensity={0.6} />
         <directionalLight position={[4, 6, 8]} intensity={1.6} />
