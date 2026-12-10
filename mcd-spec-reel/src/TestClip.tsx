@@ -40,27 +40,38 @@ const COUNTER = (() => {
   const bb = new THREE.Box2().setFromPoints(pts); const c = bb.getCenter(new THREE.Vector2());
   // centroid weighted lower, the A's counter is a triangle
   const cy = bb.min.y + (bb.max.y - bb.min.y) * 0.38;
-  return {geo: new THREE.ShapeGeometry(shape), cx: c.x, cy};
+  return {geo: new THREE.ShapeGeometry(shape), cx: c.x, cy, pts};
 })();
 const A_WORLD = {x: LAY.x0 + LAY.L[AI].x * S + COUNTER.cx * S, y: LAY.y0 + COUNTER.cy * S};
 
-// ---------- camera: dense keys from one continuous function (PCHIP keeps velocity smooth) ----------
-const camAt = (f: number) => {
-  // z: slow push during wall/hold, then one long in-out dive through the counter, settling in front of the photo
-  const zHold = lerp(0.45, 0.0, EASE.smooth(prog(f, [0, 70])));
-  const dive = EASE.expo(prog(f, [62, 152]));
-  const z = lerp(zHold, WORD_Z - 0.3, dive);
-  const aim = EASE.io(prog(f, [52, 108]));                       // slide sideways so the A's counter is dead centre
-  const x = lerp(0.06 * Math.sin(f / 30), A_WORLD.x, aim), y = lerp(0.04 * Math.cos(f / 36), A_WORLD.y, aim);
-  const focus = f < PASS - 6 ? WORD_Z : CARD_Z;
-  const lookZ = Math.min(z - 0.6, lerp(WORD_Z, CARD_Z, EASE.io(prog(f, [PASS - 14, PASS + 10]))));
-  const fov = 62 + 10 * Math.sin(Math.PI * prog(f, [80, 145])) ** 2; // lens breathes wider through the pass
-  void focus;
-  return {pos: [x, y, z], look: [x, y, lookZ], fov};
+// ---------- camera: one continuous function, sampled densely (PCHIP keeps velocity smooth) ----------
+// Dive = constant zoom RATE toward the word plane (distance decays exponentially), so the A grows evenly every frame.
+// The hand-off happens when the A's counter covers the whole frame (FO), not when the camera physically crosses the letter.
+const FRONT = WORD_Z + 0.32 * S;                                   // front face of the letters
+const K = 0.105;                                                    // zoom rate per frame (12 %/frame)
+const D_START = 58, SOFT = 16;                                      // dive starts, eases in over SOFT frames
+const zHold = (f: number) => lerp(0.45, 0.0, EASE.smooth(prog(f, [0, 70])));
+const ramp = (f: number) => { const u = Math.max(0, f - D_START); return u < SOFT ? (u * u) / (2 * SOFT) : u - SOFT / 2; };
+const zPre = (f: number) => FRONT + (zHold(f) - FRONT) * Math.exp(-K * ramp(f));
+const aimAt = (f: number) => EASE.io(prog(f, [50, 100]));
+const xyAt = (f: number) => { const a = aimAt(f); return [lerp(0.06 * Math.sin(f / 30), A_WORLD.x, a), lerp(0.04 * Math.cos(f / 36), A_WORLD.y, a)]; };
+const fovAt = (f: number) => 62 + 6 * Math.sin(Math.PI * prog(f, [70, 150])) ** 2;
+const inPoly = (u: number, v: number) => { let c = false; const P = COUNTER.pts; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a.y > v) !== (b.y > v) && u < ((b.x - a.x) * (v - a.y)) / (b.y - a.y) + a.x) c = !c; } return c; };
+const covered = (f: number) => {
+  const [x, y] = xyAt(f); const d = zPre(f) - FRONT; const hh = d * Math.tan((fovAt(f) * Math.PI) / 360) * 1.04, hw = hh * (1080 / 1920);
+  const ox = LAY.x0 + LAY.L[AI].x * S;
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].every(([sx, sy]) => inPoly((x + sx * hw - ox) / S, (y + sy * hh - LAY.y0) / S));
 };
-const CAM: CamCfg = {fps: 30, frames: TEST_FRAMES, keys: Array.from({length: TEST_FRAMES / 3 + 1}, (_, i) => ({f: i * 3, ...camAt(i * 3)}))};
-// frame where the camera actually crosses the word plane (front face)
-export const PASS_F = (() => { for (let f = 0; f < TEST_FRAMES; f += 0.25) if ((camAt(f).pos[2] as number) < WORD_Z + 0.32 * S) return f; return PASS; })();
+export const PASS_F = (() => { for (let f = D_START; f < TEST_FRAMES; f += 0.05) if (covered(f)) return f; return PASS; })();
+const Z_END = CARD_Z + 1.3;
+const camAt = (f: number) => {
+  const zo = zPre(PASS_F);
+  const z = f <= PASS_F ? zPre(f) : lerp(zo, Z_END, EASE.dec(prog(f, [PASS_F, PASS_F + 55])));
+  const [x, y] = xyAt(f);
+  const lookZ = Math.min(z - 0.3, f < PASS_F ? WORD_Z : CARD_Z);
+  return {pos: [x, y, z], look: [x, y, lookZ], fov: fovAt(f)};
+};
+const CAM: CamCfg = {fps: 30, frames: TEST_FRAMES, keys: Array.from({length: TEST_FRAMES + 1}, (_, f) => ({f, ...camAt(f)}))};
 
 // ---------- stencil materials ----------
 const MASK = new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp});
@@ -92,19 +103,19 @@ const BurgerWorld: React.FC<{t: number; open: boolean}> = ({t, open}) => {
     back: masked(new THREE.MeshBasicMaterial({color: '#0a0504'})),
     seed: masked(new THREE.MeshStandardMaterial({color: C.seed, roughness: 0.5, emissive: '#5a3a10', emissiveIntensity: 0.4})),
   }), [map]);
-  Object.values(mats).forEach((m) => { m.stencilFunc = open ? THREE.AlwaysStencilFunc : THREE.EqualStencilFunc; });
+  Object.values(mats).forEach((m) => { m.stencilFunc = open ? THREE.AlwaysStencilFunc : THREE.EqualStencilFunc; m.depthTest = open; });
   const shadeMap = useTex('tex/shade.png');
   const shade = useMemo(() => masked(new THREE.MeshBasicMaterial({map: shadeMap, transparent: true, depthWrite: false, toneMapped: false})), [shadeMap]);
-  shade.stencilFunc = open ? THREE.AlwaysStencilFunc : THREE.EqualStencilFunc;
+  shade.stencilFunc = open ? THREE.AlwaysStencilFunc : THREE.EqualStencilFunc; shade.depthTest = open;
   shade.opacity = interpolate(t, [PASS_F + 4, PASS_F + 24], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const h = 2.1; const drift = t * 0.0012;
   return (
     <group>
       <mesh material={mats.back} position={[A_WORLD.x, A_WORLD.y, CARD_Z - 0.2]} renderOrder={2}><planeGeometry args={[12, 12]} /></mesh>
-      <mesh geometry={cardGeo(h * 0.5625, h)} material={[mats.photo, mats.photo]} position={[A_WORLD.x, A_WORLD.y + 0.05 - drift, CARD_Z]} rotation={[0, 0.04, 0]} renderOrder={2} />
-      <mesh material={shade} position={[A_WORLD.x, A_WORLD.y, CARD_Z + 0.08]} renderOrder={3}><planeGeometry args={[2.4, 2.6]} /></mesh>
+      <mesh geometry={cardGeo(h * 0.5625, h)} material={[mats.photo, mats.photo]} position={[A_WORLD.x, A_WORLD.y + 0.05 - drift, CARD_Z]} rotation={[0, 0.04, 0]} renderOrder={3} />
+      <mesh material={shade} position={[A_WORLD.x, A_WORLD.y, CARD_Z + 0.08]} renderOrder={4}><planeGeometry args={[2.4, 2.6]} /></mesh>
       {Array.from({length: 40}, (_, i) => (
-        <mesh key={i} material={mats.seed} renderOrder={2}
+        <mesh key={i} material={mats.seed} renderOrder={5}
           position={[A_WORLD.x + (hash01(i, 51) - 0.5) * 1.4, A_WORLD.y + (hash01(i, 52) - 0.5) * 2.2 + t * 0.002 * (0.5 + hash01(i, 57)), CARD_Z + 0.15 + hash01(i, 53) * 1.2]}
           rotation={[hash01(i, 54) * 6 + t * 0.03, hash01(i, 55) * 6, 0]}>
           <sphereGeometry args={[0.008 + hash01(i, 56) * 0.01, 8, 6]} />
@@ -117,14 +128,14 @@ const BurgerWorld: React.FC<{t: number; open: boolean}> = ({t, open}) => {
 const Scene: React.FC = () => {
   const t = useT();
   const open = t >= PASS_F;
-  const wallOn = t < PASS_F + 2;
+  const wallOn = t < PASS_F;
   return (
     <>
       <group visible={wallOn} rotation={[0, 0.3 - t * 0.0045, 0]}>
         {WALL.map((w, i) => <Card key={i} img={w.img} h={1.15} dim={0.9} position={[Math.sin(w.a) * w.r, w.y, -Math.cos(w.a) * w.r]} rotation={[0, -w.a, 0]} />)}
       </group>
       <group visible={wallOn}><Glow pos={[0, 0, WORD_Z - 0.4]} size={[4, 4]} opacity={0.5} /></group>
-      <group visible={t < PASS_F + 4}><Letters t={t} /></group>
+      <group visible={t < PASS_F}><Letters t={t} /></group>
       <BurgerWorld t={t} open={open} />
       <Word3D word="STACKED" cam={CAM} t={t} frac={0.84} refDist={1.0} yOff={-0.36} visible={t >= PASS_F + 8}
         dist={(i) => lerp(5, 1.0, EASE.dec(prog(t, [PASS_F + 8 + i * 2, PASS_F + 30 + i * 2])))}
