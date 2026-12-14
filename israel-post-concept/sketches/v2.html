@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סקיצות, סבב 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#D0101B; --red2:#B00D17; --ink:#1D1517; --ink2:#5E5254; --line:#ECE5E3;
+  --ground:#F5F3F2; --tint:#FBEDED; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Rubik,sans-serif;background:#d7d3d1;color:var(--ink);padding:40px;display:flex;flex-wrap:wrap;gap:56px;justify-content:center;align-items:flex-start;-webkit-font-smoothing:antialiased}
+.sk{width:390px}
+.sk-t{font-size:21px;font-weight:700;margin-bottom:4px}
+.sk-d{font-size:14px;color:#3c3436;line-height:1.45;margin-bottom:14px;min-height:42px}
+.ph{width:390px;background:var(--ground);border-radius:44px;overflow:hidden;position:relative;padding-bottom:96px;box-shadow:0 30px 60px -20px rgba(40,10,10,.35)}
+svg{display:block}
+img{display:block}
+.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* band */
+.band{background:var(--red);color:#fff;padding:16px 16px 74px;position:relative}
+.band.short{padding-bottom:60px}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:48px}
+.hb{width:44px;height:44px;border-radius:15px;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff}
+.logo{height:42px;padding:0 22px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--red);font-size:12px;font-weight:700;letter-spacing:.01em}
+.srch{margin:16px auto 0;width:76%;height:42px;border-radius:999px;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);display:flex;align-items:center;gap:9px;padding:0 6px 0 16px;font-size:14px;color:rgba(255,255,255,.92)}
+.srch .i{width:18px;height:18px}
+.srch .scan{margin-inline-start:auto;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
+.srch .scan .i{width:17px;height:17px}
+
+/* account */
+.acct{position:relative;margin:-56px 14px 14px;background:#fff;border-radius:32px;padding:18px 18px 16px;box-shadow:0 22px 40px -24px rgba(110,8,16,.45),0 2px 6px rgba(0,0,0,.04)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:50px;height:50px;border-radius:50%;background:var(--tint);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.hi{font-size:13px;color:var(--ink2)}
+.nm{font-size:20px;font-weight:700;line-height:1.15}
+.tel{font-size:13px;color:var(--ink2);margin-top:2px;text-align:right}
+.bell{margin-inline-start:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.bell::after{content:"";position:absolute;top:9px;left:10px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+.stats{display:flex;gap:6px;margin-top:14px}
+.stats span{flex:1;background:var(--ground);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--ink2);line-height:1.25}
+.stats b{display:block;font-size:19px;color:var(--ink);font-weight:700}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;height:46px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.5px;font-weight:600}
+.btn .i{width:18px;height:18px}
+.btn.s{background:var(--red);color:#fff;box-shadow:0 8px 16px -8px rgba(208,16,27,.7)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.cnt{background:#fff;color:var(--red);border-radius:999px;font-size:11.5px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+
+/* label card (signature) */
+.lbl{margin:0 14px 26px;background:#fff;border-radius:26px;position:relative;box-shadow:0 14px 30px -22px rgba(40,10,10,.35)}
+.lbl-top{padding:16px 18px 14px;position:relative;min-height:168px}
+.lbl-k{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2)}
+.lbl-k .num{font-weight:600;color:var(--ink);letter-spacing:.06em}
+.lbl h3{font-size:24px;font-weight:700;margin-top:10px;line-height:1.1;max-width:56%}
+.eta{margin-top:8px;font-size:13px;color:var(--ink2);max-width:56%}
+.eta b{display:block;font-size:17px;color:var(--ink);font-weight:600;margin-top:1px}
+.lbl-art{position:absolute;left:10px;bottom:4px;width:128px}
+.pm{position:absolute;left:96px;top:40px;width:150px;transform:rotate(-11deg);mix-blend-mode:multiply;opacity:.9}
+.perf{height:22px;position:relative;margin:0 0}
+.perf::before{content:"";position:absolute;left:16px;right:16px;top:50%;border-top:2px dashed #E3D8D6}
+.perf i{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:var(--ground)}
+.perf i:first-child{right:-11px}.perf i:last-child{left:-11px}
+.lbl-bot{padding:6px 18px 16px}
+.steps{display:flex;position:relative;margin:4px 0 14px}
+.steps::before{content:"";position:absolute;top:7px;right:12.5%;left:12.5%;height:3px;border-radius:3px;background:linear-gradient(to left,var(--red) 0 66.6%,#EDE3E1 66.6%)}
+.st{flex:1;text-align:center;font-size:11.5px;color:var(--ink2);position:relative}
+.st i{display:block;width:17px;height:17px;border-radius:50%;margin:0 auto 6px;background:#EDE3E1;border:3px solid #fff;box-shadow:0 0 0 1px #EDE3E1}
+.st.d i{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.st.n{color:var(--ink);font-weight:600}
+.st.n i{background:#fff;box-shadow:0 0 0 3px var(--red);border-color:#fff}
+.lbl-f{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:30px;flex:1;max-width:150px}
+.go{height:40px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.go .i{width:16px;height:16px}
+.more{position:absolute;top:-10px;left:18px;background:var(--ink);color:#fff;border-radius:999px;font-size:11.5px;font-weight:600;padding:4px 10px}
+
+/* sections */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 18px 12px}
+.sec h2{font-size:19px;font-weight:700}
+.sec a{font-size:13px;color:var(--red);font-weight:600}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;margin:0 14px 30px}
+.tile{text-align:center;font-size:12.3px;font-weight:500;line-height:1.25;color:var(--ink)}
+.tile .bx{aspect-ratio:1;border-radius:22px;background:#fff;display:grid;place-items:center;margin-bottom:7px;box-shadow:0 1px 0 var(--line),0 10px 20px -16px rgba(40,10,10,.4)}
+.tile img{width:70%;height:70%;object-fit:contain}
+.tile.hot .bx{box-shadow:inset 0 0 0 2px var(--red),0 10px 20px -14px rgba(208,16,27,.6)}
+
+/* promos */
+.pr{display:flex;gap:12px;overflow:hidden;padding:0 14px 6px;margin-bottom:30px}
+.pc{flex:none;width:268px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 28px -22px rgba(40,10,10,.45)}
+.pc .im{height:156px;position:relative;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .im.w{background:#fff}
+.pc .im.w img{object-fit:contain;padding:10px 18px}
+.tag{position:absolute;top:12px;right:12px;background:#fff;color:var(--ink);font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 10px}
+.pc .bd{padding:13px 15px 15px}
+.pc h4{font-size:16px;font-weight:700}
+.pc p{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:11px}
+.pc .ft a{font-size:13px;font-weight:600;color:var(--red)}
+.price{background:var(--ink);color:#fff;border-radius:999px;font-size:12.5px;font-weight:600;padding:4px 11px}
+
+/* services */
+.seg{display:flex;margin:0 14px 12px;background:#fff;border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg b{flex:1;text-align:center;font-size:13.5px;font-weight:500;padding:9px 0;border-radius:999px;color:var(--ink2)}
+.seg b.on{background:var(--red);color:#fff;font-weight:600}
+.rows{margin:0 14px 30px;background:#fff;border-radius:24px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row div{flex:1}
+.row strong{display:block;font-size:15px;font-weight:600}
+.row small{font-size:12.5px;color:var(--ink2)}
+.row .i{width:18px;height:18px;color:var(--ink2)}
+
+/* help */
+.help{margin:0 14px 30px;background:var(--ink);color:#fff;border-radius:28px;padding:20px 18px 18px;position:relative;overflow:hidden}
+.help h2{font-size:20px;font-weight:700}
+.help p{font-size:13px;color:#d8cccd;margin-top:3px}
+.hr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.hr div{background:rgba(255,255,255,.08);border-radius:18px;padding:13px 6px 11px;text-align:center;font-size:13px;font-weight:500}
+.hr .i{margin:0 auto 7px;width:24px;height:24px}
+.hr div:first-child{background:var(--red)}
+
+/* footer */
+.foot{margin:0 18px}
+.acc{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);font-size:15px;font-weight:500}
+.acc .i{width:18px;height:18px;color:var(--ink2)}
+.disc{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:18px;line-height:1.5}
+
+/* nav */
+.nav{position:absolute;bottom:16px;left:14px;right:14px;height:64px;background:#fff;border-radius:999px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;box-shadow:0 14px 34px -12px rgba(40,10,10,.35)}
+.nav span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--ink2)}
+.nav .on{flex-direction:row;gap:6px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:11px 16px;border-radius:999px}
+
+/* ===== variants ===== */
+/* V2 bento */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 14px 30px}
+.bg{grid-row:span 2;border-radius:26px;background:#fff;padding:14px 16px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:206px;box-shadow:0 14px 28px -22px rgba(40,10,10,.45)}
+.bg img{width:86px;height:86px;object-fit:contain;align-self:flex-start}
+.bg h3{font-size:18px;font-weight:700;line-height:1.15}
+.bg p{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.35}
+.bg.r{background:var(--red);color:#fff}
+.bg.r p{color:#ffd9db}
+.bg.r .wb{background:#fff;border-radius:22px;width:96px;height:96px;display:grid;place-items:center}
+.bg.r .wb img{width:72px;height:72px}
+.bs{background:#fff;border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;line-height:1.2;box-shadow:0 1px 0 var(--line)}
+.bs img{width:40px;height:40px;object-fit:contain;flex:none}
+
+/* V3 label first */
+.v3 .lbl{margin-top:-58px}
+.slim{margin:0 14px 26px;background:#fff;border-radius:24px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:10px}
+.slim .av{width:42px;height:42px;font-size:15px}
+.slim .nm{font-size:16px}
+.slim .tel{font-size:12px}
+.slim .mini{margin-inline-start:auto;display:flex;gap:6px}
+.slim .mini span{height:38px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font-size:12.5px;font-weight:600}
+.t3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.t3 .tile{background:#fff;border-radius:22px;padding:12px 6px 12px;box-shadow:0 1px 0 var(--line)}
+.t3 .tile .bx{box-shadow:none;background:transparent;margin-bottom:4px;border-radius:0}
+.t3 .tile.all .bx{display:grid;place-items:center}
+.allc{width:56%;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+
+/* V4 route + big promos */
+.route{margin:0 14px 26px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(40,10,10,.35)}
+.route-h{background:var(--tint);padding:16px 18px 0;position:relative;height:150px;overflow:hidden}
+.route-h .k{font-size:12.5px;color:var(--ink2)}
+.route-h h3{font-size:22px;font-weight:700;margin-top:4px}
+.route-h .van{position:absolute;left:-6px;bottom:-4px;width:220px}
+.route-h .pm{left:auto;right:150px;top:62px;width:120px}
+.tl{padding:14px 18px 6px}
+.ti{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.ti::before{content:"";position:absolute;right:8px;top:18px;bottom:0;width:2px;background:#EDE3E1}
+.ti:last-child::before{display:none}
+.ti.d::before{background:var(--red)}
+.ti i{width:18px;height:18px;border-radius:50%;flex:none;margin-top:1px;background:#EDE3E1;border:3px solid #fff;box-shadow:0 0 0 1px #EDE3E1;position:relative;z-index:1}
+.ti.d i{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.ti.n i{background:#fff;box-shadow:0 0 0 3px var(--red)}
+.ti b{display:block;font-size:14px;font-weight:600}
+.ti small{font-size:12.5px;color:var(--ink2)}
+.ti.f{color:var(--ink2)}
+.route .lbl-f{padding:0 18px 16px}
+.bigp{margin:0 14px 30px;display:grid;gap:12px}
+.bp{border-radius:28px;overflow:hidden;position:relative;height:230px;color:#fff}
+.bp img{width:100%;height:100%;object-fit:cover}
+.bp .ov{position:absolute;inset:auto 0 0 0;padding:16px 18px;background:linear-gradient(to top,rgba(40,4,8,.82),rgba(40,4,8,0))}
+.bp h4{font-size:20px;font-weight:700}
+.bp p{font-size:13px;color:#f6dcdd;margin-top:2px}
+.bp .price{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink)}
+.bp.w{background:#fff;color:var(--ink)}
+.bp.w img{object-fit:contain;height:170px;padding:16px 30px 0}
+.bp.w .ov{background:none;position:static;padding:0 18px 16px}
+.bp.w p{color:var(--ink2)}
+
+/* V5 quiet */
+.v5 .whd{background:#fff;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+.v5 .whd .hb{background:var(--ground);color:var(--ink)}
+.v5 .whd .logo{background:var(--tint)}
+.v5 .whd .srch{background:var(--ground);box-shadow:none;color:var(--ink2);width:100%}
+.v5 .whd .srch .scan{background:var(--red);color:#fff}
+.v5 .acct{margin-top:14px;box-shadow:none;border:1px solid var(--line)}
+.rowt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 14px 30px}
+.rowt div{background:#fff;border-radius:18px;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;line-height:1.2}
+.rowt img{width:46px;height:46px;object-fit:contain;flex:none}
+
+/* V6 large */
+.v6 .nm{font-size:22px}
+.v6 .btn{height:52px;font-size:16px}
+.v6 .lbl h3{font-size:27px}
+.v6 .eta b{font-size:19px}
+.v6 .sec h2{font-size:21px}
+.t2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t2 .tile{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:10px;text-align:right;font-size:15.5px;font-weight:600;box-shadow:0 1px 0 var(--line)}
+.t2 .tile .bx{width:58px;flex:none;margin:0;box-shadow:none;background:var(--ground);border-radius:16px}
+.t2 .tile img{width:80%;height:80%}
+.t2 .tile.hot{box-shadow:inset 0 0 0 2px var(--red)}
+.v6 .tl{padding-top:6px}
+.v6 .ti b{font-size:16px}
+
+.lbl-top{min-height:178px}
+.lbl h3{max-width:54%}
+.eta{max-width:54%}
+.pm{left:2px;top:42px;width:128px;transform:rotate(-8deg)}
+.lbl-art{left:6px;bottom:0;width:106px;mix-blend-mode:multiply}
+.tile img,.bs img,.rowt img,.bg img,.pc .im.w img,.bp.w img{mix-blend-mode:multiply}
+.route-h{height:168px}
+.route-h .van{width:196px;left:-4px;bottom:-2px;mix-blend-mode:multiply}
+.route-h .pm{left:auto;right:6px;top:auto;bottom:8px;width:128px;transform:rotate(-8deg)}
+.more{z-index:2}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+{
+const A='../assets/';
+const I={
+  menu:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M10 17h10"/></svg>',
+  a11y:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="1.8"/><path d="M5 8.5c4.6 1.3 9.4 1.3 14 0M12 10v4.4M12 14.4 9 20.4M12 14.4l3 6"/></svg>',
+  search:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg>',
+  scan:'<svg class="i" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>',
+  bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5Z"/><path d="M10 20.5h4"/></svg>',
+  box:'<svg class="i" viewBox="0 0 24 24"><path d="M4 8.5 12 4.5l8 4v8L12 20.5l-8-4Z"/><path d="m4 8.5 8 4 8-4M12 12.5v8"/></svg>',
+  user:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4-5.3 7.5-5.3s6.2 1.7 7.5 5.3"/></svg>',
+  home:'<svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1Z"/></svg>',
+  pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  phone:'<svg class="i" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2C11.3 19.5 4.5 12.7 4.5 5.5a2 2 0 0 1 2-2Z"/></svg>',
+  chat:'<svg class="i" viewBox="0 0 24 24"><path d="M4.5 6.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H10l-4.5 4v-4a3 3 0 0 1-1-2.2Z"/></svg>',
+  faq:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6M12 16.6v.1"/></svg>',
+  back:'<svg class="i" viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg>',
+  down:'<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+  grid:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',
+};
+
+/* postmark: double ring, date, wavy cancellation lines */
+const postmark=(cls='pm')=>`<svg class="${cls}" viewBox="0 0 220 110" aria-hidden="true">
+  <g fill="none" stroke="#D0101B" stroke-width="2.4">
+    <circle cx="162" cy="55" r="44"/><circle cx="162" cy="55" r="37" stroke-width="1.3"/>
+    ${[0,1,2,3,4].map(k=>{const y=30+k*12.5;return `<path d="M6 ${y} q10 -7 20 0 t20 0 t20 0 t20 0 t20 0"/>`}).join('')}
+  </g>
+  <g fill="#D0101B" font-family="Rubik" text-anchor="middle">
+    <text x="162" y="40" font-size="10.5" font-weight="600">בדרך אליך</text>
+    <text x="162" y="63" font-size="19" font-weight="800">14.12</text>
+    <text x="162" y="78" font-size="10" font-weight="600">מרכז מיון</text>
+  </g></svg>`;
+
+/* barcode from the tracking number */
+const barcode=(code='RR123456789IL')=>{let x=0,s='';const seq=[...code].map(c=>c.charCodeAt(0));
+  for(let k=0;k<44;k++){const v=seq[k%seq.length]*(k+3)%7;const w=v<3?1.2:v<5?2.2:3.2;if(k%2===0)s+=`<rect x="${x}" y="0" width="${w}" height="30" fill="#1D1517"/>`;x+=w+1.1}
+  return `<svg class="bar" viewBox="0 0 ${x} 30" preserveAspectRatio="none" aria-label="ברקוד">${s}</svg>`};
+
+const TILES=[['track','מעקב משלוח'],['branch','סניפים ותורים'],['send','שליחת חבילה'],['calc','מחשבון תעריפים'],['customs','מכס ושחרור'],['zip','איתור מיקוד'],['courier','שליח עד הבית'],['forward','הפניית דואר']];
+const ic=k=>`<img src="${A}ic-${k}.png" alt="">`;
+
+const head=(cls='')=>`<div class="band ${cls}">
+  <div class="hdr"><span class="hb" aria-label="תפריט">${I.menu}</span><span class="logo">הלוגו כאן</span><span class="hb" aria-label="נגישות">${I.a11y}</span></div>
+  <div class="srch">${I.search}<span>חיפוש שירות, סניף או משלוח</span><span class="scan" aria-label="סריקת ברקוד">${I.scan}</span></div>
+</div>`;
+const acct=(stats=true)=>`<div class="acct">
+  <div class="who"><div class="av">יי</div><div><div class="hi">ערב טוב,</div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><span class="bell" aria-label="התראות">${I.bell}</span></div>
+  ${stats?`<div class="stats"><span><b>2</b>בדרך אליך</span><span><b>1</b>ממתין באיסוף</span><span><b>0</b>בהחזרה</span></div>`:''}
+  <div class="btns"><span class="btn s">${I.box}ההזמנות שלי <span class="cnt">3</span></span><span class="btn o">${I.user}פרטים אישיים</span></div>
+</div>`;
+const steps=()=>`<div class="steps"><div class="st d"><i></i>נשלח</div><div class="st d"><i></i>במיון</div><div class="st n"><i></i>בדרך אליך</div><div class="st"><i></i>נמסר</div></div>`;
+const label=(art='courier')=>`<div class="lbl">
+    <div class="lbl-top">
+    <div class="lbl-k"><span>ההזמנה שלך · 1 מתוך 3</span><span class="num">RR 1234 5678 9IL</span></div>
+    <h3>החבילה בדרך אליך</h3>
+    <div class="eta">צפי מסירה<b>מחר, 10:00–14:00</b></div>
+    ${postmark()}
+    <img class="lbl-art" src="${A}ill-${art}.png" alt="שליח מחזיק חבילה">
+  </div>
+  <div class="perf"><i></i><i></i></div>
+  <div class="lbl-bot">${steps()}<div class="lbl-f">${barcode()}<span class="go">לפרטי המשלוח ${I.back}</span></div></div>
+</div>`;
+const tiles=(cls='',hot=0,extra='')=>`<div class="tiles ${cls}">${TILES.map(([k,t],i)=>`<div class="tile ${i===hot?'hot':''}"><div class="bx">${ic(k)}</div>${t}</div>`).join('')}${extra}</div>`;
+const PROMOS=[
+  ['ph-cards.jpg','','כרטיס נטען עד הבית','מזמינים אונליין ומקבלים בלי דמי משלוח.','להזמנה','מ־45 ₪'],
+  ['ph-app.jpg','','כל המשלוחים באפליקציה','התראה ברגע שהחבילה יוצאת אליך.','להורדה','חינם'],
+  ['ill-car.png','w','ביטוח רכב בשיחה אחת','הצעות משש חברות ביטוח, ואתם בוחרים.','לבדיקת מחיר','*2237'],
+];
+const promos=()=>`<div class="pr">${PROMOS.map(([src,w,h,p,c,pr])=>`<div class="pc"><div class="im ${w}"><img src="${A}${src}" alt=""><span class="tag">מבצע</span></div><div class="bd"><h4>${h}</h4><p>${p}</p><div class="ft"><a>${c} ←</a><span class="price">${pr}</span></div></div></div>`).join('')}</div>`;
+const bigPromos=()=>`<div class="bigp">${PROMOS.map(([src,w,h,p,c,pr])=>`<div class="bp ${w}"><img src="${A}${src}" alt=""><span class="price">${pr}</span><div class="ov"><h4>${h}</h4><p>${p}</p></div></div>`).join('')}</div>`;
+const services=()=>`<div class="sec"><h2>כל השירותים</h2><a>לרשימה המלאה</a></div>
+  <div class="seg"><b class="on">לשלוח</b><b>לקבל</b><b>לעסקים</b></div>
+  <div class="rows">${[['דואר בקליק','מכינים את המשלוח מהבית ומשלמים מראש'],['שליחות מדלת לדלת','איסוף מהבית, בלי דמי מנוי'],['דואר רשום','עם אישור מסירה'],['משלוח לחו״ל','EMS, ECO POST ודואר אוויר']].map(([a,b])=>`<div class="row"><div><strong>${a}</strong><small>${b}</small></div>${I.back}</div>`).join('')}</div>`;
+const help=()=>`<div class="help"><h2>צריך עזרה?</h2><p>מענה אנושי א׳–ה׳, 8:00–19:00</p><div class="hr"><div>${I.phone}חיוג 171</div><div>${I.chat}צ׳אט</div><div>${I.faq}שאלות נפוצות</div></div></div>`;
+const foot=()=>`<div class="foot">${['אודות','דרושים','סוכני דואר וזכיינים','מפת האתר'].map(t=>`<div class="acc">${t}${I.down}</div>`).join('')}<p class="disc">קונספט עיצוב מחדש, עבודה אישית לתיק עבודות.<br>אין קשר לדואר ישראל, וזה אינו אתר רשמי.</p></div>`;
+const nav=()=>`<div class="nav"><span class="on">${I.home}בית</span><span>${I.search}חיפוש</span><span>${I.box}הזמנות</span><span>${I.pin}סניפים</span><span>${I.user}חשבון</span></div>`;
+const sec=(t,a='')=>`<div class="sec"><h2>${t}</h2>${a?`<a>${a}</a>`:''}</div>`;
+const route=(big=false)=>`<div class="route">
+  <div class="route-h"><div class="k">ההזמנה שלך · <span class="num">RR 1234 5678 9IL</span></div><h3>בדרך אליך</h3>${postmark()}<img class="van" src="${A}ill-van.png" alt="רכב שליחויות"></div>
+  <div class="tl">
+    <div class="ti d"><i></i><div><b>נשלחה מהשולח</b><small>11.12, 16:40 · תל אביב</small></div></div>
+    <div class="ti d"><i></i><div><b>עברה מיון</b><small>13.12, 07:15 · מרכז מיון מודיעין</small></div></div>
+    <div class="ti n"><i></i><div><b>יצאה למסירה</b><small>צפי: מחר, 10:00–14:00</small></div></div>
+    <div class="ti f"><i></i><div><b>נמסרה</b></div></div>
+  </div>
+  <div class="lbl-f">${barcode()}<span class="go">לפרטי המשלוח ${I.back}</span></div>
+</div>`;
+
+const S=[
+ {c:'v1',t:'1 · מדבקת משלוח',d:'כרטיס ההזמנה בנוי כמו מדבקה אמיתית: ברקוד, קו תלישה וחותמת דואר שמראה את הסטטוס. כרטיס החשבון חוצה את הפס האדום.',
+  b:()=>head()+acct()+label()+sec('מה תרצה לעשות?')+tiles()+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+ {c:'v2',t:'2 · Bento',d:'שני השירותים הנפוצים גדולים, והשאר קטנים. ההיררכיה ברורה מיד, בלי לקרוא.',
+  b:()=>head()+acct(false)+label('van')+sec('מה תרצה לעשות?')+
+   `<div class="bento"><div class="bg r"><span class="wb">${ic('track')}</span><div><h3>מעקב משלוח</h3><p>מספר פריט או סריקת ברקוד</p></div></div><div class="bg">${ic('branch')}<div><h3>סניפים ותורים</h3><p>הסניף הקרוב, שעות ותור דיגיטלי</p></div></div>${TILES.slice(2).map(([k,t])=>`<div class="bs">${ic(k)}${t}</div>`).join('')}</div>`+
+   sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+ {c:'v3',t:'3 · המשלוח קודם',d:'מי שנכנס בגלל SMS רואה את החבילה שלו מיד. החשבון מתכווץ לשורה אחת מתחת לכרטיס.',
+  b:()=>head('short')+label()+`<div class="slim"><div class="av">יי</div><div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><div class="mini"><span class="btn s" style="flex:none">ההזמנות שלי</span><span class="btn o" style="flex:none;width:40px;padding:0">${I.user}</span></div></div>`+
+   sec('מה תרצה לעשות?')+tiles('t3',-1,`<div class="tile all"><div class="bx"><span class="allc">${I.grid}</span></div>כל השירותים</div>`)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+ {c:'v4',t:'4 · מסלול ופרסומות גדולות',d:'כרטיס ההזמנה מספר את הדרך של החבילה, שלב אחרי שלב. המבצעים מוצגים בגדול, כמו קמפיין.',
+  b:()=>head()+acct()+route()+sec('מה תרצה לעשות?')+tiles()+sec('מבצעים')+bigPromos()+services()+help()+foot()+nav()},
+ {c:'v5',t:'5 · לבן ושקט',d:'האדום מופיע רק איפה שצריך לפעול. הרבה אוויר, והפעולות בשורות רחבות שקל לקרוא.',
+  b:()=>`<div class="whd"><div class="hdr"><span class="hb">${I.menu}</span><span class="logo">הלוגו כאן</span><span class="hb">${I.a11y}</span></div><div class="srch">${I.search}<span>חיפוש שירות, סניף או משלוח</span><span class="scan">${I.scan}</span></div></div>`+
+   acct()+label()+sec('מה תרצה לעשות?')+`<div class="rowt">${TILES.map(([k,t])=>`<div>${ic(k)}${t}</div>`).join('')}</div>`+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+ {c:'v6',t:'6 · גדול ונגיש',d:'לכל הגילאים: טקסט וכפתורים גדולים, ציר זמן ברור, ואייקון לצד כל פעולה.',
+  b:()=>head()+acct(false)+route()+sec('מה תרצה לעשות?')+tiles('t2',0)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+];
+document.getElementById('root').outerHTML=S.map((s,i)=>`<section class="sk" id="s${i+1}"><div class="sk-t">${s.t}</div><div class="sk-d">${s.d}</div><div class="ph ${s.c}">${s.b()}</div></section>`).join('');
+}
+</script>
+</body>
+</html>
