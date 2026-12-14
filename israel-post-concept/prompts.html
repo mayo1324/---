@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>פרומפטים לתמונות</title>
-<meta name="claude:search" content="רשימה של 14 פרומפטים באנגלית ליצירת איורים שטוחים ואייקונים קוויים בסגנון אחיד, עם כפתור העתקה ליד כל אחד. משמשת ליצירת אובייקטים לקונספט עיצוב של דף בית לשירות דואר ומשלוחים: חבילה, רכב שליחויות, שליח, אייקונים לשירותים ואיורים למבצעים. דף בעברית עם פס עליון אדום וכרטיסים לבנים.">
+<meta name="claude:search" content="רשימה של 14 פרומפטים באנגלית ליצירת איורים שטוחים ואייקונים קוויים בסגנון אחיד, עם כפתור העתקה ליד כל אחד. משמשת ליצירת אובייקטים לקונספט עיצוב של דף בית לשירות דואר ומשלוחים: חבילה, רכב שליחויות, שליח, אייקונים לשירותים וצילומי פרסומת למבצעים. דף בעברית עם פס עליון אדום וכרטיסים לבנים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +68,7 @@ pre em{font-style:normal;color:var(--mute)}
       <li>יוצרים את <b>כל התמונות באותו כלי ובאותה שיחה</b>, כדי שהסגנון יהיה זהה.</li>
       <li>מתחילים מתמונה 1 ומתמונה 4. אם הסגנון יוצא כמו באתר, ממשיכים לפי הסדר.</li>
       <li>אם תמונה יצאה עם טקסט או לוגו, מבקשים מהכלי ליצור אותה מחדש.</li>
-      <li>שומרים כל תמונה בשם המספר שלה (1.png, 2.png…). שני סוגים: איורים (1–3, 12–14) ואייקונים (4–11) ושולחים את כולן לצ׳אט.</li>
+      <li>שומרים כל תמונה בשם המספר שלה (1.png, 2.png…). שלושה סוגים: איורים (1–3), אייקונים (4–11) וצילומי פרסומת למבצעים (12–14) ושולחים את כולן לצ׳אט.</li>
     </ol>
     <div class="all">
       <button class="primary" id="copyAll" type="button">העתקת כל 14 הפרומפטים</button>
@@ -79,7 +79,7 @@ pre em{font-style:normal;color:var(--mute)}
   <div class="list" id="g1"></div>
   <h2>ריבועי הפעולות (אייקונים)</h2>
   <div class="list" id="g2"></div>
-  <h2>מבצעים</h2>
+  <h2>מבצעים (צילום פרסומת)</h2>
   <div class="list" id="g3"></div>
 
   <div class="note">
@@ -88,7 +88,7 @@ pre em{font-style:normal;color:var(--mute)}
   </div>
 
   <div class="style">
-    <h2>שני הסגנונות, אם תרצה לשנות משהו</h2>
+    <h2>הסגנונות, אם תרצה לשנות משהו</h2>
     <div class="list">
     <div class="item">
       <div class="top"><div><h3>סגנון האיורים</h3><small>חבילה, רכב, שליח ומבצעים</small></div><button class="ghost" type="button" data-copy="sill">העתקה</button></div>
@@ -97,6 +97,10 @@ pre em{font-style:normal;color:var(--mute)}
     <div class="item">
       <div class="top"><div><h3>סגנון האייקונים</h3><small>צבע העיגול מתחלף בין ורוד, סגול בהיר ומנטה, כמו באתר</small></div><button class="ghost" type="button" data-copy="sicon">העתקה</button></div>
       <pre id="styleIcon"></pre>
+    </div>
+    <div class="item">
+      <div class="top"><div><h3>סגנון המבצעים</h3><small>צילום פרסומת מציאותי על רקע אדום</small></div><button class="ghost" type="button" data-copy="spromo">העתקה</button></div>
+      <pre id="stylePromo"></pre>
     </div>
     </div>
   </div>
@@ -109,6 +113,7 @@ const STYLES = {
   ill: 'flat 2D vector illustration, bold black hand-drawn outlines, flat color fills only in red #D0101B, soft pink #F4C6C8, light gray #E5E5E5 and white, people drawn as black line art with unfilled white skin, simple friendly shapes, no gradients, no 3D, no shading, plain white background, centered, no text, no logos, square 1:1',
   icon: c => `simple line icon, thin dark charcoal #3C3C3C outline, uniform even stroke, rounded line ends, no fill, one soft pastel ${c} circle behind the icon offset to the lower right, flat, no shadow, no gradient, plain white background, centered, lots of empty space around, no text, square 1:1`,
 };
+STYLES.promo = 'high-end commercial advertising photography, photorealistic, cinematic studio lighting, deep red #D0101B backdrop with a soft dark falloff toward the edges, glossy reflections, dramatic rim light, shallow depth of field, ultra detailed, premium brand campaign look, no text, no logos, no brand marks, horizontal 4:3';
 const PINK = 'pink #F9D9DA', LILAC = 'lavender #EADDF7', MINT = 'mint #DAF1EC';
 const P = [
   [1,'g1','חבילה','ליד הסטטוס של המשלוח','A closed cardboard parcel box with red tape and a white shipping label','ill'],
@@ -122,11 +127,11 @@ const P = [
   [9,'g2','איתור מיקוד','','An envelope with a map pin','icon',MINT],
   [10,'g2','שליח עד הבית','','A delivery scooter with a box on the back','icon',PINK],
   [11,'g2','הפניית דואר','','A house with a curved arrow and a letter','icon',LILAC],
-  [12,'g3','ביטוח רכב','','A red car with a white shield and check mark beside it','ill'],
-  [13,'g3','כרטיס נטען','','A person in a red sweater holding up a fan of blank payment cards, half body','ill'],
-  [14,'g3','אפליקציה','','A person in a red shirt looking at a smartphone with a parcel notification, half body','ill'],
+  [12,'g3','ביטוח רכב','','A glossy red compact car on a reflective wet studio floor, three-quarter front view, headlights on, a faint white protective glow arching over the car like a shield','promo'],
+  [13,'g3','כרטיס נטען','','Three premium metal payment cards floating and tilted in mid-air, one deep glossy red, one brushed black, one silver, blank with no numbers, light glinting off the edges','promo'],
+  [14,'g3','אפליקציה','','A modern smartphone floating at an angle, its screen showing a clean minimal map with a red delivery route line and a parcel pin, a brown cardboard parcel with white tape floating beside it','promo'],
 ];
-const styleOf = p => p[5] === 'ill' ? STYLES.ill : STYLES.icon(p[6]);
+const styleOf = p => p[5] === 'ill' ? STYLES.ill : p[5] === 'promo' ? STYLES.promo : STYLES.icon(p[6]);
 const full = p => p[4] + ', ' + styleOf(p);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -137,6 +142,7 @@ for (const g of ['g1','g2','g3']) {
 }
 document.getElementById('styleIll').textContent = STYLES.ill;
 document.getElementById('styleIcon').textContent = STYLES.icon(PINK);
+document.getElementById('stylePromo').textContent = STYLES.promo;
 
 const toast = document.getElementById('toast');
 let tt;
@@ -164,6 +170,7 @@ document.addEventListener('click', e => {
   if (b.id === 'copyAll') return copy(P.map(p => `${p[0]}. ${full(p)}`).join('\n\n'), b, 'כל 14 הפרומפטים הועתקו');
   const k = b.dataset.copy;
   if (k === 'sill') return copy(STYLES.ill, b, 'סגנון האיורים הועתק');
+  if (k === 'spromo') return copy(STYLES.promo, b, 'סגנון המבצעים הועתק');
   if (k === 'sicon') return copy(STYLES.icon(PINK), b, 'סגנון האייקונים הועתק');
   if (k) { const p = P.find(x => String(x[0]) === k); copy(full(p), b, `פרומפט ${p[0]} הועתק`); }
 });
