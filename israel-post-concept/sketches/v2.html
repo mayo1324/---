@@ -231,6 +231,69 @@ img{display:block}
 .route-h .van{width:196px;left:-4px;bottom:-2px;mix-blend-mode:multiply}
 .route-h .pm{left:auto;right:6px;top:auto;bottom:8px;width:128px;transform:rotate(-8deg)}
 .more{z-index:2}
+
+/* round 3: tiles 4x2 with "all actions" */
+.tile.all .bx{background:var(--red);box-shadow:0 10px 20px -12px rgba(208,16,27,.7)}
+.tile.all .bx .i{width:34%;height:34%;color:#fff;stroke-width:1.9}
+.t-red .tile:first-child .bx{background:var(--red)}
+.t-red .tile:first-child .bx img{mix-blend-mode:normal;background:#fff;border-radius:16px;padding:6px;width:74%;height:74%}
+.t-red .tile.all .bx{background:var(--ink);box-shadow:none}
+.t-card{gap:8px}
+.t-card .tile{background:#fff;border-radius:20px;padding:8px 4px 10px;box-shadow:0 1px 0 var(--line)}
+.t-card .tile .bx{box-shadow:none;background:transparent;margin-bottom:2px}
+.t-card .tile.all{background:var(--red);color:#fff}
+.t-card .tile.all .bx{background:transparent;box-shadow:none}
+.t-flat .tile .bx{box-shadow:inset 0 0 0 1px var(--line)}
+.t-big{gap:14px 8px}
+.t-big .tile{font-size:13.5px;font-weight:600}
+.t-big .tile .bx{border-radius:20px}
+
+/* promos as full-image cards */
+.pr2{display:flex;gap:12px;overflow:hidden;padding:0 14px 6px;margin-bottom:34px}
+.pi{flex:none;width:272px;height:214px;border-radius:26px;overflow:hidden;position:relative;color:#fff;box-shadow:0 16px 30px -20px rgba(60,6,10,.6)}
+.pi img{width:100%;height:100%;object-fit:cover}
+.pi::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(36,3,6,.78) 0,rgba(36,3,6,0) 55%)}
+.pi .w{position:absolute;right:18px;bottom:16px;z-index:1}
+.pi .w b{display:block;font-size:27px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.pi .w span{display:block;font-size:13px;color:#ffd9db;margin-top:5px;font-weight:500}
+.pi .ar{position:absolute;left:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;z-index:1}
+.pi .ar .i{width:18px;height:18px}
+.pi .chip{position:absolute;top:14px;left:14px;z-index:1;background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px}
+.pi.light{background:var(--tint);color:var(--ink)}
+.pi.light img{object-fit:contain;padding:14px 30px 70px;mix-blend-mode:multiply}
+.pi.light::after{display:none}
+.pi.light .w span{color:var(--ink2)}
+.pi.light .ar{background:var(--red);color:#fff}
+.pr2.big{flex-direction:column;overflow:visible}
+.pr2.big .pi{width:auto;height:250px}
+.pr2.big .pi .w b{font-size:32px}
+
+/* services as intent cards */
+.int{margin:0 14px 30px;display:grid;gap:12px}
+.ic{border-radius:28px;padding:18px 18px 16px;position:relative;overflow:hidden;min-height:196px}
+.ic h3{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.ic p{font-size:13.5px;margin-top:6px;max-width:58%;line-height:1.4}
+.ic .plate{position:absolute;left:14px;top:14px;width:112px;height:112px;border-radius:26px;display:grid;place-items:center;overflow:hidden}
+.ic .plate img{width:92%;height:92%;object-fit:contain;mix-blend-mode:multiply}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ic .hd{min-height:112px}
+.chips span{height:36px;padding:0 13px;border-radius:999px;display:flex;align-items:center;font-size:13px;font-weight:500}
+.ic.r{background:var(--red);color:#fff}
+.ic.r p{color:#ffdfe0}
+.ic.r .plate{background:#fff}
+.ic.r .chips span{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.ic.k{background:var(--ink);color:#fff}
+.ic.k p{color:#d8cccd}
+.ic.k .plate{background:#fff}
+.ic.k .chips span{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.ic.l{background:#fff}
+.ic.l p{color:var(--ink2)}
+.ic.l .plate{background:var(--tint)}
+.ic.l .chips span{background:var(--ground)}
+.ic .chips span.go2{font-weight:700}
+.ic.r .chips span.go2{background:#fff;color:var(--red);box-shadow:none}
+.ic.k .chips span.go2{background:var(--red);box-shadow:none}
+.ic.l .chips span.go2{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -297,17 +360,22 @@ const label=(art='courier')=>`<div class="lbl">
   <div class="perf"><i></i><i></i></div>
   <div class="lbl-bot">${steps()}<div class="lbl-f">${barcode()}<span class="go">לפרטי המשלוח ${I.back}</span></div></div>
 </div>`;
-const tiles=(cls='',hot=0,extra='')=>`<div class="tiles ${cls}">${TILES.map(([k,t],i)=>`<div class="tile ${i===hot?'hot':''}"><div class="bx">${ic(k)}</div>${t}</div>`).join('')}${extra}</div>`;
+const tiles=(cls='',hot=-1)=>`<div class="tiles ${cls}">${TILES.slice(0,7).map(([k,t],i)=>`<div class="tile ${i===hot?'hot':''}"><div class="bx">${ic(k)}</div>${t}</div>`).join('')}<div class="tile all"><div class="bx">${I.grid}</div>כל הפעולות</div></div>`;
 const PROMOS=[
-  ['ph-cards.jpg','','כרטיס נטען עד הבית','מזמינים אונליין ומקבלים בלי דמי משלוח.','להזמנה','מ־45 ₪'],
-  ['ph-app.jpg','','כל המשלוחים באפליקציה','התראה ברגע שהחבילה יוצאת אליך.','להורדה','חינם'],
-  ['ill-car.png','w','ביטוח רכב בשיחה אחת','הצעות משש חברות ביטוח, ואתם בוחרים.','לבדיקת מחיר','*2237'],
+  ['ph-cards.jpg','','כרטיס נטען','עד הבית, בלי דמי משלוח','מ־45 ₪'],
+  ['ph-app.jpg','','הכל באפליקציה','כל משלוח, בהתראה אחת','חינם'],
+  ['ill-car.png','light','ביטוח רכב','6 הצעות בשיחה אחת','*2237'],
 ];
-const promos=()=>`<div class="pr">${PROMOS.map(([src,w,h,p,c,pr])=>`<div class="pc"><div class="im ${w}"><img src="${A}${src}" alt=""><span class="tag">מבצע</span></div><div class="bd"><h4>${h}</h4><p>${p}</p><div class="ft"><a>${c} ←</a><span class="price">${pr}</span></div></div></div>`).join('')}</div>`;
-const bigPromos=()=>`<div class="bigp">${PROMOS.map(([src,w,h,p,c,pr])=>`<div class="bp ${w}"><img src="${A}${src}" alt=""><span class="price">${pr}</span><div class="ov"><h4>${h}</h4><p>${p}</p></div></div>`).join('')}</div>`;
-const services=()=>`<div class="sec"><h2>כל השירותים</h2><a>לרשימה המלאה</a></div>
-  <div class="seg"><b class="on">לשלוח</b><b>לקבל</b><b>לעסקים</b></div>
-  <div class="rows">${[['דואר בקליק','מכינים את המשלוח מהבית ומשלמים מראש'],['שליחות מדלת לדלת','איסוף מהבית, בלי דמי מנוי'],['דואר רשום','עם אישור מסירה'],['משלוח לחו״ל','EMS, ECO POST ודואר אוויר']].map(([a,b])=>`<div class="row"><div><strong>${a}</strong><small>${b}</small></div>${I.back}</div>`).join('')}</div>`;
+const promos=(big=false)=>`<div class="pr2 ${big?'big':''}">${PROMOS.map(([src,l,w,sub,chip])=>`<div class="pi ${l}"><img src="${A}${src}" alt=""><span class="chip">${chip}</span><div class="w"><b>${w}</b><span>${sub}</span></div><span class="ar">${I.back}</span></div>`).join('')}</div>`;
+const bigPromos=()=>promos(true);
+const services=()=>`<div class="sec"><h2>מה אתה צריך היום?</h2></div><div class="int">
+  <div class="ic r"><span class="plate"><img src="${A}ill-van.png" alt=""></span><div class="hd"><h3>לשלוח</h3><p>חבילה, מכתב או משלוח לחו״ל, מהבית או מהסניף</p></div>
+    <div class="chips"><span>דואר בקליק</span><span>מדלת לדלת</span><span>דואר רשום</span><span>לחו״ל</span><span class="go2">הכל ←</span></div></div>
+  <div class="ic k"><span class="plate"><img src="${A}ill-courier.png" alt=""></span><div class="hd"><h3>לקבל</h3><p>לדעת איפה החבילה ולבחור איך לקבל אותה</p></div>
+    <div class="chips"><span>מעקב</span><span>לוקרים ונקודות איסוף</span><span>שחרור מהמכס</span><span>הפניית דואר</span><span class="go2">הכל ←</span></div></div>
+  <div class="ic l"><span class="plate"><img src="${A}ic-calc.png" alt=""></span><div class="hd"><h3>לעסקים</h3><p>משלוחים, דיוור והחזרות לעסק שלך</p></div>
+    <div class="chips"><span>חשבון עסקי</span><span>משלוחי אונליין</span><span>דיוור כמותי</span><span>החזרות</span><span class="go2">הכל ←</span></div></div>
+</div>`;
 const help=()=>`<div class="help"><h2>צריך עזרה?</h2><p>מענה אנושי א׳–ה׳, 8:00–19:00</p><div class="hr"><div>${I.phone}חיוג 171</div><div>${I.chat}צ׳אט</div><div>${I.faq}שאלות נפוצות</div></div></div>`;
 const foot=()=>`<div class="foot">${['אודות','דרושים','סוכני דואר וזכיינים','מפת האתר'].map(t=>`<div class="acc">${t}${I.down}</div>`).join('')}<p class="disc">קונספט עיצוב מחדש, עבודה אישית לתיק עבודות.<br>אין קשר לדואר ישראל, וזה אינו אתר רשמי.</p></div>`;
 const nav=()=>`<div class="nav"><span class="on">${I.home}בית</span><span>${I.search}חיפוש</span><span>${I.box}הזמנות</span><span>${I.pin}סניפים</span><span>${I.user}חשבון</span></div>`;
@@ -325,21 +393,21 @@ const route=(big=false)=>`<div class="route">
 
 const S=[
  {c:'v1',t:'1 · מדבקת משלוח',d:'כרטיס ההזמנה בנוי כמו מדבקה אמיתית: ברקוד, קו תלישה וחותמת דואר שמראה את הסטטוס. כרטיס החשבון חוצה את הפס האדום.',
-  b:()=>head()+acct()+label()+sec('מה תרצה לעשות?')+tiles()+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
- {c:'v2',t:'2 · Bento',d:'שני השירותים הנפוצים גדולים, והשאר קטנים. ההיררכיה ברורה מיד, בלי לקרוא.',
+  b:()=>head()+acct()+label()+sec('מה תרצה לעשות?')+tiles('',0)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+ {c:'v2',t:'2 · מעקב בולט',d:'הריבוע של מעקב משלוח אדום ובולט, כי זו הפעולה שהכי הרבה אנשים מחפשים.',
   b:()=>head()+acct(false)+label('van')+sec('מה תרצה לעשות?')+
-   `<div class="bento"><div class="bg r"><span class="wb">${ic('track')}</span><div><h3>מעקב משלוח</h3><p>מספר פריט או סריקת ברקוד</p></div></div><div class="bg">${ic('branch')}<div><h3>סניפים ותורים</h3><p>הסניף הקרוב, שעות ותור דיגיטלי</p></div></div>${TILES.slice(2).map(([k,t])=>`<div class="bs">${ic(k)}${t}</div>`).join('')}</div>`+
+   tiles('t-red')+
    sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
  {c:'v3',t:'3 · המשלוח קודם',d:'מי שנכנס בגלל SMS רואה את החבילה שלו מיד. החשבון מתכווץ לשורה אחת מתחת לכרטיס.',
   b:()=>head('short')+label()+`<div class="slim"><div class="av">יי</div><div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><div class="mini"><span class="btn s" style="flex:none">ההזמנות שלי</span><span class="btn o" style="flex:none;width:40px;padding:0">${I.user}</span></div></div>`+
-   sec('מה תרצה לעשות?')+tiles('t3',-1,`<div class="tile all"><div class="bx"><span class="allc">${I.grid}</span></div>כל השירותים</div>`)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+   sec('מה תרצה לעשות?')+tiles('t-card')+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
  {c:'v4',t:'4 · מסלול ופרסומות גדולות',d:'כרטיס ההזמנה מספר את הדרך של החבילה, שלב אחרי שלב. המבצעים מוצגים בגדול, כמו קמפיין.',
-  b:()=>head()+acct()+route()+sec('מה תרצה לעשות?')+tiles()+sec('מבצעים')+bigPromos()+services()+help()+foot()+nav()},
- {c:'v5',t:'5 · לבן ושקט',d:'האדום מופיע רק איפה שצריך לפעול. הרבה אוויר, והפעולות בשורות רחבות שקל לקרוא.',
+  b:()=>head()+acct()+route()+sec('מה תרצה לעשות?')+tiles('',0)+sec('מבצעים')+bigPromos()+services()+help()+foot()+nav()},
+ {c:'v5',t:'5 · לבן ושקט',d:'בלי פס אדום. האדום מופיע רק איפה שצריך לפעול, והריבועים שטוחים ונקיים.',
   b:()=>`<div class="whd"><div class="hdr"><span class="hb">${I.menu}</span><span class="logo">הלוגו כאן</span><span class="hb">${I.a11y}</span></div><div class="srch">${I.search}<span>חיפוש שירות, סניף או משלוח</span><span class="scan">${I.scan}</span></div></div>`+
-   acct()+label()+sec('מה תרצה לעשות?')+`<div class="rowt">${TILES.map(([k,t])=>`<div>${ic(k)}${t}</div>`).join('')}</div>`+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
- {c:'v6',t:'6 · גדול ונגיש',d:'לכל הגילאים: טקסט וכפתורים גדולים, ציר זמן ברור, ואייקון לצד כל פעולה.',
-  b:()=>head()+acct(false)+route()+sec('מה תרצה לעשות?')+tiles('t2',0)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+   acct()+label()+sec('מה תרצה לעשות?')+tiles('t-flat')+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
+ {c:'v6',t:'6 · גדול ונגיש',d:'לכל הגילאים: טקסט וכפתורים גדולים, ציר זמן ברור ותוויות בולטות.',
+  b:()=>head()+acct(false)+route()+sec('מה תרצה לעשות?')+tiles('t-big',0)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
 ];
 document.getElementById('root').outerHTML=S.map((s,i)=>`<section class="sk" id="s${i+1}"><div class="sk-t">${s.t}</div><div class="sk-d">${s.d}</div><div class="ph ${s.c}">${s.b()}</div></section>`).join('');
 }
