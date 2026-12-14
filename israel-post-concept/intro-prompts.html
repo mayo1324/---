@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרומפטים לאנימציית הפתיחה</title>
+<meta name="claude:search" content="פרומפטים באנגלית ליצירת סרטון פתיחה קולנועי ומציאותי של 8 שניות לשירות דואר: סריקת ברקוד של חבילה, רכב שליחויות אדום ושובלי אור אדומים שנגמרים בפריים לבן נקי. כולל גרסה לרוחב ולאורך, הנחיות שימוש וכפתור העתקה לכל פרומפט.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --red:#E40101;
+  --bg:light-dark(#fff,#140d0e);
+  --card:light-dark(#fff,#1f1516);
+  --ink:light-dark(#1a1414,#f6eeee);
+  --mute:light-dark(#5b5050,#c7b8b8);
+  --line:light-dark(#ece4e4,#3a2a2b);
+  --code:light-dark(#faf6f5,#2a1d1e);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:36px 18px 72px}
+header h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 auto 10px;font-weight:800;max-width:760px}
+header p{margin:0 auto;max-width:760px;font-size:17px;color:#ffe9ea}
+main{max-width:760px;margin:-44px auto 0;padding:0 14px 60px}
+.how{background:var(--card);border-radius:28px;padding:20px 22px 18px;box-shadow:0 10px 30px rgba(80,0,0,.12);border:1px solid var(--line)}
+.how h2{margin:0 0 8px;font-size:20px}
+.how ol{margin:0;padding-inline-start:22px}
+.how li{margin:6px 0}
+.how b{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:18px 0 4px}
+.steps div{background:var(--code);border-radius:14px;padding:10px 8px;font-size:14px;line-height:1.3}
+.steps b{display:block;color:var(--red);font-size:13px}
+@media(max-width:620px){.steps{grid-template-columns:1fr 1fr}}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:46px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;transition:transform .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.done{background:#1a1414}
+h2.sec{font-size:22px;margin:38px 4px 12px;line-height:1.2}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800}
+.top h3{margin:0;font-size:18px;line-height:1.2}
+.top small{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.top button{margin-inline-start:auto;flex:none}
+pre{margin:0;background:var(--code);border-radius:14px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font:14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.note{margin-top:28px;background:var(--code);border-radius:22px;padding:18px 20px}
+.note h2{margin:0 0 6px;font-size:20px}
+.note p{margin:6px 0 0}
+.note code{direction:ltr;unicode-bidi:isolate;background:var(--card);padding:1px 6px;border-radius:6px;font-size:15px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(140%);background:#1a1414;color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;transition:transform .25s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){.top{flex-wrap:wrap}.top button{width:100%;justify-content:center;margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>פרומפטים לאנימציית הפתיחה</h1>
+  <p>סרטון קולנועי ומציאותי של 8 שניות: חבילה נסרקת, רכב שליחויות דוהר, ושובלי אור אדומים שמתעקלים כמו הכנף בלוגו. הסרטון נגמר בפריים לבן נקי, והאתר מציג עליו את הלוגו האמיתי.</p>
+</header>
+<main>
+  <section class="how">
+    <h2>למה הסרטון נגמר בלבן ולא בלוגו</h2>
+    <ol>
+      <li>כלי וידאו <b>מעוותים לוגואים ואותיות בעברית</b>, גם כשמעלים להם את התמונה.</li>
+      <li>לכן הסרטון מסתיים ב<b>פריים לבן ריק</b>, והאתר מציג עליו את <b>הלוגו המקורי</b> בדיוק כשהסרטון נגמר. ככה הלוגו תמיד חד ונכון.</li>
+      <li>אם הכלי שלך תומך ב־<b>end frame / last frame</b>, אפשר לנסות גם את פרומפט 3 עם תמונת הלוגו. לבדוק את הפריים האחרון לפני שמשתמשים.</li>
+    </ol>
+    <div class="steps" aria-label="מבנה הסרטון">
+      <div><b>0–1.5 שנ׳</b>סריקת ברקוד על חבילה</div>
+      <div><b>1.5–3.5</b>קרן האור יוצאת מהמרכז</div>
+      <div><b>3.5–5.5</b>רכב שליחויות ברחוב</div>
+      <div><b>5.5–7</b>שובלים מתעקלים כמו כנף</div>
+      <div><b>7–8</b>הבזק ופריים לבן</div>
+    </div>
+  </section>
+
+  <h2 class="sec">הפרומפטים</h2>
+  <div id="list"></div>
+
+  <section class="note">
+    <h2>אחרי שיש סרטון</h2>
+    <p>שמור את הסרטון לרוחב בשם <code>intro-16x9.mp4</code> ואת הסרטון לאורך בשם <code>intro-9x16.mp4</code>, ושלח לי אותם. אני אכניס אותם לתיקייה <code>site/assets</code>, והאתר ינגן את המתאים לפי המסך, ובסוף יציג את הלוגו.</p>
+    <p>עד אז האתר כבר מציג פתיחה קצרה בקוד, עם הלוגו האמיתי.</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const LOOK = `Look and color, strict: photorealistic, premium Hollywood commercial grade, anamorphic lens, shallow depth of field, realistic physics and motion blur, volumetric light. Palette ONLY: luminous saturated postal red (#E40101 pushed brighter, glowing highlights near #FF1A1A), pure white, brushed silver, soft blush #F3DCDD. No blue, teal, green, purple or orange grading; neutral-to-warm whites. Absolutely no text, letters, numbers, signage, logos or brand marks anywhere in the video.`;
+const P = [
+  ['פתיחה קולנועית, לרוחב', 'למחשב · 16:9 · 8 שניות', `8-second cinematic brand-film opener for a national postal service. 16:9, 4K, 24 fps. Ends on an empty pure white frame.
+
+SHOT 1 (0–1.5s): Extreme macro in a dark, modern sorting hub at night. A kraft cardboard parcel sealed with glossy red tape glides along a silver roller conveyor. A razor-thin red laser scanner line sweeps across a blank white label; the line flares, tiny red sparks and dust particles hang in the air.
+
+SHOT 2 (1.5–3.5s): The red scan line peels off the parcel as a single streak of light and races through the hub, past stacked parcels and silver rollers; the camera chases it at speed, then a fast whip transition through the open loading-bay doors.
+
+SHOT 3 (3.5–5.5s): Low tracking shot at dusk on a Mediterranean city street with white stone buildings. A glossy red delivery van with no markings drives fast toward camera. Its tail lights stretch into long-exposure red light ribbons that sweep up and around the lens.
+
+SHOT 4 (5.5–7s): The camera rises. Two long red light ribbons arc through the air in elegant crossing curves, like the wing of a swift bird in flight, accelerating, shedding fine red and silver particles.
+
+SHOT 5 (7–8s): The ribbons sweep out of frame and the image blooms into a bright white flash that settles into a clean, evenly lit, completely empty pure white frame (#FFFFFF). Hold still for the last 0.6 seconds. Nothing in the center.
+
+${LOOK}`],
+  ['פתיחה קולנועית, לאורך', 'לטלפון · 9:16 · 8 שניות', `8-second vertical cinematic brand-film opener for a national postal service. 9:16, 4K, 24 fps. Compose every shot for a phone screen, subject centered. Ends on an empty pure white frame.
+
+SHOT 1 (0–1.5s): Extreme macro, top-down in a dark sorting hub at night. A kraft parcel with glossy red tape slides up the frame on silver rollers; a razor-thin red laser line scans a blank white label, flaring with tiny red sparks.
+
+SHOT 2 (1.5–3.5s): The red scan line lifts off the parcel and shoots straight up the frame as a streak of light; the camera tilts and chases it upward through the hub and out through the loading-bay doors.
+
+SHOT 3 (3.5–5.5s): Vertical low-angle shot at dusk on a narrow Mediterranean street of white stone buildings. A glossy red delivery van with no markings drives toward camera; its tail lights stretch into tall red light ribbons rising past the lens.
+
+SHOT 4 (5.5–7s): Two red light ribbons curve across the frame in elegant crossing arcs, like a swift bird's wing, with fine red and silver particles.
+
+SHOT 5 (7–8s): Bright white flash that settles into a clean, empty, evenly lit pure white frame (#FFFFFF). Hold still for the last 0.6 seconds.
+
+${LOOK}`],
+  ['גרסה עם הלוגו בסוף', 'רק לכלי שתומך ב־end frame · להעלות את הלוגו על לבן', `Use the uploaded image as the exact LAST FRAME. Do not redraw, retype or alter it; the final frame must be identical to the uploaded image.
+
+8-second cinematic opener, 16:9, 24 fps. Same story: a red laser scans a parcel in a dark sorting hub, the scan line races out as a streak of light, a glossy red unmarked delivery van speeds down a white-stone Mediterranean street at dusk trailing red light ribbons, the ribbons rise and curve like a swift bird's wing, then converge toward the center and resolve, through a soft white bloom, into the supplied last-frame image on pure white.
+
+${LOOK} The only text allowed is what already exists in the supplied last-frame image.`],
+];
+const list = document.getElementById('list'), toast = document.getElementById('toast');
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+list.innerHTML = P.map(([t, s, p], i) => `<article class="item"><div class="top"><span class="n">${i + 1}</span><div><h3>${esc(t)}</h3><small>${esc(s)}</small></div><button type="button" data-i="${i}">העתקה</button></div><pre>${esc(p)}</pre></article>`).join('');
+let tt;
+list.addEventListener('click', async e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  let ok = true;
+  try { await navigator.clipboard.writeText(P[b.dataset.i][2]); } catch { ok = false; }
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(b.closest('.item').querySelector('pre')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  b.textContent = ok ? 'הועתק' : 'סומן, להעתיק ידנית'; b.classList.add('done');
+  toast.textContent = ok ? 'הפרומפט הועתק' : 'הטקסט סומן. אפשר להעתיק ידנית.'; toast.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => { toast.classList.remove('on'); b.textContent = 'העתקה'; b.classList.remove('done'); }, 1800);
+});
+}
+</script>
+</body>
+</html>

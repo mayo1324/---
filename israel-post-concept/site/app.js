@@ -351,7 +351,7 @@ document.addEventListener('click', e => {
 /* ---------- entrance: reveal, stamp, fill the timeline ---------- */
 const still = () => prefs.nm || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fill = () => $$('#timeline li').forEach(li => { li.className = li.dataset.c; });
-requestAnimationFrame(() => {
+const enter = () => requestAnimationFrame(() => {
   document.body.classList.add('ready');
   if (still()) { $('.route').classList.add('stamped'); fill(); return; }
   setTimeout(() => {
@@ -359,4 +359,50 @@ requestAnimationFrame(() => {
     $$('#timeline li').forEach((li, i) => setTimeout(() => { li.className = li.dataset.c; }, 380 + i * 170));
   }, 650);
 });
+
+/* ---------- opening: plays the brand film if one is in assets, else the code reveal; always ends on the real logo ---------- */
+const intro = $('#intro');
+if (!document.documentElement.classList.contains('has-intro') || !intro) enter();
+else {
+  try { sessionStorage.setItem('intro-seen', '1'); } catch {}
+  const vid = $('#intro-v');
+  let done = false, timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const finish = () => {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout); vid.pause();
+    intro.classList.add('out');
+    setTimeout(() => { document.documentElement.classList.remove('has-intro'); intro.remove(); }, 850);
+    setTimeout(enter, 250);
+  };
+  const reveal = () => {
+    /* sparks shed by the laser as it passes: each one lights up when the scan line reaches its x */
+    const st = $('.in-stage', intro);
+    for (let i = 0; i < 26; i++) {
+      const x = Math.random() * 100, s = document.createElement('i');
+      s.className = 'in-spark';
+      s.style.cssText = `right:${x}%;top:${8 + Math.random() * 84}%;--dx:${(Math.random() - .5) * 60}px;--dy:${-20 - Math.random() * 50}px;--sz:${2 + Math.random() * 3}px;animation-delay:${(x / 100) * 1.05 + Math.random() * .08}s`;
+      st.appendChild(s);
+    }
+    intro.classList.add('playing'); later(finish, 2900);
+  };
+  $('#intro-skip').addEventListener('click', finish);
+  intro.addEventListener('click', e => { if (e.target === intro || e.target === vid) finish(); });
+  addEventListener('keydown', e => { if (!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) finish(); });
+
+  const src = matchMedia('(max-aspect-ratio:1/1)').matches ? 'assets/intro-9x16.mp4' : 'assets/intro-16x9.mp4';
+  let decided = false;
+  const useCode = () => { if (decided) return; decided = true; vid.remove(); reveal(); };
+  vid.addEventListener('error', useCode);
+  vid.addEventListener('loadeddata', () => {
+    if (decided) return; decided = true;
+    intro.classList.add('vid');
+    vid.play().catch(() => { intro.classList.remove('vid'); reveal(); });
+    later(finish, 14000);
+  });
+  /* the film ends on white: drop the video and land on the real logo */
+  vid.addEventListener('ended', () => { intro.classList.remove('vid'); reveal(); });
+  later(useCode, 900);
+  vid.src = src;
+}
 }
