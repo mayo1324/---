@@ -369,14 +369,9 @@ const PROMOS=[
 ];
 const promos=(big=false)=>`<div class="pr2 ${big?'big':''}">${PROMOS.map(([src,l,w,sub,chip])=>`<div class="pi ${l}"><img src="${A}${src}" alt=""><span class="chip">${chip}</span><div class="w"><b>${w}</b><span>${sub}</span></div><span class="ar">${I.back}</span></div>`).join('')}</div>`;
 const bigPromos=()=>promos(true);
-const services=()=>`<div class="sec"><h2>מה אתה צריך היום?</h2></div><div class="int">
-  <div class="ic r"><span class="plate"><img src="${A}ill-van.png" alt=""></span><div class="hd"><h3>לשלוח</h3><p>חבילה, מכתב או משלוח לחו״ל, מהבית או מהסניף</p></div>
-    <div class="chips"><span>דואר בקליק</span><span>מדלת לדלת</span><span>דואר רשום</span><span>לחו״ל</span><span class="go2">הכל ←</span></div></div>
-  <div class="ic k"><span class="plate"><img src="${A}ill-courier.png" alt=""></span><div class="hd"><h3>לקבל</h3><p>לדעת איפה החבילה ולבחור איך לקבל אותה</p></div>
-    <div class="chips"><span>מעקב</span><span>לוקרים ונקודות איסוף</span><span>שחרור מהמכס</span><span>הפניית דואר</span><span class="go2">הכל ←</span></div></div>
-  <div class="ic l"><span class="plate"><img src="${A}ic-calc.png" alt=""></span><div class="hd"><h3>לעסקים</h3><p>משלוחים, דיוור והחזרות לעסק שלך</p></div>
-    <div class="chips"><span>חשבון עסקי</span><span>משלוחי אונליין</span><span>דיוור כמותי</span><span>החזרות</span><span class="go2">הכל ←</span></div></div>
-</div>`;
+const services=()=>`<div class="sec"><h2>כל השירותים</h2><a>לרשימה המלאה</a></div>
+  <div class="seg"><b class="on">לשלוח</b><b>לקבל</b><b>לעסקים</b></div>
+  <div class="rows">${[['דואר בקליק','מכינים את המשלוח מהבית ומשלמים מראש'],['שליחות מדלת לדלת','איסוף מהבית, בלי דמי מנוי'],['דואר רשום','עם אישור מסירה'],['משלוח לחו״ל','EMS, ECO POST ודואר אוויר']].map(([a,b])=>`<div class="row"><div><strong>${a}</strong><small>${b}</small></div>${I.back}</div>`).join('')}</div>`;
 const help=()=>`<div class="help"><h2>צריך עזרה?</h2><p>מענה אנושי א׳–ה׳, 8:00–19:00</p><div class="hr"><div>${I.phone}חיוג 171</div><div>${I.chat}צ׳אט</div><div>${I.faq}שאלות נפוצות</div></div></div>`;
 const foot=()=>`<div class="foot">${['אודות','דרושים','סוכני דואר וזכיינים','מפת האתר'].map(t=>`<div class="acc">${t}${I.down}</div>`).join('')}<p class="disc">קונספט עיצוב מחדש, עבודה אישית לתיק עבודות.<br>אין קשר לדואר ישראל, וזה אינו אתר רשמי.</p></div>`;
 const nav=()=>`<div class="nav"><span class="on">${I.home}בית</span><span>${I.search}חיפוש</span><span>${I.box}הזמנות</span><span>${I.pin}סניפים</span><span>${I.user}חשבון</span></div>`;
