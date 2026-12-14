@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סקיצות – קונספט עיצוב מחדש לדף הבית</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D0101B; --red-d:#A30C14; --red-dd:#6E070D; --pink:#FDECEC; --pink2:#F9D6D7;
+    --ink:#17171B; --ink2:#4A4C55; --line:#E8E4E1; --bg:#F7F4F1; --white:#fff; --tan:#E2B57F; --tan-d:#C8955B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Heebo,sans-serif;background:#d9d6d2;color:var(--ink);padding:40px;display:flex;flex-wrap:wrap;gap:48px;justify-content:center;align-items:flex-start}
+  .sk{width:390px}
+  .sk-title{font-size:22px;font-weight:800;margin-bottom:4px}
+  .sk-sub{font-size:14px;color:#3d3d44;margin-bottom:14px;line-height:1.45;min-height:40px}
+  .phone{width:390px;background:var(--bg);border-radius:40px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.18);position:relative;padding-bottom:84px}
+  button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+  svg{display:block}
+  .ic{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .ic .a{fill:var(--pink2);stroke:none}
+  .ic .r{stroke:var(--red)}
+  .ic .rf{fill:var(--red);stroke:none}
+
+  /* header */
+  .hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 10px}
+  .hbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+  .hbtn .ic{width:22px;height:22px}
+  .logo{width:150px;height:46px;border:1.5px dashed #c9a5a7;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--red-d);background:rgba(255,255,255,.6);text-align:center;line-height:1.2}
+  .hdr-r{display:flex;gap:8px}
+
+  /* search */
+  .search{margin:6px auto 14px;width:78%;height:44px;border-radius:999px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--ink2);font-size:14px}
+  .search .ic{width:19px;height:19px;color:var(--ink)}
+
+  /* account card */
+  .acct{margin:0 14px 14px;background:#fff;border-radius:34px;padding:20px 20px 18px;box-shadow:0 6px 24px rgba(60,20,20,.07);position:relative;overflow:hidden}
+  .acct-top{display:flex;align-items:center;gap:12px}
+  .av{width:52px;height:52px;border-radius:50%;background:var(--pink);color:var(--red-d);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+  .hi{font-size:13px;color:var(--ink2)}
+  .nm{font-size:20px;font-weight:800;line-height:1.15}
+  .ph{font-size:13px;color:var(--ink2);direction:ltr;text-align:right;margin-top:2px}
+  .acct-btns{display:flex;gap:8px;margin-top:16px}
+  .pill{flex:1;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700}
+  .pill .ic{width:18px;height:18px}
+  .pill.solid{background:var(--red);color:#fff}
+  .pill.ghost{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}
+  .badge{background:#fff;color:var(--red);border-radius:999px;font-size:11px;font-weight:800;padding:0 7px;line-height:18px}
+  .spark{position:absolute;left:18px;top:16px;width:34px;height:34px}
+
+  /* shipment card */
+  .ship{margin:0 14px 18px;border-radius:28px;background:var(--red);color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden;min-height:190px}
+  .ship .lbl{font-size:12px;opacity:.9;font-weight:600;letter-spacing:.2px}
+  .ship .t{font-size:21px;font-weight:800;line-height:1.2;margin-top:4px;max-width:60%}
+  .ship .eta{font-size:13px;margin-top:6px;max-width:58%;line-height:1.35}
+  .ship .num{display:inline-block;margin-top:10px;font-size:12px;background:rgba(0,0,0,.2);border-radius:999px;padding:3px 10px;direction:ltr;font-weight:600}
+  .ship .ill{position:absolute;left:8px;top:18px;width:150px}
+  .steps{display:flex;align-items:center;margin-top:16px;gap:0}
+  .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;position:relative;z-index:1}
+  .dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid transparent}
+  .st.done .dot{background:#fff}
+  .st.now .dot{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
+  .bar{position:absolute;top:6px;right:12%;left:12%;height:3px;background:rgba(255,255,255,.3);z-index:0}
+  .bar i{display:block;height:100%;width:66%;background:#fff;margin-right:0}
+  .steps-wrap{position:relative}
+  .ship-more{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;font-weight:700}
+  .ship-more span.go{background:#fff;color:var(--red);border-radius:999px;padding:7px 14px}
+
+  /* section titles */
+  .sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 18px 10px}
+  .sec h3{font-size:18px;font-weight:800}
+  .sec a{font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+
+  /* tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 14px 22px}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;text-align:center;line-height:1.25}
+  .tile .box{width:100%;aspect-ratio:1;border-radius:20px;background:#fff;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+  .tile .box .ic{width:34px;height:34px}
+  .tile.hot .box{background:var(--red);color:#fff;border-color:var(--red)}
+  .tile.hot .box .ic .a{fill:rgba(255,255,255,.28)}
+  .tile.hot .box .ic .r{stroke:#fff}
+
+  /* promos */
+  .promos{display:flex;gap:12px;overflow:hidden;padding:0 14px 6px;margin-bottom:22px}
+  .promo{flex:none;width:250px;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+  .promo .img{height:110px;display:grid;place-items:center;position:relative}
+  .promo .tag{position:absolute;right:10px;bottom:10px;background:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:3px 10px}
+  .promo .bd{padding:12px 14px 14px}
+  .promo h4{font-size:15px;font-weight:800}
+  .promo p{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
+  .promo .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--red)}
+  .promo .price{background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px}
+
+  /* services lists */
+  .tabs{display:flex;gap:6px;margin:0 14px 12px;background:#fff;border-radius:999px;padding:4px;border:1px solid var(--line)}
+  .tabs b{flex:1;text-align:center;font-size:13px;font-weight:700;padding:9px 0;border-radius:999px;color:var(--ink2)}
+  .tabs b.on{background:var(--ink);color:#fff}
+  .list{margin:0 14px 22px;background:#fff;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+  .li{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+  .li:first-child{border-top:0}
+  .li .n{font-size:11px;font-weight:800;color:var(--red);width:22px}
+  .li .ar{margin-right:auto;color:var(--ink2)}
+  .li small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}
+
+  /* help */
+  .help{margin:0 14px 22px;background:var(--ink);color:#fff;border-radius:26px;padding:18px}
+  .help h3{font-size:18px;font-weight:800}
+  .help p{font-size:13px;opacity:.8;margin-top:2px}
+  .help-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .help-row div{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:700}
+  .help-row .ic{width:24px;height:24px}
+
+  /* footer */
+  .foot{margin:0 14px;padding:16px 4px 0;border-top:1px solid var(--line)}
+  .acc{display:flex;justify-content:space-between;padding:12px 4px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+  .disc{font-size:11px;color:var(--ink2);text-align:center;margin:16px 10px 0;line-height:1.5}
+
+  /* bottom nav */
+  .bnav{position:absolute;bottom:14px;left:14px;right:14px;height:62px;background:#fff;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-around;padding:0 8px}
+  .bnav span{display:flex;flex-direction:column;align-items:center;font-size:10.5px;font-weight:600;color:var(--ink2);gap:2px}
+  .bnav span .ic{width:22px;height:22px}
+  .bnav span.on{background:var(--red);color:#fff;flex-direction:row;gap:6px;padding:10px 16px;border-radius:999px;font-size:13px}
+
+  /* ===== variant tweaks ===== */
+  /* V2 – dark red top band */
+  .v2 .band{background:var(--red-dd);padding-bottom:18px;border-radius:0 0 34px 34px;margin-bottom:16px}
+  .v2 .band .hbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff}
+  .v2 .band .logo{background:#fff}
+  .v2 .band .search{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+  .v2 .band .search .ic{color:#fff}
+  .v2 .band .acct{margin-bottom:0}
+  .v2 .ship{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .v2 .ship .num{background:var(--pink);color:var(--red-d)}
+  .v2 .dot{background:var(--line)}
+  .v2 .st.done .dot,.v2 .st.now .dot{background:var(--red)}
+  .v2 .st.now .dot{box-shadow:0 0 0 5px var(--pink2)}
+  .v2 .bar{background:var(--line)} .v2 .bar i{background:var(--red)}
+  .v2 .ship-more span.go{background:var(--red);color:#fff}
+  .v2 .tile .box{border-radius:50%}
+
+  /* V3 – quiet white */
+  .v3.phone{background:#fff}
+  .v3 .acct{border:1px solid var(--line);box-shadow:none}
+  .v3 .ship{background:linear-gradient(135deg,#E0141F,#9E0A12)}
+  .v3 .tiles{grid-template-columns:repeat(3,1fr);gap:12px}
+  .v3 .tile{flex-direction:column;background:var(--bg);border-radius:20px;padding:14px 6px 12px}
+  .v3 .tile .box{width:56px;aspect-ratio:1;background:#fff;border:0;border-radius:16px}
+  .v3 .tile .box .ic{width:30px;height:30px}
+  .v3 .promos{flex-direction:column;overflow:visible}
+  .v3 .promo{width:auto;display:flex}
+  .v3 .promo .img{width:110px;height:auto;flex:none}
+  .v3 .promo .tag{display:none}
+
+  /* V4 – bento */
+  .bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 22px}
+  .bento .big{grid-row:span 2;background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-height:200px}
+  .bento .big .ic{width:44px;height:44px}
+  .bento .big h4{font-size:17px;font-weight:800;line-height:1.2}
+  .bento .big p{font-size:12px;color:var(--ink2);margin-top:4px}
+  .bento .sm{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;line-height:1.2}
+  .bento .sm .ic{width:30px;height:30px;flex:none}
+  .bento .wide{grid-column:span 2}
+  .bento .big.red{background:var(--red);color:#fff;border-color:var(--red)}
+  .bento .big.red p{color:rgba(255,255,255,.85)}
+  .bento .big.red .ic .a{fill:rgba(255,255,255,.28)} .bento .big.red .ic .r{stroke:#fff}
+
+  /* V5 – app */
+  .v5 .acct{border-radius:28px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+  .v5 .acct-top{flex:1}
+  .v5 .acct-btns{margin-top:0;flex-direction:column;gap:6px}
+  .v5 .acct-btns .pill{height:34px;padding:0 14px;font-size:12.5px;flex:none}
+  .v5 .tiles .tile:not(.hot) .box{background:#fff}
+  .v5 .route{margin-top:12px;background:rgba(255,255,255,.12);border-radius:18px;padding:10px}
+
+  /* V6 – big & accessible */
+  .v6{--fs:1.1}
+  .v6 .search{width:86%;height:52px;font-size:16px}
+  .v6 .nm{font-size:22px}
+  .v6 .pill{height:52px;font-size:16px}
+  .v6 .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .v6 .tile{flex-direction:row;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px;gap:10px;font-size:15px;font-weight:700;text-align:right;justify-content:flex-start}
+  .v6 .tile .box{width:48px;flex:none;border:0;background:var(--pink);border-radius:14px}
+  .v6 .tile .box .ic{width:30px;height:30px}
+  .v6 .tile.hot{background:var(--red);color:#fff;border-color:var(--red)}
+  .v6 .tile.hot .box{background:rgba(255,255,255,.18)}
+  .v6 .vsteps{margin-top:14px;background:rgba(0,0,0,.14);border-radius:18px;padding:12px 14px}
+  .v6 .vs{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;padding:5px 0;opacity:.7}
+  .v6 .vs.d,.v6 .vs.n{opacity:1}
+  .v6 .vs i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+  .v6 .vs.d i{background:#fff;color:var(--red)}
+  .v6 .vs.n i{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+  .v6 .sec h3{font-size:20px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+/* ---------- icons (drawn for this concept) ---------- */
+const I = {
+  search:`<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>`,
+  menu:`<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M10 17h10"/></svg>`,
+  globe:`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></svg>`,
+  a11y:`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="1.8"/><path d="M5 8.5c4.5 1.4 9.5 1.4 14 0M12 10v4.5M12 14.5 9 20.5M12 14.5l3 6"/></svg>`,
+  user:`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4-5.3 7.5-5.3s6.2 1.7 7.5 5.3"/></svg>`,
+  list:`<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>`,
+  home:`<svg class="ic" viewBox="0 0 24 24"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1Z"/></svg>`,
+  pin:`<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>`,
+  phone:`<svg class="ic" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2C11.3 19.5 4.5 12.7 4.5 5.5a2 2 0 0 1 2-2Z"/></svg>`,
+  chat:`<svg class="ic" viewBox="0 0 24 24"><path d="M4.5 6.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H10l-4.5 4v-4h0a3 3 0 0 1-1-2.2Z"/><path d="M9 9.5h6M9 12h3.5"/></svg>`,
+  faq:`<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>`,
+  arrow:`<svg class="ic" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M15 6 9 12l6 6"/></svg>`,
+  chev:`<svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 9 6 6 6-6"/></svg>`,
+  bag:`<svg class="ic" viewBox="0 0 24 24"><path d="M4 8.5 12 4.5l8 4v8L12 20.5l-8-4Z"/><path d="m4 8.5 8 4 8-4M12 12.5v8"/></svg>`,
+
+  /* service icons: duotone, each built from its own idea */
+  track:`<svg class="ic" viewBox="0 0 36 36"><path class="a" d="M6 12l11-5 11 5v11l-11 5-11-5z"/><path d="M5 11.5 16 6.5l11 5v6"/><path d="M5 11.5v11L16 27.5M5 11.5l11 5 11-5M16 16.5v6"/><path class="r" d="m10.5 9 11 5"/><circle class="r" cx="25.5" cy="24.5" r="4.5"/><path class="r" d="m28.8 27.8 3 3"/></svg>`,
+  branch:`<svg class="ic" viewBox="0 0 36 36"><rect class="a" x="7" y="14" width="18" height="16" rx="2"/><path d="M5 30.5h26M8 30.5V14.5M24 30.5V14.5M6 14.5 16 8l10 6.5"/><path d="M13.5 30.5v-6h5v6"/><path class="r" d="M16 8V3.5l5 1.8-5 1.7"/><circle class="r" cx="28" cy="10" r="5"/><path class="r" d="M28 7.6V10l1.6 1.2"/></svg>`,
+  send:`<svg class="ic" viewBox="0 0 36 36"><rect class="a" x="5" y="14" width="19" height="15" rx="2.5"/><rect x="4" y="13" width="20" height="16" rx="2.5"/><path d="M4 18h20M12 13v5"/><path class="r" d="M21 8.5 31 4.5 27 14.5l-2.3-3.6Z"/><path class="r" d="m24.7 10.9 6.3-6.4"/></svg>`,
+  calc:`<svg class="ic" viewBox="0 0 36 36"><path class="a" d="M8 22h20l-2 8H10z"/><path d="M6 22h24l-2.2 8.5H8.2Z"/><path d="M18 22V9M12 11.5h12"/><path class="r" d="M12 11.5 8.5 18.5h7Z"/><path class="r" d="M24 11.5l-3.5 7h7Z"/><circle cx="18" cy="7.5" r="1.6"/></svg>`,
+  customs:`<svg class="ic" viewBox="0 0 36 36"><rect class="a" x="8" y="6" width="17" height="24" rx="2.5"/><rect x="7" y="5" width="17" height="25" rx="2.5"/><circle cx="15.5" cy="14" r="4"/><path d="M11.5 14h8M15.5 10c1.4 1.2 1.4 6.8 0 8M11 23h9M11 26h6"/><circle class="r" cx="26" cy="24" r="6"/><path class="r" d="m23.4 24 1.8 1.8 3.4-3.6"/></svg>`,
+  zip:`<svg class="ic" viewBox="0 0 36 36"><rect class="a" x="5" y="10" width="26" height="18" rx="3"/><rect x="4" y="9" width="27" height="19" rx="3"/><path d="m4.5 10 13 9 13-9"/><path class="r" d="M23 4.5v6M26.5 4.5v6M21.5 6.5h6.5M21.5 8.5h6.5"/></svg>`,
+  courier:`<svg class="ic" viewBox="0 0 36 36"><rect class="a" x="4" y="9" width="11" height="10" rx="1.5"/><rect x="3.5" y="8.5" width="11" height="10" rx="1.5"/><path d="M9 8.5v4"/><circle cx="8" cy="26" r="3.5"/><circle cx="28" cy="26" r="3.5"/><path d="M3 22.5h15l3-9h4l4.5 9M11.5 26h13M21 13.5V10"/><path class="r" d="M2 31.5h5M10 31.5h3"/></svg>`,
+  forward:`<svg class="ic" viewBox="0 0 36 36"><path class="a" d="M5 18 13 11.5l8 6.5v11H5z"/><path d="M4 17.5 13 10.5l9 7v12H4Z"/><path d="M10.5 29.5v-6h5v6"/><path class="r" d="M20 8.5c4-4 10-3 11.5 2.5"/><path class="r" d="m32 6.5-.5 4.6-4.4-1.5"/><rect class="r" x="25" y="17" width="8" height="12" rx="1.5"/></svg>`,
+};
+
+/* ---------- illustrations ---------- */
+const parcelTruck = (light=true)=>`<svg viewBox="0 0 160 120" style="width:100%">
+  <ellipse cx="82" cy="108" rx="70" ry="6" fill="${light?'rgba(0,0,0,.15)':'rgba(0,0,0,.08)'}"/>
+  <!-- truck -->
+  <path d="M30 52h62v48H30z" fill="#fff"/>
+  <path d="M92 64h24l16 18v18H92z" fill="#fff"/>
+  <path d="M96 68h18l11 13H96z" fill="#BFD6E6"/>
+  <path d="M30 86h102v4H30z" fill="#D0101B"/>
+  <path d="M42 64c12-6 26-6 40 0" stroke="#D0101B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="52" cy="101" r="9" fill="#17171B"/><circle cx="52" cy="101" r="3.5" fill="#ddd"/>
+  <circle cx="114" cy="101" r="9" fill="#17171B"/><circle cx="114" cy="101" r="3.5" fill="#ddd"/>
+  <!-- parcel on top -->
+  <g transform="translate(6 10)">
+    <path d="M10 26 30 16l20 10v22L30 58 10 48z" fill="#E2B57F"/>
+    <path d="M30 36v22L10 48V26z" fill="#C8955B"/>
+    <path d="M10 26 30 36l20-10" fill="none" stroke="#a87a45" stroke-width="1"/>
+    <path d="m18 22 20 10v8" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/>
+  </g>
+  <!-- speed lines -->
+  <path d="M136 58h18M140 66h12M134 74h20" stroke="${light?'rgba(255,255,255,.6)':'#E8C2C3'}" stroke-width="3" stroke-linecap="round"/>
+</svg>`;
+
+const routeMap = `<svg viewBox="0 0 320 70" style="width:100%;display:block">
+  <path d="M20 50 C80 10, 120 60, 170 30 S270 10, 300 25" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+  <path d="M20 50 C80 10, 120 60, 170 30" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="20" cy="50" r="6" fill="#fff"/>
+  <g transform="translate(152 12)"><rect width="36" height="36" rx="10" fill="#fff"/>
+   <path d="M9 20h11v-7H9zM20 15h4l3 3.5V20h-7" fill="#D0101B"/><circle cx="13" cy="22" r="2" fill="#17171B"/><circle cx="24" cy="22" r="2" fill="#17171B"/></g>
+  <path d="M300 25s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z" fill="#fff"/><circle cx="300" cy="14" r="2.6" fill="#D0101B"/>
+</svg>`;
+
+/* promo art */
+const promoArt = {
+  car:`<svg viewBox="0 0 120 70" style="width:120px"><path d="M14 46c0-6 4-9 10-10l12-12c3-3 6-4 10-4h28c4 0 7 2 10 5l10 11c8 1 12 4 12 10v6H14z" fill="#D0101B"/><path d="M42 26h14v10H33zM61 26h13l9 10H61z" fill="#FDECEC"/><circle cx="34" cy="53" r="8" fill="#17171B"/><circle cx="34" cy="53" r="3" fill="#eee"/><circle cx="88" cy="53" r="8" fill="#17171B"/><circle cx="88" cy="53" r="3" fill="#eee"/><path d="M92 14l8-4 8 4v7c0 6-4 9-8 11-4-2-8-5-8-11z" fill="#17171B"/><path d="m96 19 3 3 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+  card:`<svg viewBox="0 0 120 80" style="width:110px"><rect x="30" y="12" width="70" height="44" rx="7" fill="#17171B" transform="rotate(-12 65 34)"/><rect x="22" y="22" width="70" height="44" rx="7" fill="#D0101B"/><rect x="30" y="34" width="13" height="10" rx="2" fill="#E2B57F"/><path d="M30 56h30" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/><text x="84" y="60" font-family="Heebo" font-weight="800" font-size="10" fill="#fff" text-anchor="end">₪</text></svg>`,
+  app:`<svg viewBox="0 0 120 80" style="width:110px"><rect x="40" y="4" width="40" height="72" rx="9" fill="#17171B"/><rect x="44" y="12" width="32" height="56" rx="5" fill="#fff"/><rect x="48" y="18" width="24" height="14" rx="4" fill="#D0101B"/><rect x="48" y="36" width="11" height="11" rx="3" fill="#FDECEC"/><rect x="61" y="36" width="11" height="11" rx="3" fill="#FDECEC"/><rect x="48" y="50" width="11" height="11" rx="3" fill="#FDECEC"/><rect x="61" y="50" width="11" height="11" rx="3" fill="#FDECEC"/><circle cx="92" cy="22" r="9" fill="#D0101B"/><text x="92" y="26" font-family="Heebo" font-weight="800" font-size="11" fill="#fff" text-anchor="middle">1</text></svg>`,
+};
+
+/* ---------- content ---------- */
+const TILES = [
+  ['track','מעקב משלוח'],['branch','סניפים ותורים'],['send','שליחת חבילה'],['calc','מחשבון תעריפים'],
+  ['customs','מכס ושחרור'],['zip','איתור מיקוד'],['courier','שליח עד הבית'],['forward','הפניית דואר'],
+];
+const PROMOS = [
+  ['car','#FDECEC','ביטוח רכב','מחירים משש חברות ביטוח, בשיחה אחת.','לבדיקת מחיר','*2237'],
+  ['card','#F3EDE6','כרטיס נטען','מזמינים אונליין, מקבלים עד הבית בלי דמי משלוח.','להזמנה','מ־45 ₪'],
+  ['app','#EEF0F4','אפליקציית הדואר','כל המשלוחים שלך בהתראה אחת.','להורדה','חינם'],
+];
+
+/* ---------- blocks ---------- */
+const header = () => `<div class="hdr">
+  <button class="hbtn" aria-label="תפריט">${I.menu}</button>
+  <div class="logo">מקום ללוגו<br>דואר ישראל</div>
+  <div class="hdr-r"><button class="hbtn" aria-label="נגישות">${I.a11y}</button></div>
+</div>`;
+const search = () => `<div class="search">${I.search}<span>חיפוש שירות, סניף או מספר משלוח</span></div>`;
+const acct = (extra='') => `<div class="acct">
+  ${extra}
+  <div class="acct-top"><div class="av">יי</div><div><div class="hi">שלום,</div><div class="nm">ישראל ישראלי</div><div class="ph">050-123-4567</div></div></div>
+  <div class="acct-btns">
+    <span class="pill solid">${I.bag}ההזמנות שלי <span class="badge">2</span></span>
+    <span class="pill ghost">${I.user}פרטים אישיים</span>
+  </div>
+</div>`;
+const sparkle = `<svg class="spark" viewBox="0 0 40 40"><g stroke="#D0101B" stroke-width="2.4" stroke-linecap="round">${Array.from({length:8},(_,i)=>`<path d="M20 20 L${20+15*Math.cos(i*Math.PI/4)} ${20+15*Math.sin(i*Math.PI/4)}"/>`).join('')}</g></svg>`;
+const steps = () => `<div class="steps-wrap"><div class="bar"><i></i></div><div class="steps">
+  <div class="st done"><span class="dot"></span>נשלח</div>
+  <div class="st done"><span class="dot"></span>במיון</div>
+  <div class="st now"><span class="dot"></span>בדרך אליך</div>
+  <div class="st"><span class="dot"></span>נמסר</div>
+</div></div>`;
+const ship = (opts={}) => `<div class="ship">
+  <div class="ill">${parcelTruck(!opts.light)}</div>
+  <div class="lbl">ההזמנה שלך · 1 מתוך 2</div>
+  <div class="t">החבילה בדרך אליך</div>
+  <div class="eta">צפי מסירה: <b>מחר, 10:00–14:00</b></div>
+  <span class="num">RR 123 456 789 IL</span>
+  ${steps()}
+  <div class="ship-more"><span>כל ההזמנות (2)</span><span class="go">לפרטי המשלוח</span></div>
+</div>`;
+const tiles = (hot=0) => `<div class="tiles">${TILES.map(([k,t],i)=>`<div class="tile ${i===hot?'hot':''}"><div class="box">${I[k]}</div>${t}</div>`).join('')}</div>`;
+const promos = () => `<div class="promos">${PROMOS.map(([k,bg,h,p,c,pr])=>`<div class="promo"><div class="img" style="background:${bg}">${promoArt[k]}<span class="tag">מבצע</span></div><div class="bd"><h4>${h}</h4><p>${p}</p><div class="ft"><span>${c} ←</span><span class="price">${pr}</span></div></div></div>`).join('')}</div>`;
+const services = () => `
+  <div class="sec"><h3>כל השירותים</h3><a>לרשימה המלאה</a></div>
+  <div class="tabs"><b class="on">לשלוח</b><b>לקבל</b><b>עסקים</b></div>
+  <div class="list">
+    ${[['דואר בקליק','הכנת משלוח מהבית ותשלום מראש'],['שליחות מדלת לדלת','איסוף מהבית בלי דמי מנוי'],['דואר רשום','עם אישור מסירה'],['משלוח לחו״ל','EMS, ECO POST ודואר אוויר']]
+      .map(([a,b],i)=>`<div class="li"><span class="n">0${i+1}</span><div>${a}<small>${b}</small></div><span class="ar">${I.arrow}</span></div>`).join('')}
+  </div>`;
+const help = () => `<div class="help"><h3>צריך עזרה?</h3><p>אנחנו זמינים א׳–ה׳ 8:00–19:00</p>
+  <div class="help-row"><div>${I.phone}חיוג 171</div><div>${I.chat}צ׳אט</div><div>${I.faq}שאלות נפוצות</div></div></div>`;
+const footer = () => `<div class="foot">${['אודות','דרושים','סוכני דואר וזכיינים','מפת האתר'].map(t=>`<div class="acc">${t}${I.chev}</div>`).join('')}
+  <p class="disc">קונספט עיצוב מחדש – עבודה אישית לתיק עבודות.<br>אין קשר לדואר ישראל, וזה אינו אתר רשמי.</p></div>`;
+const bnav = () => `<div class="bnav"><span class="on">${I.home}בית</span><span>${I.search}חיפוש</span><span>${I.bag}הזמנות</span><span>${I.pin}סניפים</span><span>${I.user}חשבון</span></div>`;
+
+/* ---------- 6 sketches ---------- */
+const S = [
+  {cls:'v1', t:'סקיצה 1 · רך ומעוגל', d:'הכי קרוב להשראות: כרטיס חשבון לבן ומעוגל, כרטיס משלוח אדום עם משאית, 8 ריבועים בגריד, מבצעים בשורה נגללת וניווט תחתון.',
+   body:()=> header()+search()+acct(sparkle)+ship()+`<div class="sec"><h3>מה תרצה לעשות?</h3></div>`+tiles(0)+`<div class="sec"><h3>מבצעים</h3><a>הכל</a></div>`+promos()+services()+help()+footer()+bnav()},
+  {cls:'v2', t:'סקיצה 2 · פס עליון כהה', d:'כמו בהשראה השחורה-ירוקה: הכרטיס הלבן יושב על פס בורדו כהה. כרטיס המשלוח לבן עם פס התקדמות אדום, והריבועים עגולים.',
+   body:()=> `<div class="band">${header()}${search()}${acct()}</div>`+ship({light:true})+`<div class="sec"><h3>מה תרצה לעשות?</h3></div>`+tiles(-1)+`<div class="sec"><h3>מבצעים</h3><a>הכל</a></div>`+promos()+services()+help()+footer()+bnav()},
+  {cls:'v3', t:'סקיצה 3 · לבן ושקט', d:'מינימליסטי מאוד: רקע לבן, 9 ריבועים גדולים בגריד של 3, ומבצעים כרשימה אנכית במקום שורה נגללת, כך שהכל גלוי.',
+   body:()=> header()+search()+acct()+ship()+`<div class="sec"><h3>מה תרצה לעשות?</h3></div>`+`<div class="tiles">${[...TILES,['faq','עוד שירותים']].map(([k,t])=>`<div class="tile"><div class="box">${I[k]}</div>${t}</div>`).join('')}</div>`+`<div class="sec"><h3>מבצעים</h3></div>`+promos()+services()+help()+footer()+bnav()},
+  {cls:'v4', t:'סקיצה 4 · Bento', d:'הריבועים בגדלים שונים: שני השירותים הנפוצים (מעקב, סניפים) גדולים והשאר קטנים. ההיררכיה נראית מיד.',
+   body:()=> header()+search()+acct()+ship()+`<div class="sec"><h3>מה תרצה לעשות?</h3></div>`+
+     `<div class="bento">
+       <div class="big red">${I.track}<div><h4>מעקב משלוח</h4><p>הקלידו מספר פריט ותראו איפה החבילה</p></div></div>
+       <div class="big">${I.branch}<div><h4>סניפים ותורים</h4><p>הסניף הקרוב, שעות ותור דיגיטלי</p></div></div>
+       ${TILES.slice(2).map(([k,t])=>`<div class="sm">${I[k]}${t}</div>`).join('')}
+     </div>`+`<div class="sec"><h3>מבצעים</h3><a>הכל</a></div>`+promos()+services()+help()+footer()+bnav()},
+  {cls:'v5', t:'סקיצה 5 · אפליקציה', d:'קומפקטי: כרטיס החשבון בשורה אחת, ובכרטיס המשלוח יש מפת מסלול עם משאית שזזה במקום שלבים. מרגיש כמו אפליקציית משלוחים.',
+   body:()=> header()+search()+`<div class="acct"><div class="acct-top"><div class="av">יי</div><div><div class="hi">שלום,</div><div class="nm" style="font-size:17px">ישראל ישראלי</div><div class="ph">050-123-4567</div></div></div><div class="acct-btns"><span class="pill solid">${I.bag}ההזמנות שלי</span><span class="pill ghost">${I.user}הפרטים שלי</span></div></div>`+
+     `<div class="ship" style="min-height:0"><div class="lbl">ההזמנה שלך · RR123456789IL</div><div class="t" style="max-width:100%">בדרך אליך · נשארו 12 ק״מ</div><div class="eta" style="max-width:100%">צפי מסירה: <b>היום, 14:00–16:00</b></div><div class="route">${routeMap}</div><div class="ship-more"><span>כל ההזמנות (2)</span><span class="go">לפרטי המשלוח</span></div></div>`+
+     `<div class="sec"><h3>מה תרצה לעשות?</h3></div>`+tiles(0)+`<div class="sec"><h3>מבצעים</h3><a>הכל</a></div>`+promos()+services()+help()+footer()+bnav()},
+  {cls:'v6', t:'סקיצה 6 · גדול ונגיש', d:'לכל הגילאים: טקסט וכפתורים גדולים, ריבועים ברוחב חצי מסך עם האייקון לצד הטקסט, ושלבי המשלוח כרשימה ברורה.',
+   body:()=> header()+search()+acct()+
+     `<div class="ship"><div class="ill" style="width:130px">${parcelTruck(true)}</div><div class="lbl">ההזמנה שלך</div><div class="t">החבילה בדרך אליך</div><div class="eta">צפי: <b>מחר, 10:00–14:00</b></div><span class="num">RR 123 456 789 IL</span>
+       <div class="vsteps"><div class="vs d"><i>✓</i>נשלחה מהשולח · 11.12</div><div class="vs d"><i>✓</i>עברה מיון · 13.12</div><div class="vs n"><i></i>בדרך אליך עם שליח</div><div class="vs"><i></i>נמסרה</div></div>
+       <div class="ship-more"><span>כל ההזמנות (2)</span><span class="go">לפרטי המשלוח</span></div></div>`+
+     `<div class="sec"><h3>מה תרצה לעשות?</h3></div>`+tiles(0)+`<div class="sec"><h3>מבצעים</h3><a>הכל</a></div>`+promos()+services()+help()+footer()+bnav()},
+];
+
+document.getElementById('root').outerHTML = S.map((s,i)=>`<section class="sk" id="s${i+1}"><div class="sk-title">${s.t}</div><div class="sk-sub">${s.d}</div><div class="phone ${s.cls}">${s.body()}</div></section>`).join('');
+</script>
+</body>
+</html>
