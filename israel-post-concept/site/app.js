@@ -302,14 +302,6 @@ const bindSearch = () => {
   $('#srch-f').addEventListener('submit', e => { e.preventDefault(); run(); });
 };
 
-/* help: is the call centre open right now (local time) */
-{
-  const n = new Date(), day = n.getDay(), h = n.getHours() + n.getMinutes() / 60;
-  const open = day <= 4 && h >= 8 && h < 19;
-  $('#live')?.classList.toggle('off', !open);
-  const t = $('#live-t'); if (t) t.textContent = open ? 'נציגים זמינים עכשיו' : 'המוקד סגור עכשיו, הצ׳אט פתוח';
-}
-
 /* quick track (desktop) */
 $('#qt')?.addEventListener('submit', e => {
   e.preventDefault();
