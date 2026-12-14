@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרומפטים לתמונות</title>
+<meta name="claude:search" content="רשימה של 12 פרומפטים באנגלית ליצירת תמונות תלת-ממדיות בסגנון אחיד, עם כפתור העתקה ליד כל אחד. משמשת ליצירת אובייקטים לקונספט עיצוב של דף בית לשירות דואר ומשלוחים: חבילה, רכב שליחויות, אייקונים לשירותים ותמונות למבצעים. דף בעברית עם פס עליון אדום וכרטיסים לבנים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --red:#D0101B;
+  --bg:light-dark(#fff,#140d0e);
+  --card:light-dark(#fff,#1f1516);
+  --ink:light-dark(#1a1414,#f6eeee);
+  --mute:light-dark(#5b5050,#c7b8b8);
+  --line:light-dark(#ece4e4,#3a2a2b);
+  --code:light-dark(#faf6f5,#2a1d1e);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:36px 18px 72px}
+header h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;max-width:760px;margin-inline:auto}
+header p{margin:0 auto;max-width:760px;font-size:17px;color:#ffe9ea}
+main{max-width:760px;margin:-44px auto 0;padding:0 14px 60px}
+.how{background:var(--card);border-radius:28px;padding:20px 20px 18px;box-shadow:0 10px 30px rgba(80,0,0,.12);border:1px solid var(--line)}
+.how ol{margin:0;padding-inline-start:22px}
+.how li{margin:4px 0}
+.how b{color:var(--red)}
+.all{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:46px;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.primary{background:var(--red);color:#fff}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.done{background:#1a1414;color:#fff}
+:root[data-theme=dark] .done{background:#fff;color:#1a1414}
+h2{font-size:22px;margin:38px 4px 12px;line-height:1.2}
+.list{display:grid;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.top h3{margin:0;font-size:18px;line-height:1.2}
+.top small{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.top button{margin-inline-start:auto;flex:none}
+pre{margin:0;background:var(--code);border-radius:14px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+pre em{font-style:normal;color:var(--mute)}
+.style{margin-top:30px}
+.plus{margin:8px 4px 0;font-size:14px;color:var(--mute);font-weight:600}
+.note{margin-top:30px;background:var(--code);border-radius:22px;padding:18px 20px}
+.note h2{margin:0 0 6px;font-size:20px}
+.note p{margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(120%);background:#1a1414;color:#fff;border-radius:999px;padding:12px 22px;font-weight:700;transition:transform .25s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){.top{flex-wrap:wrap}.top button{width:100%;justify-content:center;margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>12 פרומפטים לתמונות של האתר</h1>
+  <p>כל פרומפט כבר כולל את הסגנון. לוחצים "העתקה", מדביקים בכלי יצירת התמונות, ומעלים את התוצאה חזרה לצ׳אט.</p>
+</header>
+<main>
+  <section class="how" aria-label="איך עובדים">
+    <ol>
+      <li>יוצרים את <b>כל התמונות באותו כלי ובאותה שיחה</b>, כדי שהסגנון יהיה זהה.</li>
+      <li>מתחילים מתמונה 1. אם הסגנון יוצא טוב, ממשיכים לפי הסדר.</li>
+      <li>אם תמונה יצאה עם טקסט או לוגו, מבקשים מהכלי ליצור אותה מחדש.</li>
+      <li>שומרים כל תמונה בשם המספר שלה (1.png, 2.png…) ושולחים את כולן לצ׳אט.</li>
+    </ol>
+    <div class="all">
+      <button class="primary" id="copyAll" type="button">העתקת כל 12 הפרומפטים</button>
+    </div>
+  </section>
+
+  <h2>כרטיס ההזמנה</h2>
+  <div class="list" id="g1"></div>
+  <h2>ריבועי הפעולות</h2>
+  <div class="list" id="g2"></div>
+  <h2>מבצעים</h2>
+  <div class="list" id="g3"></div>
+
+  <div class="note">
+    <h2>ועוד דבר אחד: הלוגו</h2>
+    <p>את הלוגו לא צריך ליצור. גוזרים אותו מצילום המסך של האתר המקורי ושומרים כ־PNG, רצוי על רקע שקוף.</p>
+  </div>
+
+  <div class="style">
+    <h2>הסגנון שמצורף לכל פרומפט</h2>
+    <div class="item">
+      <div class="top"><div><h3>אם תרצה לשנות משהו בסגנון</h3><small>הוא כבר נמצא בסוף כל פרומפט למעלה</small></div><button class="ghost" type="button" data-copy="style">העתקה</button></div>
+      <pre id="styleText"></pre>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const STYLE = '3D clay render, soft studio lighting, soft contact shadow, 3/4 front view, rounded friendly shapes, matte materials, main accent color red #D0101B with white and kraft-cardboard tones, plain pure white background, centered, no text, no logos, square 1:1';
+const P = [
+  [1,'g1','חבילה','ליד הסטטוס של המשלוח','A closed cardboard parcel box sealed with red tape'],
+  [2,'g1','רכב שליחויות','מסיע את החבילה בכרטיס','A small cute red delivery van, side 3/4 view, no markings'],
+  [3,'g2','מעקב משלוח','','A cardboard parcel with a big magnifying glass leaning on it'],
+  [4,'g2','סניפים ותורים','','A tiny post office building with a round wall clock'],
+  [5,'g2','שליחת חבילה','','A cardboard parcel with a red paper plane flying off it'],
+  [6,'g2','מחשבון תעריפים','','A small kitchen scale weighing a cardboard parcel'],
+  [7,'g2','מכס ושחרור','','A passport with a round red approval stamp on top'],
+  [8,'g2','איתור מיקוד','','A white envelope with a red tag hanging from it'],
+  [9,'g2','שליח עד הבית','','A red delivery scooter with a parcel box on the back'],
+  [10,'g2','הפניית דואר','','A small house with a curved red arrow and two letters flying'],
+  [11,'g3','ביטוח רכב','','A small red car with a white shield next to it'],
+  [12,'g3','כרטיס נטען','','Two blank payment cards fanned out, one red, one black, no brand'],
+];
+const full = p => p[4] + ', ' + STYLE;
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+for (const g of ['g1','g2','g3']) {
+  document.getElementById(g).innerHTML = P.filter(p => p[1] === g).map(p =>
+    `<article class="item"><div class="top"><span class="n" aria-hidden="true">${p[0]}</span><div><h3>${p[0]}. ${p[2]}</h3>${p[3] ? `<small>${p[3]}</small>` : ''}</div><button class="ghost" type="button" data-copy="${p[0]}" aria-label="העתקת פרומפט ${p[0]}, ${p[2]}">העתקה</button></div><pre>${esc(p[4])}</pre><p class="plus">+ הסגנון הקבוע מצורף אוטומטית כשמעתיקים</p></article>`
+  ).join('');
+}
+document.getElementById('styleText').textContent = STYLE;
+
+const toast = document.getElementById('toast');
+let tt;
+const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
+
+async function copy(text, btn, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    if (!ok) { say('ההעתקה נחסמה. אפשר לסמן את הטקסט ולהעתיק ידנית'); return; }
+  }
+  const old = btn.textContent;
+  btn.textContent = 'הועתק ✓'; btn.classList.add('done');
+  setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+  say(label);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'copyAll') return copy(P.map(p => `${p[0]}. ${full(p)}`).join('\n\n'), b, 'כל 12 הפרומפטים הועתקו');
+  const k = b.dataset.copy;
+  if (k === 'style') return copy(STYLE, b, 'הסגנון הועתק');
+  if (k) { const p = P.find(x => String(x[0]) === k); copy(full(p), b, `פרומפט ${p[0]} הועתק`); }
+});
+}
+</script>
+</body>
+</html>
