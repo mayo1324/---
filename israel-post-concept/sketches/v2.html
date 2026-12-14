@@ -294,6 +294,7 @@ img{display:block}
 .ic.r .chips span.go2{background:#fff;color:var(--red);box-shadow:none}
 .ic.k .chips span.go2{background:var(--red);box-shadow:none}
 .ic.l .chips span.go2{background:var(--ink);color:#fff}
+.logo-img{height:44px;width:auto}
 </style>
 </head>
 <body>
@@ -340,11 +341,11 @@ const TILES=[['track','מעקב משלוח'],['branch','סניפים ותורי�
 const ic=k=>`<img src="${A}ic-${k}.png" alt="">`;
 
 const head=(cls='')=>`<div class="band ${cls}">
-  <div class="hdr"><span class="hb" aria-label="תפריט">${I.menu}</span><span class="logo">הלוגו כאן</span><span class="hb" aria-label="נגישות">${I.a11y}</span></div>
+  <div class="hdr"><span class="hb" aria-label="תפריט">${I.menu}</span><img class="logo-img" src="${A}logo-white.png" alt="לוגו"><span class="hb" aria-label="נגישות">${I.a11y}</span></div>
   <div class="srch">${I.search}<span>חיפוש שירות, סניף או משלוח</span><span class="scan" aria-label="סריקת ברקוד">${I.scan}</span></div>
 </div>`;
 const acct=(stats=true)=>`<div class="acct">
-  <div class="who"><div class="av">יי</div><div><div class="hi">ערב טוב,</div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><span class="bell" aria-label="התראות">${I.bell}</span></div>
+  <div class="who"><div class="av">${I.user}</div><div><div class="hi">ערב טוב,</div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><span class="bell" aria-label="התראות">${I.bell}</span></div>
   ${stats?`<div class="stats"><span><b>2</b>בדרך אליך</span><span><b>1</b>ממתין באיסוף</span><span><b>0</b>בהחזרה</span></div>`:''}
   <div class="btns"><span class="btn s">${I.box}ההזמנות שלי <span class="cnt">3</span></span><span class="btn o">${I.user}פרטים אישיים</span></div>
 </div>`;
@@ -399,12 +400,12 @@ const S=[
    tiles('t-red')+
    sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
  {c:'v3',t:'3 · המשלוח קודם',d:'מי שנכנס בגלל SMS רואה את החבילה שלו מיד. החשבון מתכווץ לשורה אחת מתחת לכרטיס.',
-  b:()=>head('short')+label()+`<div class="slim"><div class="av">יי</div><div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><div class="mini"><span class="btn s" style="flex:none">ההזמנות שלי</span><span class="btn o" style="flex:none;width:40px;padding:0">${I.user}</span></div></div>`+
+  b:()=>head('short')+label()+`<div class="slim"><div class="av">${I.user}</div><div><div class="nm">ישראל ישראלי</div><div class="tel num">050-123-4567</div></div><div class="mini"><span class="btn s" style="flex:none">ההזמנות שלי</span><span class="btn o" style="flex:none;width:40px;padding:0">${I.user}</span></div></div>`+
    sec('מה תרצה לעשות?')+tiles('t-card')+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
  {c:'v4',t:'4 · מסלול ופרסומות גדולות',d:'כרטיס ההזמנה מספר את הדרך של החבילה, שלב אחרי שלב. המבצעים מוצגים בגדול, כמו קמפיין.',
   b:()=>head()+acct()+route()+sec('מה תרצה לעשות?')+tiles('',0)+sec('מבצעים')+bigPromos()+services()+help()+foot()+nav()},
  {c:'v5',t:'5 · לבן ושקט',d:'בלי פס אדום. האדום מופיע רק איפה שצריך לפעול, והריבועים שטוחים ונקיים.',
-  b:()=>`<div class="whd"><div class="hdr"><span class="hb">${I.menu}</span><span class="logo">הלוגו כאן</span><span class="hb">${I.a11y}</span></div><div class="srch">${I.search}<span>חיפוש שירות, סניף או משלוח</span><span class="scan">${I.scan}</span></div></div>`+
+  b:()=>`<div class="whd"><div class="hdr"><span class="hb">${I.menu}</span><img class="logo-img" src="${A}logo-red.png" alt="לוגו"><span class="hb">${I.a11y}</span></div><div class="srch">${I.search}<span>חיפוש שירות, סניף או משלוח</span><span class="scan">${I.scan}</span></div></div>`+
    acct()+label()+sec('מה תרצה לעשות?')+tiles('t-flat')+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
  {c:'v6',t:'6 · גדול ונגיש',d:'לכל הגילאים: טקסט וכפתורים גדולים, ציר זמן ברור ותוויות בולטות.',
   b:()=>head()+acct(false)+route()+sec('מה תרצה לעשות?')+tiles('t-big',0)+sec('מבצעים','הכל')+promos()+services()+help()+foot()+nav()},
