@@ -335,6 +335,19 @@ document.addEventListener('click', e => {
   }
 });
 
+/* ---------- sections drift in as they reach the viewport; normal scrolling, no snapping ---------- */
+{
+  const calm = prefs.nm || matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const secs = $$('main .block, .foot');
+  $$('#tiles .tile').forEach((t, i) => t.style.setProperty('--n', i));
+  if (!calm && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    secs.forEach(s => { s.classList.add('rv'); io.observe(s); });
+  }
+}
+
 /* ---------- entrance: reveal, stamp, fill the timeline ---------- */
 const still = () => prefs.nm || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fill = () => $$('#timeline li').forEach(li => { li.className = li.dataset.c; });

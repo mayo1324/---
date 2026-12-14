@@ -1,6 +1,6 @@
 :root{
   --red:#E40101; --red-d:#B80008; --ink:#1D1517; --ink2:#5B4F51; --line:#ECE5E3;
-  --ground:#F5F3F2; --tint:#FCEBEA; --white:#fff;
+  --ground:#F7F2F1; --tint:#FCEBEA; --white:#fff;
   --r-xl:30px; --r-l:24px; --r-m:18px;
   --sh:0 18px 34px -24px rgba(60,10,12,.45),0 1px 0 rgba(29,21,23,.04);
   --ease:cubic-bezier(.22,1,.36,1);
@@ -368,3 +368,22 @@ ul,ol{list-style:none}
   .topnav a{color:var(--ink2)}
   .topnav a:hover{background:var(--ground);color:var(--ink)}
 }
+
+/* duotone icon language: ink line + soft brand blob (same as the action tiles) */
+.dt{stroke-width:1.6}
+.dt .b{fill:var(--blob,#F7B9B5);stroke:none}
+.hb{background:var(--ground);color:var(--ink)}
+.hb:hover{background:#EFE7E5}
+.hb .i{width:25px;height:25px;stroke-width:1.6}
+.bnav .i{width:24px;height:24px}
+.bnav .on{--blob:rgba(255,255,255,.28)}
+
+/* branded ground: faint postmark cancellation waves */
+body{background-color:var(--ground);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260' viewBox='0 0 360 260'%3E%3Cg fill='none' stroke='%23E40101' stroke-width='1.4' opacity='.07'%3E%3Cpath d='M20 40c12-8 24-8 36 0s24 8 36 0 24-8 36 0 24 8 36 0'/%3E%3Cpath d='M20 52c12-8 24-8 36 0s24 8 36 0 24-8 36 0 24 8 36 0'/%3E%3Cpath d='M20 64c12-8 24-8 36 0s24 8 36 0 24-8 36 0 24 8 36 0'/%3E%3Ccircle cx='278' cy='176' r='30'/%3E%3Ccircle cx='278' cy='176' r='24'/%3E%3Cpath d='M190 200c12-8 24-8 36 0M190 212c12-8 24-8 36 0'/%3E%3C/g%3E%3C/svg%3E");background-size:360px 260px}
+.foot{background:#fff}
+
+/* gentle scroll-in for sections (class added by script, so content shows without it) */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv .tile{opacity:0;transform:translateY(14px) scale(.97);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--n,0) * 45ms + .12s)}
+.rv.in .tile{opacity:1;transform:none}
