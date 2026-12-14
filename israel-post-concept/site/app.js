@@ -370,7 +370,7 @@ else {
   const later = (f, ms) => timers.push(setTimeout(f, ms));
   const finish = () => {
     if (done) return; done = true;
-    timers.forEach(clearTimeout); vid.pause();
+    timers.forEach(clearTimeout); vid.pause(); three?.stop();
     intro.classList.add('out');
     setTimeout(() => { document.documentElement.classList.remove('has-intro'); intro.remove(); }, 850);
     setTimeout(enter, 250);
@@ -392,17 +392,32 @@ else {
 
   const src = matchMedia('(max-aspect-ratio:1/1)').matches ? 'assets/intro-9x16.mp4' : 'assets/intro-16x9.mp4';
   let decided = false;
-  const useCode = () => { if (decided) return; decided = true; vid.remove(); reveal(); };
+  let three = null;
+  const useCode = () => {
+    if (decided) return; decided = true; vid.remove();
+    if (window.PostIntro && PostIntro.supported()) {
+      try {
+        intro.classList.add('three');
+        three = PostIntro.play($('#intro-c'), {
+          onFlash: () => intro.classList.add('flash'),
+          onEnd: () => { intro.classList.add('landed'); later(finish, 1100); },
+        });
+        later(finish, 9000);
+        return;
+      } catch (e) { intro.classList.remove('three'); }
+    }
+    intro.classList.add('flat'); $('#intro-c').remove(); reveal();
+  };
   vid.addEventListener('error', useCode);
   vid.addEventListener('loadeddata', () => {
     if (decided) return; decided = true;
     intro.classList.add('vid');
-    vid.play().catch(() => { intro.classList.remove('vid'); reveal(); });
+    vid.play().catch(() => { intro.classList.remove('vid'); intro.classList.add('flat'); reveal(); });
     later(finish, 14000);
   });
   /* the film ends on white: drop the video and land on the real logo */
-  vid.addEventListener('ended', () => { intro.classList.remove('vid'); reveal(); });
-  later(useCode, 900);
+  vid.addEventListener('ended', () => { intro.classList.remove('vid'); intro.classList.add('flat'); reveal(); });
+  later(useCode, 600);
   vid.src = src;
 }
 }

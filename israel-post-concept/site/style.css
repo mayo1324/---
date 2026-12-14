@@ -418,3 +418,18 @@ html.has-intro body{overflow:hidden}
 .in-spark{position:absolute;width:var(--sz);height:var(--sz);border-radius:50%;background:#FF1A1A;box-shadow:0 0 8px 2px rgba(255,26,26,.7);opacity:0;animation:inSpark 1.1s ease-out forwards}
 .in-spark:nth-child(3n){background:#fff;box-shadow:0 0 6px 2px rgba(255,120,120,.9)}
 @keyframes inSpark{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+
+/* 3D opening layers: canvas, white flash, then the flat real logo on top */
+html.has-intro .intro{background:#080003}
+.intro.flat{background:#fff}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.in-white{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;transition:opacity .38s ease-out}
+.intro.flash .in-white{opacity:1}
+.in-stage{z-index:3}
+.intro.three .in-stage{opacity:0}
+.intro.landed .in-stage{opacity:1;animation:inLand .7s var(--ease) both}
+.intro.landed .in-logo{clip-path:none;filter:drop-shadow(0 12px 34px rgba(255,26,26,.3));transform:none}
+@keyframes inLand{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.in-skip{z-index:4}
+.intro.three .in-skip{opacity:1;background:rgba(255,255,255,.12);color:#fff}
+.intro.three.flash .in-skip{background:rgba(29,21,23,.06);color:var(--ink)}
