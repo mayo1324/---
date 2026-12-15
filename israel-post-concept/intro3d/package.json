@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild entry-real.js --bundle --minify --format=iife --target=es2020 --outfile=../site/assets/intro3d.js && esbuild entry-fict.js --bundle --minify --format=iife --target=es2020 --outfile=../site-fictional/assets/intro3d.js"
   },
   "keywords": [],
   "author": "",

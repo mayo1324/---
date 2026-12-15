@@ -9,12 +9,32 @@
 <meta name="claude:search" content="Concept homepage for a fictional postal and courier service called Maslul, in Hebrew, right to left, red and white. Shows an account card, a shipping-label style tracking card with a postmark and timeline, action tiles, promos, services tabs and a help section. A portfolio UI design piece with demo data only.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="קונספט דף בית לשירות דואר בדוי, עבודה אישית לתיק עבודות.">
+<script>
+/* decide before first paint whether the opening plays: once per session, never with reduced motion */
+try {
+  var nm = localStorage.getItem('pc-nm') === 'true';
+  if (!sessionStorage.getItem('intro-seen') && !nm && !matchMedia('(prefers-reduced-motion:reduce)').matches && location.hash !== '#nointro')
+    document.documentElement.classList.add('has-intro');
+} catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas id="intro-c"></canvas>
+  <div class="in-white"></div>
+  <div class="in-stage">
+    <span class="in-scan"></span>
+    <span class="in-glow"></span>
+    <img class="in-logo" src="assets/logo-hd.png" alt="" width="800" height="260">
+    <span class="in-sheen"></span>
+  </div>
+  <button type="button" class="in-skip" id="intro-skip" tabindex="-1">דלג</button>
+</div>
+
 <a class="skip" href="#main">דלג לתוכן הראשי</a>
 
 <p class="concept">קונספט עיצוב לתיק עבודות · מותג בדוי, לא אתר אמיתי</p>
@@ -195,6 +215,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/intro3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

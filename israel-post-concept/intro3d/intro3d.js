@@ -12,7 +12,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MeshSurfaceSampler } from 'three/examples/jsm/math/MeshSurfaceSampler.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { LOGO } from './logo-shapes.js';
+
+let LOGO = null;   /* set by install(): the traced brand outline */
 
 const RED = new THREE.Color('#FF1626');
 const HOT = new THREE.Color('#FF5A4E');
@@ -504,4 +505,4 @@ function play(canvas, { onFlash = () => {}, onEnd = () => {}, at = null } = {}) 
   return { stop };
 }
 
-window.PostIntro = { supported, play };
+export function install(logo) { LOGO = logo; window.PostIntro = { supported, play }; }

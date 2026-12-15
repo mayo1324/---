@@ -351,7 +351,7 @@ document.addEventListener('click', e => {
 /* ---------- entrance: reveal, stamp, fill the timeline ---------- */
 const still = () => prefs.nm || matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fill = () => $$('#timeline li').forEach(li => { li.className = li.dataset.c; });
-requestAnimationFrame(() => {
+const enter = () => requestAnimationFrame(() => {
   document.body.classList.add('ready');
   if (still()) { $('.route').classList.add('stamped'); fill(); return; }
   setTimeout(() => {
@@ -359,4 +359,51 @@ requestAnimationFrame(() => {
     $$('#timeline li').forEach((li, i) => setTimeout(() => { li.className = li.dataset.c; }, 380 + i * 170));
   }, 650);
 });
+
+/* ---------- opening: the 3D film in code (CSS reveal where WebGL2 is missing); ends on the logo ---------- */
+const intro = $('#intro');
+if (!document.documentElement.classList.contains('has-intro') || !intro) enter();
+else {
+  try { sessionStorage.setItem('intro-seen', '1'); } catch {}
+  let done = false, timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const finish = () => {
+    if (done) return; done = true;
+    timers.forEach(clearTimeout); three?.stop();
+    intro.classList.add('out');
+    setTimeout(() => { document.documentElement.classList.remove('has-intro'); intro.remove(); }, 850);
+    setTimeout(enter, 250);
+  };
+  const reveal = () => {
+    /* sparks shed by the laser as it passes: each one lights up when the scan line reaches its x */
+    const st = $('.in-stage', intro);
+    for (let i = 0; i < 26; i++) {
+      const x = Math.random() * 100, s = document.createElement('i');
+      s.className = 'in-spark';
+      s.style.cssText = `right:${x}%;top:${8 + Math.random() * 84}%;--dx:${(Math.random() - .5) * 60}px;--dy:${-20 - Math.random() * 50}px;--sz:${2 + Math.random() * 3}px;animation-delay:${(x / 100) * 1.05 + Math.random() * .08}s`;
+      st.appendChild(s);
+    }
+    intro.classList.add('playing'); later(finish, 2900);
+  };
+  $('#intro-skip').addEventListener('click', finish);
+  intro.addEventListener('click', e => { if (e.target === intro) finish(); });
+  addEventListener('keydown', e => { if (!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) finish(); });
+
+  let three = null;
+  const useCode = () => {
+    if (window.PostIntro && PostIntro.supported()) {
+      try {
+        intro.classList.add('three');
+        three = PostIntro.play($('#intro-c'), {
+          onFlash: () => intro.classList.add('flash'),
+          onEnd: () => { intro.classList.add('landed'); later(finish, 1100); },
+        });
+        later(finish, 11500);
+        return;
+      } catch (e) { intro.classList.remove('three'); }
+    }
+    intro.classList.add('flat'); $('#intro-c').remove(); reveal();
+  };
+  useCode();
+}
 }
