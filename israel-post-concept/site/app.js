@@ -402,7 +402,7 @@ else {
           onFlash: () => intro.classList.add('flash'),
           onEnd: () => { intro.classList.add('landed'); later(finish, 1100); },
         });
-        later(finish, 9000);
+        later(finish, 11500);
         return;
       } catch (e) { intro.classList.remove('three'); }
     }
