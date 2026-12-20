@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בוט צילום בריתות</title>
-<meta name="claude:search" content="סימולטור של בוט שאלות ותשובות לעסק צילום בריתות. כותבים או לוחצים על כפתורים בטלפון של הלקוח, ורואים במקביל את הטלפון של הצלמת שמאשרת תאריכים ומקדמות. אפשר להריץ את השעון קדימה כדי לראות תזכורות, קישור ניווט וברכת יום שנה. נראה כמו שני מסכי צ'אט זה לצד זה.">
+<meta name="claude:search" content="סימולטור של בוט שאלות ותשובות לעסק צילום בריתות וצילומי הריון. כותבים או לוחצים על כפתורים בטלפון של הלקוח, ורואים במקביל את הטלפון של הצלמת שמאשרת תאריכים ומקדמות. אפשר להריץ את השעון קדימה כדי לראות תזכורות, קישור ניווט וברכת יום שנה. נראה כמו שני מסכי צ'אט זה לצד זה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ form button{min-width:44px;min-height:44px;border-radius:22px;border:0;backgroun
   <section class="phone" id="phoneC">
     <h2>הטלפון של הלקוח <small>דנה</small></h2>
     <div class="log" id="logC" aria-live="polite"></div>
-    <form id="formC"><input id="inC" autocomplete="off" placeholder="למשל: כמה עולה צילום ברית?"><button type="submit" aria-label="שליחה">שליחה</button></form>
+    <form id="formC"><input id="inC" autocomplete="off" placeholder="למשל: כמה עולה צילומי הריון?"><button type="submit" aria-label="שליחה">שליחה</button></form>
   </section>
   <section class="phone" id="phoneA">
     <h2>הטלפון של צופיה <small>הודעות מהבוט</small></h2>
@@ -96,7 +96,7 @@ import { createMemoryStore } from './core/store.js';
 import { israelParts, israelMs, addDays, formatDate } from './core/dates.js';
 
 const ADMIN = '972500000000', CUST = '972520000000', NAME = 'דנה';
-const KEY = 'tzofia-demo-v1';
+const KEY = 'tzofia-demo-v2';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const HOUR = 3600000, STEP = 15 * 60000;

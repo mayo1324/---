@@ -85,3 +85,43 @@ test('אם Claude מחזיר נושא, עונים מהתוכן המאושר; א�
   const [b] = await broken.bot.handleInbound({ from: C, name: '', text: 'משהו שהמילים לא תופסות' });
   assert.equal(b.meta.nodeId, 'fallback');
 });
+
+test('צילומי הריון: שאלה, הזמנה, תנאים ותזכורת בשעה שנקבעה', async () => {
+  const { bot, store, setTime } = setup();
+  const [p] = await bot.handleInbound({ from: C, name: 'דנה', text: 'כמה עולה צילומי הריון?' });
+  assert.equal(p.meta.nodeId, 'preg_packages');
+  assert.match(p.body, /1,250 ₪/);
+  // אחרי שדיברו על הריון, "מה ללבוש?" מקבלת את התשובה של צילומי ההריון
+  const [w] = await bot.handleInbound({ from: C, name: 'דנה', text: 'מה ללבוש?' });
+  assert.equal(w.meta.nodeId, 'preg_prepare');
+  const [s] = await bot.handleInbound({ from: C, name: 'דנה', buttonId: 'book_preg' });
+  assert.equal(s.meta.step, 'date');
+  await bot.handleInbound({ from: C, name: 'דנה', text: '20/4' });
+  const [pk] = await bot.handleInbound({ from: C, name: 'דנה', text: 'שעה וחצי' });
+  assert.equal(pk.meta.step, 'time');
+  await bot.handleInbound({ from: C, name: 'דנה', text: '17:00' });
+  await bot.handleInbound({ from: C, name: 'דנה', text: 'ירושלים' });
+  const out = await bot.handleInbound({ from: C, name: 'דנה', text: 'דנה כהן' });
+  assert.match(out.find((m) => m.to === ADMIN).body, /צילומי הריון/);
+  const [b] = store.listBookings();
+  assert.equal(b.service, 'pregnancy');
+  assert.equal(b.packageId, 'preg_extended');
+  const yes = await bot.handleInbound({ from: ADMIN, buttonId: `avail_yes:${b.id}` });
+  assert.match(yes.find((m) => m.to === C).body, /חצי שעה נוספת/);
+  store.updateBooking(b.id, { status: 'confirmed' });
+  setTime('2027-04-19', '18:30');
+  const [r] = bot.runScheduler().filter((m) => m.to === C);
+  assert.equal(r.template.name, 'preg_reminder');
+  assert.match(r.body, /ב־17:00/);
+  setTime('2028-04-20', '12:00');
+  assert.equal(bot.runScheduler().filter((m) => m.template?.name === 'anniversary').length, 0);
+});
+
+test('כשלא ידוע איזה צילום, ההזמנה שואלת קודם', async () => {
+  const { bot } = setup();
+  const [q] = await bot.handleInbound({ from: C, name: 'דנה', text: 'רוצים להזמין ל-20/4' });
+  assert.equal(q.meta.step, 'service');
+  const [n] = await bot.handleInbound({ from: C, name: 'דנה', buttonId: 'svc:brit' });
+  assert.equal(n.meta.step, 'package');
+  assert.deepEqual(n.buttons.map((x) => x.id), ['pkg:basic', 'pkg:extended', 'pkg_diff']);
+});

@@ -49,10 +49,10 @@ export function createMorningClient({
       lang: 'he',
       currency: 'ILS',
       vatType: 0,
-      description: `מקדמה לצילום ברית, ${booking.date}`,
+      description: `מקדמה ל${business.services?.[booking.service || 'brit']?.label || 'צילום'}, ${booking.date}`,
       client: { name: booking.fullName, phone: booking.phone, add: true },
       income: documentType === 400 ? undefined : [
-        { description: `מקדמה לצילום ברית (${booking.date})`, quantity: 1, price: business.deposit, currency: 'ILS', vatType: 1 },
+        { description: `מקדמה ל${business.services?.[booking.service || 'brit']?.label || 'צילום'} (${booking.date})`, quantity: 1, price: business.deposit, currency: 'ILS', vatType: 1 },
       ],
       payment: [{ date: today, type: paymentType, price: business.deposit, currency: 'ILS' }],
       remarks: 'המקדמה שומרת את התאריך ויורדת מהמחיר הכולל.',

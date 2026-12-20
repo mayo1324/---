@@ -113,7 +113,7 @@ test('שרת: אימות webhook, חתימה, ותשובה להודעה', async 
     }
     await new Promise((r) => setTimeout(r, 100));
     assert.equal(sent.length, 1, 'הודעה כפולה מטופלת פעם אחת');
-    assert.equal(sent[0].meta.nodeId, 'packages');
+    assert.equal(sent[0].meta.nodeId, 'prices');
   } finally {
     app.server.close();
     store.close();

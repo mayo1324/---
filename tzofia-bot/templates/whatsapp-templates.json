@@ -112,6 +112,118 @@
     ]
   },
   {
+    "name": "preg_tips",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, צילומי ההריון מתקרבים! 😊 אם תרצו להתייעץ על לבוש ושילובי בגדים, זה הזמן לכתוב לצופיה.",
+        "example": {
+          "body_text": [
+            [
+              "דנה"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "מה ללבוש בצילומים?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "איך זה מתנהל?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "preg_reminder",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, תזכורת: מחר {{2}} נפגשים עם צופיה לצילומי ההריון, והמקום הוא {{3}}. 📸 לניווט אפשר ללחוץ על הכפתור למטה.",
+        "example": {
+          "body_text": [
+            [
+              "דנה",
+              "ב־17:00",
+              "ירושלים"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "ניווט ב-Waze",
+            "url": "https://waze.com/ul?{{1}}",
+            "example": [
+              "https://waze.com/ul?q=Jerusalem&navigate=yes"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "מה ללבוש בצילומים?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "preg_reminder_noloc",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, תזכורת: מחר {{2}} נפגשים עם צופיה לצילומי ההריון. 📸 את המיקום המדויק אפשר לתאם איתה.",
+        "example": {
+          "body_text": [
+            [
+              "דנה",
+              "ב־17:00"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "מה ללבוש בצילומים?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "איך זה מתנהל?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "name": "review_request",
     "language": "he",
     "category": "MARKETING",
@@ -154,7 +266,7 @@
     "components": [
       {
         "type": "BODY",
-        "text": "היי {{1}}, רציתי לבדוק אם נשארו שאלות על צילום הברית. 😊",
+        "text": "היי {{1}}, רציתי לבדוק אם נשארו לכם שאלות על הצילומים. 😊",
         "example": {
           "body_text": [
             [

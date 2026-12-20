@@ -32,6 +32,36 @@ export const TEMPLATES = {
       { type: 'quick_reply', id: 'human', title: 'לדבר עם צופיה' },
     ],
   },
+  preg_tips: {
+    category: 'UTILITY',
+    body: 'היי {{1}}, צילומי ההריון מתקרבים! 😊 אם תרצו להתייעץ על לבוש ושילובי בגדים, זה הזמן לכתוב לצופיה.',
+    example: ['דנה'],
+    buttons: [
+      { type: 'quick_reply', id: 'preg_prepare', title: 'מה ללבוש בצילומים?' },
+      { type: 'quick_reply', id: 'preg_flow', title: 'איך זה מתנהל?' },
+      { type: 'quick_reply', id: 'human', title: 'לדבר עם צופיה' },
+    ],
+  },
+  preg_reminder: {
+    category: 'UTILITY',
+    body: 'היי {{1}}, תזכורת: מחר {{2}} נפגשים עם צופיה לצילומי ההריון, והמקום הוא {{3}}. 📸 לניווט אפשר ללחוץ על הכפתור למטה.',
+    example: ['דנה', 'ב־17:00', 'ירושלים'],
+    buttons: [
+      { type: 'url', title: 'ניווט ב-Waze', url: 'https://waze.com/ul?{{1}}', example: 'q=Jerusalem&navigate=yes' },
+      { type: 'quick_reply', id: 'preg_prepare', title: 'מה ללבוש בצילומים?' },
+      { type: 'quick_reply', id: 'human', title: 'לדבר עם צופיה' },
+    ],
+  },
+  preg_reminder_noloc: {
+    category: 'UTILITY',
+    body: 'היי {{1}}, תזכורת: מחר {{2}} נפגשים עם צופיה לצילומי ההריון. 📸 את המיקום המדויק אפשר לתאם איתה.',
+    example: ['דנה', 'ב־17:00'],
+    buttons: [
+      { type: 'quick_reply', id: 'preg_prepare', title: 'מה ללבוש בצילומים?' },
+      { type: 'quick_reply', id: 'preg_flow', title: 'איך זה מתנהל?' },
+      { type: 'quick_reply', id: 'human', title: 'לדבר עם צופיה' },
+    ],
+  },
   review_request: {
     category: 'MARKETING',
     body: 'היי {{1}}, מקווים שנהניתם מהתמונות! 😊 נשמח מאוד אם תכתבו כמה מילים על הצילום בגוגל.',
@@ -44,10 +74,10 @@ export const TEMPLATES = {
   },
   lead_followup: {
     category: 'MARKETING',
-    body: 'היי {{1}}, רציתי לבדוק אם נשארו שאלות על צילום הברית. 😊',
+    body: 'היי {{1}}, רציתי לבדוק אם נשארו לכם שאלות על הצילומים. 😊',
     example: ['דנה'],
     buttons: [
-      { type: 'quick_reply', id: 'packages', title: 'החבילות והמחירים' },
+      { type: 'quick_reply', id: 'prices', title: 'החבילות והמחירים' },
       { type: 'quick_reply', id: 'book_info', title: 'איך מזמינים תאריך?' },
       { type: 'quick_reply', id: 'human', title: 'לדבר עם צופיה' },
     ],

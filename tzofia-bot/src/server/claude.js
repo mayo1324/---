@@ -15,9 +15,9 @@ function buildSystemPrompt(business) {
     return `- ${id}: ${node.button}${examples ? ` (למשל: ${examples})` : ''}`;
   });
   return [
-    `You route WhatsApp messages sent to the assistant of ${business.photographerFullName}, a brit (circumcision ceremony) photographer in Israel.`,
+    `You route WhatsApp messages sent to the assistant of ${business.photographerFullName}, a photographer in Israel who shoots brit (circumcision ceremony) events and pregnancy (maternity) sessions.`,
     'Messages are usually in Hebrew, sometimes with typos or slang.',
-    'Pick the single topic below that the customer is asking about. If none fits, or the message is not a question about the photography service, answer "none".',
+    'Pick the single topic below that the customer is asking about. Topics starting with preg_ are about pregnancy sessions; the others are about brit shoots or both. If none fits, or the message is not a question about the photography service, answer "none".',
     'Topics:',
     ...lines,
   ].join('\n');

@@ -5,13 +5,15 @@
 import { formatPrice, getPackage } from './business.js';
 
 // אילו נושאים קשורים זה לזה. שאלות ההמשך של צומת חייבות להיות מאותו נושא או מנושא קשור.
+// הנושא pregnancy הוא כל מה שקשור לצילומי הריון (חבילות, לבוש, מקום).
 export const RELATED_TOPICS = {
-  intro: ['intro', 'packages', 'shoot', 'delivery', 'payment', 'booking'],
+  intro: ['intro', 'packages', 'shoot', 'delivery', 'payment', 'booking', 'pregnancy'],
   packages: ['packages', 'payment', 'booking', 'shoot', 'intro'],
   shoot: ['shoot', 'packages', 'delivery', 'booking', 'intro'],
-  delivery: ['delivery', 'shoot', 'intro', 'booking'],
-  payment: ['payment', 'packages', 'booking'],
-  booking: ['booking', 'payment', 'packages', 'shoot', 'delivery', 'intro'],
+  pregnancy: ['pregnancy', 'payment', 'booking', 'delivery', 'intro'],
+  delivery: ['delivery', 'shoot', 'intro', 'booking', 'pregnancy'],
+  payment: ['payment', 'packages', 'booking', 'pregnancy', 'intro'],
+  booking: ['booking', 'payment', 'packages', 'shoot', 'delivery', 'intro', 'pregnancy'],
 };
 
 const p = (b, id) => getPackage(b, id);
@@ -20,17 +22,25 @@ export const NODES = {
   welcome: {
     topic: 'intro',
     button: 'מה אפשר לשאול?',
-    answer: (b) => `היי, נעים מאוד! 😊 אני העוזר הדיגיטלי של ${b.photographerFullName}, צלמת בריתות.`,
-    followups: ['packages', 'book_info', 'what_get'],
+    answer: (b) => `היי, נעים מאוד! 😊 אני העוזר הדיגיטלי של ${b.photographerFullName}, שמצלמת בריתות וצילומי הריון.`,
+    followups: ['packages', 'preg_packages', 'book_info'],
     phrases: ['היי', 'הי', 'שלום', 'אהלן', 'הלו', 'בוקר טוב', 'ערב טוב', 'צהריים טובים', 'מה נשמע', 'מה שלומך', 'התחלה', 'תפריט', 'מה אפשר לשאול'],
+  },
+  prices: {
+    topic: 'intro',
+    button: 'החבילות והמחירים',
+    answer: (b) =>
+      `צילום ברית מתחיל ב־${formatPrice(p(b, 'basic').price)}, וצילומי הריון מתחילים ב־${formatPrice(p(b, 'preg_short').price)}. על איזה צילום תרצו לשמוע?`,
+    followups: ['packages', 'preg_packages', 'book_info'],
+    phrases: ['חבילות', 'חבילה', 'מחירים', 'מחירון', 'תמחור', 'הצעת מחיר', '~מחיר', '~כמה עולה', '~כמה זה עולה', '~עלות', '~כמה כסף', '~כמה לוקחת', '~כמה גובה', '~מה המחיר', '~כמה זה', '~עולה'],
   },
   packages: {
     topic: 'packages',
-    button: 'החבילות והמחירים',
+    button: 'מחירי צילום ברית',
     answer: (b) =>
       `יש שתי חבילות לצילום ברית: ${p(b, 'basic').name} של ${p(b, 'basic').hours} שעות ב־${formatPrice(p(b, 'basic').price)}, ו${p(b, 'extended').name} של ${p(b, 'extended').hours} שעות ב־${formatPrice(p(b, 'extended').price)}. בשתיהן מקבלים את כל התמונות הערוכות בגלריה אישית. 📸`,
     followups: ['pkg_diff', 'extra_hour', 'book'],
-    phrases: ['חבילות', 'חבילה', 'מחירים', 'מחירון', 'תמחור', 'הצעת מחיר', 'כמה עולה צילום', 'מחיר צילום', '~מחיר', '~כמה עולה', '~כמה זה עולה', '~עלות', '~כמה כסף', '~כמה לוקחת', '~כמה גובה', '~מה המחיר', '~כמה זה', '~עולה'],
+    phrases: ['כמה עולה צילום ברית', 'כמה עולה ברית', 'לוקחת לברית', 'גובה לברית', 'מחיר צילום ברית', 'מחיר ברית', 'מחיר לברית', 'חבילות ברית', 'חבילות לברית', 'חבילה לברית', 'מחירי צילום ברית', 'עולה צילום ברית', '~צילום ברית', '~צילום לברית', '~לברית', '~ברית'],
   },
   pkg_diff: {
     topic: 'packages',
@@ -66,7 +76,7 @@ export const NODES = {
   travel: {
     topic: 'packages',
     button: 'יש תוספת נסיעות?',
-    answer: (b) => `כשהנסיעה לאירוע ארוכה משעה, יש תוספת נסיעות של ${formatPrice(b.travelFee)}.`,
+    answer: (b) => `בצילום ברית, כשהנסיעה לאירוע ארוכה משעה, יש תוספת נסיעות של ${formatPrice(b.travelFee)}. בצילומי הריון המחיר כבר כולל נסיעות.`,
     followups: ['where_shoot', 'payment', 'book'],
     phrases: ['נסיעות', 'נסיעה', 'תוספת נסיעות', 'דמי נסיעה', 'מגיעה לכל הארץ', 'כל הארץ', 'רחוק', 'מרחק', '~אזור', 'באיזה אזור', 'צפון', 'דרום', 'מגיעה ל', 'מגיעה עד'],
   },
@@ -97,8 +107,8 @@ export const NODES = {
     topic: 'intro',
     button: 'מי הצלמת?',
     answer: (b) =>
-      `${b.photographerFullName} היא צלמת בריתות, והיא הכי אוהבת לתפוס את הרגעים המרגשים: דמעות של אמא, סנדק מתרגש ומבט של אהבה ביניכם. לפני האירוע היא אוהבת ליצור לכם תמונות משפחתיות שיישארו איתכם שנים.`,
-    followups: ['editing', 'packages', 'shoot_flow'],
+      `${b.photographerFullName} מצלמת בריתות וצילומי הריון, והיא הכי אוהבת לתפוס את הרגעים המרגשים: דמעות של אמא, סנדק מתרגש ומבט של אהבה ביניכם. היא מדריכה ומכוונת אתכם בצילומים, ויוצרת תמונות משפחתיות שיישארו איתכם שנים.`,
+    followups: ['editing', 'prices', 'shoot_flow'],
     phrases: ['מי הצלמת', 'מי את', 'מי זו', 'על הצלמת', 'ניסיון', '~סגנון', '~הסגנון', 'סגנון צילום', 'מי מצלמת', 'תיק עבודות', 'דוגמאות', 'עבודות'],
   },
   editing: {
@@ -112,7 +122,7 @@ export const NODES = {
     topic: 'delivery',
     button: 'מה מקבלים בסוף?',
     answer: () =>
-      'מקבלים את כל התמונות הערוכות בקישור אישי לגלריה, כמו אלבום אינטרנטי. את הקישור אפשר לשלוח גם לאורחים. 🖼️',
+      'מקבלים את כל התמונות הערוכות בקישור אישי לגלריה, כמו אלבום אינטרנטי. את הקישור אפשר לשלוח גם למשפחה ולחברים. 🖼️',
     followups: ['delivery_time', 'raw_files', 'backup'],
     phrases: ['מה מקבלים', 'גלריה', 'אלבום', 'קישור', 'לינק', 'איך מקבלים', 'כמה תמונות', 'תמונות מודפסות', 'הדפסה', 'לשלוח לאורחים', 'אורחים'],
   },
@@ -143,7 +153,7 @@ export const NODES = {
     button: 'איך משלמים?',
     answer: (b) =>
       `שומרים את התאריך במקדמה של ${formatPrice(b.deposit)}, שיורדת מהמחיר הכולל. את היתרה משלמים ביום הצילומים, ב${b.balanceMethods}.`,
-    followups: ['book', 'packages', 'travel'],
+    followups: ['book', 'prices', 'travel'],
     phrases: ['איך משלמים', 'תשלום', 'לשלם', 'משלמים', 'אמצעי תשלום', 'ביט', 'פייבוקס', 'העברה', 'מזומן', 'אשראי', 'כרטיס אשראי', 'תשלומים'],
   },
   deposit: {
@@ -157,44 +167,105 @@ export const NODES = {
     topic: 'payment',
     button: 'מתי משלמים יתרה?',
     answer: (b) => `את היתרה משלמים ביום הצילומים, ב${b.balanceMethods}.`,
-    followups: ['deposit', 'packages', 'book'],
+    followups: ['deposit', 'prices', 'book'],
     phrases: ['יתרה', 'היתרה', 'שאר התשלום', 'שאר הכסף', 'מתי משלמים', 'יום הצילומים לשלם'],
   },
   book_info: {
     topic: 'booking',
     button: 'איך מזמינים תאריך?',
     answer: (b) =>
-      `כותבים לי את תאריך הברית, ואני בודק מול ${b.photographerName} אם הוא פנוי. אם כן, שומרים אותו במקדמה של ${formatPrice(b.deposit)}. 📅`,
-    followups: ['book', 'deposit', 'packages'],
+      `כותבים לי את התאריך שמתאים לכם, ואני בודק מול ${b.photographerName} אם הוא פנוי. אם כן, שומרים אותו במקדמה של ${formatPrice(b.deposit)}. 📅`,
+    followups: ['book', 'deposit', 'prices'],
     phrases: ['איך מזמינים', 'איך סוגרים', 'איך קובעים', 'להזמין', 'הזמנה', 'לסגור', 'לקבוע', 'תאריכים פנויים', '~פנויה', '~פנוי', 'זמינה', 'זמינות', 'יש לך תאריך', 'תאריך פנוי', 'רוצים להזמין', 'רוצה להזמין', 'רוצים לסגור', 'לשריין', 'שריון'],
   },
   other_events: {
     topic: 'intro',
     button: 'יש עוד סוגי צילום?',
     answer: (b) =>
-      `כרגע אני יודע לענות על צילומי ברית. על סוגי צילום אחרים כדאי לדבר עם ${b.photographerName} ישירות.`,
-    followups: ['human', 'packages', 'about'],
-    phrases: ['בר מצווה', 'בת מצווה', 'חתונה', 'חתונות', 'אירוסין', 'חינה', 'צילומי משפחה בטבע', 'צילומי הריון', 'הריון', 'ניו בורן', 'ניובורן', 'יום הולדת', 'בריתה', 'זבד הבת', 'פדיון הבן', 'פדיון', 'בוק', 'גיל מצוות', 'סוגי צילום', 'עוד צילומים'],
+      `${b.photographerName} מצלמת בריתות וצילומי הריון. על סוגי צילום אחרים כדאי לדבר איתה ישירות.`,
+    followups: ['human', 'packages', 'preg_packages'],
+    phrases: ['בר מצווה', 'בת מצווה', 'חתונה', 'חתונות', 'אירוסין', 'חינה', 'צילומי משפחה בטבע', 'ניו בורן', 'ניובורן', 'יום הולדת', 'בריתה', 'זבד הבת', 'פדיון הבן', 'פדיון', 'בוק', 'גיל מצוות', 'סוגי צילום', 'עוד צילומים'],
+  },
+  preg_packages: {
+    topic: 'pregnancy',
+    button: 'מחירי צילומי הריון',
+    answer: (b) =>
+      `לצילומי הריון יש שתי חבילות: ${p(b, 'preg_short').name} של ${p(b, 'preg_short').duration} (כ־${p(b, 'preg_short').photos} תמונות) ב־${formatPrice(p(b, 'preg_short').price)}, ו${p(b, 'preg_extended').name} של ${p(b, 'preg_extended').duration} (כ־${p(b, 'preg_extended').photos} תמונות) ב־${formatPrice(p(b, 'preg_extended').price)}. המחיר כולל נסיעות. 🤍`,
+    followups: ['preg_diff', 'preg_prepare', 'book_preg'],
+    phrases: ['כמה עולה צילומי הריון', 'כמה עולה צילום הריון', 'מחיר צילומי הריון', 'מחיר צילום הריון', 'מחירי צילומי הריון', 'חבילות הריון', 'חבילות לצילומי הריון', 'חבילה להריון', 'עולה צילומי הריון', 'עולה צילום הריון', '~צילומי הריון', '~צילום הריון', '~הריון', '~בהריון', '~מצלמת הריון'],
+  },
+  preg_diff: {
+    topic: 'pregnancy',
+    button: 'קצרה או מורחבת?',
+    answer: (b) =>
+      `ה${p(b, 'preg_short').name} מתאימה ל${p(b, 'preg_short').fit}. ה${p(b, 'preg_extended').name} מתאימה ל${p(b, 'preg_extended').fit}.`,
+    followups: ['preg_short', 'preg_extended', 'book_preg'],
+    phrases: ['קצרה או מורחבת', 'החבילה הקצרה או', 'הבדל בין הקצרה'],
+  },
+  preg_short: {
+    topic: 'pregnancy',
+    button: 'החבילה הקצרה',
+    answer: (b) =>
+      `בחבילה ה${p(b, 'preg_short').name} יש ${p(b, 'preg_short').duration} של צילומים וכ־${p(b, 'preg_short').photos} תמונות, והיא עולה ${formatPrice(p(b, 'preg_short').price)} כולל נסיעות. היא מתאימה ל${p(b, 'preg_short').fit}.`,
+    followups: ['book_preg', 'preg_extended', 'preg_extra'],
+    phrases: ['קצרה', 'החבילה הקצרה', 'חבילה קצרה', '1250', '80 תמונות'],
+  },
+  preg_extended: {
+    topic: 'pregnancy',
+    button: 'שעה וחצי של צילום',
+    answer: (b) =>
+      `בחבילה ה${p(b, 'preg_extended').name} יש ${p(b, 'preg_extended').duration} של צילומים וכ־${p(b, 'preg_extended').photos} תמונות, והיא עולה ${formatPrice(p(b, 'preg_extended').price)} כולל נסיעות. היא מתאימה ל${p(b, 'preg_extended').fit}.`,
+    followups: ['book_preg', 'preg_short', 'preg_extra'],
+    phrases: ['שעה וחצי', '1450', '120 תמונות'],
+  },
+  preg_extra: {
+    topic: 'pregnancy',
+    button: 'אפשר להאריך?',
+    answer: (b) => `כן, בצילומי הריון אפשר להוסיף חצי שעה של צילומים ב־${formatPrice(b.pregnancyExtraHalfHourPrice)}.`,
+    followups: ['preg_packages', 'preg_prepare', 'book_preg'],
+    phrases: ['חצי שעה נוספת', 'עוד חצי שעה', 'להוסיף חצי שעה', 'תוספת חצי שעה'],
+  },
+  preg_prepare: {
+    topic: 'pregnancy',
+    button: 'מה ללבוש בצילומים?',
+    answer: (b) =>
+      `לפני הצילומים אפשר להתייעץ עם ${b.photographerName} על לבוש ושילובי בגדים, והיא גם שולחת לכם מדריך מפורט. 👗`,
+    followups: ['preg_where', 'preg_diff', 'book_preg'],
+    phrases: ['שילובי בגדים', 'מדריך לבוש', 'החלפת בגדים', 'להחליף בגדים'],
+  },
+  preg_where: {
+    topic: 'pregnancy',
+    button: 'איפה מצלמים הריון?',
+    answer: (b) => `את המקום לצילומים מתאמים עם ${b.photographerName}, ובחבילה המורחבת אפשר גם לגוון במיקומים. 🌿`,
+    followups: ['preg_prepare', 'preg_packages', 'book_preg'],
+    phrases: ['לגוון במיקומים', 'כמה מיקומים'],
+  },
+  preg_flow: {
+    topic: 'pregnancy',
+    button: 'איך זה מתנהל?',
+    answer: (b) => `בצילומי ההריון ${b.photographerName} מדריכה ומכוונת אתכם לאורך כל הזמן, ומתעדת את השמחה שלכם יחד עם המשפחה. 😊`,
+    followups: ['preg_prepare', 'preg_where', 'what_get'],
+    phrases: ['להדריך', 'מדריכה', 'מכוונת', 'פוזות', 'אנחנו לא מצטלמים טוב', 'לא פוטוגניים', 'מתביישים', 'עם הילדים'],
   },
   human: {
     topic: 'intro',
     button: 'לדבר עם צופיה',
     answer: (b) => `אין בעיה, העברתי את הפנייה ל${b.photographerName}, והיא תחזור אליכם בהקדם. 🙏`,
-    followups: ['packages', 'shoot_flow', 'what_get'],
+    followups: ['prices', 'what_get', 'about'],
     phrases: ['לדבר עם צופיה', 'לדבר איתה', 'נציג', 'בן אדם', 'אדם אמיתי', 'שתתקשר', 'תתקשר', 'להתקשר', '~טלפון', '~לדבר', '~שיחה', 'תחזור אליי', 'תחזרי אליי'],
   },
   thanks: {
     topic: 'intro',
     button: 'תודה',
     answer: () => 'בשמחה! 😊 יש עוד משהו שאפשר לעזור בו?',
-    followups: ['packages', 'book_info', 'shoot_flow'],
+    followups: ['prices', 'book_info', 'about'],
     phrases: ['תודה', 'תודה רבה', 'תודה רבה רבה', 'מעולה תודה', 'סבבה', 'אחלה', 'מצוין', 'מעולה', 'יופי', 'הבנתי', 'אוקיי', 'אוקי', 'בסדר'],
   },
   fallback: {
     topic: 'intro',
     button: 'מה אפשר לשאול?',
     answer: () => 'לא בטוח שהבנתי. 🙂 אפשר לבחור נושא מהכפתורים או לכתוב שוב במילים אחרות.',
-    followups: ['packages', 'book_info', 'human'],
+    followups: ['prices', 'book_info', 'human'],
     phrases: [],
   },
 };
@@ -202,6 +273,7 @@ export const NODES = {
 // כפתורים מיוחדים שאינם צמתים של שאלה ותשובה.
 export const ACTION_BUTTONS = {
   book: { title: 'לבדוק תאריך', topic: 'booking' },
+  book_preg: { title: 'לתאם צילומי הריון', topic: 'booking' },
   resume: { title: 'להמשיך בהזמנה', topic: 'booking' },
 };
 

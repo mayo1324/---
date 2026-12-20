@@ -2,7 +2,7 @@
 // כל הודעה ללקוח נבדקת מול כללי האיכות (rules.js), וכל תהליך נבדק שהגיע לתוצאה הנכונה.
 // הרצה: npm run test:1000
 
-import { createBot } from '../src/core/bot.js';
+import { createBot, BRIT_TO_PREG, detectService } from '../src/core/bot.js';
 import { createMemoryStore } from '../src/core/store.js';
 import { defaultBusiness } from '../src/core/business.js';
 import { checkCustomerMessage, checkAdminMessage, checkGraph } from '../src/core/rules.js';
@@ -63,6 +63,7 @@ export async function runSimulation({ conversations = 1000, seed = 20261220, onM
     const adminInbox = [];
 
     const check = (out, fromCustomer) => {
+      if (process.env.DEBUG_CONV === String(i)) for (const m of out) console.log('   <', m.to === phone ? 'C' : 'A', m.meta?.nodeId || m.meta?.step || m.meta?.type, '|', m.body.slice(0, 70));
       if (onMessage) out.forEach(onMessage);
       const toCustomer = out.filter((m) => m.to === phone);
       for (const m of out) {
@@ -87,12 +88,15 @@ export async function runSimulation({ conversations = 1000, seed = 20261220, onM
       return out;
     };
 
+    const debug = process.env.DEBUG_CONV === String(i);
     const say = async (text) => {
+      if (debug) console.log('>>', text, '| state:', store.getConversation(phone)?.state);
       report.inbound += 1;
       t += 20_000 + Math.floor(random() * 90_000);
       return check(await bot.handleInbound({ from: phone, name: profileName, text }), true);
     };
     const press = async (buttonId) => {
+      if (debug) console.log('>> [', buttonId, '] | state:', store.getConversation(phone)?.state);
       report.inbound += 1;
       t += 5_000 + Math.floor(random() * 60_000);
       return check(await bot.handleInbound({ from: phone, name: profileName, buttonId }), true);
@@ -117,14 +121,18 @@ export async function runSimulation({ conversations = 1000, seed = 20261220, onM
         // שואל שאלות בטקסט חופשי, עם ניסוחים שונים
         const n = 2 + Math.floor(random() * 5);
         for (let s = 0; s < n; s += 1) {
-          const [q, expected] = pick(INTENT_CORPUS);
-          const isSocial = expected === 'welcome' || expected === 'thanks';
+          const [q, plain] = pick(INTENT_CORPUS);
+          const isSocial = plain === 'welcome' || plain === 'thanks';
           const text = isSocial ? q : `${pick(PREFIXES)}${q}${pick(SUFFIXES)}`;
+          // אחרי שאלה על צילומי הריון, "איפה מצלמים?" מקבלת את התשובה של צילומי ההריון.
+          const context = detectService(text) || store.getConversation(phone)?.service;
+          const expected = context === 'pregnancy' && BRIT_TO_PREG[plain] ? BRIT_TO_PREG[plain] : plain;
           const flowBefore = store.getConversation(phone)?.state?.startsWith('awaiting_');
           const out = await say(text);
           const reply = out.find((m) => m.to === phone);
           report.intentChecks += 1;
-          const okInFlow = flowBefore && expected === 'book_info' && reply?.meta?.type === 'prompt';
+          // באמצע הזמנה, טקסט שעונה על השלב (למשל "חבילה של 3 שעות") מקדם את ההזמנה במקום לקבל תשובה.
+          const okInFlow = flowBefore && reply?.meta?.type === 'prompt';
           if (reply?.meta?.nodeId !== expected && !okInFlow) fail(i, `זיהוי שגוי: "${text}" → ${reply?.meta?.nodeId || reply?.meta?.type}, צריך ${expected}`);
           if (chance(0.4)) await pressAny();
         }
@@ -168,19 +176,32 @@ export async function runSimulation({ conversations = 1000, seed = 20261220, onM
       const daysAhead = 1 + Math.floor(random() * 60);
       const date = addDays(todayIn(t), daysAhead);
       const [y, m, d] = date.split('-').map(Number);
-      await say(pick(['היי', 'שלום, ברית בעוד כמה ימים', 'כמה עולה צילום ברית?']));
-      if (chance(0.5)) await say(`רוצים להזמין ל-${d}/${m}`);
-      else {
-        await press(chance(0.5) ? 'book' : 'book_info');
-        if (last.meta?.step !== 'date') await press('book');
+      const svc = chance(0.35) ? 'pregnancy' : 'brit';
+      const preg = svc === 'pregnancy';
+      const answerService = async () => {
+        if (last.meta?.step !== 'service') return;
+        if (chance(0.2)) await say(pick(BAD_INPUTS));
+        if (chance(0.6)) await press(`svc:${svc}`);
+        else await say(preg ? 'צילומי הריון' : 'לברית');
+      };
+      if (preg) await say(pick(['היי', 'כמה עולה צילומי הריון?', 'שלום, אני בהריון ורוצה צילומים']));
+      else await say(pick(['היי', 'שלום, ברית בעוד כמה ימים', 'כמה עולה צילום ברית?']));
+      if (chance(0.5)) {
+        await say(preg && chance(0.5) ? `רוצים לתאם צילומי הריון ל-${d}/${m}` : `רוצים להזמין ל-${d}/${m}`);
+        await answerService();
+      } else {
+        await press(preg && chance(0.5) ? 'book_preg' : chance(0.5) ? 'book' : 'book_info');
+        if (!['date', 'service'].includes(last.meta?.step)) await press('book');
+        await answerService();
         if (chance(0.3)) await say(pick(BAD_INPUTS));
         if (chance(0.2)) { await say('מה ללבוש?'); await press('resume'); }
         await say(chance(0.5) ? `${d}/${m}` : `${d}.${m}.${String(y).slice(2)}`);
       }
       if (last.meta?.step !== 'package') { fail(i, 'אחרי התאריך לא נשאלה החבילה', last.body); return; }
-      if (chance(0.3)) { await press('pkg_diff'); await press('resume'); }
-      const pkg = pick(['basic', 'extended']);
+      if (chance(0.3)) { await press(preg ? 'preg_diff' : 'pkg_diff'); await press('resume'); }
+      const pkg = preg ? pick(['preg_short', 'preg_extended']) : pick(['basic', 'extended']);
       if (chance(0.7)) await press(`pkg:${pkg}`);
+      else if (preg) await say(pkg === 'preg_short' ? 'הקצרה' : 'המורחבת, שעה וחצי');
       else await say(pkg === 'basic' ? 'הבסיסית' : 'המורחבת בבקשה');
       if (last.meta?.step !== 'time') { fail(i, 'אחרי החבילה לא נשאלה השעה', last.body); return; }
       const timeMode = pick(['text', 'words', 'unknown', 'bad']);
@@ -198,6 +219,8 @@ export async function runSimulation({ conversations = 1000, seed = 20261220, onM
       const booking = store.listBookings()[0];
       if (!booking || booking.status !== 'pending_availability') { fail(i, 'ההזמנה לא נוצרה'); return; }
       if (booking.date !== date) fail(i, `תאריך שגוי בהזמנה ${booking.date} במקום ${date}`);
+      if (booking.service !== svc) fail(i, `סוג צילום שגוי בהזמנה ${booking.service} במקום ${svc}`);
+      if (booking.packageId !== pkg) fail(i, `חבילה שגויה בהזמנה ${booking.packageId} במקום ${pkg}`);
       const card = adminInbox.find((m) => m.buttons?.some((b) => b.id === `avail_yes:${booking.id}`));
       if (!card) { fail(i, 'הצלמת לא קיבלה את הבקשה'); return; }
       if (chance(0.3)) await say('מה קורה עם הבקשה?');
@@ -257,21 +280,23 @@ export async function runSimulation({ conversations = 1000, seed = 20261220, onM
           if (pt.hour < 9 || pt.hour >= 21 || (pt.weekday === 5 && pt.hour >= 14) || (pt.weekday === 6 && pt.hour < 20)) {
             fail(i, `נשלחה הודעה בשעה אסורה: ${name} ב-${pt.date} ${pt.time} (יום ${pt.weekday})`);
           }
-          if (name === 'shoot_reminder') {
+          if ((name.startsWith('shoot_') || name === 'anniversary') && preg) fail(i, `תבנית של ברית בצילומי הריון: ${name}`);
+          if (name.startsWith('preg_') && !preg) fail(i, `תבנית של הריון בצילום ברית: ${name}`);
+          if (name === 'shoot_reminder' || name === 'preg_reminder') {
             if (daysBetween(pt.date, confirmed.date) !== 1) fail(i, 'התזכורת לא נשלחה יום לפני');
             const waze = msg.buttons.find((b) => b.type === 'url');
             if (!waze?.url.startsWith('https://waze.com/ul?q=')) fail(i, 'אין קישור Waze תקין');
             if (!decodeURIComponent(waze.url).includes(confirmed.location)) fail(i, 'קישור Waze לא למקום הנכון');
           }
-          if (name === 'shoot_reminder_noloc' && confirmed.location) fail(i, 'נשלחה תזכורת בלי מיקום למרות שיש מיקום');
+          if (name.endsWith('_noloc') && confirmed.location) fail(i, 'נשלחה תזכורת בלי מיקום למרות שיש מיקום');
           if (name === 'review_request' && !business.googleReviewUrl) fail(i, 'נשלחה בקשת ביקורת בלי קישור');
           if (name === 'anniversary' && daysBetween(confirmed.date, pt.date) < 365) fail(i, 'ברכת יום שנה מוקדמת');
           if (name === 'lead_followup') fail(i, 'נשלח מעקב ללקוח שכבר הזמין');
         }
       }
-      if (daysAhead >= 2 && !sentAt.shoot_reminder && !sentAt.shoot_reminder_noloc) fail(i, `לא נשלחה תזכורת יום לפני (${confirmed.date})`);
+      if (daysAhead >= 2 && !sentAt.shoot_reminder && !sentAt.shoot_reminder_noloc && !sentAt.preg_reminder && !sentAt.preg_reminder_noloc) fail(i, `לא נשלחה תזכורת יום לפני (${confirmed.date})`);
       if (business.googleReviewUrl && !sentAt.review_request) fail(i, 'לא נשלחה בקשת ביקורת');
-      if (!sentAt.anniversary) {
+      if (!preg && !sentAt.anniversary) {
         fail(i, `לא נשלחה ברכת יום שנה (${confirmed.date})`);
       }
     }
