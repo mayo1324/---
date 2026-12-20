@@ -69,6 +69,7 @@ export function createApp({ config, store, sender, classify = null, morning = nu
   }
 
   const demoFile = path.join(here, '..', '..', 'demo', 'index.html');
+  const coreDir = path.join(here, '..', 'core');
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
@@ -101,6 +102,12 @@ export function createApp({ config, store, sender, classify = null, morning = nu
       }
       if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/demo') && config.demoPage && fs.existsSync(demoFile)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(fs.readFileSync(demoFile));
+        return;
+      }
+      // דף הדמו טוען את מנוע הבוט עצמו (אותם קבצים שהשרת מריץ), כדי שהשיחה בדפדפן תהיה זהה לאמיתית.
+      const core = url.pathname.match(/^\/core\/([a-z-]+\.js)$/);
+      if (req.method === 'GET' && core && config.demoPage && fs.existsSync(path.join(coreDir, core[1]))) {
+        res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' }).end(fs.readFileSync(path.join(coreDir, core[1])));
         return;
       }
       res.writeHead(404).end('not found');

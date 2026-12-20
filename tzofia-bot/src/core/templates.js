@@ -14,7 +14,7 @@ export const TEMPLATES = {
   },
   shoot_reminder: {
     category: 'UTILITY',
-    body: 'היי {{1}}, תזכורת: מחר {{2}} צופיה מגיעה לצילומי המשפחה ב{{3}}. 📸 לניווט אפשר ללחוץ על הכפתור למטה.',
+    body: 'היי {{1}}, תזכורת: מחר {{2}} צופיה מגיעה לצילומי המשפחה, והמקום הוא {{3}}. 📸 לניווט אפשר ללחוץ על הכפתור למטה.',
     example: ['דנה', 'ב־10:00', 'אולם הגן, ירושלים'],
     buttons: [
       { type: 'url', title: 'ניווט ב-Waze', url: 'https://waze.com/ul?{{1}}', example: 'q=Jerusalem&navigate=yes' },

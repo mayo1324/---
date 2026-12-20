@@ -50,7 +50,7 @@ export function createSqliteStore(file) {
       return row(q.getBooking.get(Number(id)));
     },
     updateBooking(id, patch) {
-      const current = this.getBooking(id);
+      const current = row(q.getBooking.get(Number(id)));
       if (!current) return null;
       const next = { ...current, ...patch };
       q.setBooking.run(JSON.stringify(next), Number(id));

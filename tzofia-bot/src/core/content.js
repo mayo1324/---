@@ -66,7 +66,7 @@ export const NODES = {
   travel: {
     topic: 'packages',
     button: 'יש תוספת נסיעות?',
-    answer: (b) => `כשהנסיעה לאירוע ארוכה משעה, מתווספת תוספת נסיעות של ${formatPrice(b.travelFee)}.`,
+    answer: (b) => `כשהנסיעה לאירוע ארוכה משעה, יש תוספת נסיעות של ${formatPrice(b.travelFee)}.`,
     followups: ['where_shoot', 'payment', 'book'],
     phrases: ['נסיעות', 'נסיעה', 'תוספת נסיעות', 'דמי נסיעה', 'מגיעה לכל הארץ', 'כל הארץ', 'רחוק', 'מרחק', '~אזור', 'באיזה אזור', 'צפון', 'דרום', 'מגיעה ל', 'מגיעה עד'],
   },
@@ -104,7 +104,7 @@ export const NODES = {
   editing: {
     topic: 'delivery',
     button: 'איך העריכה?',
-    answer: () => 'העריכה טבעית, ומקפידה שכל תמונה תחמיא לכם. ✨',
+    answer: (b) => `העריכה טבעית, ו${b.photographerName} מקפידה שכל תמונה תחמיא לכם. ✨`,
     followups: ['what_get', 'raw_files', 'about'],
     phrases: ['עריכה', 'עורכת', 'ערוכות', 'פוטושופ', 'מעובדות', 'עיבוד'],
   },

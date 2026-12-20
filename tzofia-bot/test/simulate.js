@@ -29,7 +29,7 @@ const LOCATIONS = ['אולם הגן, ירושלים', 'בית כנסת אוהל 
 const NAMES = ['דנה כהן', 'יוסי לוי', 'מיכל אברהם', 'שירה ומשה פרץ', 'אורי בן דוד', 'רחל'];
 const BAD_INPUTS = ['בלה בלה', '1234567', '?', 'אממ', 'לא יודע מה לכתוב'];
 
-export async function runSimulation({ conversations = 1000, seed = 20261220 } = {}) {
+export async function runSimulation({ conversations = 1000, seed = 20261220, onMessage = null, makeStore = createMemoryStore } = {}) {
   const random = rng(seed);
   const pick = (arr) => arr[Math.floor(random() * arr.length)];
   const chance = (p) => random() < p;
@@ -47,7 +47,7 @@ export async function runSimulation({ conversations = 1000, seed = 20261220 } = 
     report.conversations += 1;
     const startDay = addDays('2027-01-03', Math.floor(random() * 300));
     let t = israelMs(startDay, `${String(9 + Math.floor(random() * 12)).padStart(2, '0')}:${pick(['00', '17', '42'])}`);
-    const store = createMemoryStore();
+    const store = makeStore();
     const business = { ...defaultBusiness, googleReviewUrl: chance(0.5) ? 'https://g.page/r/example/review' : '' };
     const morningMode = pick(['ok', 'ok', 'error', 'none']);
     const morning = morningMode === 'none' ? null : {
@@ -63,6 +63,7 @@ export async function runSimulation({ conversations = 1000, seed = 20261220 } = 
     const adminInbox = [];
 
     const check = (out, fromCustomer) => {
+      if (onMessage) out.forEach(onMessage);
       const toCustomer = out.filter((m) => m.to === phone);
       for (const m of out) {
         if (m.to === ADMIN) {
@@ -246,6 +247,7 @@ export async function runSimulation({ conversations = 1000, seed = 20261220 } = 
         const out2 = bot.runScheduler();
         for (const msg of out2) {
           if (msg.to !== phone) continue;
+          if (onMessage) onMessage(msg);
           report.scheduled += 1;
           for (const pr of checkCustomerMessage(msg)) fail(i, pr, msg.body);
           const name = msg.template.name;
@@ -270,9 +272,7 @@ export async function runSimulation({ conversations = 1000, seed = 20261220 } = 
       if (daysAhead >= 2 && !sentAt.shoot_reminder && !sentAt.shoot_reminder_noloc) fail(i, `לא נשלחה תזכורת יום לפני (${confirmed.date})`);
       if (business.googleReviewUrl && !sentAt.review_request) fail(i, 'לא נשלחה בקשת ביקורת');
       if (!sentAt.anniversary) {
-        const anniv = `${Number(confirmed.date.slice(0, 4)) + 1}${confirmed.date.slice(4)}`;
-        const wd = new Date(`${anniv}T12:00:00Z`).getUTCDay();
-        if (wd !== 6 && !(confirmed.date.endsWith('02-29'))) fail(i, `לא נשלחה ברכת יום שנה (${anniv})`);
+        fail(i, `לא נשלחה ברכת יום שנה (${confirmed.date})`);
       }
     }
   }

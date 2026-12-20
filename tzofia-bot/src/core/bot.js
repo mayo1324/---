@@ -632,9 +632,11 @@ export function createBot(options) {
         continue;
       }
       const [y, m, d] = b.date.split('-');
-      const anniversary = `${Number(y) + 1}-${m}-${d}`;
-      const sinceAnniversary = daysBetween(anniversary, today);
-      if (!quiet && sinceAnniversary >= 0 && sinceAnniversary <= 3 && !sent.anniversary && p.hour >= 10) {
+      const ny = Number(y) + 1;
+      const leap = (ny % 4 === 0 && ny % 100 !== 0) || ny % 400 === 0;
+      const anniversary = `${ny}-${m}-${m === '02' && d === '29' && !leap ? '28' : d}`;
+      // "היום לפני שנה": נשלח רק ביום עצמו (בשבת זה יוצא במוצאי שבת).
+      if (!quiet && today === anniversary && !sent.anniversary && p.hour >= 10) {
         out.push(template(b.phone, 'anniversary', [hi]));
         mark('anniversary');
       }

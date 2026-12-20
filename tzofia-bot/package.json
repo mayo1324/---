@@ -4,11 +4,13 @@
   "description": "בוט וואטסאפ לעסק צילום בריתות: שאלות ותשובות, הזמנת תאריך, תזכורות וקבלות",
   "main": "src/server/main.js",
   "scripts": {
-    "start": "node src/server/main.js",
-    "test": "node --test test/unit/",
+    "start": "node --disable-warning=ExperimentalWarning src/server/main.js",
+    "test": "node --test test/unit/*.test.js",
     "test:1000": "node test/simulate.js 1000",
     "spellcheck": "node scripts/spellcheck.js",
-    "check": "npm test && npm run test:1000 && npm run spellcheck"
+    "check": "npm test && npm run test:1000 && npm run spellcheck",
+    "templates": "node scripts/export-templates.js",
+    "chat": "node scripts/chat.js"
   },
   "license": "ISC",
   "dependencies": {

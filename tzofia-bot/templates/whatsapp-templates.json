@@ -1,0 +1,238 @@
+[
+  {
+    "name": "shoot_tips",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, הברית מתקרבת! 😊 כדאי שהמשפחה הקרובה תהיה מוכנה חצי שעה לפני תחילת האירוע, לצילומי המשפחה.",
+        "example": {
+          "body_text": [
+            [
+              "דנה"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "איך נראה יום הצילום?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "מה כדאי להכין?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shoot_reminder",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, תזכורת: מחר {{2}} צופיה מגיעה לצילומי המשפחה, והמקום הוא {{3}}. 📸 לניווט אפשר ללחוץ על הכפתור למטה.",
+        "example": {
+          "body_text": [
+            [
+              "דנה",
+              "ב־10:00",
+              "אולם הגן, ירושלים"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "ניווט ב-Waze",
+            "url": "https://waze.com/ul?{{1}}",
+            "example": [
+              "https://waze.com/ul?q=Jerusalem&navigate=yes"
+            ]
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "איך נראה יום הצילום?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "shoot_reminder_noloc",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, תזכורת: מחר {{2}} צופיה מגיעה לצילומי המשפחה. 📸 את המיקום המדויק אפשר לתאם איתה.",
+        "example": {
+          "body_text": [
+            [
+              "דנה",
+              "ב־10:00"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "איך נראה יום הצילום?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "מה כדאי להכין?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "review_request",
+    "language": "he",
+    "category": "MARKETING",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, מקווים שנהניתם מהתמונות! 😊 נשמח מאוד אם תכתבו כמה מילים על הצילום בגוגל.",
+        "example": {
+          "body_text": [
+            [
+              "דנה"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "URL",
+            "text": "לכתיבת ביקורת",
+            "url": "https://g.page/r/YOUR-REVIEW-LINK/review"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "עד מתי להוריד?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "lead_followup",
+    "language": "he",
+    "category": "MARKETING",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, רציתי לבדוק אם נשארו שאלות על צילום הברית. 😊",
+        "example": {
+          "body_text": [
+            [
+              "דנה"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "החבילות והמחירים"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "איך מזמינים תאריך?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "anniversary",
+    "language": "he",
+    "category": "MARKETING",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "היי {{1}}, היום לפני שנה צופיה צילמה את הברית שלכם! 🎂 אם תרצו לתאם צילום נוסף, היא תשמח לשמוע.",
+        "example": {
+          "body_text": [
+            [
+              "דנה"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "BUTTONS",
+        "buttons": [
+          {
+            "type": "QUICK_REPLY",
+            "text": "לדבר עם צופיה"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "מי הצלמת?"
+          },
+          {
+            "type": "QUICK_REPLY",
+            "text": "תודה"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "admin_alert",
+    "language": "he",
+    "category": "UTILITY",
+    "components": [
+      {
+        "type": "BODY",
+        "text": "עדכון חדש מהבוט: {{1}}. כדי לראות את הפרטים, כתבי לי \"ממתינים\".",
+        "example": {
+          "body_text": [
+            [
+              "בקשה חדשה לצילום ברית"
+            ]
+          ]
+        }
+      }
+    ]
+  }
+]

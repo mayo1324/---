@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בוט צילום בריתות</title>
+<meta name="claude:search" content="סימולטור של בוט שאלות ותשובות לעסק צילום בריתות. כותבים או לוחצים על כפתורים בטלפון של הלקוח, ורואים במקביל את הטלפון של הצלמת שמאשרת תאריכים ומקדמות. אפשר להריץ את השעון קדימה כדי לראות תזכורות, קישור ניווט וברכת יום שנה. נראה כמו שני מסכי צ'אט זה לצד זה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1626);--ink:light-dark(#14213d,#e9eef7);--muted:light-dark(#5b6782,#9fb0cc);
+  --navy:#1f3a68;--sky:light-dark(#e6f0fb,#14233b);--line:light-dark(#d5e1f0,#243552);
+  --bot:light-dark(#ffffff,#1b2b47);--me:light-dark(#d8ecff,#24497a);--gold:#d4a017;--btn:light-dark(#1f3a68,#9cc3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:22px max(5vw,16px) 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,#fff 0 22px,var(--navy) 22px 30px,#fff 30px 38px,var(--navy) 38px 64px);opacity:.9}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0 0 10px;max-width:68ch;color:#d9e4f5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(5vw,16px);background:var(--sky);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.clock{font-weight:500;margin-inline-end:auto}
+button{font:inherit;cursor:pointer}
+.bar button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bar button.primary{background:var(--gold);border-color:var(--gold);color:#14213d;font-weight:500}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px max(5vw,16px) 32px;max-width:1240px;margin:0 auto}
+.tabs{display:none}
+.phone{display:flex;flex-direction:column;height:min(78vh,760px);border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--sky)}
+.phone h2{margin:0;font-size:17px;font-weight:500;padding:12px 16px;background:var(--navy);color:#fff;display:flex;gap:8px;align-items:baseline}
+.phone h2 small{color:#c6d5ee;font-weight:400;font-size:13px}
+.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.in{align-self:flex-start;background:var(--bot);border-start-start-radius:4px}
+.msg.out{align-self:flex-end;background:var(--me);border-start-end-radius:4px}
+.msg .tag{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.msg time{display:block;font-size:13px;color:var(--muted);text-align:end;margin-top:2px}
+.btns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.btns button,.btns a{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--btn);font-weight:500;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:6px 10px}
+.btns button:disabled{opacity:.55;cursor:default}
+.note{align-self:center;font-size:13px;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 12px}
+form{display:flex;gap:8px;padding:10px;background:var(--bg);border-top:1px solid var(--line)}
+form input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--sky);color:var(--ink)}
+form button{min-width:44px;min-height:44px;border-radius:22px;border:0;background:var(--navy);color:#fff;padding:0 16px}
+.hint{font-size:13px;color:var(--muted);padding:0 max(5vw,16px) 24px;max-width:1240px;margin:0 auto}
+@media(max-width:760px){
+  main{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .tabs{display:flex;gap:8px;padding:12px max(5vw,16px) 0}
+  .tabs button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+  .tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .bar{position:static}
+  .clock{flex-basis:100%}
+  .bar button{flex:1 1 40%;padding:0 8px}
+  .tabs button[data-new]::after{content:" ●";color:var(--gold)}
+  .phone{height:72vh}
+  .phone[hidden-mobile]{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.log{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <h1>הבוט של צופיה, לניסיון</h1>
+  <p>זה המנוע האמיתי של הבוט, שרץ כאן בדפדפן. כתבו שאלה כמו לקוח, או לחצו על הכפתורים. כשמגיעה בקשת הזמנה, עונים עליה בטלפון של צופיה.</p>
+</header>
+<div class="bar">
+  <span class="clock" id="clock"></span>
+  <button id="h1" type="button">+ שעה</button>
+  <button id="d1" type="button">+ יום</button>
+  <button id="jump" type="button" class="primary">ליום שלפני הצילום</button>
+  <button id="reset" type="button">להתחיל מחדש</button>
+</div>
+<div class="tabs" role="tablist">
+  <button id="tabC" type="button" role="tab" aria-selected="true">הלקוח</button>
+  <button id="tabA" type="button" role="tab" aria-selected="false">צופיה</button>
+</div>
+<main>
+  <section class="phone" id="phoneC">
+    <h2>הטלפון של הלקוח <small>דנה</small></h2>
+    <div class="log" id="logC" aria-live="polite"></div>
+    <form id="formC"><input id="inC" autocomplete="off" placeholder="למשל: כמה עולה צילום ברית?"><button type="submit" aria-label="שליחה">שליחה</button></form>
+  </section>
+  <section class="phone" id="phoneA">
+    <h2>הטלפון של צופיה <small>הודעות מהבוט</small></h2>
+    <div class="log" id="logA" aria-live="polite"></div>
+    <form id="formA"><input id="inA" autocomplete="off" placeholder="פקודות: ממתינים, צילומים, סיכום"><button type="submit" aria-label="שליחה">שליחה</button></form>
+  </section>
+</main>
+<p class="hint">דמו בלבד: שום הודעה לא נשלחת לאף אחד, והשם "דנה" הוא לדוגמה. בבוט האמיתי, כפתור הניווט נפתח ב-Waze, והקבלה על המקדמה מופקת במורנינג.</p>
+
+<script type="module">
+import { createBot } from './core/bot.js';
+import { createMemoryStore } from './core/store.js';
+import { israelParts, israelMs, addDays, formatDate } from './core/dates.js';
+
+const ADMIN = '972500000000', CUST = '972520000000', NAME = 'דנה';
+const KEY = 'tzofia-demo-v1';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const HOUR = 3600000, STEP = 15 * 60000;
+
+let state, bot, store, t;
+
+function fresh() {
+  const p = israelParts(Date.now());
+  let start = israelMs(p.date, `${String(Math.min(Math.max(p.hour, 10), 19)).padStart(2, '0')}:00`);
+  if (p.weekday === 6 || (p.weekday === 5 && p.hour >= 13)) start = israelMs(addDays(p.date, p.weekday === 5 ? 2 : 1), '10:00');
+  return { start, actions: [] };
+}
+
+function boot(saved) {
+  state = saved?.start ? saved : fresh();
+  t = state.start;
+  store = createMemoryStore();
+  bot = createBot({ store, now: () => t, adminPhones: [ADMIN], log: () => {} });
+  $('logC').innerHTML = ''; $('logA').innerHTML = '';
+  return replay();
+}
+
+async function replay() {
+  const actions = state.actions; state.actions = [];
+  for (const a of actions) await apply(a, true);
+  if (!actions.length) await apply({ type: 'in', from: CUST, text: 'היי' });
+  render();
+}
+
+async function apply(a, quiet) {
+  state.actions.push(a);
+  if (a.type === 'in') {
+    t += 20000;
+    bubble(a.from, a.text ?? a.label, 'out');
+    show(await bot.handleInbound({ from: a.from, name: a.from === CUST ? NAME : '', text: a.text, buttonId: a.buttonId }));
+  } else if (a.type === 'time') {
+    const before = t;
+    while (t + STEP <= a.to) { t += STEP; show(bot.runScheduler()); }
+    t = a.to;
+    note(`⏩ ${Math.round((t - before) / HOUR)} שעות קדימה`);
+  }
+  if (!quiet) save();
+  render();
+}
+
+function stamp() { const p = israelParts(t); return p.time; }
+
+function bubble(to, text, dir, buttons = [], tag = '') {
+  const log = to === ADMIN ? $('logA') : $('logC');
+  const el = document.createElement('div');
+  el.className = `msg ${dir}`;
+  el.innerHTML = `${tag ? `<span class="tag">${esc(tag)}</span>` : ''}${esc(text)}${buttons.length ? `<div class="btns">${buttons.map((b, i) =>
+    b.url ? `<a href="${esc(b.url.startsWith('http') ? b.url : '#')}" target="_blank" rel="noopener">${esc(b.title)} ↗</a>`
+      : `<button type="button" data-i="${i}">${esc(b.title)}</button>`).join('')}</div>` : ''}<time>${stamp()}</time>`;
+  el.querySelectorAll('button[data-i]').forEach((btn) => btn.addEventListener('click', () => {
+    const b = buttons[Number(btn.dataset.i)];
+    apply({ type: 'in', from: to, buttonId: b.id, label: b.title });
+  }));
+  log.append(el);
+  log.scrollTop = log.scrollHeight;
+  const tabEl = to === ADMIN ? $('tabA') : $('tabC');
+  if (dir === 'in' && tabEl.getAttribute('aria-selected') === 'false') tabEl.dataset.new = '1';
+}
+
+function note(text) {
+  for (const log of [$('logC'), $('logA')]) {
+    const el = document.createElement('div'); el.className = 'note'; el.textContent = text; log.append(el); log.scrollTop = log.scrollHeight;
+  }
+}
+
+function show(messages) {
+  for (const m of messages) {
+    const tag = m.kind === 'template' ? (m.to === ADMIN ? 'עדכון' : 'הודעה יזומה') : '';
+    bubble(m.to, m.body, 'in', m.buttons || [], tag);
+  }
+}
+
+function nextShoot() {
+  return store.listBookings().filter((b) => b.status === 'confirmed' && israelMs(b.date, '23:59') > t).sort((a, b) => a.date.localeCompare(b.date))[0];
+}
+
+function render() {
+  const p = israelParts(t);
+  $('clock').textContent = `🕒 ${formatDate(p.date)}, ${p.time}`;
+  const shoot = nextShoot();
+  $('jump').disabled = !shoot;
+  $('jump').title = shoot ? '' : 'קודם צריך הזמנה מאושרת: בקשה, אישור של צופיה ומקדמה';
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  window.claude?.hot?.snapshot?.(() => state);
+}
+
+function jumpTo(target) { if (target > t) apply({ type: 'time', to: target }); }
+
+$('h1').addEventListener('click', () => jumpTo(t + HOUR));
+$('d1').addEventListener('click', () => jumpTo(t + 24 * HOUR));
+$('jump').addEventListener('click', () => {
+  const b = nextShoot(); if (!b) return;
+  jumpTo(israelMs(addDays(b.date, -1), '20:30'));
+});
+$('reset').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch {} boot(null).then(save); });
+
+for (const [form, input, who] of [['formC', 'inC', CUST], ['formA', 'inA', ADMIN]]) {
+  $(form).addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = $(input).value.trim();
+    if (!text) return;
+    $(input).value = '';
+    apply({ type: 'in', from: who, text });
+  });
+}
+
+const tab = (showC) => {
+  $('tabC').setAttribute('aria-selected', String(showC)); $('tabA').setAttribute('aria-selected', String(!showC));
+  $('phoneC').toggleAttribute('hidden-mobile', !showC); $('phoneA').toggleAttribute('hidden-mobile', showC);
+  delete (showC ? $('tabC') : $('tabA')).dataset.new;
+};
+$('tabC').addEventListener('click', () => tab(true));
+$('tabA').addEventListener('click', () => tab(false));
+tab(true);
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch {}
+const start = (data) => boot(data?.start ? data : saved).then(save);
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? null);
+</script>
+</body>
+</html>

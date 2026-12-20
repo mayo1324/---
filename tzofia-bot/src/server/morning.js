@@ -1,6 +1,8 @@
 // חיבור למורנינג (חשבונית ירוקה): הפקת קבלה על המקדמה, כשהצלמת מאשרת שהמקדמה התקבלה.
 // לפני הפעלה אמיתית: לבדוק בסביבת הבדיקות של מורנינג (MORNING_SANDBOX=true) את סוג המסמך ואת סוג התשלום.
 
+import { todayIn } from '../core/dates.js';
+
 const PROD = 'https://api.greeninvoice.co.il/api/v1';
 const SANDBOX = 'https://sandbox.d.greeninvoice.co.il/api/v1';
 
@@ -41,7 +43,7 @@ export function createMorningClient({
   }
 
   async function createDepositReceipt({ booking, business }) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayIn(Date.now());
     const doc = await request('/documents', {
       type: documentType,
       lang: 'he',
