@@ -5,10 +5,11 @@ import { computePosition, daysBetween, sortTrades, unrealized } from '../lib/pos
 import { clock, day, localDate, parseNum, pct, qty, usd, usdSigned } from '../lib/format.ts';
 import { SECTORS } from '../lib/sectors.ts';
 import type { NoteData, PlanData, Rec, StateData, StockData, TradeData } from '../lib/types.ts';
-import { app, changeOf, loadBars, notes, plan, positionOf, priceOf, put, refreshQuotes, remove, removeStock, stateDefs, stateLog, stateOf, stock, trades, useStore } from '../store.ts';
+import { app, changeOf, loadBars, loadInfo, notes, plan, positionOf, priceOf, put, refreshQuotes, remove, removeStock, stateDefs, stateLog, stateOf, stock, trades, useStore } from '../store.ts';
 import { confirmDelete, errorText, Grow, Icon, Logo, N, Sheet, toast, tone } from './bits.tsx';
 import { Chart } from './Chart.tsx';
 import { Status } from './Home.tsx';
+import { copyPack, Research } from './Research.tsx';
 import { go } from '../route.ts';
 
 export function Stock({ ticker }: { ticker: string }) {
@@ -17,7 +18,7 @@ export function Stock({ ticker }: { ticker: string }) {
   const [picking, setPicking] = useState(false);
   const [editing, setEditing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
-  useEffect(() => { loadBars(ticker); refreshQuotes(ticker); }, [ticker]);
+  useEffect(() => { loadBars(ticker); refreshQuotes(ticker); loadInfo(ticker, true); }, [ticker]);
   if (!rec) return <main class="stock"><a class="round" href="#" aria-label="חזרה"><Icon name="back" /></a><div class="empty"><p>המניה <N>{ticker}</N> לא נמצאת אצלך.</p><a class="btn" href="#">לכל המניות</a></div></main>;
 
   const price = priceOf(ticker), change = changeOf(ticker);
@@ -39,6 +40,7 @@ export function Stock({ ticker }: { ticker: string }) {
           <Plan ticker={ticker} key={ticker} />
         </div>
       </div>
+      <Research ticker={ticker} />
       {note === null && <button class="write" onClick={() => setNote('')}><Icon name="pen" /><span>מה הבנת על <N>{ticker}</N>?</span></button>}
       {note !== null && <Composer ticker={ticker} id={note} onClose={() => setNote(null)} />}
       {picking && <StatePicker ticker={ticker} onClose={() => setPicking(false)} />}
@@ -50,9 +52,10 @@ export function Stock({ ticker }: { ticker: string }) {
 function Updated({ ticker }: { ticker: string }) {
   const q = app.quotes[ticker];
   if (!q) return <>{app.quoteError ? errorText(app.quoteError) : app.bars[ticker] ? <>סגירה מ-<N>{day(app.bars[ticker].rows.at(-1)![0])}</N></> : 'מחיר נטען'}</>;
-  const now = Date.now(), open = !backend.demo && marketOpen(now);
+  const now = Date.now(), open = !backend.page && marketOpen(now);
   if (open && now - q.fetchedAt > 5 * 60_000) return <span class="old">נתון ישן, מ-<N>{day(q.at)}</N> <N>{clock(q.at)}</N></span>;
   if (open && now - q.at < 20 * 60_000) return <>עודכן <N>{clock(q.at)}</N></>;
+  if (backend.page && now - q.at > 5 * 864e5) return <span class="old">נתון ישן, מ-<N>{day(q.at)}</N></span>;
   return <>מחיר אחרון, <N>{day(q.at)}</N> <N>{clock(q.at)}</N></>;
 }
 
@@ -81,6 +84,8 @@ function EditStock({ rec, onClose }: { rec: Rec<StockData>; onClose: () => void 
     <Sheet title="פרטי המניה" onClose={onClose}>
       <label class="field">שם<input id="stock-name" dir="auto" value={rec.data.name} onChange={(e) => { const name = e.currentTarget.value.trim(); if (name) save({ name }); }} /></label>
       <label class="field">תחום<select id="stock-sector" value={rec.data.sector} onChange={(e) => save({ sector: e.currentTarget.value })}>{SECTORS.map((s) => <option key={s}>{s}</option>)}</select></label>
+      <p><button class="btn" onClick={() => copyPack(rec.ticker!)}>העתקת תיק המניה</button></p>
+      <p class="soft hint">כל מה שיש כאן על המניה כטקסט אחד, כולל מה שכתבת, להדבקה בשיחה.</p>
       <button class="btn danger" onClick={() => { onClose(); confirmDelete({
         title: `למחוק את ${rec.ticker}?`, text: 'יימחקו גם ההערות, המהלך, המצבים והעסקאות שלה.', go: 'מחיקת המניה', done: `${rec.ticker} נמחקה`,
         run: () => { const undo = removeStock(rec.ticker!); go(''); return undo; },
@@ -218,8 +223,7 @@ function Composer({ ticker, id: first, onClose }: { ticker: string; id: string; 
     setBusy(true);
     for (const f of files) {
       if (!f.type.startsWith('image/')) continue;
-      const img = 'img-' + crypto.randomUUID();
-      try { await backend.putImage(img, await shrink(f)); save({ images: [...now.current.images, img] }); }
+      try { const img = await backend.putImage(await shrink(f)); save({ images: [...now.current.images, img] }); }
       catch { toast('התמונה לא נשמרה. אפשר לנסות שוב או לבחור תמונה אחרת'); }
     }
     setBusy(false);

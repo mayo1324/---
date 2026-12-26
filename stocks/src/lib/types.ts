@@ -1,4 +1,4 @@
-export type Kind = 'stock' | 'note' | 'plan' | 'state' | 'trade' | 'setting';
+export type Kind = 'stock' | 'note' | 'plan' | 'state' | 'trade' | 'setting' | 'brief';
 
 export interface Rec<T = unknown> {
   id: string;
@@ -22,6 +22,31 @@ export interface Bars { rows: Bar[]; fetchedAt: number; stale: boolean }
 export interface Quote { price: number; prevClose: number; open: number; high: number; low: number; at: number; fetchedAt: number }
 export interface SearchHit { ticker: string; name: string }
 export interface Profile { ticker: string; name: string; industry: string; logo: string | null }
+
+export interface NewsItem { title: string; source: string; at: number; summary: string; url: string; image: string | null }
+export interface Info {
+  news: NewsItem[];
+  /** Dollars, percents and multiples as the source gives them; null when it has none. */
+  numbers: { marketCap: number | null; pe: number | null; dividend: number | null; beta: number | null; high52: number | null; low52: number | null };
+  ratings: { buy: number; hold: number; sell: number } | null;
+  surprises: { period: string; actual: number; estimate: number }[];
+  next: { date: string; eps: number | null } | null;
+  filing: { cik: string; filed: string; form: string; url: string } | null;
+  fetchedAt: number;
+}
+export interface Quarter { end: string; revenue: number | null; income: number | null; cash: number | null; free: number | null; gross: number | null; operating: number | null }
+export interface Report { quarters: Quarter[]; cash: Amount | null; debt: Amount | null; inventory: Amount | null; filed: string; currency?: string }
+export interface Amount { now: number; before: number | null }
+
+/** Hebrew text written by Claude outside the site and stored here. */
+export interface Brief {
+  does: string; earns: string; moving: string; guidance: string;
+  pros: string[]; cons: string[];
+  sources: { name: string; url: string; date: string }[];
+  /** By article address. `basis` says whether the whole article was read or only its headline. */
+  news: Record<string, { title: string; what: string; why: string; basis: 'article' | 'headline' }>;
+  writtenAt: number;
+}
 
 export const DEFAULT_STATES: StateDef[] = [
   { id: 'broken', name: 'שבורה', about: 'ירדה חזק ועדיין עושה שפלים חדשים' },

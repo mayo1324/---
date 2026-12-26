@@ -94,3 +94,54 @@ it('marks old history as old when the source is down, and reports when there is 
   expect(await (await call('bars/NVDA')).json()).toMatchObject({ stale: true });
   expect((await call('bars/AAPL')).status).toBe(429);
 });
+
+const sources = (over: Record<string, () => Response> = {}) => vi.stubGlobal('fetch', async (u: string | URL) => {
+  const p = new URL(String(u)).pathname.replace(/^\/api\/v1/, '');
+  const now = Math.floor(Date.now() / 1000), soon = new Date(Date.now() + 9 * 864e5).toISOString().slice(0, 10);
+  const all: Record<string, () => Response> = {
+    '/company-news': () => Response.json([{ headline: 'NVDA opens a lab', source: 'Reuters', datetime: now, summary: 's', url: 'https://n.test/1', image: 'http://insecure/x.jpg' }, { headline: 'Unrelated', source: 'X', datetime: now, summary: '', url: 'https://n.test/2', image: '' }]),
+    '/stock/metric': () => Response.json({ metric: { marketCapitalization: 3400000, peTTM: 15.2, beta: 1.6, '52WeekHigh': 200, '52WeekLow': 80 } }),
+    '/stock/recommendation': () => Response.json([{ period: '2026-11-01', strongBuy: 1, buy: 1, hold: 1, sell: 0, strongSell: 0 }, { period: '2026-12-01', strongBuy: 10, buy: 20, hold: 5, sell: 1, strongSell: 1 }]),
+    '/stock/earnings': () => Response.json([{ period: '2026-09-30', actual: 2, estimate: 1.9 }, { period: '2026-06-30', actual: 1, estimate: null }]),
+    '/calendar/earnings': () => Response.json({ earningsCalendar: [{ date: soon, epsEstimate: 2.1 }] }),
+    '/stock/filings': () => Response.json([{ cik: '1045810', form: '4', filedDate: '2026-12-20 00:00:00', reportUrl: 'https://sec/4' }, { cik: '1045810', form: '10-Q', filedDate: '2026-12-09 00:00:00', reportUrl: 'https://sec/q' }]),
+    '/api/xbrl/companyfacts/CIK0001045810.json': () => Response.json({ facts: {} }), ...over,
+  };
+  return (all[p] ?? (() => new Response('', { status: 500 })))();
+});
+it('gathers news, numbers, analysts and dates for one stock', async () => {
+  sources();
+  const i = await (await call('info/NVDA')).json() as any;
+  expect(i.news).toEqual([expect.objectContaining({ url: 'https://n.test/1', image: null })]);
+  expect(i.numbers.marketCap).toBe(3.4e12);
+  expect(i.ratings).toEqual({ buy: 30, hold: 5, sell: 2 });
+  expect(i.surprises).toHaveLength(1);
+  expect(i.next.eps).toBe(2.1);
+  expect(i.filing).toEqual({ cik: '0001045810', filed: '2026-12-09', form: '10-Q', url: 'https://sec/q' });
+  expect(await (await call('facts/NVDA')).json()).toEqual({ facts: {} });
+});
+it('leaves a failed part empty instead of failing the rest', async () => {
+  sources({ '/stock/recommendation': () => new Response('', { status: 500 }) });
+  const i = await (await call('info/NVDA')).json() as any;
+  expect(i.ratings).toBeNull();
+  expect(i.news).toHaveLength(1);
+});
+it('lets the writer add Hebrew text and nothing else', async () => {
+  sources();
+  env.WRITER_TOKEN = 'w'.repeat(32);
+  await post('records', { items: [rec(), rec({ id: 'stock:NVDA', kind: 'stock', data: { name: 'NVIDIA' } })] });
+  const as = (path: string, init: RequestInit = {}, token = env.WRITER_TOKEN) => call(path, { ...init, headers: { cookie: '', authorization: 'Bearer ' + token } });
+  expect((await as('writer', {}, 'x'.repeat(32))).status).toBe(401);
+  expect((await as('records')).status).toBe(401);
+  expect(await (await as('writer')).json()).toEqual([{ ticker: 'NVDA', name: 'NVIDIA' }]);
+  expect(JSON.stringify(await (await as('writer/NVDA')).json())).not.toContain('"images":[]');
+  const brief = { does: 'א', earns: 'ב', moving: 'ג', guidance: '', pros: ['1'], cons: [], sources: [], news: { 'https://n.test/1': { title: 'ת', what: 'מ', why: 'ל', basis: 'article' } } };
+  const put = (b: unknown, t = 'NVDA') => as('writer/' + t, { method: 'PUT', body: JSON.stringify(b) });
+  expect((await put(brief)).status).toBe(200);
+  expect((await put({ ...brief, sources: [{ name: 'x', url: 'javascript:1', date: '' }] })).status).toBe(400);
+  expect((await put(brief, 'AAPL')).status).toBe(404);
+  const saved = (await (await call('records')).json() as any[]).find((r) => r.kind === 'brief');
+  expect(saved.data.news['https://n.test/1'].title).toBe('ת');
+  env.WRITER_TOKEN = undefined;
+  expect((await as('writer', {}, '')).status).toBe(401);
+});

@@ -8,6 +8,8 @@ import { go } from '../route.ts';
 
 const toData = (b: Blob) => new Promise<string>((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result)); f.onerror = () => no(f.error); f.readAsDataURL(b); });
 
+const fromData = (url: string) => { const [head, body] = url.split(','); return new Blob([Uint8Array.from(atob(body), (c) => c.charCodeAt(0))], { type: /data:([^;]+)/.exec(head)?.[1] ?? 'image/jpeg' }); };
+
 export function Prefs() {
   useStore();
   const defs = stateDefs();
@@ -24,11 +26,7 @@ export function Prefs() {
         if (!r.ok) throw new Error('image');
         images[id] = await toData(await r.blob());
       }
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'stocks', version: 1, savedAt: new Date().toISOString(), records, images })], { type: 'application/json' }));
-      a.download = `stocks-backup-${localDate()}.json`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+      await backend.download(`stocks-backup-${localDate()}.json`, new Blob([JSON.stringify({ app: 'stocks', version: 1, savedAt: new Date().toISOString(), records, images })], { type: 'application/json' }));
     } catch { toast('הגיבוי לא הושלם. כדאי לבדוק את החיבור ולנסות שוב'); }
     setBusy('');
   };
@@ -37,8 +35,9 @@ export function Prefs() {
     try {
       const d = JSON.parse(await file.text()) as { app?: string; records?: Rec[]; images?: Record<string, string> };
       if (d.app !== 'stocks' || !Array.isArray(d.records)) throw new Error('format');
-      for (const [id, url] of Object.entries(d.images ?? {})) await backend.putImage(id, await (await fetch(url)).blob());
-      restore(d.records);
+      const moved = new Map<string, string>();
+      for (const [id, url] of Object.entries(d.images ?? {})) moved.set(id, await backend.putImage(fromData(url)));
+      restore(d.records.map((r) => (r.kind === 'note' ? { ...r, data: { ...(r.data as NoteData), images: (r.data as NoteData).images.map((i) => moved.get(i) ?? i) } } : r)));
       toast('שוחזר הכול מהגיבוי');
     } catch { toast('הקובץ הזה לא נקרא כגיבוי של האתר'); }
     setBusy('');
@@ -63,12 +62,11 @@ export function Prefs() {
       </section>
       <section class="part">
         <h2>גיבוי</h2>
-        {backend.demo ? <p class="soft">בהדגמה אין הורדת גיבוי. באתר עצמו יורד מכאן קובץ עם הכול, כולל תמונות.</p> : <>
           <p class="soft">קובץ אחד עם כל המניות, ההערות, העסקאות והתמונות. שחזור מוסיף ומעדכן, ולא מוחק דבר.</p>
           <div class="row"><button class="btn main" disabled={Boolean(busy)} onClick={backup}>{busy || 'הורדת גיבוי'}</button>
-            <label class="btn">שחזור מקובץ<input type="file" accept="application/json,.json" hidden disabled={Boolean(busy)} onChange={(e) => { const el = e.currentTarget, f = el.files?.[0]; if (f) load(f).then(() => { el.value = ''; }); }} /></label></div></>}
+            <label class="btn">שחזור מקובץ<input type="file" accept="application/json,.json" hidden disabled={Boolean(busy)} onChange={(e) => { const el = e.currentTarget, f = el.files?.[0]; if (f) load(f).then(() => { el.value = ''; }); }} /></label></div>
       </section>
-      {!backend.demo && <section class="part"><button class="btn" onClick={async () => { await backend.logout(); app.phase = 'login'; location.hash = ''; location.reload(); }}>יציאה מהחשבון</button></section>}
+      {!backend.page && <section class="part"><button class="btn" onClick={async () => { await backend.logout(); app.phase = 'login'; location.hash = ''; location.reload(); }}>יציאה מהחשבון</button></section>}
     </main>
   );
 }

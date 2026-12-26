@@ -1,6 +1,6 @@
-// Folds the demo build into one HTML file.
+// Folds the page build into one HTML file.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
-const dir = new URL('../dist-demo/', import.meta.url);
+const dir = new URL('../dist-page/', import.meta.url);
 const files = readdirSync(new URL('assets/', dir));
 const get = (ext) => files.filter((f) => f.endsWith(ext)).map((f) => readFileSync(new URL('assets/' + f, dir), 'utf8')).join('\n');
 const html = readFileSync(new URL('index.html', dir), 'utf8')

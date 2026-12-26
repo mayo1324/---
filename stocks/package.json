@@ -4,11 +4,12 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "demo": "python3 scripts/demo-data.py && vite build --mode demo && node scripts/inline.mjs",
+    "page": "vite build --mode page && node scripts/inline.mjs",
     "dev": "vite build && wrangler dev",
     "db:local": "wrangler d1 migrations apply stocks --local",
     "test": "vitest run",
     "check": "tsc --noEmit",
+    "page:check": "node scripts/page-check.cjs",
     "deploy": "vite build && wrangler d1 migrations apply stocks --remote && wrangler deploy"
   },
   "dependencies": {
@@ -21,7 +22,6 @@
     "@cloudflare/workers-types": "^5.20261223.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.12",
-    "simple-icons": "^16.41.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",

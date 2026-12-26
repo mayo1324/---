@@ -3,7 +3,7 @@ import { backend } from '#backend';
 import { ApiError } from './backend.ts';
 import { marketOpen, withQuote } from './lib/market.ts';
 import { computePosition } from './lib/position.ts';
-import { DEFAULT_STATES, type Bar, type Bars, type Kind, type NoteData, type PlanData, type Quote, type Rec, type StateData, type StateDef, type StockData, type TradeData } from './lib/types.ts';
+import { DEFAULT_STATES, type Bar, type Bars, type Brief, type Info, type Kind, type NoteData, type PlanData, type Quote, type Rec, type Report, type StateData, type StateDef, type StockData, type TradeData } from './lib/types.ts';
 
 const PENDING = 'stocks-pending-v1';
 const records = new Map<string, Rec>();
@@ -15,8 +15,16 @@ export const app = {
   save: 'saved' as 'saved' | 'saving' | 'failed',
   quotes: {} as Record<string, Quote>,
   quoteError: null as string | null,
+  why: '',
   bars: {} as Record<string, Bars>,
   barErrors: {} as Record<string, string>,
+  info: {} as Record<string, Info>,
+  infoErrors: {} as Record<string, string>,
+  /** null: the company has no report we can read. */
+  reports: {} as Record<string, Report | null>,
+  reportErrors: {} as Record<string, string>,
+  ready: {} as Record<string, Brief | null>,
+  pictures: {} as Record<string, Record<string, string>>,
 };
 let version = 0;
 const emit = () => { version++; listeners.forEach((f) => f()); };
@@ -41,6 +49,11 @@ export const positionOf = (t: string) => computePosition(trades(t).map((r) => r.
 export const stateLog = (t: string) => of<StateData>('state', t).sort((a, b) => b.data.at - a.data.at);
 export const stateDefs = () => (records.get('setting:states')?.data as StateDef[] | undefined) ?? DEFAULT_STATES;
 export const stateOf = (t: string) => { const now = stateLog(t)[0]; return now && stateDefs().find((s) => s.id === now.data.state); };
+/** The newer of what a person asked for here and what arrived with the market data. */
+export const briefOf = (t: string): Brief | null => {
+  const own = of<Brief>('brief', t)[0]?.data, ready = app.ready[t];
+  return own && (!ready || own.writtenAt >= ready.writtenAt) ? own : ready ?? null;
+};
 export const allRecords = () => [...records.values()].filter((r) => !r.deleted);
 
 const newId = (kind: Kind) => `${kind}:${crypto.randomUUID()}`;
@@ -67,7 +80,6 @@ function commit(items: Rec[]) {
 
 // Unsent writing also sits in the browser, so a dropped connection or a closed tab loses nothing.
 function keepPending() {
-  if (backend.demo) return;
   try { localStorage.setItem(PENDING, JSON.stringify([...pending.values()])); } catch { /* storage full or blocked */ }
 }
 let timer = 0, sending = false;
@@ -91,19 +103,27 @@ export async function flush() {
 
 export async function start() {
   try {
-    const loaded = await backend.load();
+    const loaded = await backend.load((items, own) => {
+      if (own) return commit(items);
+      // Another device wrote: take what is newer than what is here.
+      const fresh = items.filter((r) => r.updatedAt > (records.get(r.id)?.updatedAt ?? 0));
+      if (!fresh.length) return;
+      const before = new Set(stocks().map((r) => r.ticker));
+      fresh.forEach((r) => records.set(r.id, r));
+      emit();
+      if (stocks().some((r) => !before.has(r.ticker))) { refreshQuotes(); loadAll(); }
+    });
     records.clear();
     loaded.forEach((r) => records.set(r.id, r));
-    if (!backend.demo) {
-      try { (JSON.parse(localStorage.getItem(PENDING) ?? '[]') as Rec[]).forEach((r) => pending.set(r.id, r)); } catch { /* nothing kept */ }
-    }
+    try { (JSON.parse(localStorage.getItem(PENDING) ?? '[]') as Rec[]).forEach((r) => pending.set(r.id, r)); } catch { /* nothing kept */ }
     pending.forEach((r) => { if (r.updatedAt >= (records.get(r.id)?.updatedAt ?? 0)) records.set(r.id, r); });
     app.phase = 'ready';
     emit();
     flush();
     refreshQuotes();
-    loadAllBars();
+    loadAll();
   } catch (e) {
+    app.why = e instanceof ApiError ? e.code : 'server';
     app.phase = e instanceof ApiError && ['signed_out', 'no_password'].includes(e.code) ? 'login' : 'offline';
     emit();
   }
@@ -137,6 +157,37 @@ async function loadAllBars(force = false) {
   if (stocks().some((r) => app.barErrors[r.ticker!] === 'source_busy')) setTimeout(() => loadAllBars(), 61_000);
 }
 
+const loadingInfo = new Set<string>();
+/** News, analysts and dates; the report and ready texts too when `deep`. */
+export async function loadInfo(t: string, deep = false) {
+  const key = t + deep;
+  if (loadingInfo.has(key)) return;
+  loadingInfo.add(key);
+  try {
+    if (!app.info[t]) app.info[t] = await backend.info(t);
+    delete app.infoErrors[t];
+  } catch (e) { app.infoErrors[t] = e instanceof ApiError ? e.code : 'server'; }
+  emit();
+  if (app.ready[t] === undefined) { app.ready[t] = await backend.brief(t).catch(() => null); emit(); }
+  if (deep) {
+    if (app.reports[t] === undefined) {
+      try { app.reports[t] = await backend.report(t, app.info[t]?.filing?.filed ?? null); delete app.reportErrors[t]; }
+      catch (e) { app.reportErrors[t] = e instanceof ApiError ? e.code : 'server'; }
+      emit();
+    }
+    app.pictures[t] ??= await backend.pictures(t).catch(() => ({}));
+    emit();
+  }
+  loadingInfo.delete(key);
+}
+async function loadAll() {
+  loadAllBars();
+  for (const r of stocks()) await loadInfo(r.ticker!);
+  // Pictures last: they are the heaviest part and nothing waits for them.
+  for (const r of stocks()) app.pictures[r.ticker!] ??= await backend.pictures(r.ticker!).catch(() => ({}));
+  emit();
+}
+
 /** Daily candles with the live price on the last one. */
 export function liveBars(t: string): Bar[] { return withQuote(app.bars[t]?.rows ?? [], app.quotes[t]); }
 export function priceOf(t: string): number | null { return app.quotes[t]?.price ?? app.bars[t]?.rows.at(-1)?.[4] ?? null; }
@@ -151,7 +202,7 @@ export function changeOf(t: string): number | null {
 export function watch(getOpen: () => string | null) {
   let n = 0;
   const run = () => {
-    if (backend.demo || document.hidden || app.phase !== 'ready') return;
+    if (backend.page || document.hidden || app.phase !== 'ready') return;
     n++;
     const open = getOpen();
     if (marketOpen(Date.now())) { if (n % 4 === 0) refreshQuotes(); else if (open) refreshQuotes(open); }

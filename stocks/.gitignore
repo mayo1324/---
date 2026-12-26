@@ -1,7 +1,8 @@
 node_modules
 dist
-dist-demo
 .wrangler
 .dev.vars
-demo/data.json
 shots
+dist-page
+page/data
+page/data-parts

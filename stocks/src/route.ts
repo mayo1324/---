@@ -4,6 +4,9 @@ export const route = () => decodeURIComponent(location.hash.slice(1));
 export const openTicker = () => (route().startsWith('s-') ? route().slice(2) : null);
 const scroll: Record<string, number> = {};
 let last = route();
+/** The stock whose page was open last, once: the home page brings its card into view. */
+export const cameFrom = () => { const t = opened; opened = ''; return t; };
+let opened = '';
 let redraw: (r: string) => void = () => {};
 const settle = () => new Promise((r) => setTimeout(r, 30));
 
@@ -12,6 +15,7 @@ async function draw(from?: HTMLElement) {
   if (next === last) return;
   scroll[last] = scrollY;
   const back = last.startsWith('s-') ? last.slice(2) : '';
+  if (back) opened = back;
   const update = async () => {
     if (from) from.style.viewTransitionName = '';
     last = next; redraw(next); await settle();

@@ -42,7 +42,7 @@ function App() {
     <>
       <Space />
       {app.phase === 'login' ? <Login />
-        : app.phase === 'offline' ? <main class="login"><div><h1>אין חיבור</h1><p class="soft">לא הצלחתי להגיע לשרת. מה שכתבת ועוד לא נשלח שמור בטלפון.</p><button class="btn main" onClick={start}>לנסות שוב</button></div></main>
+        : app.phase === 'offline' ? <main class="login"><div><h1>{app.why === 'no_store' ? 'צריך להיכנס לחשבון' : 'אין חיבור'}</h1><p class="soft">{app.why === 'no_store' ? 'המניות שלך נשמרות בחשבון Claude שלך. כדאי לפתוח את העמוד מתוך האפליקציה או מ-claude.ai כשהחשבון מחובר.' : 'לא הצלחתי להגיע לנתונים שלך. מה שכתבת ועוד לא נשלח שמור במכשיר הזה.'}</p><button class="btn main" onClick={start}>לנסות שוב</button></div></main>
         : app.phase === 'loading' ? <main class="login"><p class="soft">טוען את המניות</p></main>
         : r.startsWith('s-') ? <Stock key={r} ticker={r.slice(2)} /> : r === 'prefs' ? <Prefs /> : <Home />}
       <Overlays />

@@ -1,7 +1,8 @@
-// Stands in for Finnhub and Twelve Data in local tests, using demo/data.json.
+// Stands in for Finnhub and Twelve Data in local tests, using page/data.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
-const { stocks } = JSON.parse(readFileSync(new URL('../demo/data.json', import.meta.url)));
+import { unpackBars } from '../src/lib/pack.ts';
+const stocks = Object.fromEntries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((i) => JSON.parse(readFileSync(new URL(`../page/data/s/${i}.json`, import.meta.url)))).map((s) => [s.t, { ...s, rows: unpackBars(s.b) }]));
 createServer((req, res) => {
   const u = new URL(req.url, 'http://x'), s = stocks[u.searchParams.get('symbol')], q = (u.searchParams.get('q') ?? '').toLowerCase();
   const [prev, last] = s?.rows.slice(-2) ?? [];

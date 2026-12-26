@@ -1,11 +1,12 @@
 import { barsFresh, marketOpen } from '../src/lib/market.ts';
-import type { Bar, Bars, Kind, Profile, Quote, Rec, SearchHit } from '../src/lib/types.ts';
+import { pickNews } from '../src/lib/news.ts';
+import type { Bar, Bars, Brief, Info, Kind, Profile, Quote, Rec, Report, SearchHit } from '../src/lib/types.ts';
 
-interface Env { DB: D1Database; ASSETS: Fetcher; APP_PASSWORD?: string; FINNHUB_KEY?: string; TWELVE_KEY?: string; /** Tests only: a local stand-in for both sources. */ SOURCES_URL?: string }
+interface Env { DB: D1Database; ASSETS: Fetcher; APP_PASSWORD?: string; FINNHUB_KEY?: string; TWELVE_KEY?: string; WRITER_TOKEN?: string; /** Tests only: a local stand-in for both sources. */ SOURCES_URL?: string }
 
 const DAY = 864e5;
 const SESSION_DAYS = 90;
-const KINDS: Kind[] = ['stock', 'note', 'plan', 'state', 'trade', 'setting'];
+const KINDS: Kind[] = ['stock', 'note', 'plan', 'state', 'trade', 'setting', 'brief'];
 const TICKER = /^[A-Z][A-Z0-9.\-]{0,9}$/;
 const ID = /^[\w:.\-]{1,80}$/;
 
@@ -188,6 +189,85 @@ async function bars(env: Env, ticker: string): Promise<Bars> {
   }
 }
 
+const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v !== 0 ? v : null);
+const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
+
+/** Articles, analysts, key numbers and the report dates. Parts the source lacks stay empty instead of failing the rest. */
+async function info(env: Env, ticker: string): Promise<Info> {
+  const key = 'info:' + ticker, now = Date.now(), hit = await cached<Info>(env, key);
+  if (hit && now - hit.fetchedAt < 3 * 36e5) return hit.data;
+  const symbol = ticker, part = <T>(path: string, p: Record<string, string>) => finnhub<T>(env, path, p);
+  const name = (await cached<Profile>(env, 'profile:' + ticker))?.data.name ?? ticker;
+  const [news, metric, ratings, surprises, calendar, filings] = await Promise.allSettled([
+    part<{ headline: string; source: string; datetime: number; summary: string; url: string; image: string }[]>('company-news', { symbol, from: isoDay(now - 14 * DAY), to: isoDay(now) }),
+    part<{ metric?: Record<string, number> }>('stock/metric', { symbol, metric: 'all' }),
+    part<{ period: string; strongBuy: number; buy: number; hold: number; sell: number; strongSell: number }[]>('stock/recommendation', { symbol }),
+    part<{ period: string; actual: number | null; estimate: number | null }[]>('stock/earnings', { symbol }),
+    part<{ earningsCalendar?: { date: string; epsEstimate: number | null }[] }>('calendar/earnings', { symbol, from: isoDay(now), to: isoDay(now + 120 * DAY) }),
+    part<{ cik: string; form: string; filedDate: string; reportUrl: string }[]>('stock/filings', { symbol, from: isoDay(now - 420 * DAY), to: isoDay(now) }),
+  ]);
+  if (news.status === 'rejected' && metric.status === 'rejected') { if (hit) return hit.data; throw news.reason; }
+  const val = <T>(r: PromiseSettledResult<T>) => (r.status === 'fulfilled' ? r.value : null);
+  const m = val(metric)?.metric ?? {}, r = [...(val(ratings) ?? [])].sort((a, b) => b.period.localeCompare(a.period))[0];
+  const next = [...(val(calendar)?.earningsCalendar ?? [])].sort((a, b) => a.date.localeCompare(b.date))[0];
+  const f = (val(filings) ?? []).filter((x) => /^10-[QK]$|^20-F$|^6-K$/.test(x.form)).sort((a, b) => b.filedDate.localeCompare(a.filedDate))[0];
+  const cap = num(m.marketCapitalization);
+  const data: Info = {
+    news: pickNews((val(news) ?? []).map((n) => ({ title: n.headline, source: n.source, at: n.datetime * 1000, summary: n.summary.slice(0, 600), url: n.url, image: n.image?.startsWith('https://') ? n.image : null })), ticker, name),
+    numbers: { marketCap: cap && cap * 1e6, pe: num(m.peTTM), dividend: num(m.currentDividendYieldTTM), beta: num(m.beta), high52: num(m['52WeekHigh']), low52: num(m['52WeekLow']) },
+    ratings: r ? { buy: r.strongBuy + r.buy, hold: r.hold, sell: r.sell + r.strongSell } : null,
+    surprises: (val(surprises) ?? []).flatMap((x) => (x.actual == null || x.estimate == null ? [] : [{ period: x.period, actual: x.actual, estimate: x.estimate }])).sort((a, b) => a.period.localeCompare(b.period)).slice(-4),
+    next: next ? { date: next.date, eps: next.epsEstimate } : null,
+    filing: f ? { cik: String(Number(f.cik)).padStart(10, '0'), filed: f.filedDate.slice(0, 10), form: f.form, url: f.reportUrl } : null,
+    fetchedAt: now,
+  };
+  // If a part failed, keep this only a few minutes so it is asked for again soon.
+  const whole = [news, metric, ratings, surprises, calendar, filings].every((x) => x.status === 'fulfilled');
+  await store(env, key, data, whole ? now : now - 3 * 36e5 + 5 * 60_000).run();
+  return data;
+}
+
+/** The SEC file is several megabytes, so it passes through untouched and the browser does the arithmetic. */
+async function secFacts(env: Env, ticker: string): Promise<Response> {
+  const cik = (await info(env, ticker)).filing?.cik;
+  if (!cik) throw new Fail(404, 'no_report');
+  const r = await fetch(`${env.SOURCES_URL ?? 'https://data.sec.gov'}/api/xbrl/companyfacts/CIK${cik}.json`, {
+    headers: { 'User-Agent': 'stocks-personal-site/1.0' }, signal: AbortSignal.timeout(20_000),
+  }).catch(() => { throw new Fail(502, 'source_down'); });
+  if (!r.ok) throw new Fail(r.status === 404 ? 404 : 502, r.status === 404 ? 'no_report' : 'source_down');
+  return new Response(r.body, { headers: { 'content-type': 'application/json', 'cache-control': 'private, max-age=3600' } });
+}
+
+// ---------- the writer: a scheduled Claude run that adds Hebrew text ----------
+// Its token opens these routes only. It sees which stocks exist and public data, never notes, trades or states.
+async function writer(req: Request, env: Env, ticker: string): Promise<Response> {
+  const token = req.headers.get('authorization')?.replace(/^Bearer /, '') ?? '';
+  if (!env.WRITER_TOKEN || env.WRITER_TOKEN.length < 24 || !same(await sign(env, 'w' + token), await sign(env, 'w' + env.WRITER_TOKEN))) throw new Fail(401, 'signed_out');
+  const { results } = await env.DB.prepare("SELECT ticker, data FROM records WHERE kind='stock' AND deleted=0").all<{ ticker: string; data: string }>();
+  if (!ticker) return json(results.map((r) => ({ ticker: r.ticker, name: JSON.parse(r.data).name })));
+  if (!results.some((r) => r.ticker === ticker)) throw new Fail(404, 'not_found');
+  const row = await env.DB.prepare('SELECT data FROM records WHERE id=? AND deleted=0').bind('brief:' + ticker).first<{ data: string }>();
+  const had = row ? (JSON.parse(row.data) as Brief) : null;
+  if (req.method === 'GET') return json({ info: await info(env, ticker), report: (await cached<Report>(env, 'report:' + ticker))?.data ?? null, brief: had });
+  if (req.method !== 'PUT') throw new Fail(404, 'not_found');
+  const b = await body<Partial<Brief>>(req);
+  const text = (v: unknown, max = 1500) => { if (typeof v !== 'string' || v.length > max) throw new Fail(400, 'bad_brief'); return v; };
+  const list = (v: unknown) => { if (!Array.isArray(v) || v.length > 8) throw new Fail(400, 'bad_brief'); return v.map((x) => text(x, 400)); };
+  const web = (v: unknown) => { if (!/^https:\/\//.test(text(v, 800))) throw new Fail(400, 'bad_brief'); return v as string; };
+  const news: Brief['news'] = {};
+  for (const [url, n] of Object.entries(b.news ?? {}).slice(0, 30)) {
+    news[web(url)] = { title: text(n.title, 250), what: text(n.what, 900), why: text(n.why, 900), basis: n.basis === 'article' ? 'article' : 'headline' };
+  }
+  const brief: Brief = {
+    does: text(b.does), earns: text(b.earns), moving: text(b.moving), guidance: text(b.guidance), pros: list(b.pros), cons: list(b.cons),
+    sources: (Array.isArray(b.sources) ? b.sources : []).slice(0, 12).map((x) => ({ name: text(x.name, 120), url: web(x.url), date: text(x.date, 10) })),
+    // Each article is translated once: earlier ones stay, and only the newest 40 are kept.
+    news: Object.fromEntries(Object.entries({ ...had?.news, ...news }).slice(-40)), writtenAt: Date.now(),
+  };
+  await env.DB.prepare('INSERT OR REPLACE INTO records VALUES (?,?,?,?,?,0)').bind('brief:' + ticker, 'brief', ticker, JSON.stringify(brief), Date.now()).run();
+  return json({ ok: true });
+}
+
 // ---------- routes ----------
 async function api(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
@@ -196,6 +276,7 @@ async function api(req: Request, env: Env): Promise<Response> {
 
   if (is('POST', 'login')) return login(req, env);
   if (is('POST', 'logout')) return json({ ok: true }, 200, { 'set-cookie': cookie(req, '', 0) });
+  if (name === 'writer') return writer(req, env, (arg ?? '').toUpperCase());
   if (!(await signedIn(req, env))) throw new Fail(401, 'signed_out');
 
   if (is('GET', 'records')) return json(await loadRecords(env));
@@ -207,9 +288,19 @@ async function api(req: Request, env: Env): Promise<Response> {
     return json(list.length ? await quotes(env, list, url.searchParams.has('live') ? 12_000 : 55_000) : {});
   }
   const ticker = (arg ?? '').toUpperCase();
-  if (is('GET', 'profile') || is('GET', 'bars')) {
+  if (['profile', 'bars', 'info', 'facts', 'report'].includes(name)) {
     if (!TICKER.test(ticker)) throw new Fail(400, 'bad_ticker');
-    return json(name === 'bars' ? await bars(env, ticker) : await profile(env, ticker));
+    if (is('GET', 'profile')) return json(await profile(env, ticker));
+    if (is('GET', 'bars')) return json(await bars(env, ticker));
+    if (is('GET', 'info')) return json(await info(env, ticker));
+    if (is('GET', 'facts')) return secFacts(env, ticker);
+    if (is('GET', 'report')) return json((await cached<Report>(env, 'report:' + ticker))?.data ?? null);
+    if (is('PUT', 'report')) {
+      const r = await body<Report>(req);
+      if (!Array.isArray(r?.quarters) || JSON.stringify(r).length > 20_000) throw new Fail(400, 'bad_report');
+      await store(env, 'report:' + ticker, r, Date.now()).run();
+      return json({ ok: true });
+    }
   }
   throw new Fail(404, 'not_found');
 }

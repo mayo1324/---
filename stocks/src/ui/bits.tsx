@@ -8,6 +8,7 @@ export const tone = (v: number | null | undefined) => (v == null || Math.abs(v) 
 const PATHS = {
   back: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',
   expand: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7', close: 'M6 6l12 12M18 6L6 18', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5',
+  sort: 'M4 7h16M7 12h10M10 17h4', next: 'M15 5l-7 7 7 7', out: 'M17 17L7 7M7 15V7h8', spark: 'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z',
   image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4', pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', down: 'M6 9l6 6 6-6',
 };
 export const Icon = ({ name }: { name: keyof typeof PATHS }) => (
@@ -79,6 +80,7 @@ export function Overlays() {
 }
 
 export const errorText = (code: string | null | undefined): string => ({
+  not_covered: 'המניה הזו עוד לא במאגר הנתונים', no_claude: 'אין לעמוד אישור להשתמש ב-Claude. אפשר לאשר אותו בפעם הבאה שהעמוד נפתח', claude_busy: 'הגעת למגבלת השימוש ב-Claude. אפשר לנסות שוב מאוחר יותר', bad_brief: 'הסיכום לא נכתב כמו שצריך ולכן לא נשמר. אפשר לנסות שוב', store_full: 'האחסון מלא',
   offline: 'אין חיבור לרשת', source_busy: 'מקור הנתונים עמוס, הנתון ייטען בעוד דקה', source_down: 'מקור הנתונים לא עונה כרגע',
   no_history: 'אין היסטוריית מחירים למניה הזו', no_finnhub_key: 'עוד לא חובר מפתח של Finnhub', no_twelve_key: 'עוד לא חובר מפתח של Twelve Data',
   bad_finnhub_key: 'המפתח של Finnhub לא תקין', bad_twelve_key: 'המפתח של Twelve Data לא תקין', wrong_password: 'הסיסמה לא נכונה',
