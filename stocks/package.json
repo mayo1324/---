@@ -1,0 +1,30 @@
+{
+  "name": "stocks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "demo": "python3 scripts/demo-data.py && vite build --mode demo && node scripts/inline.mjs",
+    "dev": "vite build && wrangler dev",
+    "db:local": "wrangler d1 migrations apply stocks --local",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "deploy": "vite build && wrangler d1 migrations apply stocks --remote && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource/ibm-plex-sans-hebrew": "^6.0.0",
+    "lightweight-charts": "^5.4.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "simple-icons": "^16.41.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local work. In production: npx wrangler secret put <NAME>
+APP_PASSWORD=
+FINNHUB_KEY=
+TWELVE_KEY=
