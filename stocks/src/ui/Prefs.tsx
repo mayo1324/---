@@ -47,7 +47,7 @@ export function Prefs() {
     <main class="prefs">
       <header class="top"><button class="round" onClick={() => go('')} aria-label="חזרה"><Icon name="back" /></button><h1>הגדרות</h1></header>
       <section class="part">
-        <h2>מצבי מניה</h2>
+        <h2>המצבים שלי</h2>
         {defs.map((d) => (
           <div class="def" key={d.id}>
             <input id={'name-' + d.id} aria-label="שם המצב" value={d.name} onChange={(e) => { const name = e.currentTarget.value.trim(); if (name) edit(d.id, { name }); else e.currentTarget.value = d.name; }} />

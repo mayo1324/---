@@ -5,10 +5,13 @@ import { computePosition, daysBetween, sortTrades, unrealized } from '../lib/pos
 import { clock, day, localDate, parseNum, pct, qty, usd, usdSigned } from '../lib/format.ts';
 import { SECTORS } from '../lib/sectors.ts';
 import type { NoteData, PlanData, Rec, StateData, StockData, TradeData } from '../lib/types.ts';
-import { app, changeOf, loadBars, loadInfo, notes, plan, positionOf, priceOf, put, refreshQuotes, remove, removeStock, stateDefs, stateLog, stateOf, stock, trades, useStore } from '../store.ts';
+import { RAW, wordFor } from '../lib/markets.ts';
+import { app, changeOf, changeText, loadBars, loadInfo, notes, plan, positionOf, priceOf, priceText, put, refreshQuotes, remove, removeStock, stateDefs, stateLog, stateOf, stock, trades, useStore } from '../store.ts';
 import { confirmDelete, errorText, Grow, Icon, Logo, N, Sheet, toast, tone } from './bits.tsx';
 import { Chart } from './Chart.tsx';
 import { Average, tint } from './Home.tsx';
+import { calm, Part, Roll, useStuck } from './motion.tsx';
+import { TradeFacts } from './Trade.tsx';
 import { copyPack, Research } from './Research.tsx';
 import { go } from '../route.ts';
 
@@ -19,18 +22,20 @@ export function Stock({ ticker }: { ticker: string }) {
   const [editing, setEditing] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   useEffect(() => { loadBars(ticker); refreshQuotes(ticker); loadInfo(ticker, true); }, [ticker]);
-  if (!rec) return <main class="stock"><a class="round" href="#" aria-label="חזרה"><Icon name="back" /></a><div class="empty"><p>המניה <N>{ticker}</N> לא נמצאת אצלך.</p><a class="btn" href="#">לכל המניות</a></div></main>;
+  if (!rec) return <main class="stock"><a class="round" href="#" aria-label="חזרה"><Icon name="back" /></a><div class="empty"><p><N>{ticker}</N> לא נמצאת אצלך.</p><a class="btn" href="#">לכל המניות</a></div></main>;
 
   const price = priceOf(ticker), change = changeOf(ticker);
+  // An index itself cannot be bought, only a fund that follows it.
+  const holds = !rec.data.market || rec.data.market === RAW || trades(ticker).length > 0;
   return (
     <main class="stock">
       <header class="head">
         <button class="round" onClick={() => go('')} aria-label="חזרה לכל המניות"><Icon name="back" /></button>
         <Logo ticker={ticker} src={rec.data.logo} big />
         <div class="who"><h1 dir="auto">{rec.data.name}</h1><p><N>{ticker}</N> · {rec.data.sector}</p></div>
-        <button class="round" onClick={() => setEditing(true)} aria-label="עריכת פרטי המניה"><Icon name="gear" /></button>
-        <div class="big-price"><N class="now">{price == null ? '—' : usd(price)}</N>{change != null && <N class={tone(change)}>{pct(change)}</N>}<small><Updated ticker={ticker} /></small></div>
-        <div class="moods" role="group" aria-label="המצב של המניה">
+        <button class="round" onClick={() => setEditing(true)} aria-label="עריכת הפרטים"><Icon name="gear" /></button>
+        <div class="big-price"><N class="now">{price == null ? '—' : <Roll value={price} text={(v) => priceText(ticker, v)} />}</N>{change != null && <N class={'pill ' + tone(change)}>{changeText(ticker)}</N>}<small><Updated ticker={ticker} /></small></div>
+        <div class="moods" role="group" aria-label="מצב">
           {stateDefs().map((s) => <button key={s.id} style={tint(s.id)} aria-pressed={stateOf(ticker)?.id === s.id} onClick={() => {
             if (stateOf(ticker)?.id === s.id) return setPicking(true);
             const id = put<StateData>('state', ticker, { state: s.id, at: Date.now(), price });
@@ -39,9 +44,11 @@ export function Stock({ ticker }: { ticker: string }) {
         </div>
         <button class="state" onClick={() => setPicking(true)}><Average ticker={ticker} /><span class="past">היסטוריית מצבים</span><Icon name="down" /></button>
       </header>
+      <Jump key={ticker} ticker={ticker} />
       <Chart ticker={ticker} />
-      <div class="cols">
-        <PositionPart ticker={ticker} />
+      <TradeFacts ticker={ticker} />
+      <div id="mine" class={'cols' + (holds ? '' : ' one')}>
+        {holds && <PositionPart ticker={ticker} />}
         <div>
           <Thoughts ticker={ticker} open={setNote} />
           <Plan ticker={ticker} key={ticker} />
@@ -54,6 +61,24 @@ export function Stock({ ticker }: { ticker: string }) {
       {editing && <EditStock rec={rec} onClose={() => setEditing(false)} />}
     </main>
   );
+}
+
+/** Stays at the top while reading: where you are, and one tap to every part. */
+function Jump({ ticker }: { ticker: string }) {
+  const [at, setAt] = useState('chart'), row = useRef<HTMLDivElement>(null);
+  const nav = useStuck<HTMLElement>();
+  const d = stock(ticker)!.data, thing = Boolean(d.market) || d.sector === 'קרן סל';
+  const parts: [string, string][] = [['chart', 'גרף'], ['trade', 'לפני טרייד'], ['mine', 'שלי'], ['brief', 'מה קורה'], thing ? ['inside', 'מה בפנים'] : ['report', 'דוח'], ['news', 'חדשות']];
+  useEffect(() => {
+    const spy = () => {
+      let now = 'chart';
+      for (const [id] of parts) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.38) now = id; }
+      setAt(now);
+    };
+    addEventListener('scroll', spy, { passive: true }); return () => removeEventListener('scroll', spy);
+  }, []);
+  useEffect(() => { const r = row.current!, b = r.querySelector<HTMLElement>('[aria-current]'); if (b) r.scrollTo({ left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' }); }, [at]);
+  return <nav ref={nav} class="jump" aria-label="חלקי העמוד"><div ref={row}>{parts.map(([id, name]) => <button key={id} aria-current={at === id ? 'true' : undefined} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' })}>{name}</button>)}</div></nav>;
 }
 
 function Updated({ ticker }: { ticker: string }) {
@@ -78,8 +103,8 @@ function StatePicker({ ticker, onClose }: { ticker: string; onClose: () => void 
       <div class="states">{defs.map((s) => <button key={s.id} aria-pressed={now?.id === s.id} onClick={() => pick(s.id)}><b>{s.name}</b><span>{s.about}</span></button>)}</div>
       {log.length > 0 && <><h3>איך היא התפתחה</h3>
         <ol class="log">{log.map((r) => (
-          <li key={r.id}><N>{day(r.data.at)}</N><span>{defs.find((s) => s.id === r.data.state)?.name ?? 'מצב שנמחק'}{r.data.price != null && <> במחיר <N>{usd(r.data.price)}</N></>}</span>
-            <button class="round" aria-label="מחיקת השינוי מההיסטוריה" onClick={() => { onClose(); confirmDelete({ title: 'למחוק את שינוי המצב?', text: 'הוא יימחק מההיסטוריה. אם זה השינוי האחרון, המניה תחזור למצב הקודם.', go: 'מחיקה', done: 'שינוי המצב נמחק', run: () => remove([r.id]) }); }}><Icon name="trash" /></button></li>
+          <li key={r.id}><N>{day(r.data.at)}</N><span>{defs.find((s) => s.id === r.data.state)?.name ?? 'מצב שנמחק'}{r.data.price != null && <> במחיר <N>{priceText(ticker, r.data.price)}</N></>}</span>
+            <button class="round" aria-label="מחיקת השינוי מההיסטוריה" onClick={() => { onClose(); confirmDelete({ title: 'למחוק את שינוי המצב?', text: 'הוא יימחק מההיסטוריה. אם זה השינוי האחרון, המצב יחזור לקודם.', go: 'מחיקה', done: 'שינוי המצב נמחק', run: () => remove([r.id]) }); }}><Icon name="trash" /></button></li>
         ))}</ol></>}
     </Sheet>
   );
@@ -88,15 +113,15 @@ function StatePicker({ ticker, onClose }: { ticker: string; onClose: () => void 
 function EditStock({ rec, onClose }: { rec: Rec<StockData>; onClose: () => void }) {
   const save = (x: Partial<StockData>) => put('stock', rec.ticker, { ...stock(rec.ticker!)!.data, ...x }, rec.id);
   return (
-    <Sheet title="פרטי המניה" onClose={onClose}>
+    <Sheet title="פרטים" onClose={onClose}>
       <label class="field">שם<input id="stock-name" dir="auto" value={rec.data.name} onChange={(e) => { const name = e.currentTarget.value.trim(); if (name) save({ name }); }} /></label>
       <label class="field">תחום<select id="stock-sector" value={rec.data.sector} onChange={(e) => save({ sector: e.currentTarget.value })}>{SECTORS.map((s) => <option key={s}>{s}</option>)}</select></label>
-      <p><button class="btn" onClick={() => copyPack(rec.ticker!)}>העתקת תיק המניה</button></p>
-      <p class="soft hint">כל מה שיש כאן על המניה כטקסט אחד, כולל מה שכתבת, להדבקה בשיחה.</p>
+      <p><button class="btn" onClick={() => copyPack(rec.ticker!)}>העתקת כל התיק</button></p>
+      <p class="soft hint">כל מה שיש כאן כטקסט אחד, כולל מה שכתבת, להדבקה בשיחה.</p>
       <button class="btn danger" onClick={() => { onClose(); confirmDelete({
-        title: `למחוק את ${rec.ticker}?`, text: 'יימחקו גם ההערות, המהלך, המצבים והעסקאות שלה.', go: 'מחיקת המניה', done: `${rec.ticker} נמחקה`,
+        title: `למחוק את ${rec.ticker}?`, text: 'יימחקו גם ההערות, המהלך, המצבים והעסקאות.', go: 'מחיקה מהרשימה', done: `${rec.ticker} נמחקה`,
         run: () => { const undo = removeStock(rec.ticker!); go(''); return undo; },
-      }); }}><Icon name="trash" />מחיקת המניה</button>
+      }); }}><Icon name="trash" />מחיקה מהרשימה</button>
     </Sheet>
   );
 }
@@ -108,9 +133,9 @@ function PositionPart({ ticker }: { ticker: string }) {
   const u = p?.qty && price != null ? unrealized(p, price) : null;
   const sorted = sortTrades(list.map((r) => ({ ...r.data, rec: r }))).reverse();
   return (
-    <section class="part">
+    <Part>
       <h2>הפוזיציה שלי</h2>
-      {!list.length && <p class="soft">עוד לא נכנסת. המניה במעקב בלבד.</p>}
+      {!list.length && <p class="soft">עוד לא נכנסת. {wordFor(stock(ticker)?.data.market, stock(ticker)?.data.sector)} במעקב בלבד.</p>}
       {!p && <p class="warn">העסקאות לא מסתדרות: נמכרו יותר מניות ממה שנקנו. כדאי לבדוק את התאריכים והכמויות.</p>}
       {p && p.qty > 0 && <>
         <p class="gain">{u ? <span class={'glow ' + tone(u.gain)}><N>{usdSigned(u.gain)}</N> <N>{pct(u.pct)}</N></span> : 'אין מחיר עדכני'}<small>רווח או הפסד על הנייר</small></p>
@@ -123,9 +148,9 @@ function PositionPart({ ticker }: { ticker: string }) {
       {list.length > 0 && <ul class="trades">{sorted.map((t) => (
         <li key={t.rec.id}><button onClick={() => setForm({ side: t.side, rec: t.rec })}><b>{t.side === 'buy' ? 'קנייה' : 'מכירה'}</b><span><N>{qty(t.qty)}</N> במחיר <N>{usd(t.price)}</N>{t.fee > 0 && <>, עמלה <N>{usd(t.fee)}</N></>}</span><N>{day(t.date)}</N></button></li>
       ))}</ul>}
-      <div class="row"><button class="btn" onClick={() => setForm({ side: 'buy' })}>{list.length ? 'עוד קנייה' : 'נכנסתי למניה'}</button>{p && p.qty > 0 && <button class="btn" onClick={() => setForm({ side: 'sell' })}>מכרתי</button>}</div>
+      <div class="row"><button class="btn" onClick={() => setForm({ side: 'buy' })}>{list.length ? 'עוד קנייה' : 'נכנסתי'}</button>{p && p.qty > 0 && <button class="btn" onClick={() => setForm({ side: 'sell' })}>מכרתי</button>}</div>
       {form && <TradeForm ticker={ticker} side={form.side} rec={form.rec} held={p?.qty ?? 0} onClose={() => setForm(null)} />}
-    </section>
+    </Part>
   );
 }
 
@@ -173,9 +198,9 @@ function Thoughts({ ticker, open }: { ticker: string; open: (id: string) => void
   const [all, setAll] = useState(false);
   const list = notes(ticker), shown = all ? list : list.slice(0, 2);
   return (
-    <section class="part">
+    <Part>
       <h2>מה אני חושב</h2>
-      {!list.length && <button class="blank" onClick={() => open('')}>עוד לא כתבת כאן. מה תפס אותך במניה הזו?</button>}
+      {!list.length && <button class="blank" onClick={() => open('')}>עוד לא כתבת כאן. מה תפס אותך כאן?</button>}
       <div class={'notes' + (all ? ' all' : '')}>{shown.map((n) => (
         <article key={n.id}>
           <button class="note" onClick={() => open(n.id)}><N class="date">{day(n.data.createdAt)}</N><span class="text" dir="auto">{n.data.body || 'צילום מסך'}</span></button>
@@ -183,7 +208,7 @@ function Thoughts({ ticker, open }: { ticker: string; open: (id: string) => void
         </article>
       ))}</div>
       {(list.length > 2 || list.some((n) => n.data.body.length > 180)) && <button class="more" onClick={() => setAll(!all)}>{all ? 'לצמצם' : list.length > 2 ? <>לכל <N>{list.length}</N> העדכונים</> : 'להמשיך לקרוא'}</button>}
-    </section>
+    </Part>
   );
 }
 
@@ -260,13 +285,13 @@ function Plan({ ticker }: { ticker: string }) {
   // Undo and other devices change the record from outside; typing here wins while the field is in use.
   useEffect(() => { if (!area.current) setText(rec?.data.body ?? ''); }, [rec?.updatedAt, rec?.id]);
   return (
-    <section class="part">
+    <Part>
       <h2>המהלך שלי</h2>
       <Grow id="plan" class="free" aria-label="המהלך שלי" placeholder="מה אני מתכנן, ולמה" value={text}
         onFocus={() => { area.current = true; }} onBlur={() => { area.current = false; }}
         onInput={(e: Event) => { const v = (e.currentTarget as HTMLTextAreaElement).value; setText(v); setDirty(true); put<PlanData>('plan', ticker, { body: v }, 'plan:' + ticker); }} />
       {rec && <p class="soft foot">עודכן <N>{day(rec.updatedAt)}</N>{dirty && <> · <SaveMark /></>}
         <button class="more" onClick={() => confirmDelete({ title: 'למחוק את המהלך?', text: 'הטקסט של "המהלך שלי" יימחק.', go: 'מחיקה', done: 'המהלך נמחק', run: () => { area.current = false; return remove([rec.id]); } })}>מחיקה</button></p>}
-    </section>
+    </Part>
   );
 }

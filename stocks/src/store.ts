@@ -1,9 +1,11 @@
 import { useEffect, useReducer } from 'preact/hooks';
 import { backend } from '#backend';
 import { ApiError } from './backend.ts';
+import { pct } from './lib/format.ts';
 import { marketOpen, withQuote } from './lib/market.ts';
+import { isYield, priceIn } from './lib/markets.ts';
 import { computePosition } from './lib/position.ts';
-import { DEFAULT_STATES, type Bar, type Bars, type Brief, type Info, type Kind, type NoteData, type PlanData, type Quote, type Rec, type Report, type StateData, type StateDef, type StockData, type TradeData } from './lib/types.ts';
+import { DEFAULT_STATES, type Bar, type Bars, type Brief, type Info, type Kind, type NoteData, type PlanData, type Quote, type Rec, type Report, type StateData, type StateDef, type StockData, type TradeData, type World } from './lib/types.ts';
 
 const PENDING = 'stocks-pending-v1';
 const records = new Map<string, Rec>();
@@ -25,6 +27,9 @@ export const app = {
   reportErrors: {} as Record<string, string>,
   ready: {} as Record<string, Brief | null>,
   pictures: {} as Record<string, Record<string, string>>,
+  world: null as World | null,
+  worldError: '',
+  worldPictures: {} as Record<string, string>,
 };
 let version = 0;
 const emit = () => { version++; listeners.forEach((f) => f()); };
@@ -196,6 +201,38 @@ export function changeOf(t: string): number | null {
   if (q?.prevClose) return (q.price / q.prevClose - 1) * 100;
   const two = app.bars[t]?.rows.slice(-2);
   return two?.length === 2 ? (two[1][4] / two[0][4] - 1) * 100 : null;
+}
+
+/** The price as it is quoted: dollars, points or percent. */
+export const priceText = (t: string, v: number) => priceIn(t, stock(t)?.data.market, v);
+/** Today's change. A yield moves in percentage points, everything else in percent. */
+export function changeText(t: string): string | null {
+  const c = changeOf(t), q = app.quotes[t];
+  if (c == null) return null;
+  return isYield(t) && q ? `${q.price >= q.prevClose ? '+' : '-'}${Math.abs(q.price - q.prevClose).toFixed(2)}` : pct(c);
+}
+
+/** What stocks are measured against. */
+export const MARKET = backend.page ? 'SPX' : 'SPY';
+
+let loadingWorld = false;
+export async function loadWorld() {
+  if (loadingWorld || app.world || !backend.world) return;
+  loadingWorld = true; app.worldError = '';
+  try { app.world = await backend.world(); emit(); app.worldPictures = (await backend.worldPictures?.().catch(() => ({}))) ?? {}; }
+  catch (e) { app.worldError = e instanceof ApiError ? e.code : 'server'; }
+  loadingWorld = false; emit();
+}
+const TITLES = 'stocks-titles-v1';
+let titles: Record<string, string> = {};
+try { titles = JSON.parse(localStorage.getItem(TITLES) ?? '{}'); } catch { /* none kept */ }
+export const titleOf = (n: { url: string; he?: string }) => n.he ?? titles[n.url];
+/** Asks Claude for Hebrew headlines and keeps the newest few hundred in the browser. */
+export async function translateTitles(list: { url: string; title: string }[]) {
+  const he = await backend.translate!(list.map((n) => n.title));
+  titles = Object.fromEntries([...list.map((n, i) => [n.url, he[i]] as const).filter((x) => x[1]), ...Object.entries(titles)].slice(0, 600));
+  try { localStorage.setItem(TITLES, JSON.stringify(titles)); } catch { /* only for this visit then */ }
+  emit();
 }
 
 /** Keeps prices moving while the page is on screen: every 15 seconds for an open stock, every minute for the rest. */

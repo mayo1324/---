@@ -10,13 +10,13 @@ const { chromium, devices } = require('playwright'), assert = require('assert'),
   await p.goto('http://localhost:8799/');
   await p.fill('#password', 'wrong'); await p.click('text=כניסה'); await p.waitForSelector('text=הסיסמה לא נכונה');
   await p.fill('#password', 'local-test-password'); await p.click('text=כניסה'); await p.waitForSelector('text=השמיים ריקים'); step('login');
-  await p.click('text=הוספת מניה'); await p.fill('#add-stock', 'apple'); await p.click('.hits button'); await p.waitForSelector('.stock h1:text-is("Apple")');
+  await p.click('text=הוספה ראשונה'); await p.fill('#add-stock', 'apple'); await p.click('.hits button'); await p.waitForSelector('.stock h1:text-is("Apple")');
   assert.match(await text('.head .who'), /AAPL · טכנולוגיה/); await p.waitForFunction(() => /\$/.test(document.querySelector('.big-price .now').textContent)); step('typed a name: logo slot, sector and price filled in');
   await p.click('[aria-label="חזרה לכל המניות"]'); await p.waitForTimeout(700);
   await p.reload(); await p.waitForSelector('.spark'); await p.click('.card'); await p.waitForSelector('.read .ma'); await p.waitForTimeout(700);
   assert.match(await text('.status, .state'), /ממוצע/); step('real history, line and average');
   const trade = async (btn, price, qty, fee) => { await p.click(btn); await p.fill('#trade-price', price); await p.fill('#trade-qty', qty); await p.fill('#trade-fee', fee); await p.click('text=שמירה'); };
-  await trade('text=נכנסתי למניה', '100', '10', '1'); await trade('text=עוד קנייה', '110', '5.5', '1');
+  await trade('.part button:text-is("נכנסתי")', '100', '10', '1'); await trade('text=עוד קנייה', '110', '5.5', '1');
   await trade('text=מכרתי', '120', '16', '1'); await p.waitForSelector('text=לא היו לך מספיק מניות'); await p.fill('#trade-qty', '6'); await p.click('text=שמירה');
   await p.waitForTimeout(200);
   assert.match(await text('.facts'), /\$103\.68/); assert.match(await text('.realized'), /\+\$96\.94/); assert.match(await text('.facts'), /9\.5/); step('profit example on screen, overselling refused');
@@ -34,9 +34,9 @@ const { chromium, devices } = require('playwright'), assert = require('assert'),
   const j = JSON.parse(fs.readFileSync(file)); assert.equal(j.records.filter((r) => r.kind === 'trade').length, 3); assert.equal(Object.keys(j.images).length, 1); step('backup holds everything');
   await p.waitForTimeout(500); await p.fill('.def:nth-of-type(2) input', 'מתעוררת'); await p.locator('.def:nth-of-type(2) input').blur(); await p.screenshot({ path: 'shots/prefs.png' });
   await p.click('[aria-label="חזרה"]'); await p.waitForSelector('.mood:has-text("מתעוררת")'); step('state renamed everywhere');
-  await p.waitForTimeout(600); await p.click('.card'); await p.waitForTimeout(700); await p.click('[aria-label="עריכת פרטי המניה"]'); await p.click('text=מחיקת המניה'); await p.click('.sheet .danger'); await p.waitForSelector('text=השמיים ריקים');
+  await p.waitForTimeout(600); await p.click('.card'); await p.waitForTimeout(700); await p.click('[aria-label="עריכת הפרטים"]'); await p.click('text=מחיקה מהרשימה'); await p.click('.sheet .danger'); await p.waitForSelector('text=השמיים ריקים');
   await p.click('.toast button'); await p.waitForSelector('.card .held'); await p.waitForTimeout(900); await p.reload(); await p.waitForSelector('.card .held'); step('delete and undo a stock with all its parts');
-  await p.click('.card'); await p.waitForTimeout(600); await p.click('[aria-label="עריכת פרטי המניה"]'); await p.click('text=מחיקת המניה'); await p.click('.sheet .danger'); await p.waitForTimeout(900);
+  await p.click('.card'); await p.waitForTimeout(600); await p.click('[aria-label="עריכת הפרטים"]'); await p.click('text=מחיקה מהרשימה'); await p.click('.sheet .danger'); await p.waitForTimeout(900);
   await p.click('[aria-label="הגדרות"]'); await p.waitForTimeout(500); await p.setInputFiles('input[accept*=json]', file); await p.waitForSelector('text=שוחזר הכול'); await p.click('[aria-label="חזרה"]'); await p.waitForSelector('.card .held'); step('restore from backup');
   await p.waitForTimeout(800);
   for (const w of [320, 1280]) { await p.setViewportSize({ width: w, height: 800 }); await p.click('.card'); await p.waitForTimeout(800); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0); await p.screenshot({ path: `shots/w${w}.png` }); await p.click('[aria-label="חזרה לכל המניות"]'); await p.waitForTimeout(800); }

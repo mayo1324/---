@@ -113,11 +113,11 @@ def fetch_pictures(urls):
     if conf: subprocess.run(['curl', '-sfL', '-A', 'Mozilla/5.0', '--max-time', '12', '--parallel', '--parallel-max', '30', '-K', '-'], input=conf, text=True, stderr=subprocess.DEVNULL)
     with ThreadPoolExecutor(4) as ex: return dict(zip(path, ex.map(shrink, path.values())))
 
-def shrink(p):
+def shrink(p, size=(256, 160), quality=52):
     try:
         im = Image.open(p).convert('RGB')
-        w, h = im.size; s = min(w, h * 16 / 10); im = im.crop((int((w - s) / 2), int((h - s / 1.6) / 2), int((w + s) / 2), int((h + s / 1.6) / 2))).resize((256, 160))
-        o = io.BytesIO(); im.save(o, 'WEBP', quality=52); return 'data:image/webp;base64,' + base64.b64encode(o.getvalue()).decode()
+        w, h = im.size; s = min(w, h * 16 / 10); im = im.crop((int((w - s) / 2), int((h - s / 1.6) / 2), int((w + s) / 2), int((h + s / 1.6) / 2))).resize(size)
+        o = io.BytesIO(); im.save(o, 'WEBP', quality=quality); return 'data:image/webp;base64,' + base64.b64encode(o.getvalue()).decode()
     except Exception: return None
 
 def written(url):
@@ -150,6 +150,60 @@ def one(x):
         d['logo'] = 'data:image/webp;base64,' + base64.b64encode(open(p, 'rb').read()).decode() if os.path.exists(p) else None
         return d
     except Exception as e: bad.append((t, 'all', str(e)[:60])); return None
+
+def lead(q, words, seen):
+    """News about a market instead of a company: the title has to say one of its words."""
+    out = []
+    for n in j(f'{Y}/v1/finance/search?q={urllib.parse.quote(q)}&newsCount=40&quotesCount=0{CRUMB}').get('news', []):
+        if n['link'] in seen or not n['link'].startswith('https://') or NOISE.search(n['title']) or not any(re.search(r'\b' + re.escape(w), n['title'], re.I) for w in words): continue
+        seen.add(n['link']); sizes = (n.get('thumbnail') or {}).get('resolutions') or []
+        out.append(dict(title=html.unescape(n['title']), source=n['publisher'], at=n['providerPublishTime'] * 1000, summary='', url=n['link'], image=min(sizes, key=lambda s: abs(s['width'] - 400))['url'] if sizes else None))
+    return out
+
+SECTOR_HE = dict(technology='טכנולוגיה', financial_services='פיננסים', healthcare='בריאות', consumer_cyclical='צריכה מחזורית', communication_services='תקשורת ומדיה', industrials='תעשייה', consumer_defensive='צריכה בסיסית', energy='אנרגיה', utilities='תשתיות', realestate='נדל"ן', basic_materials='חומרי גלם')
+def basket(etf):
+    q = (j(f'{Y}/v10/finance/quoteSummary/{etf}?modules=topHoldings{CRUMB}')['quoteSummary']['result'] or [{}])[0].get('topHoldings', {})
+    top = [dict(t=h.get('symbol') or '', name=clean(h.get('holdingName') or h.get('symbol') or ''), pct=round(raw(h, 'holdingPercent') * 100, 2)) for h in q.get('holdings') or [] if raw(h, 'holdingPercent')]
+    sec = sorted(([SECTOR_HE.get(k, k), round(v['raw'] * 100, 1)] for x in q.get('sectorWeightings') or [] for k, v in x.items() if v.get('raw')), key=lambda x: -x[1])
+    return dict(source=etf, top=top[:10], sectors=sec[:8]) if top else None
+
+HUE = {'ארה"ב': 222, 'סקטורים': 262, 'תנודתיות ופחד': 338, 'ריבית ודולר': 168, 'ישראל': 212, 'אירופה': 236, 'אסיה': 14, 'שאר העולם': 190, 'סחורות וקריפטו': 38}
+def badge(t, hue):
+    """Indices have no logo: a small drawn sign with the symbol instead."""
+    size = 31 if len(t) <= 3 else 25 if len(t) == 4 else 21 if len(t) == 5 else 17 if len(t) <= 7 else 13
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="hsl({hue} 62% 46%)"/><stop offset="1" stop-color="hsl({hue + 24} 64% 22%)"/></linearGradient></defs><path fill="url(#g)" d="M0 0h88v88H0z"/><path d="M0 70l18-9 14 5 18-15 14 6 24-19v50H0z" fill="#fff" opacity=".16"/><text x="44" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="{size}" fill="#fff">{t}</text></svg>'
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
+
+def market(row):
+    t, y, group, name, words, etf, what = row
+    try:
+        b, at = bars(y); words = [w for w in words.split(',') if w.isascii()]; seen = set()
+        _, _, info = facts(y); found = lead(y, words, seen)
+        if etf and len(found) < 8: found += lead(etf, words, seen)
+        if len(found) < 5: found += lead(words[0], words, seen)
+        have = basket(etf) if etf else None
+        info.update(what=what, basket=have, news=sorted(sorted(found, key=lambda n: (bool(COLUMNS.search(n['source'])), -n['at']))[:12], key=lambda n: -n['at']), fetchedAt=int(time.time() * 1000), ratings=None, surprises=[], next=None, filing=None)
+        info['numbers'].update(marketCap=None, pe=None, beta=None)
+        return dict(t=t, name=name, b=b, at=at, report=None, industry='index:' + group, about=what, info=info, logo=badge(t, HUE[group]))
+    except Exception as e: print('market', t, repr(e)[:90]); return None
+
+def fund(row):
+    t, name = row
+    try:
+        b, at = bars(t); _, about, info = facts(t); seen = set()
+        words = [t, *[w for w in re.findall(r'[A-Za-z&]+ ?\d*', name) if len(w) > 3 and w not in ('iShares', 'Vanguard', 'VanEck', 'Amplify')]]
+        info.update(what=f'קרן סל שעוקבת אחרי: {name}.', basket=basket(t), news=lead(t, words, seen)[:12], fetchedAt=int(time.time() * 1000), ratings=None, surprises=[], next=None, filing=None)
+        p = os.path.join(LOGOS, t + '.webp')
+        return dict(t=t, name=name, b=b, at=at, report=None, industry='ETF', about=about, info=info, logo='data:image/webp;base64,' + base64.b64encode(open(p, 'rb').read()).decode() if os.path.exists(p) else badge(t, 205))
+    except Exception as e: print('fund', t, repr(e)[:90]); return None
+
+def markets():
+    f = os.path.join(KEEP, 'markets.done')
+    if os.path.exists(f) and time.time() - os.path.getmtime(f) < 6 * 3600: return json.load(open(f))
+    rows = [l.rstrip('\n').split('|') for l in open(os.path.join(ROOT, 'page/markets.txt')) if l.strip() and l[0] != '#']
+    funds = [x.split(' ', 1) for l in open(os.path.join(ROOT, 'page/funds.txt')) for x in l.strip().split('|') if x]
+    with ThreadPoolExecutor(5) as ex: out = [d for d in [*ex.map(market, rows), *ex.map(fund, funds)] if d]
+    json.dump(out, open(f, 'w')); return out
 
 def sec_reports(all_):
     """Quarterly reports from the SEC's own data, read with the site's arithmetic. Files are megabytes each: read, kept small, deleted."""
@@ -196,6 +250,9 @@ if __name__ == '__main__':
     by = {re.sub(r'(-[A-Z]|(?<=GOOG)L|(?<=FOX)A|(?<=NWS)A)$', '', d['t']): d['logo'] for d in all_ if d['logo']}
     for d in all_: d['logo'] = d['logo'] or by.get(re.sub(r'(-[A-Z]|(?<=GOOG)L|(?<=FOX)A|(?<=NWS)A)$', '', d['t']))
     sec_reports(all_)
+    more = markets(); taken = {d['t'] for d in all_}
+    print('markets', len(more), 'clash', [d['t'] for d in more if d['t'] in taken], flush=True)
+    all_ += [d for d in more if d['t'] not in taken]
     urls = list({n['image'] for d in all_ for n in d['info']['news'][:4] if (n['image'] or '').startswith('https://s.yimg.com/')})
     pic = fetch_pictures(urls)
     dump = lambda p, v: open(os.path.join(OUT, p), 'w').write(json.dumps(v, ensure_ascii=False, separators=(',', ':')))
@@ -208,5 +265,6 @@ if __name__ == '__main__':
     for d in all_:
         for n in d['info']['news']: n['image'] = None
     for i in range(0, len(all_), 30): dump(f's/{i // 30}.json', all_[i:i + 30])
-    dump('index.json', [[d['t'], d['name']] for d in all_])
+    words = {l.split('|')[0]: l.split('|')[4] for l in open(os.path.join(ROOT, 'page/markets.txt')) if '|' in l and l[0] != '#'}
+    dump('index.json', [[d['t'], d['name'], *([d['industry'].replace('index:', ''), words.get(d['t'], '') if d['industry'] != 'ETF' else ''] if d['industry'] == 'ETF' or d['industry'].startswith('index:') else [])] for d in all_])
     print('pictures', sum(v is not None for v in pic.values()), 'of', len(urls), 'no logo', sum(d['logo'] is None for d in all_), 'no news', sum(not d['info']['news'] for d in all_), 'no report', sum(not d['report'] for d in all_), 'seconds', round(time.time() - t0))

@@ -5,11 +5,12 @@ import { ApiError } from '../backend.ts';
 import { fromMa150 } from '../lib/market.ts';
 import { unrealized } from '../lib/position.ts';
 import { sectorOf } from '../lib/sectors.ts';
-import { day, pct, pctPlain, usd, usdSigned } from '../lib/format.ts';
+import { day, pct, pctPlain, usdSigned } from '../lib/format.ts';
 import type { Rec, SearchHit, StockData } from '../lib/types.ts';
-import { app, briefOf, changeOf, liveBars, loadBars, loadInfo, notes, positionOf, priceOf, put, refreshQuotes, stateDefs, stateOf, stock, stocks, trades, useStore } from '../store.ts';
+import { app, briefOf, changeOf, changeText, liveBars, loadBars, loadInfo, notes, positionOf, priceOf, priceText, put, refreshQuotes, stateDefs, stateOf, stock, stocks, trades, useStore } from '../store.ts';
 import { Feed, nextIn } from './Research.tsx';
 import { errorText, Icon, Logo, N, Sheet, toast, tone } from './bits.tsx';
+import { calm } from './motion.tsx';
 import { cameFrom, go } from '../route.ts';
 
 export function Spark({ ticker }: { ticker: string }) {
@@ -22,7 +23,7 @@ export function Spark({ ticker }: { ticker: string }) {
   const move = (c.at(-1)! / c[0] - 1) * 100, end = pts.at(-1)!;
   return (
     <svg class={'spark ' + (move < 0 ? 'down' : 'up')} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`30 ימי מסחר: ${pct(move, 1)}`}>
-      <path class="halo" d={d} /><path d={d} /><circle cx={end[0]} cy={end[1]} r="3" />
+      <path class="fill" d={`${d}L${end[0].toFixed(1)} ${H}L${pts[0][0]} ${H}Z`} /><path class="halo" d={d} pathLength={1} /><path class="ink" d={d} pathLength={1} /><circle class="ping" cx={end[0]} cy={end[1]} r="3" /><circle cx={end[0]} cy={end[1]} r="3" />
     </svg>
   );
 }
@@ -36,6 +37,14 @@ export function Average({ ticker }: { ticker: string }) {
   return d == null ? <>הממוצע נטען</> : <><N>{pctPlain(d)}</N> {d >= 0 ? 'מעל ממוצע ' : 'מתחת לממוצע '}<N>150</N></>;
 }
 
+/** With a mouse the front card leans a little towards the pointer and the light on it follows. */
+function lean(e: PointerEvent) {
+  if (e.pointerType !== 'mouse' || e.buttons || calm()) return;
+  const el = e.currentTarget as HTMLElement, r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--rx', `${(0.5 - y) * 7}deg`); el.style.setProperty('--ry', `${(x - 0.5) * 9}deg`); el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`);
+}
+const straight = (el: HTMLElement) => ['--rx', '--ry', '--mx', '--my'].forEach((k) => el.style.removeProperty(k));
+
 function Card({ rec }: { rec: Rec<StockData> }) {
   const t = rec.ticker!, price = priceOf(t), change = changeOf(t);
   const p = positionOf(t), u = p && p.qty > 0 && price != null ? unrealized(p, price) : null;
@@ -44,12 +53,12 @@ function Card({ rec }: { rec: Rec<StockData> }) {
   const s = stateOf(t);
   const line = notes(t).map((n) => n.data.body.trim().split('\n')[0]).find(Boolean);
   return (
-    <a class="card" draggable={false} href={'#s-' + t} data-t={t} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go('s-' + t, e.currentTarget as HTMLElement); }}>
+    <a class="card" draggable={false} href={'#s-' + t} data-t={t} style={tint(s?.id)} onPointerMove={lean} onPointerLeave={(e) => straight(e.currentTarget)} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go('s-' + t, e.currentTarget as HTMLElement); }}>
       <div class="card-top">
         <Logo ticker={t} src={rec.data.logo} />
         <div class="who"><h2 dir="auto">{rec.data.name}</h2><p><N>{t}</N> · {rec.data.sector}</p></div>
       </div>
-      <p class="price"><N class="now">{price == null ? '—' : usd(price)}</N>{change != null && <N class={tone(change)}>{pct(change)}</N>}</p>
+      <p class="price"><N class="now">{price == null ? '—' : priceText(t, price)}</N>{change != null && <N class={'pill ' + tone(change)}>{changeText(t)}</N>}</p>
       <Spark ticker={t} />
       <p class={'mood' + (s ? '' : ' none')} style={tint(s?.id)}>{s?.name ?? 'עוד בלי מצב'}</p>
       <p class="status"><Average ticker={t} /></p>
@@ -71,12 +80,14 @@ function Carousel({ children }: { children: ComponentChildren }) {
   const [at, setAt] = useState(0);
   const wrap = (x: number) => ((x % n) + n) % n;
   const paint = () => {
+    // The stars behind drift with the cards, the near ones more.
+    document.querySelector<HTMLElement>('.space')?.style.setProperty('--pan', String(Math.sin((pos.current / n) * Math.PI * 2).toFixed(3)));
     for (const [i, el] of [...box.current!.children].entries()) {
       let d = wrap(i - pos.current); if (d > n / 2) d -= n;
       const a = Math.abs(d), e = el as HTMLElement;
       e.style.setProperty('--d', d.toFixed(4)); e.style.setProperty('--a', Math.min(a, 1).toFixed(4));
       e.style.opacity = String(Math.max(0, Math.min(1, 2.6 - 1.6 * a))); e.style.visibility = a > 1.62 ? 'hidden' : '';
-      e.style.zIndex = String(20 - Math.round(a * 4)); e.inert = a > 0.5;
+      e.style.zIndex = String(20 - Math.round(a * 4)); e.inert = a > 0.5; e.classList.toggle('front', a <= 0.5);
     }
   };
   const settle = (to: number) => {
@@ -126,15 +137,15 @@ function Carousel({ children }: { children: ComponentChildren }) {
   };
   return (
     <div class="reel">
-      <div class="cards" ref={box} role="group" aria-label="המניות, אחת בכל פעם" onPointerDown={grab}
+      <div class="cards" ref={box} role="group" aria-label="הרשימה שלי, כרטיס אחד בכל פעם" onPointerDown={grab}
         onClick={(e) => { if (e.target !== e.currentTarget || n < 2) return; const r = e.currentTarget.getBoundingClientRect(); move(e.clientX < r.left + r.width / 2 ? 1 : -1); }}
         onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? 1 : -1); } }}>
         {list.map((c) => <div class="slot" key={(c as VNode).key}>{c}</div>)}
       </div>
       {n > 1 && <div class="turn">
-        <button class="round" onClick={() => move(-1)} aria-label="המניה הקודמת"><Icon name="back" /></button>
+        <button class="round" onClick={() => move(-1)} aria-label="הקודמת"><Icon name="back" /></button>
         <span aria-live="polite"><N>{at + 1}</N> מתוך <N>{n}</N></span>
-        <button class="round" onClick={() => move(1)} aria-label="המניה הבאה"><Icon name="next" /></button>
+        <button class="round" onClick={() => move(1)} aria-label="הבאה"><Icon name="next" /></button>
       </div>}
     </div>
   );
@@ -180,8 +191,9 @@ export function Home() {
       <div class="first">
       <header class="top">
         <h1>המניות שלי</h1>
+        {backend.world && <button class="round globe" onClick={() => go('world')} aria-label="חדשות מהעולם"><Icon name="globe" /></button>}
         <button class="round" onClick={() => go('prefs')} aria-label="הגדרות"><Icon name="gear" /></button>
-        <button class="btn add" onClick={() => setAdding(true)}><Icon name="plus" />מניה</button>
+        <button class="btn add" onClick={() => setAdding(true)}><Icon name="plus" />הוספה</button>
       </header>
       {app.quoteError && <p class="warn">{errorText(app.quoteError)}. המחירים שמוצגים הם האחרונים שנשמרו.</p>}
       {all.length > 0 && (
@@ -205,8 +217,8 @@ export function Home() {
       )}
       {list.length > 0 && <Carousel key={f.q + f.state + f.sector + f.sort}>{list.map((r) => <Card key={r.id} rec={r} />)}</Carousel>}
       {list.length > 0 && <button class="deeper" onClick={() => document.getElementById('more')!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>חדשות ודוחות<Icon name="down" /></button>}
-      {!all.length && <div class="empty"><h2>השמיים ריקים</h2><p>מוסיפים מניה ראשונה, והלוגו, התחום, המחיר והגרף מתמלאים לבד.</p><button class="btn main" onClick={() => setAdding(true)}>הוספת מניה</button></div>}
-      {all.length > 0 && !list.length && <div class="empty"><p>אין מניה שמתאימה לסינון.</p><button class="btn" onClick={() => set({ q: '', state: '', sector: '' })}>ניקוי הסינון</button></div>}
+      {!all.length && <div class="empty"><h2>השמיים ריקים</h2><p>מוסיפים מניה, מדד או קרן סל, והמחיר, הגרף והחדשות מתמלאים לבד.</p><button class="btn main" onClick={() => setAdding(true)}>הוספה ראשונה</button></div>}
+      {all.length > 0 && !list.length && <div class="empty"><p>אין כאן משהו שמתאים לסינון.</p><button class="btn" onClick={() => set({ q: '', state: '', sector: '' })}>ניקוי הסינון</button></div>}
       </div>
       {list.length > 0 && <OnScroll><Feed tickers={list.map((r) => r.ticker!)} /></OnScroll>}
       {adding && <Add onClose={() => setAdding(false)} />}
@@ -214,12 +226,17 @@ export function Home() {
   );
 }
 
+const ORDER = ['ארה"ב', 'קרנות סל', 'סקטורים', 'סחורות וקריפטו', 'תנודתיות ופחד', 'ריבית ודולר', 'ישראל', 'אירופה', 'אסיה', 'שאר העולם'];
+
 function Add({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState('');
   const [hits, setHits] = useState<SearchHit[] | null>(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState('');
   const run = useRef(0);
+  const [browse, setBrowse] = useState<SearchHit[]>([]), [group, setGroup] = useState('ארה"ב');
+  const groups = [...new Set(browse.map((h) => h.group!))].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+  useEffect(() => { backend.markets?.().then(setBrowse).catch(() => {}); }, []);
   useEffect(() => {
     const id = ++run.current;
     setErr('');
@@ -235,19 +252,20 @@ function Add({ onClose }: { onClose: () => void }) {
     setBusy(h.ticker);
     try {
       const p = await backend.profile(h.ticker);
-      put<StockData>('stock', h.ticker, { name: p.name || h.name, sector: p.name ? sectorOf(p.industry) : 'קרן סל', logo: p.logo, addedAt: Date.now() }, 'stock:' + h.ticker);
+      put<StockData>('stock', h.ticker, { name: p.name || h.name, sector: p.name ? sectorOf(p.industry) : 'קרן סל', logo: p.logo, addedAt: Date.now(), ...(p.industry.startsWith('index:') && { market: p.industry.slice(6) }) }, 'stock:' + h.ticker);
       refreshQuotes(h.ticker); loadBars(h.ticker); loadInfo(h.ticker);
-      onClose(); go('s-' + h.ticker); toast(`${h.ticker} נוספה`);
+      onClose(); go('s-' + h.ticker); toast(`${h.ticker} נוסף לרשימה`);
     } catch (e) { setErr(errorText(e instanceof ApiError ? e.code : null)); setBusy(''); }
   };
   return (
-    <Sheet title="איזו מניה להוסיף?" onClose={onClose}>
-      <label class="find"><Icon name="search" /><input id="add-stock" dir="ltr" autofocus autocomplete="off" autocapitalize="characters" spellcheck={false} placeholder="NVDA / Nvidia" value={q} onInput={(e) => setQ(e.currentTarget.value)} /></label>
+    <Sheet title="מה להוסיף?" onClose={onClose}>
+      <label class="find"><Icon name="search" /><input id="add-stock" dir={backend.markets ? 'auto' : 'ltr'} autofocus={!backend.markets} autocomplete="off" autocapitalize="off" spellcheck={false} placeholder={backend.markets ? 'נאסד"ק, זהב, NVDA, Nvidia' : 'NVDA / Nvidia'} value={q} onInput={(e) => setQ(e.currentTarget.value)} /></label>
       {err && <p class="warn">{err}</p>}
-      {hits && !hits.length && <p class="soft">{backend.page ? 'לא נמצאה. יש כאן את 2,400 המניות הגדולות בארה"ב, בלי קרנות סל. כדאי לנסות את הטיקר או את השם באנגלית.' : 'לא נמצאה מניה אמריקאית כזו. כדאי לנסות את הטיקר או את השם באנגלית.'}</p>}
-      <div class="hits">{hits?.map((h) => (
+      {hits && !hits.length && <p class="soft">{backend.page ? 'לא נמצא. יש כאן את 2,400 המניות הגדולות בארה"ב, וגם מדדים, קרנות סל וסחורות. במניות כדאי לנסות את הטיקר או את השם באנגלית.' : 'לא נמצאה מניה אמריקאית כזו. כדאי לנסות את הטיקר או את השם באנגלית.'}</p>}
+      {!hits && groups.length > 0 && <div class="topics" role="group" aria-label="מדדים וקרנות לפי קבוצה">{groups.map((g) => <button key={g} aria-pressed={g === group} onClick={() => setGroup(g)}>{g}</button>)}</div>}
+      <div class="hits" key={hits ? 'found' : group}>{(hits ?? browse.filter((h) => h.group === group)).map((h) => (
         <button key={h.ticker} disabled={Boolean(busy)} onClick={() => add(h)}>
-          <N>{h.ticker}</N><span dir="ltr">{h.name}</span><small>{busy === h.ticker ? 'מוסיף' : stock(h.ticker) ? 'כבר אצלך' : ''}</small>
+          <N>{h.ticker}</N><span dir={h.group ? 'rtl' : 'ltr'}>{h.name}</span><small>{busy === h.ticker ? 'מוסיף' : stock(h.ticker) ? 'כבר אצלך' : hits && h.group ? h.group : ''}</small>
         </button>))}</div>
     </Sheet>
   );

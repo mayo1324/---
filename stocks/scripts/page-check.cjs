@@ -44,7 +44,7 @@ const stub = () => {
     if (t !== 'NVDA') { await p.click('.head .round'); await p.waitForSelector('.home'); await p.waitForTimeout(550); }
   }
   await p.waitForSelector('.news'); await p.waitForTimeout(900); await shot('stock');
-  await p.click('text=נכנסתי למניה'); await p.fill('#trade-price', '100'); await p.fill('#trade-qty', '10'); await p.fill('#trade-fee', '1'); await p.click('.sheet button[type=submit], .sheet .btn.main');
+  await p.click('.part button:text-is("נכנסתי")'); await p.fill('#trade-price', '100'); await p.fill('#trade-qty', '10'); await p.fill('#trade-fee', '1'); await p.click('.sheet button[type=submit], .sheet .btn.main');
   ok('average includes the fee', (await p.textContent('.facts')).includes('$100.10'));
   await p.click('.head .moods button:nth-child(2)'); await p.waitForTimeout(300);
   ok('one tap sets the state', (await p.textContent('.head .moods [aria-pressed=true]')) === 'מחייכת'); await p.evaluate(() => scrollTo(0, 0)); await shot('stock');
@@ -78,6 +78,16 @@ const stub = () => {
   ok('Claude text is stored and translates a headline', docs.has('brief:SOFI') && (await p.textContent('.research')).includes('כותרת מתורגמת'));
   ok('nothing personal in the request', !prompts.join().includes('שורה ראשונה') && !/avg|qty|note/.test(prompts.join()));
   deny = true; await p.click('.research .btn.small'); await p.waitForSelector('.research .warn'); ok('a refusal is explained and keeps the old text', (await p.textContent('.research')).includes('טקסט בדיקה')); deny = false;
+  await p.goto(url + '#s-NVDA'); await p.reload(); await p.waitForSelector('.trade .tiles'); const facts = await p.textContent('.trade');
+  ok('the trade facts are there', ['ATR', 'ממוצע', 'מחזור', 'הדוח הבא'].every((x) => facts.includes(x)) && !/NaN|undefined|Infinity/.test(facts));
+  await p.click('text=חישוב כמות לפי סיכון'); await p.fill('#size-risk', '100'); await p.fill('#size-entry', '50'); await p.fill('#size-stop', '47'); ok('sizes a position to the risk', /33.*\$1,650\.00.*\$99\.00/.test(await p.textContent('.answer')));
+  await p.click('.lines button:has-text("50") >> nth=0'); await p.goto(url); await p.waitForSelector('.card');
+  await p.click('.btn.add'); await p.fill('#add-stock', 'זהב'); await p.waitForSelector('.hits button:has(bdi:text-is("GOLD"))'); await p.fill('#add-stock', ''); await p.click('.topics button:text-is("אירופה")'); await p.click('.hits button:has(bdi:text-is("DAX"))');
+  await p.waitForSelector('#inside .holds li'); await p.waitForTimeout(1100); const dax = await p.textContent('.stock'); ok('an index has its own page, in points and without a position', !(await p.textContent('.big-price')).includes('$') && !dax.includes('הפוזיציה שלי') && !dax.includes('הדוח האחרון') && docs.get('stock:DAX').data.market === 'אירופה');
+  await p.goto(url + '#world'); await p.waitForSelector('.world .story'); await p.waitForTimeout(600); const n0 = await p.locator('.story').count(); await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(700); ok('the news page fills as it is read', n0 > 15 && await p.locator('.story').count() > n0);
+  await p.click('.topics button:text-is("נפט, גז וחשמל")'); await p.waitForTimeout(500); ok('a topic shows only its own', await p.evaluate(() => { const t = [...document.querySelectorAll('.story .topic')].map((x) => x.textContent); return t.length > 5 && t.every((x) => x === 'נפט, גז וחשמל'); })); await shot('world');
+  ok('stories open at their publisher', await p.evaluate(() => [...document.querySelectorAll('.story')].every((a) => a.href.startsWith('https://') && a.target === '_blank')));
+  docs.delete('stock:DAX');
   await p.goto(url + '#prefs'); await p.reload(); await p.waitForSelector('.prefs'); await p.click('text=הורדת גיבוי'); await p.waitForTimeout(700);
   ok('backup has records and photos', saved && JSON.parse(saved.t).records.length > 9 && Object.keys(JSON.parse(saved.t).images).length === 1);
   const notes0 = [...docs.values()].filter((d) => d.kind === 'note').length;
@@ -89,9 +99,9 @@ const stub = () => {
   const y = 480; await d.mouse.move(560, y); await d.mouse.down(); await d.mouse.move(700, y, { steps: 5 }); await d.mouse.move(860, y, { steps: 8 }); await d.mouse.up(); await d.waitForTimeout(700);
   const w1 = await seen(d); ok('a mouse drags to the next stock and opens nothing', w1[1]?.t === w0[0].t);
   await d.mouse.click(1000, y); await d.waitForTimeout(700); ok('a click on the card behind brings it forward', (await seen(d))[1]?.t === w0[1].t);
-  await d.click('[aria-label="המניה הבאה"]'); await d.waitForTimeout(600); ok('the button moves one stock', (await seen(d))[1].t === w0[0].t);
+  await d.click('[aria-label="הבאה"]'); await d.waitForTimeout(600); ok('the button moves one stock', (await seen(d))[1].t === w0[0].t);
   docs.set('note:other', { id: 'note:other', kind: 'note', ticker: 'NVDA', data: { body: 'נכתב במכשיר אחר', images: [], createdAt: Date.now() }, updatedAt: Date.now() + 5, deleted: false });
   await d.evaluate(() => window.__poke()); await d.waitForTimeout(300); ok('a change from another device appears', (await d.textContent('.card[data-t=NVDA]')).includes('נכתב במכשיר אחר'));
-  const s = await open({ viewport: { width: 320, height: 640 } }); for (const h of ['', '#s-NVDA', '#s-SOFI']) { await s.goto(url + h); await s.reload(); await s.waitForTimeout(900); ok('fits 320px ' + h, await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+  const s = await open({ viewport: { width: 320, height: 640 } }); for (const h of ['', '#s-NVDA', '#s-SOFI', '#world']) { await s.goto(url + h); await s.reload(); await s.waitForTimeout(900); ok('fits 320px ' + h, await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
   console.log(bad ? bad + ' FAILED' : 'ALL OK', 'errors', [...new Set(errs)]); await b.close(); server.close();
 })().catch((e) => { console.error(String(e).slice(0, 900)); process.exit(1); });

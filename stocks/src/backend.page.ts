@@ -1,7 +1,7 @@
 import { ApiError, type Backend } from './backend.ts';
-import { briefPrompt, readBrief } from './lib/brief.ts';
+import { briefPrompt, readBrief, titlesPrompt } from './lib/brief.ts';
 import { unpackBars, type Packed } from './lib/pack.ts';
-import type { Quote, Rec } from './lib/types.ts';
+import type { Quote, Rec, World } from './lib/types.ts';
 
 // The site as a private page on claude.ai: records in the page's own database, photos in its asset
 // store, market data in files beside it, and the Hebrew summaries from the owner's Claude account.
@@ -22,7 +22,9 @@ function file<T>(path: string): Promise<T> {
   }
   return files.get(path) as Promise<T>;
 }
-const names = () => file<[string, string][]>('index.json');
+/** Ticker and name, and for an index or a fund its group and more words to find it by. */
+const names = () => file<[string, string, string?, string?][]>('index.json');
+const group = (g?: string) => (g === 'ETF' ? 'קרנות סל' : g || undefined);
 async function packed(t: string): Promise<Packed> {
   const at = (await names()).findIndex((x) => x[0] === t);
   const s = at < 0 ? undefined : (await file<Packed[]>(`s/${Math.floor(at / 30)}.json`)).find((x) => x.t === t);
@@ -38,6 +40,12 @@ function fromDemo(): Rec[] {
     const tickers = new Set(own.map((r) => r.ticker));
     return own.length ? [...old.filter((r) => r.kind === 'stock' && !r.deleted && tickers.has(r.ticker)), ...own] : [];
   } catch { return []; }
+}
+
+function refused(e: unknown): ApiError {
+  if (e instanceof ApiError) return e;
+  const code = (e as { code?: string }).code ?? '';
+  return new ApiError(code === 'rate_limited' ? 'claude_busy' : ['not_granted', 'sampling_disabled'].includes(code) ? 'no_claude' : 'bad_brief');
 }
 
 export const backend: Backend = {
@@ -85,8 +93,20 @@ export const backend: Backend = {
   },
   search: async (q) => {
     const x = q.toLowerCase();
-    const rank = ([t, n]: [string, string]) => { const a = t.toLowerCase(), b = n.toLowerCase(); return a === x ? 0 : b.startsWith(x) ? 1 : a.startsWith(x) ? 2 : b.includes(x) ? 3 : 9; };
-    return (await names()).map((r) => [rank(r), r] as const).filter((r) => r[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 20).map(([, [ticker, name]]) => ({ ticker, name }));
+    const rank = ([t, n, g, w]: [string, string, string?, string?]) => { const a = t.toLowerCase(), b = n.toLowerCase(), c = (w ?? '').toLowerCase(); return a === x ? 0 : b.startsWith(x) ? 1 : c.split(',').some((y) => y.startsWith(x)) ? (g === 'ETF' ? 2 : 1) : a.startsWith(x) ? 2 : b.includes(x) || c.includes(x) ? 3 : 9; };
+    return (await names()).map((r) => [rank(r), r] as const).filter((r) => r[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 20).map(([, [ticker, name, g]]) => ({ ticker, name, group: group(g) }));
+  },
+  markets: async () => (await names()).filter((x) => x[2]).map(([ticker, name, g]) => ({ ticker, name, group: group(g) })),
+  world: () => file<World>('world.json'),
+  worldPictures: () => file<Record<string, string>>('world-pics.json'),
+  translate: async (titles) => {
+    const sample = await use<Sample>('sample');
+    if (!sample) throw new ApiError('no_claude');
+    let out: unknown;
+    try { out = await sample.json(titlesPrompt(titles), { cache: true }); } catch (e) { throw refused(e); }
+    const list = (out as { titles?: unknown })?.titles;
+    if (!Array.isArray(list) || list.length !== titles.length) throw new ApiError('bad_brief');
+    return list.map((x) => (typeof x === 'string' ? x.trim().slice(0, 250) : ''));
   },
   profile: async (t) => { const s = await packed(t); return { ticker: t, name: s.name, industry: s.industry, logo: s.logo }; },
   quotes: async (list) => {
@@ -111,13 +131,11 @@ export const backend: Backend = {
     if (!sample) throw new ApiError('no_claude');
     const search = Boolean((await sample.limits().catch(() => null))?.webSearch);
     try {
-      const b = readBrief(await sample.json(briefPrompt({ ticker: t, name: s.name, about: s.about, info: s.info, report: s.report, search, today: new Date().toISOString().slice(0, 10) }), { webSearch: search, cache: false }), s.info, had);
+      const b = readBrief(await sample.json(briefPrompt({ kind: s.industry.startsWith('index:') ? 'index' : s.industry === 'ETF' ? 'fund' : 'stock', ticker: t, name: s.name, about: [s.about, s.info.basket && 'Largest holdings: ' + s.info.basket.top.map((h) => `${h.name} ${h.pct}%`).join(', ')].filter(Boolean).join('\n'), info: s.info, report: s.report, search, today: new Date().toISOString().slice(0, 10) }), { webSearch: search, cache: false }), s.info, had);
       if (!b) throw new ApiError('bad_brief');
       return b;
     } catch (e) {
-      if (e instanceof ApiError) throw e;
-      const code = (e as { code?: string }).code ?? '';
-      throw new ApiError(code === 'rate_limited' ? 'claude_busy' : ['not_granted', 'sampling_disabled'].includes(code) ? 'no_claude' : 'bad_brief');
+      throw refused(e);
     }
   },
 };

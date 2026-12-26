@@ -1,4 +1,4 @@
-import type { Bars, Brief, Info, Profile, Quote, Rec, Report, SearchHit } from './lib/types.ts';
+import type { Bars, Brief, Info, Profile, Quote, Rec, Report, SearchHit, World } from './lib/types.ts';
 
 export class ApiError extends Error {
   constructor(public code: string) { super(code); }
@@ -25,6 +25,11 @@ export interface Backend {
   brief(ticker: string): Promise<Brief | null>;
   /** Article pictures by address, where the article itself has only a remote one. */
   pictures(ticker: string): Promise<Record<string, string>>;
+  /** Indices, funds and commodities to browse, news of the world with its pictures, and Hebrew for headlines. Only where the data files are. */
+  markets?(): Promise<SearchHit[]>;
+  world?(): Promise<World>;
+  worldPictures?(): Promise<Record<string, string>>;
+  translate?(titles: string[]): Promise<string[]>;
   /** Asks Claude for a fresh Hebrew text; missing where a scheduled run writes it instead. */
   write?(ticker: string, had: Brief | null): Promise<Brief>;
 }
