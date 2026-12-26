@@ -175,7 +175,7 @@ function Add({ onClose }: { onClose: () => void }) {
     <Sheet title="איזו מניה להוסיף?" onClose={onClose}>
       <label class="find"><Icon name="search" /><input id="add-stock" dir="ltr" autofocus autocomplete="off" autocapitalize="characters" spellcheck={false} placeholder="NVDA / Nvidia" value={q} onInput={(e) => setQ(e.currentTarget.value)} /></label>
       {err && <p class="warn">{err}</p>}
-      {hits && !hits.length && <p class="soft">{backend.page ? 'לא נמצאה. יש כאן את 1,500 המניות הגדולות בארה"ב. כדאי לנסות את הטיקר או את השם באנגלית.' : 'לא נמצאה מניה אמריקאית כזו. כדאי לנסות את הטיקר או את השם באנגלית.'}</p>}
+      {hits && !hits.length && <p class="soft">{backend.page ? 'לא נמצאה. יש כאן את 2,400 המניות הגדולות בארה"ב, בלי קרנות סל. כדאי לנסות את הטיקר או את השם באנגלית.' : 'לא נמצאה מניה אמריקאית כזו. כדאי לנסות את הטיקר או את השם באנגלית.'}</p>}
       <div class="hits">{hits?.map((h) => (
         <button key={h.ticker} disabled={Boolean(busy)} onClick={() => add(h)}>
           <N>{h.ticker}</N><span dir="ltr">{h.name}</span><small>{busy === h.ticker ? 'מוסיף' : stock(h.ticker) ? 'כבר אצלך' : ''}</small>

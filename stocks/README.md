@@ -22,7 +22,7 @@ npm run dev
 - **עמוד פרטי ב-claude.ai** (`src/backend.page.ts`): `npm run page` יוצר `dist-page/site.html`. נתוני השוק הם קבצים לידו, ב-`page/data`, ונכונים ליום שבו נוצרו.
 - **שרת Cloudflare** (`src/backend.remote.ts` ו-`worker/`): מחירים חיים.
 
-נתוני השוק: `python3 scripts/market-pack.py LOGO_DIR 1500` (צריך curl, node ו-Pillow; הלוגואים מחבילת npm בשם `us-stock-logos`). ריצה שנקטעה ממשיכה מאותו מקום.
+נתוני השוק: `python3 scripts/market-pack.py LOGO_DIR 2500` (צריך curl, node ו-Pillow; הלוגואים מחבילת npm בשם `us-stock-logos`). ריצה שנקטעה ממשיכה מאותו מקום.
 
 בדיקות דפדפן: `npm run page:check` לעמוד. לשרת: `node scripts/fake-sources.mjs`, `npm run dev -- --port 8799` ו-`node scripts/e2e.cjs`, עם
 `APP_PASSWORD=local-test-password`, `TWELVE_KEY=x`, `FINNHUB_KEY=x`, `SOURCES_URL=http://localhost:8798`.

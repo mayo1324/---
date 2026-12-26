@@ -25,7 +25,7 @@ function file<T>(path: string): Promise<T> {
 const names = () => file<[string, string][]>('index.json');
 async function packed(t: string): Promise<Packed> {
   const at = (await names()).findIndex((x) => x[0] === t);
-  const s = at < 0 ? undefined : (await file<Packed[]>(`s/${Math.floor(at / 15)}.json`)).find((x) => x.t === t);
+  const s = at < 0 ? undefined : (await file<Packed[]>(`s/${Math.floor(at / 30)}.json`)).find((x) => x.t === t);
   if (!s) throw new ApiError('not_covered');
   return s;
 }
@@ -104,7 +104,7 @@ export const backend: Backend = {
   brief: async (t) => (await packed(t)).brief ?? null,
   pictures: async (t) => {
     const at = (await names()).findIndex((x) => x[0] === t);
-    return at < 0 ? {} : (await file<Record<string, string>[]>(`p/${Math.floor(at / 20)}.json`))[0];
+    return at < 0 ? {} : (await file<Record<string, string>[]>(`p/${Math.floor(at / 40)}.json`))[0];
   },
   write: async (t, had) => {
     const [sample, s] = await Promise.all([use<Sample>('sample'), packed(t)]);

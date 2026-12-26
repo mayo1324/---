@@ -1,6 +1,6 @@
 """Builds page/data: prices, reports, articles, analysts and logos for the largest US-listed stocks.
 Usage: market-pack.py LOGO_DIR [COUNT]   (LOGO_DIR = dist/webp of the npm package us-stock-logos)
-index.json lists every stock; s/N.json holds 15 stocks each and p/N.json the article pictures of 20."""
+index.json lists every stock; s/N.json holds 30 stocks each and p/N.json the article pictures of 40."""
 import base64, hashlib, html, io, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -199,14 +199,14 @@ if __name__ == '__main__':
     urls = list({n['image'] for d in all_ for n in d['info']['news'][:4] if (n['image'] or '').startswith('https://s.yimg.com/')})
     pic = fetch_pictures(urls)
     dump = lambda p, v: open(os.path.join(OUT, p), 'w').write(json.dumps(v, ensure_ascii=False, separators=(',', ':')))
-    for i in range(0, len(all_), 20):
+    for i in range(0, len(all_), 40):
         shown = {}
-        for d in all_[i:i + 20]:
+        for d in all_[i:i + 40]:
             for n in d['info']['news'][:4]:
                 if pic.get(n['image']): shown[n['url']] = pic[n['image']]
-        dump(f'p/{i // 20}.json', [shown])
+        dump(f'p/{i // 40}.json', [shown])
     for d in all_:
         for n in d['info']['news']: n['image'] = None
-    for i in range(0, len(all_), 15): dump(f's/{i // 15}.json', all_[i:i + 15])
+    for i in range(0, len(all_), 30): dump(f's/{i // 30}.json', all_[i:i + 30])
     dump('index.json', [[d['t'], d['name']] for d in all_])
     print('pictures', sum(v is not None for v in pic.values()), 'of', len(urls), 'no logo', sum(d['logo'] is None for d in all_), 'no news', sum(not d['info']['news'] for d in all_), 'no report', sum(not d['report'] for d in all_), 'seconds', round(time.time() - t0))
