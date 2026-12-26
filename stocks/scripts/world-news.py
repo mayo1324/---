@@ -1,6 +1,6 @@
 """Gathers world and market news into page/data/world.json: [{topic, title, source, at, summary, url, image}], newest first.
 Usage: world-news.py   (after market-pack.py, whose company news is searched too). Hebrew titles come from page/world-he.json.
-It lists the headlines worth translating in page/data-parts/titles.txt as "number|headline".
+It lists the headlines without a Hebrew title in page/data-parts/titles.txt as "number|headline".
 world-news.py --hebrew FILE   takes the answers, "number|Hebrew headline" a line, into world-he.json and world.json."""
 import glob, hashlib, json, os, re, runpy, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -120,10 +120,8 @@ def main():
     json.dump(dict(at=int(now), news=out), open(os.path.join(OUT, 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(shown, open(os.path.join(OUT, 'world-pics.json'), 'w'), separators=(',', ':'))
     print(len(out), per, 'pictures', len(shown), 'Hebrew', sum('he' in n for n in out), 'KB', os.path.getsize(os.path.join(OUT, 'world.json')) // 1024)
-    # Up to fourteen new ones from each topic, reporting before columns.
-    ask, count = [], {}
-    for n in sorted(out, key=lambda n: ('c' in n, -n['at'])):
-        if 'he' not in n and count.get(n['topic'], 0) < 14: count[n['topic']] = count.get(n['topic'], 0) + 1; ask.append(n)
+    # Every one that is new: the scheduled run cannot save its translations for the next day.
+    ask = [n for n in out if 'he' not in n]
     save(ASKED, [n['url'] for n in ask])
     open(ASKED[:-4] + 'txt', 'w').write(''.join(f"{i}|{re.sub(chr(10), ' ', n['title'])}\n" for i, n in enumerate(ask)))
     print('to translate', len(ask))
