@@ -1,10 +1,30 @@
 """Gathers world and market news into page/data/world.json: [{topic, title, source, at, summary, url, image}], newest first.
-Usage: world-news.py   (after market-pack.py, whose company news is searched too). Hebrew titles come from page/world-he.json."""
+Usage: world-news.py   (after market-pack.py, whose company news is searched too). Hebrew titles come from page/world-he.json.
+It lists the headlines worth translating in page/data-parts/titles.txt as "number|headline".
+world-news.py --hebrew FILE   takes the answers, "number|Hebrew headline" a line, into world-he.json and world.json."""
 import glob, hashlib, json, os, re, runpy, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
-sys.argv = ['x', '/none', '60']
 HERE = os.path.dirname(os.path.abspath(__file__))
+PAGE = os.path.join(HERE, '../page')
+HE, ASKED = os.path.join(PAGE, 'world-he.json'), os.path.join(PAGE, 'data-parts/titles.json')
+def save(path, v, **k): json.dump(v, open(path, 'w'), ensure_ascii=False, **k)
+
+def hebrew(answers):
+    asked, he, bad = json.load(open(ASKED)), json.load(open(HE)) if os.path.exists(HE) else {}, 0
+    for line in open(answers):
+        i, _, text = line.strip().partition('|')
+        if i.isdigit() and int(i) < len(asked) and re.search('[א-ת]', text) and len(text) < 250: he[asked[int(i)]] = text.strip()
+        elif line.strip(): bad += 1
+    f = os.path.join(PAGE, 'data/world.json'); w = json.load(open(f))
+    for n in w['news']:
+        if n['url'] in he: n['he'] = he[n['url']]
+    save(f, w, separators=(',', ':'))
+    # Only stories still on the page are worth keeping.
+    save(HE, {n['url']: he[n['url']] for n in w['news'] if n['url'] in he}, indent=0)
+    print('in Hebrew', sum('he' in n for n in w['news']), 'of', len(w['news']), 'lines not understood', bad)
+if '--hebrew' in sys.argv: hebrew(sys.argv[-1]); sys.exit()
+sys.argv = ['x', '/none', '60']
 m = runpy.run_path(os.path.join(HERE, 'market-pack.py'), run_name='lib')
 OUT, KEEP, get, j = m['OUT'], m['KEEP'], m['get'], m['j']
 
@@ -86,8 +106,7 @@ def main():
         by[n['source']] = by.get(n['source'], 0) + 1
         seen |= {key, n['url']}; per[k] = per.get(k, 0) + 1; out.append(dict(n, topic=k, **({'c': 1} if column else {})))
     out.sort(key=lambda n: -n['at'])
-    he = os.path.join(HERE, '../page/world-he.json')
-    he = json.load(open(he)) if os.path.exists(he) else {}
+    he = json.load(open(HE)) if os.path.exists(HE) else {}
     pics = m['fetch_pictures'](list({n['image'] for n in out if n['image'] and n['image'].startswith('https://s.yimg.com/')}))
     shown, lead = {}, {}
     # The story at the head of a topic is shown large, so its picture is kept larger.
@@ -101,4 +120,11 @@ def main():
     json.dump(dict(at=int(now), news=out), open(os.path.join(OUT, 'world.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(shown, open(os.path.join(OUT, 'world-pics.json'), 'w'), separators=(',', ':'))
     print(len(out), per, 'pictures', len(shown), 'Hebrew', sum('he' in n for n in out), 'KB', os.path.getsize(os.path.join(OUT, 'world.json')) // 1024)
+    # Up to fourteen new ones from each topic, reporting before columns.
+    ask, count = [], {}
+    for n in sorted(out, key=lambda n: ('c' in n, -n['at'])):
+        if 'he' not in n and count.get(n['topic'], 0) < 14: count[n['topic']] = count.get(n['topic'], 0) + 1; ask.append(n)
+    save(ASKED, [n['url'] for n in ask])
+    open(ASKED[:-4] + 'txt', 'w').write(''.join(f"{i}|{re.sub(chr(10), ' ', n['title'])}\n" for i, n in enumerate(ask)))
+    print('to translate', len(ask))
 if __name__ == '__main__': main()

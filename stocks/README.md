@@ -28,6 +28,8 @@ npm run dev
 
 נתוני "לפני טרייד" (`src/lib/technical.ts`): ATR ו-RSI לפי Wilder ל-14 ימים, ממוצעים פשוטים, מחזור מול 50 ימי המסחר הקודמים.
 
+עדכון יומי: `scripts/daily.sh` מכין את כל הנתונים מאפס, ו-`scripts/ready.py` בודק אותם ומדפיס את רשימות הקבצים להעלאה. משימה מתוזמנת ב-Claude מריצה את שניהם, מתרגמת כותרות ומעדכנת את קובצי הנתונים של העמוד.
+
 בדיקות דפדפן: `npm run page:check` לעמוד. לשרת: `node scripts/fake-sources.mjs`, `npm run dev -- --port 8799` ו-`node scripts/e2e.cjs`, עם
 `APP_PASSWORD=local-test-password`, `TWELVE_KEY=x`, `FINNHUB_KEY=x`, `SOURCES_URL=http://localhost:8798`.
 
