@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact';
+import { type ComponentChildren, toChildArray, type VNode } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { backend } from '#backend';
 import { ApiError } from '../backend.ts';
@@ -64,43 +64,89 @@ function Card({ rec }: { rec: Rec<StockData> }) {
   );
 }
 
-/** Cards side by side, moved by a finger, the arrow keys or the buttons a mouse gets. */
+/** One card in front and one behind it on each side, going round in a circle. Moved by a finger, a mouse, the arrow keys or the buttons. */
 function Carousel({ children }: { children: ComponentChildren }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [end, setEnd] = useState({ a: true, b: false });
-  const look = () => { const e = box.current; if (e) setEnd({ a: Math.abs(e.scrollLeft) < 8, b: Math.abs(e.scrollLeft) + e.clientWidth > e.scrollWidth - 8 }); };
-  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // The page reads right to left, so forward is to the left.
-  const move = (n: number) => { const e = box.current!; e.scrollBy({ left: -n * Math.max(e.firstElementChild!.clientWidth + 12, e.clientWidth * 0.7), behavior: calm() ? 'auto' : 'smooth' }); };
-  useLayoutEffect(() => { const e = box.current!, t = cameFrom(), at = t ? [...e.children].findIndex((c) => (c as HTMLElement).dataset.t === t) : -1;
-    e.scrollLeft = at < 0 ? -kept : -at * ((e.firstElementChild as HTMLElement).offsetWidth + 12);
-    look(); const o = new ResizeObserver(look); o.observe(e); return () => { o.disconnect(); }; }, []);
-  // A mouse can hold the row and drag it, like a finger does. Letting go settles on the nearest card.
+  const list = toChildArray(children), n = list.length;
+  const box = useRef<HTMLDivElement>(null), anim = useRef(0), pos = useRef(0);
+  const [at, setAt] = useState(0);
+  const wrap = (x: number) => ((x % n) + n) % n;
+  const paint = () => {
+    for (const [i, el] of [...box.current!.children].entries()) {
+      let d = wrap(i - pos.current); if (d > n / 2) d -= n;
+      const a = Math.abs(d), e = el as HTMLElement;
+      e.style.setProperty('--d', d.toFixed(4)); e.style.setProperty('--a', Math.min(a, 1).toFixed(4));
+      e.style.opacity = String(Math.max(0, Math.min(1, 2.6 - 1.6 * a))); e.style.visibility = a > 1.62 ? 'hidden' : '';
+      e.style.zIndex = String(20 - Math.round(a * 4)); e.inert = a > 0.5;
+    }
+  };
+  const settle = (to: number) => {
+    cancelAnimationFrame(anim.current); kept = wrap(to); setAt(kept);
+    const from = pos.current, t0 = performance.now(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = (t: number) => {
+      const k = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)); pos.current = from + (to - from) * (1 - (1 - k) ** 3);
+      if (k === 1) pos.current = wrap(to);
+      paint(); if (k < 1) anim.current = requestAnimationFrame(step);
+    };
+    step(t0);
+  };
+  const move = (by: number) => { const focused = box.current!.contains(document.activeElement); settle(Math.round(pos.current) + by); if (focused) (box.current!.children[kept].firstElementChild as HTMLElement).focus({ preventScroll: true }); };
+  useLayoutEffect(() => {
+    const t = cameFrom(), i = t ? [...box.current!.children].findIndex((c) => (c.firstElementChild as HTMLElement)?.dataset.t === t) : -1;
+    kept = pos.current = Math.min(i < 0 ? kept : i, n - 1); setAt(kept);
+    let rest = 0;
+    const wheel = (e: WheelEvent) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (Math.abs(e.deltaX) < 12 || e.timeStamp < rest) return; rest = e.timeStamp + 520; mover.current(e.deltaX < 0 ? 1 : -1); };
+    const el = box.current!; el.addEventListener('wheel', wheel, { passive: false });
+    return () => { cancelAnimationFrame(anim.current); el.removeEventListener('wheel', wheel); };
+  }, []);
+  const mover = useRef(move); mover.current = move;
+  useLayoutEffect(() => { if (pos.current > n - 1) { kept = pos.current = n - 1; setAt(kept); } paint(); });
+
+  // The page reads right to left: the next card waits on the left, and pulling to the right brings it.
   const grab = (d: PointerEvent) => {
-    if (d.pointerType !== 'mouse' || d.button !== 0) return;
-    const e = box.current!, from = e.scrollLeft; let moved = false;
-    const drag = (m: PointerEvent) => { if (!moved && Math.abs(m.clientX - d.clientX) < 6) return; moved = true; e.classList.add('held-by-mouse'); e.scrollLeft = from - (m.clientX - d.clientX); };
-    const drop = () => {
-      removeEventListener('pointermove', drag); removeEventListener('pointerup', drop); removeEventListener('pointercancel', drop);
+    if (n < 2 || d.button !== 0) return;
+    const el = box.current!, from = pos.current, width = (el.firstElementChild as HTMLElement).offsetWidth; let moved = false, x = d.clientX, when = d.timeStamp, speed = 0;
+    const drag = (m: PointerEvent) => {
+      if (m.pointerId !== d.pointerId) return;
+      const dx = m.clientX - d.clientX;
+      if (!moved && Math.abs(dx) < 7) return;
+      if (!moved) { moved = true; cancelAnimationFrame(anim.current); el.classList.add('dragging'); }
+      speed = (m.clientX - x) / Math.max(1, m.timeStamp - when); x = m.clientX; when = m.timeStamp;
+      pos.current = from + Math.max(-1, Math.min(1, dx / (width * 0.8))); paint();
+    };
+    const drop = (u: PointerEvent) => {
+      if (u.pointerId !== d.pointerId) return;
+      removeEventListener('pointermove', drag); removeEventListener('pointerup', drop); removeEventListener('pointercancel', drop); el.classList.remove('dragging');
       if (!moved) return;
       const stop = (c: Event) => { c.preventDefault(); c.stopPropagation(); };
-      e.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => e.removeEventListener('click', stop, true), 0);
-      const step = (e.firstElementChild as HTMLElement).offsetWidth + 12;
-      e.scrollTo({ left: Math.round(e.scrollLeft / step) * step, behavior: calm() ? 'auto' : 'smooth' });
-      setTimeout(() => e.classList.remove('held-by-mouse'), 450);
+      el.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => el.removeEventListener('click', stop, true), 60);
+      const by = pos.current - from, base = Math.round(from);
+      settle(Math.abs(speed) > 0.35 && speed * by > 0 ? base + Math.sign(by) : base + (Math.abs(by) > 0.3 ? Math.sign(by) : 0));
     };
     addEventListener('pointermove', drag); addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   };
   return (
     <div class="reel">
-      <div class="cards" ref={box} onPointerDown={grab} role="group" aria-label="המניות, גלילה לצדדים" onScroll={() => { kept = Math.abs(box.current!.scrollLeft); look(); }}
-        onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? 1 : -1); } }}>{children}</div>
-      {!end.a && <button class="round side prev" onClick={() => move(-1)} aria-label="המניות הקודמות"><Icon name="back" /></button>}
-      {!end.b && <button class="round side next" onClick={() => move(1)} aria-label="המניות הבאות"><Icon name="next" /></button>}
+      <div class="cards" ref={box} role="group" aria-label="המניות, אחת בכל פעם" onPointerDown={grab}
+        onClick={(e) => { if (e.target !== e.currentTarget || n < 2) return; const r = e.currentTarget.getBoundingClientRect(); move(e.clientX < r.left + r.width / 2 ? 1 : -1); }}
+        onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? 1 : -1); } }}>
+        {list.map((c) => <div class="slot" key={(c as VNode).key}>{c}</div>)}
+      </div>
+      {n > 1 && <div class="turn">
+        <button class="round" onClick={() => move(-1)} aria-label="המניה הקודמת"><Icon name="back" /></button>
+        <span aria-live="polite"><N>{at + 1}</N> מתוך <N>{n}</N></span>
+        <button class="round" onClick={() => move(1)} aria-label="המניה הבאה"><Icon name="next" /></button>
+      </div>}
     </div>
   );
 }
 let kept = 0;
+
+/** Stays closed on arrival and opens when the person scrolls to it. */
+function OnScroll({ children }: { children: ComponentChildren }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  useEffect(() => { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { setOpen(true); o.disconnect(); } }, { rootMargin: '0px 0px -70px 0px' }); o.observe(box.current!); return () => o.disconnect(); }, []);
+  return <div id="more" class={'later' + (open ? ' open' : '')} ref={box}>{children}</div>;
+}
 
 const SORTS = { recent: 'עודכנו לאחרונה', change: 'שינוי יומי', gain: 'רווח שלי', ma: 'מרחק מממוצע 150', name: 'לפי שם' };
 type Sort = keyof typeof SORTS;
@@ -131,6 +177,7 @@ export function Home() {
 
   return (
     <main class="home">
+      <div class="first">
       <header class="top">
         <h1>המניות שלי</h1>
         <button class="round" onClick={() => go('prefs')} aria-label="הגדרות"><Icon name="gear" /></button>
@@ -157,9 +204,11 @@ export function Home() {
         </div>
       )}
       {list.length > 0 && <Carousel key={f.q + f.state + f.sector + f.sort}>{list.map((r) => <Card key={r.id} rec={r} />)}</Carousel>}
-      {list.length > 0 && <Feed tickers={list.map((r) => r.ticker!)} />}
+      {list.length > 0 && <button class="deeper" onClick={() => document.getElementById('more')!.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>חדשות ודוחות<Icon name="down" /></button>}
       {!all.length && <div class="empty"><h2>השמיים ריקים</h2><p>מוסיפים מניה ראשונה, והלוגו, התחום, המחיר והגרף מתמלאים לבד.</p><button class="btn main" onClick={() => setAdding(true)}>הוספת מניה</button></div>}
       {all.length > 0 && !list.length && <div class="empty"><p>אין מניה שמתאימה לסינון.</p><button class="btn" onClick={() => set({ q: '', state: '', sector: '' })}>ניקוי הסינון</button></div>}
+      </div>
+      {list.length > 0 && <OnScroll><Feed tickers={list.map((r) => r.ticker!)} /></OnScroll>}
       {adding && <Add onClose={() => setAdding(false)} />}
     </main>
   );
