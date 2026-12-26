@@ -20,7 +20,7 @@ const { chromium, devices } = require('playwright'), assert = require('assert'),
   await trade('text=מכרתי', '120', '16', '1'); await p.waitForSelector('text=לא היו לך מספיק מניות'); await p.fill('#trade-qty', '6'); await p.click('text=שמירה');
   await p.waitForTimeout(200);
   assert.match(await text('.facts'), /\$103\.68/); assert.match(await text('.realized'), /\+\$96\.94/); assert.match(await text('.facts'), /9\.5/); step('profit example on screen, overselling refused');
-  await p.click('.state'); await p.click('.states button:nth-child(2)'); assert.match(await text('.state'), /מחייכת/);
+  await p.click('.head .moods button:nth-child(2)'); assert.match(await text('.head .moods [aria-pressed=true]'), /מחייכת/);
   await p.click('.write'); await p.fill('#note', 'הערה לבדיקה');
   await p.setInputFiles('.paper input[type=file]', { name: 'a.png', mimeType: 'image/png', buffer: await p.screenshot() }); await p.waitForSelector('.paper .pics img');
   await p.waitForSelector('.saved:has-text("נשמר")'); await p.click('text=סיימתי'); await p.fill('#plan', 'להחזיק מעל הממוצע'); await p.waitForTimeout(900);
@@ -33,7 +33,7 @@ const { chromium, devices } = require('playwright'), assert = require('assert'),
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('text=הורדת גיבוי')]); const file = 'shots/backup.json'; await d.saveAs(file);
   const j = JSON.parse(fs.readFileSync(file)); assert.equal(j.records.filter((r) => r.kind === 'trade').length, 3); assert.equal(Object.keys(j.images).length, 1); step('backup holds everything');
   await p.waitForTimeout(500); await p.fill('.def:nth-of-type(2) input', 'מתעוררת'); await p.locator('.def:nth-of-type(2) input').blur(); await p.screenshot({ path: 'shots/prefs.png' });
-  await p.click('[aria-label="חזרה"]'); await p.waitForSelector('.status:has-text("מתעוררת")'); step('state renamed everywhere');
+  await p.click('[aria-label="חזרה"]'); await p.waitForSelector('.mood:has-text("מתעוררת")'); step('state renamed everywhere');
   await p.waitForTimeout(600); await p.click('.card'); await p.waitForTimeout(700); await p.click('[aria-label="עריכת פרטי המניה"]'); await p.click('text=מחיקת המניה'); await p.click('.sheet .danger'); await p.waitForSelector('text=השמיים ריקים');
   await p.click('.toast button'); await p.waitForSelector('.card .held'); await p.waitForTimeout(900); await p.reload(); await p.waitForSelector('.card .held'); step('delete and undo a stock with all its parts');
   await p.click('.card'); await p.waitForTimeout(600); await p.click('[aria-label="עריכת פרטי המניה"]'); await p.click('text=מחיקת המניה'); await p.click('.sheet .danger'); await p.waitForTimeout(900);

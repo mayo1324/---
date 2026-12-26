@@ -27,11 +27,13 @@ export function Spark({ ticker }: { ticker: string }) {
   );
 }
 
-export function Status({ ticker }: { ticker: string }) {
-  const s = stateOf(ticker), d = fromMa150(liveBars(ticker));
-  return (
-    <>{s?.name ?? 'עוד בלי מצב'}{d != null && <>, <N>{pctPlain(d)}</N> {d >= 0 ? 'מעל ממוצע ' : 'מתחת לממוצע '}<N>150</N></>}</>
-  );
+// Each state keeps its own colour everywhere. Green and red stay with prices.
+const TINTS = ['#ffb27a', '#ffe07a', '#7fd4ff', '#d3a8ff', '#ff9ed2', '#a9b8ff'];
+export const tint = (id?: string) => { const i = stateDefs().findIndex((s) => s.id === id); return { '--tint': i < 0 ? '#c9d6ff' : TINTS[i % TINTS.length] }; };
+
+export function Average({ ticker }: { ticker: string }) {
+  const d = fromMa150(liveBars(ticker));
+  return d == null ? <>הממוצע נטען</> : <><N>{pctPlain(d)}</N> {d >= 0 ? 'מעל ממוצע ' : 'מתחת לממוצע '}<N>150</N></>;
 }
 
 function Card({ rec }: { rec: Rec<StockData> }) {
@@ -39,16 +41,18 @@ function Card({ rec }: { rec: Rec<StockData> }) {
   const p = positionOf(t), u = p && p.qty > 0 && price != null ? unrealized(p, price) : null;
   const list = app.info[t]?.news ?? [], next = app.info[t]?.next, told = briefOf(t)?.news;
   const head = list.map((n) => told?.[n.url]?.title).find(Boolean) ?? list[0]?.title;
+  const s = stateOf(t);
   const line = notes(t).map((n) => n.data.body.trim().split('\n')[0]).find(Boolean);
   return (
-    <a class="card" href={'#s-' + t} data-t={t} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go('s-' + t, e.currentTarget as HTMLElement); }}>
+    <a class="card" draggable={false} href={'#s-' + t} data-t={t} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go('s-' + t, e.currentTarget as HTMLElement); }}>
       <div class="card-top">
         <Logo ticker={t} src={rec.data.logo} />
         <div class="who"><h2 dir="auto">{rec.data.name}</h2><p><N>{t}</N> · {rec.data.sector}</p></div>
       </div>
       <p class="price"><N class="now">{price == null ? '—' : usd(price)}</N>{change != null && <N class={tone(change)}>{pct(change)}</N>}</p>
       <Spark ticker={t} />
-      <p class="status"><Status ticker={t} /></p>
+      <p class={'mood' + (s ? '' : ' none')} style={tint(s?.id)}>{s?.name ?? 'עוד בלי מצב'}</p>
+      <p class="status"><Average ticker={t} /></p>
       {line ? <p class="line" dir="auto">{line}</p> : <p class="line none">עוד לא כתבת עליה</p>}
       <div class="card-end">
       {head && <p class="fresh" dir="auto">{head}</p>}
@@ -71,9 +75,25 @@ function Carousel({ children }: { children: ComponentChildren }) {
   useLayoutEffect(() => { const e = box.current!, t = cameFrom(), at = t ? [...e.children].findIndex((c) => (c as HTMLElement).dataset.t === t) : -1;
     e.scrollLeft = at < 0 ? -kept : -at * ((e.firstElementChild as HTMLElement).offsetWidth + 12);
     look(); const o = new ResizeObserver(look); o.observe(e); return () => { o.disconnect(); }; }, []);
+  // A mouse can hold the row and drag it, like a finger does. Letting go settles on the nearest card.
+  const grab = (d: PointerEvent) => {
+    if (d.pointerType !== 'mouse' || d.button !== 0) return;
+    const e = box.current!, from = e.scrollLeft; let moved = false;
+    const drag = (m: PointerEvent) => { if (!moved && Math.abs(m.clientX - d.clientX) < 6) return; moved = true; e.classList.add('held-by-mouse'); e.scrollLeft = from - (m.clientX - d.clientX); };
+    const drop = () => {
+      removeEventListener('pointermove', drag); removeEventListener('pointerup', drop); removeEventListener('pointercancel', drop);
+      if (!moved) return;
+      const stop = (c: Event) => { c.preventDefault(); c.stopPropagation(); };
+      e.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => e.removeEventListener('click', stop, true), 0);
+      const step = (e.firstElementChild as HTMLElement).offsetWidth + 12;
+      e.scrollTo({ left: Math.round(e.scrollLeft / step) * step, behavior: calm() ? 'auto' : 'smooth' });
+      setTimeout(() => e.classList.remove('held-by-mouse'), 450);
+    };
+    addEventListener('pointermove', drag); addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  };
   return (
     <div class="reel">
-      <div class="cards" ref={box} role="group" aria-label="המניות, גלילה לצדדים" onScroll={() => { kept = Math.abs(box.current!.scrollLeft); look(); }}
+      <div class="cards" ref={box} onPointerDown={grab} role="group" aria-label="המניות, גלילה לצדדים" onScroll={() => { kept = Math.abs(box.current!.scrollLeft); look(); }}
         onKeyDown={(e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); move(e.key === 'ArrowLeft' ? 1 : -1); } }}>{children}</div>
       {!end.a && <button class="round side prev" onClick={() => move(-1)} aria-label="המניות הקודמות"><Icon name="back" /></button>}
       {!end.b && <button class="round side next" onClick={() => move(1)} aria-label="המניות הבאות"><Icon name="next" /></button>}
@@ -119,13 +139,13 @@ export function Home() {
       {app.quoteError && <p class="warn">{errorText(app.quoteError)}. המחירים שמוצגים הם האחרונים שנשמרו.</p>}
       {all.length > 0 && (
         <div class="tools">
-          <div class="seek"><label class="find"><Icon name="search" /><input id="find" type="search" placeholder="חיפוש בשם, בטיקר או במה שכתבתי" value={f.q} onInput={(e) => set({ q: e.currentTarget.value })} /></label>
-            <button class={'round' + (f.sector || f.sort !== 'recent' ? ' on' : '')} aria-expanded={more} aria-label="תחום ומיון" onClick={() => setMore(!more)}><Icon name="sort" /></button></div>
-          <div class="chips" role="group" aria-label="סינון לפי מצב">
+          <div class="moods" role="group" aria-label="סינון לפי מצב">
             {[{ id: '', name: 'הכול' }, { id: 'held', name: 'נכנסתי' }, ...stateDefs()].map((s) => (
-              <button key={s.id} aria-pressed={f.state === s.id} onClick={() => set({ state: s.id })}>{s.name}</button>
+              <button key={s.id} style={tint(s.id)} aria-pressed={f.state === s.id} onClick={() => set({ state: s.id })}>{s.name}</button>
             ))}
           </div>
+          <div class="seek"><label class="find"><Icon name="search" /><input id="find" type="search" placeholder="חיפוש בשם, בטיקר או במה שכתבתי" value={f.q} onInput={(e) => set({ q: e.currentTarget.value })} /></label>
+            <button class={'round' + (f.sector || f.sort !== 'recent' ? ' on' : '')} aria-expanded={more} aria-label="תחום ומיון" onClick={() => setMore(!more)}><Icon name="sort" /></button></div>
           {more && <div class="picks">
             <select aria-label="תחום" value={f.sector} onChange={(e) => set({ sector: e.currentTarget.value })}>
               <option value="">כל התחומים</option>{sectors.map((s) => <option key={s}>{s}</option>)}

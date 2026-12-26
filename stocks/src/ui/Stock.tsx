@@ -8,7 +8,7 @@ import type { NoteData, PlanData, Rec, StateData, StockData, TradeData } from '.
 import { app, changeOf, loadBars, loadInfo, notes, plan, positionOf, priceOf, put, refreshQuotes, remove, removeStock, stateDefs, stateLog, stateOf, stock, trades, useStore } from '../store.ts';
 import { confirmDelete, errorText, Grow, Icon, Logo, N, Sheet, toast, tone } from './bits.tsx';
 import { Chart } from './Chart.tsx';
-import { Status } from './Home.tsx';
+import { Average, tint } from './Home.tsx';
 import { copyPack, Research } from './Research.tsx';
 import { go } from '../route.ts';
 
@@ -30,7 +30,14 @@ export function Stock({ ticker }: { ticker: string }) {
         <div class="who"><h1 dir="auto">{rec.data.name}</h1><p><N>{ticker}</N> · {rec.data.sector}</p></div>
         <button class="round" onClick={() => setEditing(true)} aria-label="עריכת פרטי המניה"><Icon name="gear" /></button>
         <div class="big-price"><N class="now">{price == null ? '—' : usd(price)}</N>{change != null && <N class={tone(change)}>{pct(change)}</N>}<small><Updated ticker={ticker} /></small></div>
-        <button class="state" onClick={() => setPicking(true)}><Status ticker={ticker} /><Icon name="down" /></button>
+        <div class="moods" role="group" aria-label="המצב של המניה">
+          {stateDefs().map((s) => <button key={s.id} style={tint(s.id)} aria-pressed={stateOf(ticker)?.id === s.id} onClick={() => {
+            if (stateOf(ticker)?.id === s.id) return setPicking(true);
+            const id = put<StateData>('state', ticker, { state: s.id, at: Date.now(), price });
+            toast(`${ticker} עברה ל"${s.name}"`, () => { remove([id]); });
+          }}>{s.name}</button>)}
+        </div>
+        <button class="state" onClick={() => setPicking(true)}><Average ticker={ticker} /><span class="past">היסטוריית מצבים</span><Icon name="down" /></button>
       </header>
       <Chart ticker={ticker} />
       <div class="cols">

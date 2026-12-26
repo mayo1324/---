@@ -46,6 +46,9 @@ const stub = () => {
   await p.waitForSelector('.news'); await p.waitForTimeout(900); await shot('stock');
   await p.click('text=נכנסתי למניה'); await p.fill('#trade-price', '100'); await p.fill('#trade-qty', '10'); await p.fill('#trade-fee', '1'); await p.click('.sheet button[type=submit], .sheet .btn.main');
   ok('average includes the fee', (await p.textContent('.facts')).includes('$100.10'));
+  await p.click('.head .moods button:nth-child(2)'); await p.waitForTimeout(300);
+  ok('one tap sets the state', (await p.textContent('.head .moods [aria-pressed=true]')) === 'מחייכת'); await p.evaluate(() => scrollTo(0, 0)); await shot('stock');
+  ok('the states fit one row', await p.evaluate(() => { const m = document.querySelector('.head .moods'); return m.scrollWidth <= m.clientWidth; }));
   await p.click('.write'); await p.fill('#note', 'שורה ראשונה שלי');
   await p.setInputFiles('.paper input[type=file]', { name: 'a.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64') });
   await p.waitForSelector('.paper .pics img'); await p.click('.paper .btn.main'); await p.waitForTimeout(900);
@@ -56,6 +59,7 @@ const stub = () => {
   ok('article pictures show', await p.locator('.research .news img').count() > 0);
   await p.evaluate(() => scrollTo(0, 0)); await p.click('.head .round'); await p.waitForSelector('.home'); await p.waitForTimeout(1200); await shot('home'); await shot('home-full', { fullPage: true });
   ok('home shows the note and profit', (await p.textContent('.card[data-t=NVDA]')).includes('שורה ראשונה שלי') && (await p.textContent('.card[data-t=NVDA]')).includes('מאז שנכנסתי'));
+  ok('the home states fit one row', await p.evaluate(() => { const m = document.querySelector('.moods'); return m.scrollWidth <= m.clientWidth; }));
   const x0 = await p.evaluate(() => { const c = document.querySelector('.cards'), r = c.children[1].getBoundingClientRect(); return { wide: c.scrollWidth > c.clientWidth + 400, peek: r.right > 0 && r.left < innerWidth, tall: c.children[0].clientHeight > c.children[0].clientWidth, page: document.documentElement.scrollWidth - innerWidth }; });
   console.log(JSON.stringify(x0)); ok('cards are upright, swipe sideways, the next one peeks', x0.wide && x0.peek && x0.tall && x0.page <= 0);
   await p.evaluate(() => { document.querySelector('.cards').scrollLeft = -600; }); await p.waitForTimeout(500); await shot('home-swiped');
@@ -72,6 +76,10 @@ const stub = () => {
   ok('restore keeps notes and re-links photos', [...docs.values()].filter((d) => d.kind === 'note').length === notes0 && [...docs.values()].find((d) => d.kind === 'note').data.images[0] === 'b1');
   const d = await open({ viewport: { width: 1280, height: 850 } }); await d.goto(url); await d.waitForSelector('.card'); await d.waitForTimeout(1300);
   ok('another device sees everything', await d.locator('.card').count() === 7); await d.screenshot({ path: join(root, 'shots/desk.png') });
+  const at = async () => d.evaluate(() => document.querySelector('.cards').scrollLeft), box = await d.locator('.cards').boundingBox(), y = box.y + 120;
+  await d.mouse.move(300, y); await d.mouse.down(); await d.mouse.move(420, y, { steps: 5 }); await d.mouse.move(760, y, { steps: 8 }); await d.mouse.up(); await d.waitForTimeout(700);
+  ok('a mouse drags the row and opens nothing', await at() < -200 && await d.locator('.cards').count() === 1);
+  await d.locator('.cards').evaluate((e) => { e.scrollLeft = 0; }); await d.waitForTimeout(400);
   await d.click('.side.next'); await d.waitForTimeout(700); ok('buttons move the row', await d.evaluate(() => document.querySelector('.cards').scrollLeft < -100));
   docs.set('note:other', { id: 'note:other', kind: 'note', ticker: 'NVDA', data: { body: 'נכתב במכשיר אחר', images: [], createdAt: Date.now() }, updatedAt: Date.now() + 5, deleted: false });
   await d.evaluate(() => window.__poke()); await d.waitForTimeout(300); ok('a change from another device appears', (await d.textContent('.card[data-t=NVDA]')).includes('נכתב במכשיר אחר'));
