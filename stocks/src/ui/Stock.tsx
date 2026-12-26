@@ -42,7 +42,7 @@ export function Stock({ ticker }: { ticker: string }) {
             toast(`${ticker} עברה ל"${s.name}"`, () => { remove([id]); });
           }}>{s.name}</button>)}
         </div>
-        <button class="state" onClick={() => setPicking(true)}><Average ticker={ticker} /><span class="past">היסטוריית מצבים</span><Icon name="down" /></button>
+        <button class="state" onClick={() => setPicking(true)}><Average ticker={ticker} /><span class="sr">. היסטוריית מצבים</span><Icon name="down" /></button>
       </header>
       <Jump key={ticker} ticker={ticker} />
       <Chart ticker={ticker} />

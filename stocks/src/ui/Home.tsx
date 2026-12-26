@@ -7,7 +7,7 @@ import { unrealized } from '../lib/position.ts';
 import { sectorOf } from '../lib/sectors.ts';
 import { day, pct, pctPlain, usdSigned } from '../lib/format.ts';
 import type { Rec, SearchHit, StockData } from '../lib/types.ts';
-import { app, briefOf, changeOf, changeText, liveBars, loadBars, loadInfo, notes, positionOf, priceOf, priceText, put, refreshQuotes, stateDefs, stateOf, stock, stocks, trades, useStore } from '../store.ts';
+import { app, changeOf, changeText, liveBars, loadBars, loadInfo, notes, positionOf, priceOf, priceText, put, refreshQuotes, stateDefs, stateOf, stock, stocks, trades, useStore } from '../store.ts';
 import { Feed, nextIn } from './Research.tsx';
 import { errorText, Icon, Logo, N, Sheet, toast, tone } from './bits.tsx';
 import { calm } from './motion.tsx';
@@ -48,8 +48,8 @@ const straight = (el: HTMLElement) => ['--rx', '--ry', '--mx', '--my'].forEach((
 function Card({ rec }: { rec: Rec<StockData> }) {
   const t = rec.ticker!, price = priceOf(t), change = changeOf(t);
   const p = positionOf(t), u = p && p.qty > 0 && price != null ? unrealized(p, price) : null;
-  const list = app.info[t]?.news ?? [], next = app.info[t]?.next, told = briefOf(t)?.news;
-  const head = list.map((n) => told?.[n.url]?.title).find(Boolean) ?? list[0]?.title;
+  // Only what decides whether to open it. News, reports and the rest wait inside and below.
+  const next = app.info[t]?.next, soon = next && Date.parse(next.date) - Date.now() < 14 * 864e5;
   const s = stateOf(t);
   const line = notes(t).map((n) => n.data.body.trim().split('\n')[0]).find(Boolean);
   return (
@@ -60,12 +60,11 @@ function Card({ rec }: { rec: Rec<StockData> }) {
       </div>
       <p class="price"><N class="now">{price == null ? '—' : priceText(t, price)}</N>{change != null && <N class={'pill ' + tone(change)}>{changeText(t)}</N>}</p>
       <Spark ticker={t} />
-      <p class={'mood' + (s ? '' : ' none')} style={tint(s?.id)}>{s?.name ?? 'עוד בלי מצב'}</p>
+      {s && <p class="mood" style={tint(s.id)}>{s.name}</p>}
       <p class="status"><Average ticker={t} /></p>
-      {line ? <p class="line" dir="auto">{line}</p> : <p class="line none">עוד לא כתבת עליה</p>}
+      {line && <p class="line" dir="auto">{line}</p>}
       <div class="card-end">
-      {head && <p class="fresh" dir="auto">{head}</p>}
-      {next && <p class="when">דוח <N>{day(next.date)}</N>, {nextIn(next.date)}</p>}
+      {soon && <p class="when">דוח <N>{day(next.date)}</N>, {nextIn(next.date)}</p>}
       {u && <p class="held">מאז שנכנסתי <span class={'glow ' + tone(u.gain)}><N>{usdSigned(u.gain)}</N> <N>{pct(u.pct)}</N></span></p>}
       {p && p.qty === 0 && p.closedOn && <p class="held">נסגרה <span class={'glow ' + tone(p.realized)}><N>{usdSigned(p.realized)}</N></span></p>}
       </div>
@@ -166,7 +165,7 @@ const keep = { q: '', state: '', sector: '', sort: 'recent' as Sort };
 export function Home() {
   const v = useStore();
   const [f, setF] = useState(keep);
-  const [adding, setAdding] = useState(false), [more, setMore] = useState(false);
+  const [adding, setAdding] = useState(false), [finding, setFinding] = useState(Boolean(keep.q));
   const set = (x: Partial<typeof keep>) => { kept = 0; setF(Object.assign(keep, x) && { ...keep }); };
   const all = stocks(), sectors = [...new Set(all.map((s) => s.data.sector))].sort((a, b) => a.localeCompare(b, 'he'));
 
@@ -192,8 +191,9 @@ export function Home() {
       <header class="top">
         <h1>המניות שלי</h1>
         {backend.world && <button class="round globe" onClick={() => go('world')} aria-label="חדשות מהעולם"><Icon name="globe" /></button>}
-        <button class="round" onClick={() => go('prefs')} aria-label="הגדרות"><Icon name="gear" /></button>
-        <button class="btn add" onClick={() => setAdding(true)}><Icon name="plus" />הוספה</button>
+        {all.length > 0 && <button class={'round' + (finding || f.q || f.sector || f.sort !== 'recent' ? ' on' : '')} aria-expanded={finding} aria-label="חיפוש ומיון" onClick={() => { if (finding) set({ q: '' }); setFinding(!finding); }}><Icon name="search" /></button>}
+        {!all.length && <button class="round" onClick={() => go('prefs')} aria-label="הגדרות"><Icon name="gear" /></button>}
+        <button class="round add" onClick={() => setAdding(true)} aria-label="הוספה"><Icon name="plus" /></button>
       </header>
       {app.quoteError && <p class="warn">{errorText(app.quoteError)}. המחירים שמוצגים הם האחרונים שנשמרו.</p>}
       {all.length > 0 && (
@@ -203,9 +203,7 @@ export function Home() {
               <button key={s.id} style={tint(s.id)} aria-pressed={f.state === s.id} onClick={() => set({ state: s.id })}>{s.name}</button>
             ))}
           </div>
-          <div class="seek"><label class="find"><Icon name="search" /><input id="find" type="search" placeholder="חיפוש בשם, בטיקר או במה שכתבתי" value={f.q} onInput={(e) => set({ q: e.currentTarget.value })} /></label>
-            <button class={'round' + (f.sector || f.sort !== 'recent' ? ' on' : '')} aria-expanded={more} aria-label="תחום ומיון" onClick={() => setMore(!more)}><Icon name="sort" /></button></div>
-          {more && <div class="picks">
+          {finding && <div class="picks"><label class="find"><Icon name="search" /><input id="find" type="search" autofocus placeholder="שם, טיקר או משהו שכתבתי" value={f.q} onInput={(e) => set({ q: e.currentTarget.value })} /></label>
             <select aria-label="תחום" value={f.sector} onChange={(e) => set({ sector: e.currentTarget.value })}>
               <option value="">כל התחומים</option>{sectors.map((s) => <option key={s}>{s}</option>)}
             </select>
@@ -221,6 +219,7 @@ export function Home() {
       {all.length > 0 && !list.length && <div class="empty"><p>אין כאן משהו שמתאים לסינון.</p><button class="btn" onClick={() => set({ q: '', state: '', sector: '' })}>ניקוי הסינון</button></div>}
       </div>
       {list.length > 0 && <OnScroll><Feed tickers={list.map((r) => r.ticker!)} /></OnScroll>}
+      {all.length > 0 && <p class="tail"><button class="btn" onClick={() => go('prefs')}><Icon name="gear" />הגדרות וגיבוי</button></p>}
       {adding && <Add onClose={() => setAdding(false)} />}
     </main>
   );

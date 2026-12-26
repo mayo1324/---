@@ -29,7 +29,7 @@ const { chromium, devices } = require('playwright'), assert = require('assert'),
   await c.setOffline(true); await p.fill('#plan', 'נכתב בלי רשת'); await p.waitForSelector('text=לא נשמר בשרת'); await c.setOffline(false); await p.evaluate(() => dispatchEvent(new Event('online')));
   await p.waitForSelector('.foot .saved:text-is("נשמר")'); await p.reload(); await p.waitForFunction(() => document.querySelector('#plan')?.value === 'נכתב בלי רשת'); step('offline writing is sent later');
   await p.click('.seg button:nth-child(2)'); await p.click('[aria-label="גרף במסך מלא"]'); await p.waitForTimeout(500); await p.screenshot({ path: 'shots/full.png' }); await p.click('[aria-label="יציאה ממסך מלא"]');
-  await p.click('[aria-label="חזרה לכל המניות"]'); await p.waitForSelector('.card'); await p.waitForTimeout(700); await p.click('[aria-label="הגדרות"]');
+  await p.click('[aria-label="חזרה לכל המניות"]'); await p.waitForSelector('.card'); await p.waitForTimeout(700); await p.click('text=הגדרות וגיבוי');
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('text=הורדת גיבוי')]); const file = 'shots/backup.json'; await d.saveAs(file);
   const j = JSON.parse(fs.readFileSync(file)); assert.equal(j.records.filter((r) => r.kind === 'trade').length, 3); assert.equal(Object.keys(j.images).length, 1); step('backup holds everything');
   await p.waitForTimeout(500); await p.fill('.def:nth-of-type(2) input', 'מתעוררת'); await p.locator('.def:nth-of-type(2) input').blur(); await p.screenshot({ path: 'shots/prefs.png' });

@@ -37,7 +37,7 @@ const stub = () => {
   };
   const phone = { ...devices['iPhone 13'], defaultBrowserType: undefined };
   const p = await open(phone), url = 'http://localhost:8797/', shot = (n, o = {}) => p.screenshot({ path: join(root, `shots/${n}.png`), ...o });
-  const add = async (t) => { await p.click('.btn.add, .empty .btn.main'); await p.fill('#add-stock', t); await p.click(`.hits button:has(bdi:text-is("${t}"))`); await p.waitForSelector('.stock .head h1'); };
+  const add = async (t) => { await p.click('.add, .empty .btn.main'); await p.fill('#add-stock', t); await p.click(`.hits button:has(bdi:text-is("${t}"))`); await p.waitForSelector('.stock .head h1'); };
   await p.goto(url); await p.waitForSelector('.empty'); ok('starts empty', true); await shot('empty');
   for (const t of ['SOFI', 'KO', 'LMT', 'NKE', 'CVX', 'LLY', 'NVDA']) {
     await add(t); await p.waitForSelector('.head .logo img'); ok(t + ' has a logo', await p.evaluate(() => new Promise((r) => { const i = document.querySelector('.head .logo img'), f = () => r(i.naturalWidth > 0); i.complete ? f() : (i.onload = i.onerror = f); })));
@@ -82,7 +82,7 @@ const stub = () => {
   ok('the trade facts are there', ['ATR', 'ממוצע', 'מחזור', 'הדוח הבא'].every((x) => facts.includes(x)) && !/NaN|undefined|Infinity/.test(facts));
   await p.click('text=חישוב כמות לפי סיכון'); await p.fill('#size-risk', '100'); await p.fill('#size-entry', '50'); await p.fill('#size-stop', '47'); ok('sizes a position to the risk', /33.*\$1,650\.00.*\$99\.00/.test(await p.textContent('.answer')));
   await p.click('.lines button:has-text("50") >> nth=0'); await p.goto(url); await p.waitForSelector('.card');
-  await p.click('.btn.add'); await p.fill('#add-stock', 'זהב'); await p.waitForSelector('.hits button:has(bdi:text-is("GOLD"))'); await p.fill('#add-stock', ''); await p.click('.topics button:text-is("אירופה")'); await p.click('.hits button:has(bdi:text-is("DAX"))');
+  await p.click('.add'); await p.fill('#add-stock', 'זהב'); await p.waitForSelector('.hits button:has(bdi:text-is("GOLD"))'); await p.fill('#add-stock', ''); await p.click('.topics button:text-is("אירופה")'); await p.click('.hits button:has(bdi:text-is("DAX"))');
   await p.waitForSelector('#inside .holds li'); await p.waitForTimeout(1100); const dax = await p.textContent('.stock'); ok('an index has its own page, in points and without a position', !(await p.textContent('.big-price')).includes('$') && !dax.includes('הפוזיציה שלי') && !dax.includes('הדוח האחרון') && docs.get('stock:DAX').data.market === 'אירופה');
   await p.goto(url + '#world'); await p.waitForSelector('.world .story'); await p.waitForTimeout(600); const n0 = await p.locator('.story').count(); await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(700); ok('the news page fills as it is read', n0 > 15 && await p.locator('.story').count() > n0);
   await p.click('.topics button:text-is("נפט, גז וחשמל")'); await p.waitForTimeout(500); ok('a topic shows only its own', await p.evaluate(() => { const t = [...document.querySelectorAll('.story .topic')].map((x) => x.textContent); return t.length > 5 && t.every((x) => x === 'נפט, גז וחשמל'); })); await shot('world');
