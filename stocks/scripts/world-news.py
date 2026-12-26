@@ -90,7 +90,7 @@ def main():
     print('from pages and symbols', len(found))
     # Reporting on single companies counts as world news when it is about one of the topics.
     known = {n['url'] for n in found}
-    for f in glob.glob(os.path.join(KEEP, '*.json')):
+    for f in glob.glob(os.path.join(KEEP, '[0-9]*.json')):
         for d in json.load(open(f)):
             found += [n for n in d['info']['news'] if n['url'] not in known and m['REPORTERS'].search(n['source']) and not n['source'].startswith('MT ') and topic(n) in ('israel', 'world', 'oil', 'crypto', 'metals', 'economy')]
     now, seen, out, per, by = time.time() * 1000, set(), [], {}, {}
